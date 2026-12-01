@@ -1,0 +1,315 @@
+{
+  "schema_version": 1,
+  "issue_id": "2026-12-01-morning",
+  "edition": "Morning edition",
+  "issued_at": "2026-12-01T05:37:54+01:00",
+  "timezone": "Europe/Paris",
+  "window_start": "2026-11-30T12:30:00+01:00",
+  "window_end": "2026-12-01T05:37:54+01:00",
+  "editorial_note": "Since yesterday afternoon's edition, ==seven verified developments== and ==no new frontier model==. Leading: Anthropic has published the lattice cryptography papers behind a week of rumours. An unreleased Claude model found a quantum attack on the maths under the post-quantum standards ML-KEM and ML-DSA, and Anthropic and an independent review group of cryptographers both say it is far too costly to threaten deployed systems. OpenAI's Sam Altman and Greg Brockman answer Anthropic's call for pacing with 'evolving limits' on superintelligence; China puts legged robots, their joints and their training software under export control from 29 December; Apple signs news publishers for Siri AI; Nvidia and four partners plan more than 200,000 GPUs in Israel; Claude Mythos 5.2 reaches AWS GovCloud; and Ai2 releases Olmicro, five small fully open models. The window was widened back to 12:30 Paris time on 30 November to take in two announcements the afternoon edition did not carry.",
+  "stories": [
+    {
+      "id": "cirg-cryptanalysis-review-group",
+      "section": "Research",
+      "headline": "UPDATE: Anthropic publishes a Claude-found quantum attack on the maths behind ML-KEM, and cryptographers say it is far too costly to threaten today's encryption",
+      "published_at": "2026-11-30T23:47:30+01:00",
+      "freshness": "updated",
+      "paragraphs": [
+        "Anthropic has published ==four papers on lattice cryptography== and a Lean 4 formalization of their theorems in its formal-math repository on GitHub, merged at 23:47 Paris time on Monday. The repository says the results 'were discovered by an internal research Claude model' and that the formalization was written by AI models. Yesterday morning's edition reported only rumours and a placeholder page from the Cryptography Incident Review Group (CIRG); the papers and the group's first statement are now out.",
+        "The main paper, 'Galactic quasi-polynomial quantum algorithms for integral and module lattices', gives quantum algorithms that, for module lattices over power-of-two cyclotomic rings, ==solve random instances of search Module-LWE== in quasi-polynomial time. Module-LWE is the problem under ML-KEM, the NIST post-quantum encryption standard. The paper's own abstract says 'the algorithms are galactic' and ==not practical for the parameter sets of ML-KEM and ML-DSA==. The other three papers give reductions between lattice problems and a classical public-key encryption scheme based on GapSVP.",
+        "CIRG, whose members include Dan Boneh, Matthew Green and Chris Peikert, says Anthropic shared the results with several of its members on 16 November. Its statement says the attack needs 'vastly more computation than the best previously known attacks' on ML-KEM and ML-DSA: even ==2^1000 quantum operations would be far below its cost== for the smallest parameter sets. It says Anthropic found no improvement in classical attacks on mainstream lattice systems, and that other results strengthen the case for unstructured lattices.",
+        "CIRG recommends ==continuing the transition to post-quantum cryptography==, choosing the highest security level an application can support, combining schemes with different mathematical foundations, and asks NIST to standardise more diverse designs. In a post on X quoted by MLQ.ai, Anthropic said the results 'do not have practical, real-world consequences for today's security systems' but lower its long-term confidence in structured lattices, and that it shared drafts with outside cryptographers and the US government. Cloudflare wrote early on Tuesday that the work does not affect the security of deployed systems and that 73% of human traffic to it is post-quantum encrypted.",
+        "Background: the computer scientist Scott Aaronson wrote on Monday, before publication, that the title had leaked after a cryptographer posted a hash of it and others guessed the text, and he argued the result would push the field back towards unstructured lattice problems with larger keys."
+      ],
+      "why_it_matters": "Editorial analysis: a frontier lab's model has produced a result that outside cryptographers take seriously enough to review for two weeks, and it targets the standards the world is migrating to. The practical message from every primary source is the same: no deployed system is at risk, the migration should continue, and the long-term bet on ==structured lattices now carries more doubt==.",
+      "caveat": "The papers are ==not yet peer reviewed==; the Lean formalization checks the stated theorems, and its README notes that whether the statements say what the papers say is for the reader to judge. CIRG expects the attack to be improved and calls the open question whether improvements will reach practical parameters. Anthropic's post on X was read only as MLQ.ai quotes it, since X is not searched.",
+      "sources": [
+        {
+          "label": "Anthropic (GitHub): Four papers on lattices, a Lean 4 formalization",
+          "url": "https://github.com/anthropics/formal-math/tree/main/lattices",
+          "type": "primary",
+          "checked_at": "2026-12-01T05:35:47+01:00"
+        },
+        {
+          "label": "Anthropic: Galactic quasi-polynomial quantum algorithms for integral and module lattices (PDF)",
+          "url": "https://github.com/anthropics/formal-math/blob/main/lattices/papers/01-quasi-polynomial-quantum-algorithms.pdf",
+          "type": "primary",
+          "checked_at": "2026-12-01T05:35:47+01:00"
+        },
+        {
+          "label": "GitHub: anthropics/formal-math pull request 66",
+          "url": "https://github.com/anthropics/formal-math/pull/66",
+          "type": "primary",
+          "checked_at": "2026-12-01T05:35:48+01:00"
+        },
+        {
+          "label": "CIRG: Initial Assessment of Anthropic's Findings on Lattice Cryptography",
+          "url": "https://cirg.org/statements/1/",
+          "type": "primary",
+          "checked_at": "2026-12-01T05:35:48+01:00"
+        },
+        {
+          "label": "Cloudflare: Post-quantum cryptography is still safe",
+          "url": "https://blog.cloudflare.com/pq-is-still-safe/",
+          "type": "reporting",
+          "checked_at": "2026-12-01T05:35:48+01:00"
+        },
+        {
+          "label": "MLQ.ai: Anthropic's quantum lattice attack is out, and it falls far short of ML-KEM",
+          "url": "https://mlq.ai/news/anthropics-quantum-lattice-attack-is-out-and-it-falls-far-short-of-ml-kem",
+          "type": "reporting",
+          "checked_at": "2026-12-01T05:35:48+01:00"
+        },
+        {
+          "label": "Shtetl-Optimized (Scott Aaronson): Now It Can Be Told",
+          "url": "https://scottaaronson.blog/?p=10405",
+          "type": "reporting",
+          "checked_at": "2026-12-01T05:35:48+01:00"
+        },
+        {
+          "label": "Hacker News: discussion of the CIRG assessment",
+          "url": "https://news.ycombinator.com/item?id=50707973",
+          "type": "community",
+          "checked_at": "2026-12-01T05:35:49+01:00"
+        },
+        {
+          "label": "Hacker News: comment on TLS options",
+          "url": "https://news.ycombinator.com/item?id=50707921",
+          "type": "community",
+          "checked_at": "2026-12-01T05:35:49+01:00"
+        }
+      ],
+      "community_quotes": [
+        {
+          "text": "So the end result of all those doomsday tweets is that there's a theoretical breakthrough in something that no one can break anyway and also that existing algorithms have held up to AI attempts at breaking them?",
+          "author": "snowl (Hacker News)",
+          "url": "https://news.ycombinator.com/item?id=50707973"
+        },
+        {
+          "text": "TLS is glaringly lacking in pq options, currently.",
+          "author": "Panino (Hacker News)",
+          "url": "https://news.ycombinator.com/item?id=50707921"
+        }
+      ]
+    },
+    {
+      "id": "openai-superintelligence-limits",
+      "section": "Industry & policy",
+      "headline": "OpenAI's Altman and Brockman call for 'evolving limits' on how smart superintelligence becomes, hours after Anthropic's pacing proposals",
+      "published_at": "2026-11-30",
+      "freshness": "new",
+      "paragraphs": [
+        "OpenAI has published 'People must remain in control of the future', which TechCrunch attributes to chief executive Sam Altman and president Greg Brockman. It proposes two principles for shared industry standards: ==evolving limits on how smart superintelligence becomes== relative to people, and that progress beyond ==successive capability thresholds== should require demonstrating sufficient safeguards.",
+        "OpenAI says perplexity, which it calls its closest approximation of model IQ, used alongside other evaluations, is the most promising basis for capability thresholds, and that the criteria for passing the first threshold should focus on monitorability. It says it paused training and evaluation of its most capable models in September 'at a real competitive cost', and ends: 'We would rather never build superintelligence than build it in a way that surrenders humanity's control over its own future.'",
+        "TechCrunch notes the post came a few hours after Dario Amodei's essay setting out proposals for frontier AI law, which this paper covered yesterday afternoon, and that OpenAI's version proposes ==no government role or enforcement==. It also notes that OpenAI's perplexity figures come from its internal codebase, so outsiders cannot verify them."
+      ],
+      "why_it_matters": "Editorial analysis: the two largest US labs now publicly back capability thresholds tied to safeguards, but they differ on who enforces them: Anthropic asks for law, OpenAI for ==shared standards among developers==.",
+      "caveat": "These are principles in a company blog post, not commitments with dates, thresholds or an enforcement body. OpenAI's page carries no visible date; its news feed dates it 30 November, and the first Hacker News submission was at 19:49 Paris time.",
+      "sources": [
+        {
+          "label": "OpenAI: People must remain in control of the future",
+          "url": "https://openai.com/index/people-must-remain-in-control-of-the-future/",
+          "type": "primary",
+          "checked_at": "2026-12-01T05:35:50+01:00"
+        },
+        {
+          "label": "TechCrunch: OpenAI echoes Anthropic's call to pace AI, minus the details",
+          "url": "https://techcrunch.com/2026/11/30/openai-echoes-anthropics-call-to-pace-ai-minus-the-details/",
+          "type": "reporting",
+          "checked_at": "2026-12-01T05:35:50+01:00"
+        },
+        {
+          "label": "Hacker News: comment by jauntywundrkind",
+          "url": "https://news.ycombinator.com/item?id=50704285",
+          "type": "community",
+          "checked_at": "2026-12-01T05:35:50+01:00"
+        },
+        {
+          "label": "Hacker News: comment by lf88",
+          "url": "https://news.ycombinator.com/item?id=50704299",
+          "type": "community",
+          "checked_at": "2026-12-01T05:35:51+01:00"
+        }
+      ],
+      "community_quotes": [
+        {
+          "text": "And by people, OpenAI means who? Any guesses? Who gets to say what's safe?",
+          "author": "jauntywundrkind (Hacker News)",
+          "url": "https://news.ycombinator.com/item?id=50704285"
+        },
+        {
+          "text": "Maybe this is a first step towards the realization that it's simply not wise to build a general AI more capable than all humans at all/most tasks.",
+          "author": "lf88 (Hacker News)",
+          "url": "https://news.ycombinator.com/item?id=50704299"
+        }
+      ]
+    },
+    {
+      "id": "china-legged-robot-export-controls",
+      "section": "Industry & policy",
+      "headline": "China puts legged robots, their high-torque joints and their model-training software under export licensing from 29 December",
+      "published_at": "2026-11-30T13:00:00+01:00",
+      "freshness": "new",
+      "paragraphs": [
+        "China's Ministry of Commerce and General Administration of Customs have issued ==Announcement No. 63 of 2026==, placing some legged-robot items on the dual-use export control list. Exporters will need a licence from ==29 December 2026==. The notice, posted at 20:00 Beijing time on Monday, cites national security and interests.",
+        "Controlled robots are legged and wheel-legged machines with any one of several features, including a weight of at least 65 kg without the battery, stable operation at 55°C or above or at minus 30°C or below, radio or satellite communications, or set thresholds for speed, range, jumping and climbing (for legged robots, 20 km/h, 15 km, 60 cm and 30 cm).",
+        "The list also covers 'integrated joints' designed for those robots with ==more than 200 N·m of torque== and more than 100 N·m/kg of torque density, and, for all types of legged robots, software including robot operating systems, simulation systems and ==data acquisition and model training systems==, plus technologies from dexterous hands to positioning and navigation. Motion-control technology for basic research is exempt. Ars Technica reports that US firms such as Tesla rely on Chinese robotics components for humanoid robots."
+      ],
+      "why_it_matters": "Editorial analysis: export control is now running both ways in AI hardware. The joints and training stacks of embodied AI are on China's list, as advanced chips are on Washington's.",
+      "caveat": "The notice was read in Chinese on the ministry's site; the summary here is this paper's reading. Its effect on any named company is Ars Technica's assessment, not stated in the notice.",
+      "sources": [
+        {
+          "label": "Ministry of Commerce of China: Announcement No. 63 of 2026 (in Chinese)",
+          "url": "https://www.mofcom.gov.cn/zwgk/zcfb/art/2026/art_15dd5d4a7e144c8ebbe2ce80f446d05f.html",
+          "type": "primary",
+          "checked_at": "2026-12-01T05:35:51+01:00"
+        },
+        {
+          "label": "Ars Technica: China's new export rules may block US access to robotics hardware",
+          "url": "https://arstechnica.com/gadgets/2026/11/chinas-new-export-rules-may-block-us-access-to-robotics-hardware/",
+          "type": "reporting",
+          "checked_at": "2026-12-01T05:35:52+01:00"
+        }
+      ],
+      "community_quotes": []
+    },
+    {
+      "id": "apple-siri-news-partnerships",
+      "section": "Industry & policy",
+      "headline": "Apple signs the AP, BBC, CNN, The Guardian and others to feed licensed news into Siri AI answers, with links back to publishers",
+      "published_at": "2026-11-30",
+      "freshness": "new",
+      "paragraphs": [
+        "Apple has announced ==commercial partnerships with news publishers== so that past and real-time reporting is integrated into Siri AI's broad world-knowledge answers. The first participants include the Associated Press, The Atlantic, the Australian Broadcasting Corporation, Axios, the BBC, CNN, Condé Nast, The Guardian, Hearst, the Los Angeles Times, The Washington Post and USA Today Co., with more to come.",
+        "Apple says Siri AI answers ==include links to the sources== used to generate them, so users can continue on the publisher's platform. Siri AI is in beta, in six languages on the 27.2 releases of Apple's operating systems, and is ==not available in the EU== on iPhone, iPad and Apple Watch, Apple says.",
+        "Apple's release gives only the date; The Verge reported it at 16:15 Paris time on Monday, after the previous edition went to press. Apple did not disclose financial terms."
+      ],
+      "why_it_matters": "Editorial analysis: Apple joins Meta, OpenAI and others in paying for news to ground assistant answers, a sign that licensed, linkable reporting is becoming a standard input for consumer AI.",
+      "caveat": "Apple calls the deals commercial partnerships but gives no terms; how prominently publishers appear in answers is not stated.",
+      "sources": [
+        {
+          "label": "Apple Newsroom: Apple partners with news organizations to expand access to news content in Siri AI responses",
+          "url": "https://www.apple.com/newsroom/2026/11/apple-partnerships-expand-access-to-news-content-in-siri-ai-responses/",
+          "type": "primary",
+          "checked_at": "2026-12-01T05:35:51+01:00"
+        },
+        {
+          "label": "The Verge: Apple's improving Siri AI responses through licensing deals with several news publishers",
+          "url": "https://www.theverge.com/tech/1046453/apple-siri-ai-associated-press-cnn-bbc",
+          "type": "reporting",
+          "checked_at": "2026-12-01T05:35:51+01:00"
+        }
+      ],
+      "community_quotes": []
+    },
+    {
+      "id": "nvidia-israel-ai-factories",
+      "section": "Industry & policy",
+      "headline": "Nvidia says Crusoe, Highrise AI, Nebius and SDS AI will deploy more than 200,000 of its GPUs in Israel through 2030",
+      "published_at": "2026-11-30T18:00:00+01:00",
+      "freshness": "new",
+      "paragraphs": [
+        "Nvidia has announced an AI infrastructure buildout in Israel with Crusoe, Highrise AI, Nebius and SDS AI, which it says will deploy ==more than 200,000 Nvidia GPUs== in AI factories coming online in phases ==through 2030==, built on Blackwell and Rubin GPUs, Grace and Vera CPUs and Nvidia networking.",
+        "By the partners' accounts in the release, Crusoe is deploying tens of thousands of Rubin GPUs with local data-centre partners; Nebius has ==more than 200 megawatts== of contracted capacity in Israel; SDS AI is adding 30,240 Rubin GPUs through 2027 and plans 100,000 GPUs by 2029; and Highrise AI plans to work with the local provider Kardan."
+      ],
+      "why_it_matters": "Editorial analysis: Nvidia keeps announcing national 'AI factory' programmes through cloud partners, which spreads its newest hardware into new countries without owning the sites itself.",
+      "caveat": "These are company announcements of planned capacity; no investment total, power figure for the whole programme or customer list is given in the release.",
+      "sources": [
+        {
+          "label": "Nvidia Newsroom: NVIDIA and Partners Power Israel's AI Infrastructure Buildout",
+          "url": "https://nvidianews.nvidia.com/news/nvidia-and-partners-power-israels-ai-infrastructure-buildout",
+          "type": "primary",
+          "checked_at": "2026-12-01T05:35:51+01:00"
+        }
+      ],
+      "community_quotes": []
+    },
+    {
+      "id": "claude-mythos-govcloud",
+      "section": "Models",
+      "headline": "Anthropic makes Claude Mythos 5.2 available to verified US public-sector cyber defenders in AWS GovCloud, including ITAR workloads",
+      "published_at": "2026-11-30",
+      "freshness": "new",
+      "paragraphs": [
+        "Anthropic says verified US public-sector security teams can now use ==Claude Mythos 5.2==, its most advanced cybersecurity model, together with Opus 5.5 and Sonnet 5.5, through Amazon Bedrock in ==AWS GovCloud (US)==. It is the first time Mythos is available there, and the first region where approved customers can use it with workloads subject to ITAR, the US arms-export rules.",
+        "Access is limited to organisations that pass Anthropic's ==Cyber Verification Program== and further eligibility checks, and Anthropic says not every applicant will qualify. It says Mythos 5.2 catches more vulnerabilities than its previous models and is better at reproducing and fixing them, and cites Booz Allen's use of Mythos Preview to review eight production systems across 138 repositories in twelve days."
+      ],
+      "why_it_matters": "Editorial analysis: the most capable offensive-security model is reaching government networks through a vetting gate rather than open availability, the access pattern labs now favour for dual-use cyber capability.",
+      "caveat": "Performance and customer figures are Anthropic's and its partners' claims. The page gives only a date (30 November); it was first submitted to Hacker News at 16:52 Paris time.",
+      "sources": [
+        {
+          "label": "Claude by Anthropic: Verified U.S. public sector cyber defenders can now find and fix hidden vulnerabilities with Claude Mythos in AWS GovCloud",
+          "url": "https://claude.com/resources/articles/claude-mythos-5-2-in-aws-govcloud",
+          "type": "primary",
+          "checked_at": "2026-12-01T05:35:52+01:00"
+        },
+        {
+          "label": "AWS What's New: Claude Mythos 5.2 in Amazon Bedrock in AWS GovCloud (US)",
+          "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/bedrock-claude-mythos-5-2-govcloud/",
+          "type": "primary",
+          "checked_at": "2026-12-01T05:35:52+01:00"
+        }
+      ],
+      "community_quotes": []
+    },
+    {
+      "id": "ai2-olmicro",
+      "section": "Models",
+      "headline": "Ai2 releases Olmicro, five fully open hybrid models from 275 million to 2.7 billion parameters, with data, code and 1,707 checkpoints",
+      "published_at": "2026-11-30T17:17:39+01:00",
+      "freshness": "new",
+      "paragraphs": [
+        "The Allen Institute for AI (Ai2) has released ==Olmicro==, a suite of five fully open base language models of 275M, 450M, 810M, 1.4B and 2.7B parameters, with training data, code, evaluation results and ==1,707 intermediate checkpoints==. It presents the suite as a modern successor to Pythia for research on modest hardware.",
+        "All five share a hybrid architecture of four recurrent Gated DeltaNet layers for each full-attention layer, with no positional encodings, and support ==contexts up to 64K tokens==. Ai2 says Olmicro 2.7B averages 56.5 on its OlmoBaseEval suite, against 56.7 for SmolLM3 3B, while training on 5.27 trillion tokens against 11.2 trillion, and needs an estimated 1.55 GiB of context memory at 65,536 tokens.",
+        "Ai2 says Olmicro is the first of four releases in a week of open research it calls 'Beyond the Model'."
+      ],
+      "why_it_matters": "Editorial analysis: fully open small-model suites with checkpoints are what academic labs need to study training itself, and few recent releases open the data as well as the weights.",
+      "caveat": "Benchmark comparisons are Ai2's own, on its own evaluation suite; Ai2 notes that newer hybrid models such as Qwen3.5 and Gemma 4 score higher on aggregate long-context tasks at similar memory cost.",
+      "sources": [
+        {
+          "label": "Ai2 (Hugging Face blog): Introducing Olmicro",
+          "url": "https://huggingface.co/blog/allenai/olmicro",
+          "type": "primary",
+          "checked_at": "2026-12-01T05:35:52+01:00"
+        },
+        {
+          "label": "GitHub: allenai/olmicro",
+          "url": "https://github.com/allenai/olmicro",
+          "type": "primary",
+          "checked_at": "2026-12-01T05:35:53+01:00"
+        }
+      ],
+      "community_quotes": []
+    }
+  ],
+  "coverage": {
+    "engine_version": "4.6.0",
+    "engine_ran": true,
+    "engine_window_days": 2,
+    "source_status": {
+      "reddit": "ok, partial (20 threads; Reddit blocked direct requests with HTTP 403; the Arctic Shift archive supplied posts)",
+      "hackernews": "ok (36 stories)",
+      "github": "ok (5 items)",
+      "devto": "ok (12 articles; tags ai and llm)",
+      "youtube": "not searched (yt-dlp not available on this machine)",
+      "polymarket": "not used: blocked in France (ANJ)",
+      "x": "not searched (no consent-free source configured)"
+    },
+    "notes": [
+      "The installed last30days engine (4.6.0) finished (exit 0) in 90 seconds with evidence from Reddit, Hacker News, dev.to and GitHub. Its top clusters were community posts and commentary (a crowd-trained model project, an old OpenAI misalignment report, reactions to the labs' pacing statements, the leaked lattice paper title). This edition's stories were found through a Hacker News scan of the window, Google News RSS queries, publisher feeds, post-engine web supplements and the source pages. Item counts are not counts of verified developments.",
+      "Window: widened back to 12:30 Paris time on 30 November (the previous edition was issued at 16:08) to take in China's robot export-control notice, posted at 13:00 Paris time, and Apple's date-only Siri announcement, reported at 16:15; neither ran in the afternoon edition. Everything else dates from after 16:08.",
+      "Polymarket not used: blocked in France (ANJ). X not searched. YouTube not searched (not available on this machine). Reddit returned results only through the Arctic Shift archive, because Reddit blocked direct requests (HTTP 403), so Reddit coverage was partial. VentureBeat's feed answered HTTP 429. Missing coverage does not mean nobody discussed these stories.",
+      "Unread or indirect: Anthropic's own announcement was on X and is quoted only through MLQ.ai; Reuters' report that Anthropic planned the announcement was not read. MLQ.ai answered plain requests with HTTP 403 and Scott Aaronson's blog with 429; both were read through a web-extraction tool, not fetch_source.py. Wired's coverage was not read.",
+      "Newsletter leads from the Iris mail bot: today's file holds two leads. Rocket's shutdown ran on 30 November; Black Friday agent-shopping figures were not carried, because Forter's numbers come from a live dashboard whose values changed between reads and Shopify's figure dates from 27 November.",
+      "Considered and not carried: the death of Heretic's developer, reported by Indian media (not an AI development, and the circumstances are unconfirmed); Valve's cancellation of February's Steam Next Fest (Valve does not cite AI); the College Board breach (first reported by NPR on 29 November); a historian's identification of an 1808 sketchbook artist with an OpenAI model (first published before the window); and an OpenAI misalignment report resurfacing on Hacker News (posted in early November).",
+      "No browser-cookie access, optional service or credential signup, paid enrichment, TLS bypass, Job Alerts edits or schedule changes were used. Research logs and full provenance remain private."
+    ],
+    "engine_footer": "---\n✅ All agents reported back!\n├─ 🟠 Reddit: 20 threads │ 1,208 comments\n├─ 🟡 HN: 36 stories │ 1,513 points │ 632 comments\n├─ 👩‍💻 dev.to: 12 articles │ 118 reactions │ 52 comments\n├─ 🐙 GitHub: 5 items │ 26 reactions │ 22 comments\n├─ 🗣️ Top voices: r/singularity, r/OpenAI, r/artificial\n---"
+  },
+  "key_patterns": [
+    "AI-found mathematics now arrives with machine-checked proofs and outside review: Anthropic's lattice result came with ==a Lean formalization and a cryptographers' statement== on day one.",
+    "The pacing debate has two models: Anthropic asks for law, OpenAI for ==developer-set capability thresholds==.",
+    "Controls on AI hardware now run both ways, with China listing ==robot joints and training software==."
+  ],
+  "previous_issue_id": "2026-11-30-afternoon"
+}

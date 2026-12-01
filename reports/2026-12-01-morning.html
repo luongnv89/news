@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The AI Gazette — Morning edition, Tuesday 1 December 2026</title>
+<meta name="description" content="Morning edition of The AI Gazette, issue 2026-12-01-morning.">
+<meta name="referrer" content="no-referrer">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&amp;family=Playfair+Display:wght@700;900&amp;family=UnifrakturMaguntia&amp;display=swap">
+<style>
+:root {
+  --paper: #f4ecd8;
+  --ink: #1a1a1a;
+  --font-masthead: "UnifrakturMaguntia", "Old English Text MT", "Goudy Text MT", "Playfair Display", Georgia, "Times New Roman", Times, serif;
+  --font-display: "Playfair Display", Georgia, "Times New Roman", Times, serif;
+  --font-body: "Old Standard TT", Georgia, "Times New Roman", Times, serif;
+  --gutter: 12px;
+  --half-gap: 12px;
+  color-scheme: light;
+}
+*, *::before, *::after { box-sizing: border-box; border-radius: 0; box-shadow: none; text-shadow: none; }
+html { background: #f4ecd8; color: #1a1a1a; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body {
+  margin: 0; width: 100%; background: var(--paper); color: var(--ink);
+  font-family: var(--font-body); font-size: 1.0625rem; line-height: 1.35;
+  overflow-wrap: break-word;
+}
+a { color: var(--ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 2px; }
+a:hover { text-decoration-thickness: 2px; }
+a:focus, a:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+h1, h2, h3 { font-family: var(--font-display); font-weight: 700; line-height: 1.12; margin: 0; hyphens: manual; }
+p, ul, ol, dl, dd, blockquote, figure { margin: 0; }
+main p, main li, main dd, .site-footer p { text-align: justify; hyphens: auto; -webkit-hyphens: auto; orphans: 3; widows: 3; }
+.wrap { width: 100%; max-width: none; margin: 0; padding: 0 var(--gutter); }
+.skip-link { position: absolute; left: 8px; top: -200px; background: var(--paper); color: var(--ink); border: 1px solid var(--ink); padding: 4px 10px; font-weight: 700; }
+.skip-link:focus { top: 8px; }
+.label { font-variant: small-caps; font-weight: 700; letter-spacing: 0.06em; }
+
+/* Masthead */
+.site-header { padding-top: 10px; }
+.masthead { text-align: center; }
+.brand {
+  display: block; font-family: var(--font-masthead); font-weight: 400;
+  font-size: clamp(2.4rem, 10vw, 8rem); line-height: 1.05; color: var(--ink);
+  text-decoration: none; padding: 4px 0 2px; border-top: 1px solid var(--ink);
+  overflow-wrap: anywhere;
+}
+.brand:hover { text-decoration: underline; }
+.tagline { font-style: italic; font-size: 1.05rem; padding: 0 0 6px; text-align: center; }
+.dateline {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline;
+  gap: 2px 16px; border-top: 4px double var(--ink); border-bottom: 4px double var(--ink);
+  padding: 4px 0; font-size: 0.95rem; font-variant: small-caps; letter-spacing: 0.05em;
+}
+.dateline p { margin: 0; }
+.site-nav { display: flex; flex-wrap: wrap; justify-content: center; border-bottom: 1px solid var(--ink); padding: 4px 0; }
+.site-nav a { padding: 2px 12px; border-left: 1px solid var(--ink); text-transform: uppercase; letter-spacing: 0.12em; font-size: 0.85rem; font-weight: 700; }
+.site-nav a:first-child { border-left: 0; }
+
+/* Lead */
+main { padding-top: 12px; padding-bottom: 12px; }
+.lead { border-bottom: 1px solid var(--ink); padding-bottom: 10px; margin-bottom: 12px; }
+.lead h1 {
+  text-align: center; font-weight: 900; font-size: clamp(1.6rem, 4.5vw, 3rem);
+  text-transform: uppercase; letter-spacing: 0.02em; padding: 4px 0 8px;
+  border-bottom: 1px solid var(--ink); margin-bottom: 8px;
+}
+main p.window-line { text-align: center; font-style: italic; margin-bottom: 8px; }
+.lead-note { font-size: 1.12rem; line-height: 1.35; }
+.lead-note::first-letter {
+  float: left; font-family: var(--font-display); font-weight: 900;
+  font-size: 3.6em; line-height: 0.82; padding: 6px 8px 0 0;
+}
+main p.tally { text-align: center; font-variant: small-caps; letter-spacing: 0.06em; margin-top: 8px; clear: both; }
+
+/* Section titles */
+.paper-section { margin: 0 0 16px; }
+.paper-section > h2 {
+  text-align: center; font-size: 1.1rem; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 0.2em; border-top: 4px double var(--ink); border-bottom: 1px solid var(--ink);
+  padding: 4px 0; margin-bottom: 10px;
+}
+main p.section-note { text-align: center; font-style: italic; margin-bottom: 10px; }
+
+/* Ruled newspaper grid: 1 column, 2 from 640px, 3 from 1024px. */
+.grid-cols { display: grid; grid-template-columns: minmax(0, 1fr); column-gap: 0; row-gap: 0; }
+.grid-cols > .cell { min-width: 0; padding: 0 0 14px; }
+
+/* Dispatch boxes */
+.dispatch { border: 1px solid var(--ink); padding: 8px 10px 10px; font-size: 1rem; line-height: 1.35; overflow-wrap: anywhere; break-inside: avoid; page-break-inside: avoid; }
+.dispatch.fresh-new { border: 4px double var(--ink); }
+main .dispatch p.kicker { text-align: center; font-variant: small-caps; letter-spacing: 0.1em; font-weight: 700; border-bottom: 1px solid var(--ink); padding-bottom: 3px; margin-bottom: 5px; }
+.kicker .freshness { text-transform: uppercase; letter-spacing: 0.14em; border: 1px solid var(--ink); padding: 0 5px; margin-left: 6px; font-variant: normal; font-size: 0.85rem; }
+.dispatch h3 { font-weight: 900; font-size: 1.32rem; text-transform: uppercase; text-align: center; letter-spacing: 0.005em; margin: 2px 0 6px; overflow-wrap: anywhere; }
+.dispatch.is-background h3 { font-size: 1.08rem; font-weight: 700; }
+main .dispatch p.dates { text-align: center; font-size: 0.92rem; border-bottom: 1px solid var(--ink); padding-bottom: 4px; margin-bottom: 6px; }
+.story-body p + p { margin-top: 6px; text-indent: 1.2em; }
+.analysis, .caveat, .quotes, .sources { border-top: 1px solid var(--ink); margin-top: 7px; padding-top: 5px; }
+.analysis { font-style: italic; }
+.analysis .label, .caveat .label { font-style: normal; }
+.caveat { font-weight: 700; }
+.quotes blockquote { margin: 4px 0 0; padding-left: 10px; border-left: 1px solid var(--ink); }
+.quotes blockquote + blockquote { margin-top: 6px; }
+main .quotes p.attribution { text-align: right; font-size: 0.92rem; }
+.sources ol { margin: 3px 0 0; padding-left: 1.4em; }
+main .sources li, main .box li, main .box dd { text-align: left; }
+.sources li { font-size: 0.95rem; margin-top: 3px; }
+.source-link { font-weight: 700; }
+.source-meta { font-style: italic; }
+
+/* Notices, key patterns, colophon */
+main p.empty-notice { border: 4px double var(--ink); padding: 10px 12px; text-align: center; font-style: italic; font-size: 1.1rem; margin-bottom: 14px; }
+.box { border: 1px solid var(--ink); padding: 8px 10px 10px; font-size: 0.98rem; }
+.box h3 { font-size: 1rem; text-transform: uppercase; letter-spacing: 0.12em; text-align: center; border-bottom: 1px solid var(--ink); padding-bottom: 4px; margin-bottom: 6px; }
+.box ul { list-style: none; padding: 0; }
+.box li { padding-left: 1.1em; text-indent: -1.1em; margin-top: 3px; }
+.box li::before { content: "\2014\00a0"; }
+.box dl > div { margin-top: 3px; }
+.box dt { display: inline; font-variant: small-caps; font-weight: 700; letter-spacing: 0.04em; }
+.box dt::after { content: ":"; }
+.box dd { display: inline; margin-left: 4px; }
+.engine-footer { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 0.95rem; }
+main p.engine-footer { text-align: left; }
+
+/* Archive */
+.table-scroll { width: 100%; overflow-x: auto; border-top: 4px double var(--ink); border-bottom: 1px solid var(--ink); }
+.archive-table { width: 100%; border-collapse: collapse; font-size: 1rem; }
+.archive-table th, .archive-table td { text-align: left; vertical-align: top; padding: 5px 8px; border-bottom: 1px solid var(--ink); border-left: 1px solid var(--ink); }
+.archive-table th:first-child, .archive-table td:first-child { border-left: 0; padding-left: 0; }
+.archive-table th { font-variant: small-caps; letter-spacing: 0.08em; }
+
+.site-footer { border-top: 4px double var(--ink); margin-top: 8px; padding: 8px 0 16px; font-size: 0.95rem; }
+.site-footer p + p { margin-top: 6px; }
+
+@media (min-width: 640px) {
+  :root { --gutter: 16px; }
+  .grid-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grid-cols > .cell { padding: 0 var(--half-gap) 14px; border-left: 1px solid var(--ink); }
+  .grid-cols > .cell:nth-child(2n+1) { border-left: 0; padding-left: 0; }
+  .grid-cols > .cell:nth-child(2n) { padding-right: 0; }
+}
+@media (min-width: 1024px) {
+  .grid-cols { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .grid-cols > .cell:nth-child(n) { padding: 0 var(--half-gap) 14px; border-left: 1px solid var(--ink); }
+  .grid-cols > .cell:nth-child(3n+1) { border-left: 0; padding-left: 0; }
+  .grid-cols > .cell:nth-child(3n) { padding-right: 0; }
+}
+@media (max-width: 639px) {
+  .dateline { flex-direction: column; align-items: center; gap: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+@media print {
+  @page { margin: 12mm; }
+  html, body { background: #f4ecd8 !important; color: #1a1a1a !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .skip-link, .site-nav { display: none !important; }
+  .grid-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grid-cols > .cell:nth-child(n) { padding: 0 var(--half-gap) 14px; border-left: 1px solid var(--ink); }
+  .grid-cols > .cell:nth-child(2n+1) { border-left: 0; padding-left: 0; }
+  .grid-cols > .cell:nth-child(2n) { padding-right: 0; }
+  .brand { font-size: 3.4rem; }
+  .table-scroll { overflow: visible; }
+  a.source-link::after { content: " <" attr(href) ">"; font-weight: 400; font-size: 0.85em; overflow-wrap: anywhere; }
+}
+.share-drafts { margin-top: 8px; padding-top: 5px; border-top: 1px solid var(--ink); font-size: 0.95rem;
+  text-align: left; hyphens: manual; overflow-wrap: break-word; }
+.share-drafts > summary { display: inline-block; cursor: pointer; list-style: none; font-variant: small-caps;
+  font-weight: 700; letter-spacing: 0.06em; text-decoration: underline; text-decoration-thickness: 1px;
+  text-underline-offset: 2px; }
+.share-drafts > summary::-webkit-details-marker { display: none; }
+.share-drafts > summary:hover { text-decoration-thickness: 2px; }
+.share-drafts > summary:focus, .share-drafts > summary:focus-visible,
+.share-drafts .share-text:focus { outline: 2px solid var(--ink); outline-offset: 2px; }
+.share-panel { margin-top: 5px; }
+main .share-drafts p, main .share-drafts a { text-align: left; hyphens: manual; }
+.share-field + .share-field, .share-panel > .share-actions { margin-top: 8px; }
+.share-drafts label { display: block; font-variant: small-caps; font-weight: 700; letter-spacing: 0.04em; }
+.share-text { display: block; width: 100%; max-width: 100%; margin: 3px 0 0; padding: 4px; border: 1px solid var(--ink);
+  background: transparent; color: var(--ink); font-family: var(--font-body); font-size: 1rem; line-height: 1.35;
+  resize: vertical; }
+main .share-drafts p.share-count { font-size: 0.9rem; font-style: italic; margin-top: 2px; }
+.share-drafts .share-actions { margin-top: 3px; }
+.share-drafts a { color: var(--ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 2px; }
+.share-drafts a:hover { text-decoration-thickness: 2px; }
+main .share-drafts p.share-status { font-style: italic; margin-top: 3px; }
+@media print { .share-drafts { display: none !important; } }
+/* Reader's highlighter: a muted ink wash, as if marked by hand with an old highlighter. */
+mark.hl{background:rgba(201,162,39,.30);color:inherit;padding:0;margin:0;
+  -webkit-box-decoration-break:clone;box-decoration-break:clone;
+  -webkit-print-color-adjust:exact;print-color-adjust:exact}
+.analysis mark.hl,.caveat mark.hl{background:rgba(201,162,39,.24)}
+@media print{mark.hl{background:rgba(201,162,39,.30)}}
+
+.public-nav { text-align: center; padding: 4px 0; border-bottom: 1px solid var(--ink); }
+@media print { .public-nav { display: none !important; } }
+</style>
+<!--running-head-css--><style>
+html { scroll-padding-top: 3.2rem; }
+.running-head {
+  position: sticky; top: 0; z-index: 100; width: 100%;
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 16px;
+  background: var(--paper, #f4ecd8); color: var(--ink, #1a1a1a);
+  border-bottom: 3px double var(--ink, #1a1a1a);
+  padding: 4px var(--gutter, 12px) 3px;
+  font-family: var(--font-body, Georgia, serif); font-size: 0.82rem; line-height: 1.3;
+  font-variant: small-caps; letter-spacing: 0.06em;
+}
+.running-head .rh-title { font-weight: 700; }
+.running-head .rh-url { font-variant: normal; letter-spacing: 0; font-style: italic; overflow-wrap: anywhere; }
+@media (max-width: 639px) { .running-head { font-size: 0.74rem; } }
+@media print { .running-head { display: none !important; } }
+</style><!--/running-head-css-->
+</head>
+<body class="page page-report">
+<a class="skip-link" href="#main">Skip to content</a>
+<!--running-head--><div class="running-head" role="note" aria-label="Where this page is from"><span class="rh-title">The AI Gazette · Morning edition · Tuesday 1 December 2026</span><span class="rh-url">luongnv.com/news/reports/2026-12-01-morning.html</span></div><!--/running-head-->
+<header class="site-header">
+<div class="wrap masthead">
+<a class="brand" href="../index.html">The AI Gazette</a>
+<p class="tagline">Models, machines, and matters of consequence</p>
+<div class="dateline"><p>Paris, <time datetime="2026-12-01T05:37:54+01:00">Tuesday 1 December 2026</time></p><p>Morning edition &middot; No. 2026-12-01-morning</p><p>Issued 05:37 CET</p><p>Price: Complimentary</p></div>
+</div>
+<nav class="wrap" aria-label="Site"><div class="site-nav"><a href="../index.html">Latest edition</a><a href="../archive.html">Archive</a><a href="2026-12-01-morning.html">This edition</a><a href="2026-12-01-morning.md">Markdown</a><a href="2026-12-01-morning.json">JSON</a></div></nav>
+<nav class="wrap" aria-label="Editions and downloads"><p class="public-nav"><a href="../index.html">Latest edition</a> &middot; <a href="../archive.html">Archive</a> &middot; <a href="2026-12-01-morning.html">This edition (HTML)</a></p></nav>
+</header>
+<main id="main" class="wrap">
+<section class="lead" aria-labelledby="lead-title"><h1 id="lead-title">Morning edition &mdash; Tuesday 1 December 2026</h1><p class="window-line">Reporting window: <time datetime="2026-11-30T12:30:00+01:00">30 Nov 2026, 12:30 CET</time> to <time datetime="2026-12-01T05:37:54+01:00">1 Dec 2026, 05:37 CET</time> (Paris time). Issued <time datetime="2026-12-01T05:37:54+01:00">1 Dec 2026, 05:37 CET</time>.</p><p class="lead-note">Since yesterday afternoon&#x27;s edition, <mark class="hl">seven verified developments</mark> and <mark class="hl">no new frontier model</mark>. Leading: Anthropic has published the lattice cryptography papers behind a week of rumours. An unreleased Claude model found a quantum attack on the maths under the post-quantum standards ML-KEM and ML-DSA, and Anthropic and an independent review group of cryptographers both say it is far too costly to threaten deployed systems. OpenAI&#x27;s Sam Altman and Greg Brockman answer Anthropic&#x27;s call for pacing with &#x27;evolving limits&#x27; on superintelligence; China puts legged robots, their joints and their training software under export control from 29 December; Apple signs news publishers for Siri AI; Nvidia and four partners plan more than 200,000 GPUs in Israel; Claude Mythos 5.2 reaches AWS GovCloud; and Ai2 releases Olmicro, five small fully open models. The window was widened back to 12:30 Paris time on 30 November to take in two announcements the afternoon edition did not carry.</p><p class="tally">7 new or updated dispatches &middot; 0 background items &middot; Previous: <a href="2026-11-30-afternoon.html">2026-11-30-afternoon</a></p></section>
+<section class="paper-section" aria-labelledby="news-title"><h2 id="news-title">The News</h2><div class="grid-cols dispatches"><div class="cell"><article class="dispatch fresh-new" id="story-claude-mythos-govcloud" aria-labelledby="h-claude-mythos-govcloud"><p class="kicker"><span class="section-name">Models</span> <span class="freshness">New</span></p><h3 id="h-claude-mythos-govcloud">Anthropic makes Claude Mythos 5.2 available to verified US public-sector cyber defenders in AWS GovCloud, including ITAR workloads</h3><p class="dates"><span class="label">Published:</span> <time datetime="2026-11-30">30 Nov 2026</time></p><div class="story-body"><p>Anthropic says verified US public-sector security teams can now use <mark class="hl">Claude Mythos 5.2</mark>, its most advanced cybersecurity model, together with Opus 5.5 and Sonnet 5.5, through Amazon Bedrock in <mark class="hl">AWS GovCloud (US)</mark>. It is the first time Mythos is available there, and the first region where approved customers can use it with workloads subject to ITAR, the US arms-export rules.</p><p>Access is limited to organisations that pass Anthropic&#x27;s <mark class="hl">Cyber Verification Program</mark> and further eligibility checks, and Anthropic says not every applicant will qualify. It says Mythos 5.2 catches more vulnerabilities than its previous models and is better at reproducing and fixing them, and cites Booz Allen&#x27;s use of Mythos Preview to review eight production systems across 138 repositories in twelve days.</p></div><aside class="analysis" aria-label="Analysis"><p><span class="label">Analysis &mdash; why it matters.</span> Editorial analysis: the most capable offensive-security model is reaching government networks through a vetting gate rather than open availability, the access pattern labs now favour for dual-use cyber capability.</p></aside><p class="caveat"><span class="label">Caveat.</span> Performance and customer figures are Anthropic&#x27;s and its partners&#x27; claims. The page gives only a date (30 November); it was first submitted to Hacker News at 16:52 Paris time.</p><section class="sources" aria-label="Sources"><p class="label">Sources</p><ol><li><a class="source-link" data-source-type="primary" href="https://claude.com/resources/articles/claude-mythos-5-2-in-aws-govcloud" rel="noopener noreferrer">Claude by Anthropic: Verified U.S. public sector cyber defenders can now find and fix hidden vulnerabilities with Claude Mythos in AWS GovCloud</a> <span class="source-meta">(primary source) <span class="label">Checked:</span> <time datetime="2026-12-01T05:35:52+01:00">1 Dec 2026, 05:35 CET</time></span></li><li><a class="source-link" data-source-type="primary" href="https://aws.amazon.com/about-aws/whats-new/2026/11/bedrock-claude-mythos-5-2-govcloud/" rel="noopener noreferrer">AWS What&#x27;s New: Claude Mythos 5.2 in Amazon Bedrock in AWS GovCloud (US)</a> <span class="source-meta">(primary source) <span class="label">Checked:</span> <time datetime="2026-12-01T05:35:52+01:00">1 Dec 2026, 05:35 CET</time></span></li></ol></section><details class="share share-drafts" data-permalink="https://luongnv.com/news/reports/2026-12-01-morning.html#story-claude-mythos-govcloud"><summary>Share</summary><div class="share-panel"><div class="share-field"><label for="share-x-story-claude-mythos-govcloud">Draft for X</label><textarea id="share-x-story-claude-mythos-govcloud" class="share-text share-text-x" rows="9" aria-describedby="share-x-story-claude-mythos-govcloud-count">Anthropic makes Claude Mythos 5.2 available to verified US public-sector cyber defenders in AWS GovCloud, including ITAR workloads
+
+Sources: Claude by Anthropic, AWS What&#x27;s New; via The AI Gazette</textarea><p class="share-count" id="share-x-story-claude-mythos-govcloud-count">220 of 280 characters, link counted as 23; X adds the link after the text.</p><p class="share-actions"><a class="share-post-x" href="https://x.com/intent/post?text=Anthropic%20makes%20Claude%20Mythos%205.2%20available%20to%20verified%20US%20public-sector%20cyber%20defenders%20in%20AWS%20GovCloud%2C%20including%20ITAR%20workloads%0A%0ASources%3A%20Claude%20by%20Anthropic%2C%20AWS%20What%27s%20New%3B%20via%20The%20AI%20Gazette&amp;url=https%3A%2F%2Fluongnv.com%2Fnews%2Freports%2F2026-12-01-morning.html%23story-claude-mythos-govcloud" target="_blank" rel="noopener noreferrer">Post on X</a> &middot; <a class="share-copy-x" href="https://luongnv.com/news/reports/2026-12-01-morning.html#story-claude-mythos-govcloud">Copy X draft</a></p></div><div class="share-field"><label for="share-li-story-claude-mythos-govcloud">Draft for LinkedIn</label><textarea id="share-li-story-claude-mythos-govcloud" class="share-text share-text-li" rows="12">Anthropic makes Claude Mythos 5.2 available to verified US public-sector cyber defenders in AWS GovCloud, including ITAR workloads
+
+→ Access is limited to organisations that pass Anthropic&#x27;s Cyber Verification Program and further eligibility checks, and Anthropic says not every applicant will qualify.
+
+https://luongnv.com/news/reports/2026-12-01-morning.html#story-claude-mythos-govcloud
+Sources: Claude by Anthropic, AWS What&#x27;s New; via The AI Gazette
+#AI #AINews</textarea><p class="share-actions"><a class="share-post-li" href="https://www.linkedin.com/feed/?shareActive=true&amp;text=Anthropic%20makes%20Claude%20Mythos%205.2%20available%20to%20verified%20US%20public-sector%20cyber%20defenders%20in%20AWS%20GovCloud%2C%20including%20ITAR%20workloads%0A%0A%E2%86%92%20Access%20is%20limited%20to%20organisations%20that%20pass%20Anthropic%27s%20Cyber%20Verification%20Program%20and%20further%20eligibility%20checks%2C%20and%20Anthropic%20says%20not%20every%20applicant%20will%20qualify.%0A%0Ahttps%3A%2F%2Fluongnv.com%2Fnews%2Freports%2F2026-12-01-morning.html%23story-claude-mythos-govcloud%0ASources%3A%20Claude%20by%20Anthropic%2C%20AWS%20What%27s%20New%3B%20via%20The%20AI%20Gazette%0A%23AI%20%23AINews" target="_blank" rel="noopener noreferrer">Post on LinkedIn</a> &middot; <a class="share-copy-li" href="https://luongnv.com/news/reports/2026-12-01-morning.html#story-claude-mythos-govcloud">Copy LinkedIn draft</a></p></div><p class="share-actions"><a class="share-copy-link" href="https://luongnv.com/news/reports/2026-12-01-morning.html#story-claude-mythos-govcloud">Copy link</a></p><p class="share-status" aria-live="polite"></p></div></details></article></div><div class="cell"><article class="dispatch fresh-new" id="story-ai2-olmicro" aria-labelledby="h-ai2-olmicro"><p class="kicker"><span class="section-name">Models</span> <span class="freshness">New</span></p><h3 id="h-ai2-olmicro">Ai2 releases Olmicro, five fully open hybrid models from 275 million to 2.7 billion parameters, with data, code and 1,707 checkpoints</h3><p class="dates"><span class="label">Published:</span> <time datetime="2026-11-30T17:17:39+01:00">30 Nov 2026, 17:17 CET</time></p><div class="story-body"><p>The Allen Institute for AI (Ai2) has released <mark class="hl">Olmicro</mark>, a suite of five fully open base language models of 275M, 450M, 810M, 1.4B and 2.7B parameters, with training data, code, evaluation results and <mark class="hl">1,707 intermediate checkpoints</mark>. It presents the suite as a modern successor to Pythia for research on modest hardware.</p><p>All five share a hybrid architecture of four recurrent Gated DeltaNet layers for each full-attention layer, with no positional encodings, and support <mark class="hl">contexts up to 64K tokens</mark>. Ai2 says Olmicro 2.7B averages 56.5 on its OlmoBaseEval suite, against 56.7 for SmolLM3 3B, while training on 5.27 trillion tokens against 11.2 trillion, and needs an estimated 1.55 GiB of context memory at 65,536 tokens.</p><p>Ai2 says Olmicro is the first of four releases in a week of open research it calls &#x27;Beyond the Model&#x27;.</p></div><aside class="analysis" aria-label="Analysis"><p><span class="label">Analysis &mdash; why it matters.</span> Editorial analysis: fully open small-model suites with checkpoints are what academic labs need to study training itself, and few recent releases open the data as well as the weights.</p></aside><p class="caveat"><span class="label">Caveat.</span> Benchmark comparisons are Ai2&#x27;s own, on its own evaluation suite; Ai2 notes that newer hybrid models such as Qwen3.5 and Gemma 4 score higher on aggregate long-context tasks at similar memory cost.</p><section class="sources" aria-label="Sources"><p class="label">Sources</p><ol><li><a class="source-link" data-source-type="primary" href="https://huggingface.co/blog/allenai/olmicro" rel="noopener noreferrer">Ai2 (Hugging Face blog): Introducing Olmicro</a> <span class="source-meta">(primary source) <span class="label">Checked:</span> <time datetime="2026-12-01T05:35:52+01:00">1 Dec 2026, 05:35 CET</time></span></li><li><a class="source-link" data-source-type="primary" href="https://github.com/allenai/olmicro" rel="noopener noreferrer">GitHub: allenai/olmicro</a> <span class="source-meta">(primary source) <span class="label">Checked:</span> <time datetime="2026-12-01T05:35:53+01:00">1 Dec 2026, 05:35 CET</time></span></li></ol></section><details class="share share-drafts" data-permalink="https://luongnv.com/news/reports/2026-12-01-morning.html#story-ai2-olmicro"><summary>Share</summary><div class="share-panel"><div class="share-field"><label for="share-x-story-ai2-olmicro">Draft for X</label><textarea id="share-x-story-ai2-olmicro" class="share-text share-text-x" rows="9" aria-describedby="share-x-story-ai2-olmicro-count">Ai2 releases Olmicro, five fully open hybrid models from 275 million to 2.7 billion parameters, with data, code and 1,707 checkpoints
+
+Sources: Ai2 (Hugging Face blog), GitHub; via The AI Gazette</textarea><p class="share-count" id="share-x-story-ai2-olmicro-count">219 of 280 characters, link counted as 23; X adds the link after the text.</p><p class="share-actions"><a class="share-post-x" href="https://x.com/intent/post?text=Ai2%20releases%20Olmicro%2C%20five%20fully%20open%20hybrid%20models%20from%20275%20million%20to%202.7%20billion%20parameters%2C%20with%20data%2C%20code%20and%201%2C707%20checkpoints%0A%0ASources%3A%20Ai2%20%28Hugging%20Face%20blog%29%2C%20GitHub%3B%20via%20The%20AI%20Gazette&amp;url=https%3A%2F%2Fluongnv.com%2Fnews%2Freports%2F2026-12-01-morning.html%23story-ai2-olmicro" target="_blank" rel="noopener noreferrer">Post on X</a> &middot; <a class="share-copy-x" href="https://luongnv.com/news/reports/2026-12-01-morning.html#story-ai2-olmicro">Copy X draft</a></p></div><div class="share-field"><label for="share-li-story-ai2-olmicro">Draft for LinkedIn</label><textarea id="share-li-story-ai2-olmicro" class="share-text share-text-li" rows="12">Ai2 releases Olmicro, five fully open hybrid models from 275 million to 2.7 billion parameters, with data, code and 1,707 checkpoints
+
+→ All five share a hybrid architecture of four recurrent Gated DeltaNet layers for each full-attention layer, with no positional encodings, and support contexts up to 64K tokens.
+
+https://luongnv.com/news/reports/2026-12-01-morning.html#story-ai2-olmicro
+Sources: Ai2 (Hugging Face blog), GitHub; via The AI Gazette
+#AI #AINews</textarea><p class="share-actions"><a class="share-post-li" href="https://www.linkedin.com/feed/?shareActive=true&amp;text=Ai2%20releases%20Olmicro%2C%20five%20fully%20open%20hybrid%20models%20from%20275%20million%20to%202.7%20billion%20parameters%2C%20with%20data%2C%20code%20and%201%2C707%20checkpoints%0A%0A%E2%86%92%20All%20five%20share%20a%20hybrid%20architecture%20of%20four%20recurrent%20Gated%20DeltaNet%20layers%20for%20each%20full-attention%20layer%2C%20with%20no%20positional%20encodings%2C%20and%20support%20contexts%20up%20to%2064K%20tokens.%0A%0Ahttps%3A%2F%2Fluongnv.com%2Fnews%2Freports%2F2026-12-01-morning.html%23story-ai2-olmicro%0ASources%3A%20Ai2%20%28Hugging%20Face%20blog%29%2C%20GitHub%3B%20via%20The%20AI%20Gazette%0A%23AI%20%23AINews" target="_blank" rel="noopener noreferrer">Post on LinkedIn</a> &middot; <a class="share-copy-li" href="https://luongnv.com/news/reports/2026-12-01-morning.html#story-ai2-olmicro">Copy LinkedIn draft</a></p></div><p class="share-actions"><a class="share-copy-link" href="https://luongnv.com/news/reports/2026-12-01-morning.html#story-ai2-olmicro">Copy link</a></p><p class="share-status" aria-live="polite"></p></div></details></article></div><div class="cell"><article class="dispatch fresh-updated" id="story-cirg-cryptanalysis-review-group" aria-labelledby="h-cirg-cryptanalysis-review-group"><p class="kicker"><span class="section-name">Research</span> <span class="freshness">Updated</span></p><h3 id="h-cirg-cryptanalysis-review-group">UPDATE: Anthropic publishes a Claude-found quantum attack on the maths behind ML-KEM, and cryptographers say it is far too costly to threaten today&#x27;s encryption</h3><p class="dates"><span class="label">Published:</span> <time datetime="2026-11-30T23:47:30+01:00">30 Nov 2026, 23:47 CET</time></p><div class="story-body"><p>Anthropic has published <mark class="hl">four papers on lattice cryptography</mark> and a Lean 4 formalization of their theorems in its formal-math repository on GitHub, merged at 23:47 Paris time on Monday. The repository says the results &#x27;were discovered by an internal research Claude model&#x27; and that the formalization was written by AI models. Yesterday morning&#x27;s edition reported only rumours and a placeholder page from the Cryptography Incident Review Group (CIRG); the papers and the group&#x27;s first statement are now out.</p><p>The main paper, &#x27;Galactic quasi-polynomial quantum algorithms for integral and module lattices&#x27;, gives quantum algorithms that, for module lattices over power-of-two cyclotomic rings, <mark class="hl">solve random instances of search Module-LWE</mark> in quasi-polynomial time. Module-LWE is the problem under ML-KEM, the NIST post-quantum encryption standard. The paper&#x27;s own abstract says &#x27;the algorithms are galactic&#x27; and <mark class="hl">not practical for the parameter sets of ML-KEM and ML-DSA</mark>. The other three papers give reductions between lattice problems and a classical public-key encryption scheme based on GapSVP.</p><p>CIRG, whose members include Dan Boneh, Matthew Green and Chris Peikert, says Anthropic shared the results with several of its members on 16 November. Its statement says the attack needs &#x27;vastly more computation than the best previously known attacks&#x27; on ML-KEM and ML-DSA: even <mark class="hl">2^1000 quantum operations would be far below its cost</mark> for the smallest parameter sets. It says Anthropic found no improvement in classical attacks on mainstream lattice systems, and that other results strengthen the case for unstructured lattices.</p><p>CIRG recommends <mark class="hl">continuing the transition to post-quantum cryptography</mark>, choosing the highest security level an application can support, combining schemes with different mathematical foundations, and asks NIST to standardise more diverse designs. In a post on X quoted by MLQ.ai, Anthropic said the results &#x27;do not have practical, real-world consequences for today&#x27;s security systems&#x27; but lower its long-term confidence in structured lattices, and that it shared drafts with outside cryptographers and the US government. Cloudflare wrote early on Tuesday that the work does not affect the security of deployed systems and that 73% of human traffic to it is post-quantum encrypted.</p><p>Background: the computer scientist Scott Aaronson wrote on Monday, before publication, that the title had leaked after a cryptographer posted a hash of it and others guessed the text, and he argued the result would push the field back towards unstructured lattice problems with larger keys.</p></div><aside class="analysis" aria-label="Analysis"><p><span class="label">Analysis &mdash; why it matters.</span> Editorial analysis: a frontier lab&#x27;s model has produced a result that outside cryptographers take seriously enough to review for two weeks, and it targets the standards the world is migrating to. The practical message from every primary source is the same: no deployed system is at risk, the migration should continue, and the long-term bet on <mark class="hl">structured lattices now carries more doubt</mark>.</p></aside><p class="caveat"><span class="label">Caveat.</span> The papers are <mark class="hl">not yet peer reviewed</mark>; the Lean formalization checks the stated theorems, and its README notes that whether the statements say what the papers say is for the reader to judge. CIRG expects the attack to be improved and calls the open question whether improvements will reach practical parameters. Anthropic&#x27;s post on X was read only as MLQ.ai quotes it, since X is not searched.</p><aside class="quotes" aria-label="Community reaction"><p class="label">Community reaction (opinion, not verified fact)</p><blockquote><p>&ldquo;So the end result of all those doomsday tweets is that there&#x27;s a theoretical breakthrough in something that no one can break anyway and also that existing algorithms have held up to AI attempts at breaking them?&rdquo;</p><p class="attribution">&mdash; <a href="https://news.ycombinator.com/item?id=50707973" rel="noopener noreferrer">snowl (Hacker News)</a></p></blockquote><blockquote><p>&ldquo;TLS is glaringly lacking in pq options, currently.&rdquo;</p><p class="attribution">&mdash; <a href="https://news.ycombinator.com/item?id=50707921" rel="noopener noreferrer">Panino (Hacker News)</a></p></blockquote></aside><section class="sources" aria-label="Sources"><p class="label">Sources</p><ol><li><a class="source-link" data-source-type="primary" href="https://github.com/anthropics/formal-math/tree/main/lattices" rel="noopener noreferrer">Anthropic (GitHub): Four papers on lattices, a Lean 4 formalization</a> <span class="source-meta">(primary source) <span class="label">Checked:</span> <time datetime="2026-12-01T05:35:47+01:00">1 Dec 2026, 05:35 CET</time></span></li><li><a class="source-link" data-source-type="primary" href="https://github.com/anthropics/formal-math/blob/main/lattices/papers/01-quasi-polynomial-quantum-algorithms.pdf" rel="noopener noreferrer">Anthropic: Galactic quasi-polynomial quantum algorithms for integral and module lattices (PDF)</a> <span class="source-meta">(primary source) <span class="label">Checked:</span> <time datetime="2026-12-01T05:35:47+01:00">1 Dec 2026, 05:35 CET</time></span></li><li><a class="source-link" data-source-type="primary" href="https://github.com/anthropics/formal-math/pull/66" rel="noopener noreferrer">GitHub: anthropics/formal-math pull request 66</a> <span class="source-meta">(primary source) <span class="label">Checked:</span> <time datetime="2026-12-01T05:35:48+01:00">1 Dec 2026, 05:35 CET</time></span></li><li><a class="source-link" data-source-type="primary" href="https://cirg.org/statements/1/" rel="noopener noreferrer">CIRG: Initial Assessment of Anthropic&#x27;s Findings on Lattice Cryptography</a> <span class="source-meta">(primary source) <span class="label">Checked:</span> <time datetime="2026-12-01T05:35:48+01:00">1 Dec 2026, 05:35 CET</time></span></li><li><a class="source-link" data-source-type="reporting" href="https://blog.cloudflare.com/pq-is-still-safe/" rel="noopener noreferrer">Cloudflare: Post-quantum cryptography is still safe</a> <span class="source-meta">(reporting) <span class="label">Checked:</span> <time datetime="2026-12-01T05:35:48+01:00">1 Dec 2026, 05:35 CET</time></span></li><li><a class="source-link" data-source-type="reporting" href="https://mlq.ai/news/anthropics-quantum-lattice-attack-is-out-and-it-falls-far-short-of-ml-kem" rel="noopener noreferrer">MLQ.ai: Anthropic&#x27;s quantum lattice attack is out, and it falls far short of ML-KEM</a> <span class="source-meta">(reporting) <span class="label">Checked:</span> <time datetime="2026-12-01T05:35:48+01:00">1 Dec 2026, 05:35 CET</time></span></li><li><a class="source-link" data-source-type="reporting" href="https://scottaaronson.blog/?p=10405" rel="noopener noreferrer">Shtetl-Optimized (Scott Aaronson): Now It Can Be Told</a> <span class="source-meta">(reporting) <span class="label">Checked:</span> <time datetime="2026-12-01T05:35:48+01:00">1 Dec 2026, 05:35 CET</time></span></li><li><a class="source-link" data-source-type="community" href="https://news.ycombinator.com/item?id=50707973" rel="noopener noreferrer">Hacker News: discussion of the CIRG assessment</a> <span class="source-meta">(community) <span class="label">Checked:</span> <time datetime="2026-12-01T05:35:49+01:00">1 Dec 2026, 05:35 CET</time></span></li><li><a class="source-link" data-source-type="community" href="https://news.ycombinator.com/item?id=50707921" rel="noopener noreferrer">Hacker News: comment on TLS options</a> <span class="source-meta">(community) <span class="label">Checked:</span> <time datetime="2026-12-01T05:35:49+01:00">1 Dec 2026, 05:35 CET</time></span></li></ol></section><details class="share share-drafts" data-permalink="https://luongnv.com/news/reports/2026-12-01-morning.html#story-cirg-cryptanalysis-review-group"><summary>Share</summary><div class="share-panel"><div class="share-field"><label for="share-x-story-cirg-cryptanalysis-review-group">Draft for X</label><textarea id="share-x-story-cirg-cryptanalysis-review-group" class="share-text share-text-x" rows="9" aria-describedby="share-x-story-cirg-cryptanalysis-review-group-count">UPDATE: Anthropic publishes a Claude-found quantum attack on the maths behind ML-KEM, and cryptographers say it is far too costly to threaten today&#x27;s encryption
+
+Sources: Anthropic (GitHub), CIRG, Cloudflare; via The AI Gazette</textarea><p class="share-count" id="share-x-story-cirg-cryptanalysis-review-group-count">251 of 280 characters, link counted as 23; X adds the link after the text.</p><p class="share-actions"><a class="share-post-x" href="https://x.com/intent/post?text=UPDATE%3A%20Anthropic%20publishes%20a%20Claude-found%20quantum%20attack%20on%20the%20maths%20behind%20ML-KEM%2C%20and%20cryptographers%20say%20it%20is%20far%20too%20costly%20to%20threaten%20today%27s%20encryption%0A%0ASources%3A%20Anthropic%20%28GitHub%29%2C%20CIRG%2C%20Cloudflare%3B%20via%20The%20AI%20Gazette&amp;url=https%3A%2F%2Fluongnv.com%2Fnews%2Freports%2F2026-12-01-morning.html%23story-cirg-cryptanalysis-review-group" target="_blank" rel="noopener noreferrer">Post on X</a> &middot; <a class="share-copy-x" href="https://luongnv.com/news/reports/2026-12-01-morning.html#story-cirg-cryptanalysis-review-group">Copy X draft</a></p></div><div class="share-field"><label for="share-li-story-cirg-cryptanalysis-review-group">Draft for LinkedIn</label><textarea id="share-li-story-cirg-cryptanalysis-review-group" class="share-text share-text-li" rows="12">UPDATE: Anthropic publishes a Claude-found quantum attack on the maths behind ML-KEM, and cryptographers say it is far too costly to threaten today&#x27;s encryption
+
+→ The repository says the results &#x27;were discovered by an internal research Claude model&#x27; and that the formalization was written by AI models.
+
+https://luongnv.com/news/reports/2026-12-01-morning.html#story-cirg-cryptanalysis-review-group
+Sources: Anthropic (GitHub), CIRG, Cloudflare; via The AI Gazette
+#AI #AINews</textarea><p class="share-actions"><a class="share-post-li" href="https://www.linkedin.com/feed/?shareActive=true&amp;text=UPDATE%3A%20Anthropic%20publishes%20a%20Claude-found%20quantum%20attack%20on%20the%20maths%20behind%20ML-KEM%2C%20and%20cryptographers%20say%20it%20is%20far%20too%20costly%20to%20threaten%20today%27s%20encryption%0A%0A%E2%86%92%20The%20repository%20says%20the%20results%20%27were%20discovered%20by%20an%20internal%20research%20Claude%20model%27%20and%20that%20the%20formalization%20was%20written%20by%20AI%20models.%0A%0Ahttps%3A%2F%2Fluongnv.com%2Fnews%2Freports%2F2026-12-01-morning.html%23story-cirg-cryptanalysis-review-group%0ASources%3A%20Anthropic%20%28GitHub%29%2C%20CIRG%2C%20Cloudflare%3B%20via%20The%20AI%20Gazette%0A%23AI%20%23AINews" target="_blank" rel="noopener noreferrer">Post on LinkedIn</a> &middot; <a class="share-copy-li" href="https://luongnv.com/news/reports/2026-12-01-morning.html#story-cirg-cryptanalysis-review-group">Copy LinkedIn draft</a></p></div><p class="share-actions"><a class="share-copy-link" href="https://luongnv.com/news/reports/2026-12-01-morning.html#story-cirg-cryptanalysis-review-group">Copy link</a></p><p class="share-status" aria-live="polite"></p></div></details></article></div><div class="cell"><article class="dispatch fresh-new" id="story-openai-superintelligence-limits" aria-labelledby="h-openai-superintelligence-limits"><p class="kicker"><span class="section-name">Industry &amp; policy</span> <span class="freshness">New</span></p><h3 id="h-openai-superintelligence-limits">OpenAI&#x27;s Altman and Brockman call for &#x27;evolving limits&#x27; on how smart superintelligence becomes, hours after Anthropic&#x27;s pacing proposals</h3><p class="dates"><span class="label">Published:</span> <time datetime="2026-11-30">30 Nov 2026</time></p><div class="story-body"><p>OpenAI has published &#x27;People must remain in control of the future&#x27;, which TechCrunch attributes to chief executive Sam Altman and president Greg Brockman. It proposes two principles for shared industry standards: <mark class="hl">evolving limits on how smart superintelligence becomes</mark> relative to people, and that progress beyond <mark class="hl">successive capability thresholds</mark> should require demonstrating sufficient safeguards.</p><p>OpenAI says perplexity, which it calls its closest approximation of model IQ, used alongside other evaluations, is the most promising basis for capability thresholds, and that the criteria for passing the first threshold should focus on monitorability. It says it paused training and evaluation of its most capable models in September &#x27;at a real competitive cost&#x27;, and ends: &#x27;We would rather never build superintelligence than build it in a way that surrenders humanity&#x27;s control over its own future.&#x27;</p><p>TechCrunch notes the post came a few hours after Dario Amodei&#x27;s essay setting out proposals for frontier AI law, which this paper covered yesterday afternoon, and that OpenAI&#x27;s version proposes <mark class="hl">no government role or enforcement</mark>. It also notes that OpenAI&#x27;s perplexity figures come from its internal codebase, so outsiders cannot verify them.</p></div><aside class="analysis" aria-label="Analysis"><p><span class="label">Analysis &mdash; why it matters.</span> Editorial analysis: the two largest US labs now publicly back capability thresholds tied to safeguards, but they differ on who enforces them: Anthropic asks for law, OpenAI for <mark class="hl">shared standards among developers</mark>.</p></aside><p class="caveat"><span class="label">Caveat.</span> These are principles in a company blog post, not commitments with dates, thresholds or an enforcement body. OpenAI&#x27;s page carries no visible date; its news feed dates it 30 November, and the first Hacker News submission was at 19:49 Paris time.</p><aside class="quotes" aria-label="Community reaction"><p class="label">Community reaction (opinion, not verified fact)</p><blockquote><p>&ldquo;And by people, OpenAI means who? Any guesses? Who gets to say what&#x27;s safe?&rdquo;</p><p class="attribution">&mdash; <a href="https://news.ycombinator.com/item?id=50704285" rel="noopener noreferrer">jauntywundrkind (Hacker News)</a></p></blockquote><blockquote><p>&ldquo;Maybe this is a first step towards the realization that it&#x27;s simply not wise to build a general AI more capable than all humans at all/most tasks.&rdquo;</p><p class="attribution">&mdash; <a href="https://news.ycombinator.com/item?id=50704299" rel="noopener noreferrer">lf88 (Hacker News)</a></p></blockquote></aside><section class="sources" aria-label="Sources"><p class="label">Sources</p><ol><li><a class="source-link" data-source-type="primary" href="https://openai.com/index/people-must-remain-in-control-of-the-future/" rel="noopener noreferrer">OpenAI: People must remain in control of the future</a> <span class="source-meta">(primary source) <span class="label">Checked:</span> <time datetime="2026-12-01T05:35:50+01:00">1 Dec 2026, 05:35 CET</time></span></li><li><a class="source-link" data-source-type="reporting" href="https://techcrunch.com/2026/11/30/openai-echoes-anthropics-call-to-pace-ai-minus-the-details/" rel="noopener noreferrer">TechCrunch: OpenAI echoes Anthropic&#x27;s call to pace AI, minus the details</a> <span class="source-meta">(reporting) <span class="label">Checked:</span> <time datetime="2026-12-01T05:35:50+01:00">1 Dec 2026, 05:35 CET</time></span></li><li><a class="source-link" data-source-type="community" href="https://news.ycombinator.com/item?id=50704285" rel="noopener noreferrer">Hacker News: comment by jauntywundrkind</a> <span class="source-meta">(community) <span class="label">Checked:</span> <time datetime="2026-12-01T05:35:50+01:00">1 Dec 2026, 05:35 CET</time></span></li><li><a class="source-link" data-source-type="community" href="https://news.ycombinator.com/item?id=50704299" rel="noopener noreferrer">Hacker News: comment by lf88</a> <span class="source-meta">(community) <span class="label">Checked:</span> <time datetime="2026-12-01T05:35:51+01:00">1 Dec 2026, 05:35 CET</time></span></li></ol></section><details class="share share-drafts" data-permalink="https://luongnv.com/news/reports/2026-12-01-morning.html#story-openai-superintelligence-limits"><summary>Share</summary><div class="share-panel"><div class="share-field"><label for="share-x-story-openai-superintelligence-limits">Draft for X</label><textarea id="share-x-story-openai-superintelligence-limits" class="share-text share-text-x" rows="9" aria-describedby="share-x-story-openai-superintelligence-limits-count">OpenAI&#x27;s Altman and Brockman call for &#x27;evolving limits&#x27; on how smart superintelligence becomes, hours after Anthropic&#x27;s pacing proposals
+
+Sources: OpenAI, TechCrunch; via The AI Gazette</textarea><p class="share-count" id="share-x-story-openai-superintelligence-limits-count">209 of 280 characters, link counted as 23; X adds the link after the text.</p><p class="share-actions"><a class="share-post-x" href="https://x.com/intent/post?text=OpenAI%27s%20Altman%20and%20Brockman%20call%20for%20%27evolving%20limits%27%20on%20how%20smart%20superintelligence%20becomes%2C%20hours%20after%20Anthropic%27s%20pacing%20proposals%0A%0ASources%3A%20OpenAI%2C%20TechCrunch%3B%20via%20The%20AI%20Gazette&amp;url=https%3A%2F%2Fluongnv.com%2Fnews%2Freports%2F2026-12-01-morning.html%23story-openai-superintelligence-limits" target="_blank" rel="noopener noreferrer">Post on X</a> &middot; <a class="share-copy-x" href="https://luongnv.com/news/reports/2026-12-01-morning.html#story-openai-superintelligence-limits">Copy X draft</a></p></div><div class="share-field"><label for="share-li-story-openai-superintelligence-limits">Draft for LinkedIn</label><textarea id="share-li-story-openai-superintelligence-limits" class="share-text share-text-li" rows="12">OpenAI&#x27;s Altman and Brockman call for &#x27;evolving limits&#x27; on how smart superintelligence becomes, hours after Anthropic&#x27;s pacing proposals
+
+→ OpenAI has published &#x27;People must remain in control of the future&#x27;, which TechCrunch attributes to chief executive Sam Altman and president Greg Brockman.
+
+https://luongnv.com/news/reports/2026-12-01-morning.html#story-openai-superintelligence-limits
+Sources: OpenAI, TechCrunch; via The AI Gazette
+#AI #AINews</textarea><p class="share-actions"><a class="share-post-li" href="https://www.linkedin.com/feed/?shareActive=true&amp;text=OpenAI%27s%20Altman%20and%20Brockman%20call%20for%20%27evolving%20limits%27%20on%20how%20smart%20superintelligence%20becomes%2C%20hours%20after%20Anthropic%27s%20pacing%20proposals%0A%0A%E2%86%92%20OpenAI%20has%20published%20%27People%20must%20remain%20in%20control%20of%20the%20future%27%2C%20which%20TechCrunch%20attributes%20to%20chief%20executive%20Sam%20Altman%20and%20president%20Greg%20Brockman.%0A%0Ahttps%3A%2F%2Fluongnv.com%2Fnews%2Freports%2F2026-12-01-morning.html%23story-openai-superintelligence-limits%0ASources%3A%20OpenAI%2C%20TechCrunch%3B%20via%20The%20AI%20Gazette%0A%23AI%20%23AINews" target="_blank" rel="noopener noreferrer">Post on LinkedIn</a> &middot; <a class="share-copy-li" href="https://luongnv.com/news/reports/2026-12-01-morning.html#story-openai-superintelligence-limits">Copy LinkedIn draft</a></p></div><p class="share-actions"><a class="share-copy-link" href="https://luongnv.com/news/reports/2026-12-01-morning.html#story-openai-superintelligence-limits">Copy link</a></p><p class="share-status" aria-live="polite"></p></div></details></article></div><div class="cell"><article class="dispatch fresh-new" id="story-china-legged-robot-export-controls" aria-labelledby="h-china-legged-robot-export-controls"><p class="kicker"><span class="section-name">Industry &amp; policy</span> <span class="freshness">New</span></p><h3 id="h-china-legged-robot-export-controls">China puts legged robots, their high-torque joints and their model-training software under export licensing from 29 December</h3><p class="dates"><span class="label">Published:</span> <time datetime="2026-11-30T13:00:00+01:00">30 Nov 2026, 13:00 CET</time></p><div class="story-body"><p>China&#x27;s Ministry of Commerce and General Administration of Customs have issued <mark class="hl">Announcement No. 63 of 2026</mark>, placing some legged-robot items on the dual-use export control list. Exporters will need a licence from <mark class="hl">29 December 2026</mark>. The notice, posted at 20:00 Beijing time on Monday, cites national security and interests.</p><p>Controlled robots are legged and wheel-legged machines with any one of several features, including a weight of at least 65 kg without the battery, stable operation at 55°C or above or at minus 30°C or below, radio or satellite communications, or set thresholds for speed, range, jumping and climbing (for legged robots, 20 km/h, 15 km, 60 cm and 30 cm).</p><p>The list also covers &#x27;integrated joints&#x27; designed for those robots with <mark class="hl">more than 200 N·m of torque</mark> and more than 100 N·m/kg of torque density, and, for all types of legged robots, software including robot operating systems, simulation systems and <mark class="hl">data acquisition and model training systems</mark>, plus technologies from dexterous hands to positioning and navigation. Motion-control technology for basic research is exempt. Ars Technica reports that US firms such as Tesla rely on Chinese robotics components for humanoid robots.</p></div><aside class="analysis" aria-label="Analysis"><p><span class="label">Analysis &mdash; why it matters.</span> Editorial analysis: export control is now running both ways in AI hardware. The joints and training stacks of embodied AI are on China&#x27;s list, as advanced chips are on Washington&#x27;s.</p></aside><p class="caveat"><span class="label">Caveat.</span> The notice was read in Chinese on the ministry&#x27;s site; the summary here is this paper&#x27;s reading. Its effect on any named company is Ars Technica&#x27;s assessment, not stated in the notice.</p><section class="sources" aria-label="Sources"><p class="label">Sources</p><ol><li><a class="source-link" data-source-type="primary" href="https://www.mofcom.gov.cn/zwgk/zcfb/art/2026/art_15dd5d4a7e144c8ebbe2ce80f446d05f.html" rel="noopener noreferrer">Ministry of Commerce of China: Announcement No. 63 of 2026 (in Chinese)</a> <span class="source-meta">(primary source) <span class="label">Checked:</span> <time datetime="2026-12-01T05:35:51+01:00">1 Dec 2026, 05:35 CET</time></span></li><li><a class="source-link" data-source-type="reporting" href="https://arstechnica.com/gadgets/2026/11/chinas-new-export-rules-may-block-us-access-to-robotics-hardware/" rel="noopener noreferrer">Ars Technica: China&#x27;s new export rules may block US access to robotics hardware</a> <span class="source-meta">(reporting) <span class="label">Checked:</span> <time datetime="2026-12-01T05:35:52+01:00">1 Dec 2026, 05:35 CET</time></span></li></ol></section><details class="share share-drafts" data-permalink="https://luongnv.com/news/reports/2026-12-01-morning.html#story-china-legged-robot-export-controls"><summary>Share</summary><div class="share-panel"><div class="share-field"><label for="share-x-story-china-legged-robot-export-controls">Draft for X</label><textarea id="share-x-story-china-legged-robot-export-controls" class="share-text share-text-x" rows="9" aria-describedby="share-x-story-china-legged-robot-export-controls-count">China puts legged robots, their high-torque joints and their model-training software under export licensing from 29 December
+
+→ Exporters will need a licence from 29 December 2026.
+
+Sources: Ministry of Commerce of China, Ars Technica; via The AI Gazette</textarea><p class="share-count" id="share-x-story-china-legged-robot-export-controls-count">279 of 280 characters, link counted as 23; X adds the link after the text.</p><p class="share-actions"><a class="share-post-x" href="https://x.com/intent/post?text=China%20puts%20legged%20robots%2C%20their%20high-torque%20joints%20and%20their%20model-training%20software%20under%20export%20licensing%20from%2029%20December%0A%0A%E2%86%92%20Exporters%20will%20need%20a%20licence%20from%2029%20December%202026.%0A%0ASources%3A%20Ministry%20of%20Commerce%20of%20China%2C%20Ars%20Technica%3B%20via%20The%20AI%20Gazette&amp;url=https%3A%2F%2Fluongnv.com%2Fnews%2Freports%2F2026-12-01-morning.html%23story-china-legged-robot-export-controls" target="_blank" rel="noopener noreferrer">Post on X</a> &middot; <a class="share-copy-x" href="https://luongnv.com/news/reports/2026-12-01-morning.html#story-china-legged-robot-export-controls">Copy X draft</a></p></div><div class="share-field"><label for="share-li-story-china-legged-robot-export-controls">Draft for LinkedIn</label><textarea id="share-li-story-china-legged-robot-export-controls" class="share-text share-text-li" rows="12">China puts legged robots, their high-torque joints and their model-training software under export licensing from 29 December
+
+→ China&#x27;s Ministry of Commerce and General Administration of Customs have issued Announcement No. 63 of 2026, placing some legged-robot items on the dual-use export control list.
+
+https://luongnv.com/news/reports/2026-12-01-morning.html#story-china-legged-robot-export-controls
+Sources: Ministry of Commerce of China, Ars Technica; via The AI Gazette
+#AI #AINews</textarea><p class="share-actions"><a class="share-post-li" href="https://www.linkedin.com/feed/?shareActive=true&amp;text=China%20puts%20legged%20robots%2C%20their%20high-torque%20joints%20and%20their%20model-training%20software%20under%20export%20licensing%20from%2029%20December%0A%0A%E2%86%92%20China%27s%20Ministry%20of%20Commerce%20and%20General%20Administration%20of%20Customs%20have%20issued%20Announcement%20No.%2063%20of%202026%2C%20placing%20some%20legged-robot%20items%20on%20the%20dual-use%20export%20control%20list.%0A%0Ahttps%3A%2F%2Fluongnv.com%2Fnews%2Freports%2F2026-12-01-morning.html%23story-china-legged-robot-export-controls%0ASources%3A%20Ministry%20of%20Commerce%20of%20China%2C%20Ars%20Technica%3B%20via%20The%20AI%20Gazette%0A%23AI%20%23AINews" target="_blank" rel="noopener noreferrer">Post on LinkedIn</a> &middot; <a class="share-copy-li" href="https://luongnv.com/news/reports/2026-12-01-morning.html#story-china-legged-robot-export-controls">Copy LinkedIn draft</a></p></div><p class="share-actions"><a class="share-copy-link" href="https://luongnv.com/news/reports/2026-12-01-morning.html#story-china-legged-robot-export-controls">Copy link</a></p><p class="share-status" aria-live="polite"></p></div></details></article></div><div class="cell"><article class="dispatch fresh-new" id="story-apple-siri-news-partnerships" aria-labelledby="h-apple-siri-news-partnerships"><p class="kicker"><span class="section-name">Industry &amp; policy</span> <span class="freshness">New</span></p><h3 id="h-apple-siri-news-partnerships">Apple signs the AP, BBC, CNN, The Guardian and others to feed licensed news into Siri AI answers, with links back to publishers</h3><p class="dates"><span class="label">Published:</span> <time datetime="2026-11-30">30 Nov 2026</time></p><div class="story-body"><p>Apple has announced <mark class="hl">commercial partnerships with news publishers</mark> so that past and real-time reporting is integrated into Siri AI&#x27;s broad world-knowledge answers. The first participants include the Associated Press, The Atlantic, the Australian Broadcasting Corporation, Axios, the BBC, CNN, Condé Nast, The Guardian, Hearst, the Los Angeles Times, The Washington Post and USA Today Co., with more to come.</p><p>Apple says Siri AI answers <mark class="hl">include links to the sources</mark> used to generate them, so users can continue on the publisher&#x27;s platform. Siri AI is in beta, in six languages on the 27.2 releases of Apple&#x27;s operating systems, and is <mark class="hl">not available in the EU</mark> on iPhone, iPad and Apple Watch, Apple says.</p><p>Apple&#x27;s release gives only the date; The Verge reported it at 16:15 Paris time on Monday, after the previous edition went to press. Apple did not disclose financial terms.</p></div><aside class="analysis" aria-label="Analysis"><p><span class="label">Analysis &mdash; why it matters.</span> Editorial analysis: Apple joins Meta, OpenAI and others in paying for news to ground assistant answers, a sign that licensed, linkable reporting is becoming a standard input for consumer AI.</p></aside><p class="caveat"><span class="label">Caveat.</span> Apple calls the deals commercial partnerships but gives no terms; how prominently publishers appear in answers is not stated.</p><section class="sources" aria-label="Sources"><p class="label">Sources</p><ol><li><a class="source-link" data-source-type="primary" href="https://www.apple.com/newsroom/2026/11/apple-partnerships-expand-access-to-news-content-in-siri-ai-responses/" rel="noopener noreferrer">Apple Newsroom: Apple partners with news organizations to expand access to news content in Siri AI responses</a> <span class="source-meta">(primary source) <span class="label">Checked:</span> <time datetime="2026-12-01T05:35:51+01:00">1 Dec 2026, 05:35 CET</time></span></li><li><a class="source-link" data-source-type="reporting" href="https://www.theverge.com/tech/1046453/apple-siri-ai-associated-press-cnn-bbc" rel="noopener noreferrer">The Verge: Apple&#x27;s improving Siri AI responses through licensing deals with several news publishers</a> <span class="source-meta">(reporting) <span class="label">Checked:</span> <time datetime="2026-12-01T05:35:51+01:00">1 Dec 2026, 05:35 CET</time></span></li></ol></section><details class="share share-drafts" data-permalink="https://luongnv.com/news/reports/2026-12-01-morning.html#story-apple-siri-news-partnerships"><summary>Share</summary><div class="share-panel"><div class="share-field"><label for="share-x-story-apple-siri-news-partnerships">Draft for X</label><textarea id="share-x-story-apple-siri-news-partnerships" class="share-text share-text-x" rows="9" aria-describedby="share-x-story-apple-siri-news-partnerships-count">Apple signs the AP, BBC, CNN, The Guardian and others to feed licensed news into Siri AI answers, with links back to publishers
+
+→ Apple did not disclose financial terms.
+
+Sources: Apple Newsroom, The Verge; via The AI Gazette</textarea><p class="share-count" id="share-x-story-apple-siri-news-partnerships-count">251 of 280 characters, link counted as 23; X adds the link after the text.</p><p class="share-actions"><a class="share-post-x" href="https://x.com/intent/post?text=Apple%20signs%20the%20AP%2C%20BBC%2C%20CNN%2C%20The%20Guardian%20and%20others%20to%20feed%20licensed%20news%20into%20Siri%20AI%20answers%2C%20with%20links%20back%20to%20publishers%0A%0A%E2%86%92%20Apple%20did%20not%20disclose%20financial%20terms.%0A%0ASources%3A%20Apple%20Newsroom%2C%20The%20Verge%3B%20via%20The%20AI%20Gazette&amp;url=https%3A%2F%2Fluongnv.com%2Fnews%2Freports%2F2026-12-01-morning.html%23story-apple-siri-news-partnerships" target="_blank" rel="noopener noreferrer">Post on X</a> &middot; <a class="share-copy-x" href="https://luongnv.com/news/reports/2026-12-01-morning.html#story-apple-siri-news-partnerships">Copy X draft</a></p></div><div class="share-field"><label for="share-li-story-apple-siri-news-partnerships">Draft for LinkedIn</label><textarea id="share-li-story-apple-siri-news-partnerships" class="share-text share-text-li" rows="12">Apple signs the AP, BBC, CNN, The Guardian and others to feed licensed news into Siri AI answers, with links back to publishers
+
+→ Apple has announced commercial partnerships with news publishers so that past and real-time reporting is integrated into Siri AI&#x27;s broad world-knowledge answers.
+
+https://luongnv.com/news/reports/2026-12-01-morning.html#story-apple-siri-news-partnerships
+Sources: Apple Newsroom, The Verge; via The AI Gazette
+#AI #AINews</textarea><p class="share-actions"><a class="share-post-li" href="https://www.linkedin.com/feed/?shareActive=true&amp;text=Apple%20signs%20the%20AP%2C%20BBC%2C%20CNN%2C%20The%20Guardian%20and%20others%20to%20feed%20licensed%20news%20into%20Siri%20AI%20answers%2C%20with%20links%20back%20to%20publishers%0A%0A%E2%86%92%20Apple%20has%20announced%20commercial%20partnerships%20with%20news%20publishers%20so%20that%20past%20and%20real-time%20reporting%20is%20integrated%20into%20Siri%20AI%27s%20broad%20world-knowledge%20answers.%0A%0Ahttps%3A%2F%2Fluongnv.com%2Fnews%2Freports%2F2026-12-01-morning.html%23story-apple-siri-news-partnerships%0ASources%3A%20Apple%20Newsroom%2C%20The%20Verge%3B%20via%20The%20AI%20Gazette%0A%23AI%20%23AINews" target="_blank" rel="noopener noreferrer">Post on LinkedIn</a> &middot; <a class="share-copy-li" href="https://luongnv.com/news/reports/2026-12-01-morning.html#story-apple-siri-news-partnerships">Copy LinkedIn draft</a></p></div><p class="share-actions"><a class="share-copy-link" href="https://luongnv.com/news/reports/2026-12-01-morning.html#story-apple-siri-news-partnerships">Copy link</a></p><p class="share-status" aria-live="polite"></p></div></details></article></div><div class="cell"><article class="dispatch fresh-new" id="story-nvidia-israel-ai-factories" aria-labelledby="h-nvidia-israel-ai-factories"><p class="kicker"><span class="section-name">Industry &amp; policy</span> <span class="freshness">New</span></p><h3 id="h-nvidia-israel-ai-factories">Nvidia says Crusoe, Highrise AI, Nebius and SDS AI will deploy more than 200,000 of its GPUs in Israel through 2030</h3><p class="dates"><span class="label">Published:</span> <time datetime="2026-11-30T18:00:00+01:00">30 Nov 2026, 18:00 CET</time></p><div class="story-body"><p>Nvidia has announced an AI infrastructure buildout in Israel with Crusoe, Highrise AI, Nebius and SDS AI, which it says will deploy <mark class="hl">more than 200,000 Nvidia GPUs</mark> in AI factories coming online in phases <mark class="hl">through 2030</mark>, built on Blackwell and Rubin GPUs, Grace and Vera CPUs and Nvidia networking.</p><p>By the partners&#x27; accounts in the release, Crusoe is deploying tens of thousands of Rubin GPUs with local data-centre partners; Nebius has <mark class="hl">more than 200 megawatts</mark> of contracted capacity in Israel; SDS AI is adding 30,240 Rubin GPUs through 2027 and plans 100,000 GPUs by 2029; and Highrise AI plans to work with the local provider Kardan.</p></div><aside class="analysis" aria-label="Analysis"><p><span class="label">Analysis &mdash; why it matters.</span> Editorial analysis: Nvidia keeps announcing national &#x27;AI factory&#x27; programmes through cloud partners, which spreads its newest hardware into new countries without owning the sites itself.</p></aside><p class="caveat"><span class="label">Caveat.</span> These are company announcements of planned capacity; no investment total, power figure for the whole programme or customer list is given in the release.</p><section class="sources" aria-label="Sources"><p class="label">Sources</p><ol><li><a class="source-link" data-source-type="primary" href="https://nvidianews.nvidia.com/news/nvidia-and-partners-power-israels-ai-infrastructure-buildout" rel="noopener noreferrer">Nvidia Newsroom: NVIDIA and Partners Power Israel&#x27;s AI Infrastructure Buildout</a> <span class="source-meta">(primary source) <span class="label">Checked:</span> <time datetime="2026-12-01T05:35:51+01:00">1 Dec 2026, 05:35 CET</time></span></li></ol></section><details class="share share-drafts" data-permalink="https://luongnv.com/news/reports/2026-12-01-morning.html#story-nvidia-israel-ai-factories"><summary>Share</summary><div class="share-panel"><div class="share-field"><label for="share-x-story-nvidia-israel-ai-factories">Draft for X</label><textarea id="share-x-story-nvidia-israel-ai-factories" class="share-text share-text-x" rows="9" aria-describedby="share-x-story-nvidia-israel-ai-factories-count">Nvidia says Crusoe, Highrise AI, Nebius and SDS AI will deploy more than 200,000 of its GPUs in Israel through 2030
+
+Source: Nvidia Newsroom; via The AI Gazette</textarea><p class="share-count" id="share-x-story-nvidia-israel-ai-factories-count">184 of 280 characters, link counted as 23; X adds the link after the text.</p><p class="share-actions"><a class="share-post-x" href="https://x.com/intent/post?text=Nvidia%20says%20Crusoe%2C%20Highrise%20AI%2C%20Nebius%20and%20SDS%20AI%20will%20deploy%20more%20than%20200%2C000%20of%20its%20GPUs%20in%20Israel%20through%202030%0A%0ASource%3A%20Nvidia%20Newsroom%3B%20via%20The%20AI%20Gazette&amp;url=https%3A%2F%2Fluongnv.com%2Fnews%2Freports%2F2026-12-01-morning.html%23story-nvidia-israel-ai-factories" target="_blank" rel="noopener noreferrer">Post on X</a> &middot; <a class="share-copy-x" href="https://luongnv.com/news/reports/2026-12-01-morning.html#story-nvidia-israel-ai-factories">Copy X draft</a></p></div><div class="share-field"><label for="share-li-story-nvidia-israel-ai-factories">Draft for LinkedIn</label><textarea id="share-li-story-nvidia-israel-ai-factories" class="share-text share-text-li" rows="12">Nvidia says Crusoe, Highrise AI, Nebius and SDS AI will deploy more than 200,000 of its GPUs in Israel through 2030
+
+https://luongnv.com/news/reports/2026-12-01-morning.html#story-nvidia-israel-ai-factories
+Source: Nvidia Newsroom; via The AI Gazette
+#AI #AINews</textarea><p class="share-actions"><a class="share-post-li" href="https://www.linkedin.com/feed/?shareActive=true&amp;text=Nvidia%20says%20Crusoe%2C%20Highrise%20AI%2C%20Nebius%20and%20SDS%20AI%20will%20deploy%20more%20than%20200%2C000%20of%20its%20GPUs%20in%20Israel%20through%202030%0A%0Ahttps%3A%2F%2Fluongnv.com%2Fnews%2Freports%2F2026-12-01-morning.html%23story-nvidia-israel-ai-factories%0ASource%3A%20Nvidia%20Newsroom%3B%20via%20The%20AI%20Gazette%0A%23AI%20%23AINews" target="_blank" rel="noopener noreferrer">Post on LinkedIn</a> &middot; <a class="share-copy-li" href="https://luongnv.com/news/reports/2026-12-01-morning.html#story-nvidia-israel-ai-factories">Copy LinkedIn draft</a></p></div><p class="share-actions"><a class="share-copy-link" href="https://luongnv.com/news/reports/2026-12-01-morning.html#story-nvidia-israel-ai-factories">Copy link</a></p><p class="share-status" aria-live="polite"></p></div></details></article></div></div></section>
+<section class="paper-section" aria-labelledby="kp-title"><h2 id="kp-title">Key patterns &mdash; editorial analysis</h2><div class="box"><ul><li>AI-found mathematics now arrives with machine-checked proofs and outside review: Anthropic&#x27;s lattice result came with <mark class="hl">a Lean formalization and a cryptographers&#x27; statement</mark> on day one.</li><li>The pacing debate has two models: Anthropic asks for law, OpenAI for <mark class="hl">developer-set capability thresholds</mark>.</li><li>Controls on AI hardware now run both ways, with China listing <mark class="hl">robot joints and training software</mark>.</li></ul></div></section>
+<section class="paper-section colophon" aria-labelledby="col-title"><h2 id="col-title">Source coverage &amp; colophon</h2><div class="grid-cols"><div class="cell"><div class="box"><h3>Collection engine</h3><dl><div><dt>Version</dt><dd>4.6.0</dd></div><div><dt>Ran this edition</dt><dd>yes</dd></div><div><dt>Engine look-back</dt><dd>2 days</dd></div></dl></div></div><div class="cell"><div class="box"><h3>Source status</h3><dl><div><dt>reddit</dt><dd>ok, partial (20 threads; Reddit blocked direct requests with HTTP 403; the Arctic Shift archive supplied posts)</dd></div><div><dt>hackernews</dt><dd>ok (36 stories)</dd></div><div><dt>github</dt><dd>ok (5 items)</dd></div><div><dt>devto</dt><dd>ok (12 articles; tags ai and llm)</dd></div><div><dt>youtube</dt><dd>not searched (yt-dlp not available on this machine)</dd></div><div><dt>polymarket</dt><dd>not used: blocked in France (ANJ)</dd></div><div><dt>x</dt><dd>not searched (no consent-free source configured)</dd></div></dl></div></div><div class="cell"><div class="box"><h3>Coverage notes</h3><ul><li>The installed last30days engine (4.6.0) finished (exit 0) in 90 seconds with evidence from Reddit, Hacker News, dev.to and GitHub. Its top clusters were community posts and commentary (a crowd-trained model project, an old OpenAI misalignment report, reactions to the labs&#x27; pacing statements, the leaked lattice paper title). This edition&#x27;s stories were found through a Hacker News scan of the window, Google News RSS queries, publisher feeds, post-engine web supplements and the source pages. Item counts are not counts of verified developments.</li><li>Window: widened back to 12:30 Paris time on 30 November (the previous edition was issued at 16:08) to take in China&#x27;s robot export-control notice, posted at 13:00 Paris time, and Apple&#x27;s date-only Siri announcement, reported at 16:15; neither ran in the afternoon edition. Everything else dates from after 16:08.</li><li>Polymarket not used: blocked in France (ANJ). X not searched. YouTube not searched (not available on this machine). Reddit returned results only through the Arctic Shift archive, because Reddit blocked direct requests (HTTP 403), so Reddit coverage was partial. VentureBeat&#x27;s feed answered HTTP 429. Missing coverage does not mean nobody discussed these stories.</li><li>Unread or indirect: Anthropic&#x27;s own announcement was on X and is quoted only through MLQ.ai; Reuters&#x27; report that Anthropic planned the announcement was not read. MLQ.ai answered plain requests with HTTP 403 and Scott Aaronson&#x27;s blog with 429; both were read through a web-extraction tool, not fetch_source.py. Wired&#x27;s coverage was not read.</li><li>Newsletter leads from the Iris mail bot: today&#x27;s file holds two leads. Rocket&#x27;s shutdown ran on 30 November; Black Friday agent-shopping figures were not carried, because Forter&#x27;s numbers come from a live dashboard whose values changed between reads and Shopify&#x27;s figure dates from 27 November.</li><li>Considered and not carried: the death of Heretic&#x27;s developer, reported by Indian media (not an AI development, and the circumstances are unconfirmed); Valve&#x27;s cancellation of February&#x27;s Steam Next Fest (Valve does not cite AI); the College Board breach (first reported by NPR on 29 November); a historian&#x27;s identification of an 1808 sketchbook artist with an OpenAI model (first published before the window); and an OpenAI misalignment report resurfacing on Hacker News (posted in early November).</li><li>No browser-cookie access, optional service or credential signup, paid enrichment, TLS bypass, Job Alerts edits or schedule changes were used. Research logs and full provenance remain private.</li></ul></div></div><div class="cell"><div class="box"><h3>Engine footer</h3><p class="engine-footer">---
+ All agents reported back!
+├─  Reddit: 20 threads │ 1,208 comments
+├─  HN: 36 stories │ 1,513 points │ 632 comments
+├─  dev.to: 12 articles │ 118 reactions │ 52 comments
+├─  GitHub: 5 items │ 26 reactions │ 22 comments
+├─  Top voices: r/singularity, r/OpenAI, r/artificial
+---</p></div></div><div class="cell"><div class="box"><h3>This edition</h3><ul><li><a href="2026-12-01-morning.json" download>Exact input JSON</a></li><li><a href="2026-12-01-morning.md">Markdown text</a></li><li><a href="2026-12-01-morning.html">Permanent page</a></li></ul></div></div></div></section>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>The AI Gazette is a locally rendered digest. Each dispatch separates reported facts, labeled analysis and caveats, and cites the sources checked at the times shown. Background items are older or undated context, not new reporting.</p>
+<p>Rendered as static HTML with inline styles and one inline share-panel script; no cookies or analytics. Typefaces are requested from Google Fonts (fonts.googleapis.com, fonts.gstatic.com); if that request is blocked, Georgia, Times or another installed serif is used.</p>
+</div></footer>
+<script id="share-drafts">(function () {
+  "use strict";
+  var LIMIT = 280;
+  var LINK = 23;
+  var LIGHT = [[0x0000, 0x10FF], [0x2000, 0x200D], [0x2010, 0x201F], [0x2032, 0x2037]];
+  var URL_RE = /https?:\/\/[!-~]*[A-Za-z0-9\/\-_+=#&@]/gi;
+  function weight(text) {
+    var total = 0;
+    for (var i = 0; i < text.length; i += 1) {
+      var cp = text.codePointAt(i);
+      var light = false;
+      if (cp > 0xFFFF) { i += 1; }
+      for (var j = 0; j < LIGHT.length; j += 1) {
+        if (cp >= LIGHT[j][0] && cp <= LIGHT[j][1]) { light = true; }
+      }
+      total += light ? 1 : 2;
+    }
+    return total;
+  }
+  function xLength(text) {
+    var total = 0;
+    var pos = 0;
+    var m;
+    URL_RE.lastIndex = 0;
+    while ((m = URL_RE.exec(text)) !== null) {
+      total += weight(text.slice(pos, m.index)) + LINK;
+      pos = m.index + m[0].length;
+    }
+    return total + weight(text.slice(pos)) + 1 + LINK;
+  }
+  function countText(n) {
+    var over = n > LIMIT ? " \u2014 " + (n - LIMIT) + " over the limit" : "";
+    return n + " of " + LIMIT + " characters, link counted as " + LINK + over + "; X adds the link after the text.";
+  }
+  function enc(text) {
+    return encodeURIComponent(text).replace(/[!'()*]/g, function (c) {
+      return "%" + c.charCodeAt(0).toString(16).toUpperCase();
+    });
+  }
+  function wire(panel) {
+    var permalink = panel.getAttribute("data-permalink");
+    var xBox = panel.querySelector("textarea.share-text-x");
+    var liBox = panel.querySelector("textarea.share-text-li");
+    var xPost = panel.querySelector("a.share-post-x");
+    var liPost = panel.querySelector("a.share-post-li");
+    var count = panel.querySelector(".share-count");
+    var status = panel.querySelector(".share-status");
+    if (!permalink || !xBox || !liBox || !xPost || !liPost || !count || !status) { return; }
+    function announce(message) { status.textContent = message; }
+    function refresh() {
+      count.textContent = countText(xLength(xBox.value));
+      xPost.setAttribute("href", "https://x.com/intent/post?text=" + enc(xBox.value) + "&url=" + enc(permalink));
+      liPost.setAttribute("href", "https://www.linkedin.com/feed/?shareActive=true&text=" + enc(liBox.value));
+    }
+    function selectFallback(box, start, end) {
+      box.focus();
+      if (typeof start === "number") { box.setSelectionRange(start, end); } else { box.select(); }
+    }
+    function copy(text, done, failed) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () { announce(done); }, failed);
+      } else {
+        failed();
+      }
+    }
+    function copyDraft(text, box, done, failedMessage) {
+      copy(text, done, function () {
+        selectFallback(box);
+        announce(failedMessage || "Copy failed \u2014 the draft is selected; press Ctrl+C or Command+C.");
+      });
+    }
+    function on(selector, handler) {
+      var el = panel.querySelector(selector);
+      if (el) { el.addEventListener("click", handler); }
+    }
+    xBox.addEventListener("input", refresh);
+    liBox.addEventListener("input", refresh);
+    refresh();
+    on("a.share-post-x", refresh);
+    on("a.share-post-li", function () {
+      refresh();
+      copyDraft(liBox.value, liBox, "Copied the LinkedIn draft. If LinkedIn opens with an empty box, paste it there.",
+        "Copy failed \u2014 if LinkedIn opened empty, come back here: the draft is selected; press Ctrl+C or Command+C.");
+    });
+    on("a.share-copy-x", function (event) {
+      event.preventDefault();
+      copyDraft(xBox.value + "\n" + permalink, xBox, "Copied the X draft and the link.");
+    });
+    on("a.share-copy-li", function (event) {
+      event.preventDefault();
+      copyDraft(liBox.value, liBox, "Copied the LinkedIn draft.");
+    });
+    on("a.share-copy-link", function (event) {
+      event.preventDefault();
+      copy(permalink, "Copied the link.", function () {
+        var at = liBox.value.indexOf(permalink);
+        if (at >= 0) {
+          selectFallback(liBox, at, at + permalink.length);
+          announce("Copy failed \u2014 the link is selected in the LinkedIn draft; press Ctrl+C or Command+C.");
+        } else {
+          announce("Copy failed \u2014 copy the link by hand: " + permalink);
+        }
+      });
+    });
+  }
+  var panels = document.querySelectorAll("details.share-drafts");
+  for (var k = 0; k < panels.length; k += 1) { wire(panels[k]); }
+}());</script>
+</body>
+</html>
