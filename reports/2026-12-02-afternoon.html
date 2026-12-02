@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The AI Gazette — Afternoon edition, Wednesday 2 December 2026</title>
+<meta name="description" content="Afternoon edition of The AI Gazette, issue 2026-12-02-afternoon.">
+<meta name="referrer" content="no-referrer">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&amp;family=Playfair+Display:wght@700;900&amp;family=UnifrakturMaguntia&amp;display=swap">
+<style>
+:root {
+  --paper: #f4ecd8;
+  --ink: #1a1a1a;
+  --font-masthead: "UnifrakturMaguntia", "Old English Text MT", "Goudy Text MT", "Playfair Display", Georgia, "Times New Roman", Times, serif;
+  --font-display: "Playfair Display", Georgia, "Times New Roman", Times, serif;
+  --font-body: "Old Standard TT", Georgia, "Times New Roman", Times, serif;
+  --gutter: 12px;
+  --half-gap: 12px;
+  color-scheme: light;
+}
+*, *::before, *::after { box-sizing: border-box; border-radius: 0; box-shadow: none; text-shadow: none; }
+html { background: #f4ecd8; color: #1a1a1a; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body {
+  margin: 0; width: 100%; background: var(--paper); color: var(--ink);
+  font-family: var(--font-body); font-size: 1.0625rem; line-height: 1.35;
+  overflow-wrap: break-word;
+}
+a { color: var(--ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 2px; }
+a:hover { text-decoration-thickness: 2px; }
+a:focus, a:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+h1, h2, h3 { font-family: var(--font-display); font-weight: 700; line-height: 1.12; margin: 0; hyphens: manual; }
+p, ul, ol, dl, dd, blockquote, figure { margin: 0; }
+main p, main li, main dd, .site-footer p { text-align: justify; hyphens: auto; -webkit-hyphens: auto; orphans: 3; widows: 3; }
+.wrap { width: 100%; max-width: none; margin: 0; padding: 0 var(--gutter); }
+.skip-link { position: absolute; left: 8px; top: -200px; background: var(--paper); color: var(--ink); border: 1px solid var(--ink); padding: 4px 10px; font-weight: 700; }
+.skip-link:focus { top: 8px; }
+.label { font-variant: small-caps; font-weight: 700; letter-spacing: 0.06em; }
+
+/* Masthead */
+.site-header { padding-top: 10px; }
+.masthead { text-align: center; }
+.brand {
+  display: block; font-family: var(--font-masthead); font-weight: 400;
+  font-size: clamp(2.4rem, 10vw, 8rem); line-height: 1.05; color: var(--ink);
+  text-decoration: none; padding: 4px 0 2px; border-top: 1px solid var(--ink);
+  overflow-wrap: anywhere;
+}
+.brand:hover { text-decoration: underline; }
+.tagline { font-style: italic; font-size: 1.05rem; padding: 0 0 6px; text-align: center; }
+.dateline {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline;
+  gap: 2px 16px; border-top: 4px double var(--ink); border-bottom: 4px double var(--ink);
+  padding: 4px 0; font-size: 0.95rem; font-variant: small-caps; letter-spacing: 0.05em;
+}
+.dateline p { margin: 0; }
+.site-nav { display: flex; flex-wrap: wrap; justify-content: center; border-bottom: 1px solid var(--ink); padding: 4px 0; }
+.site-nav a { padding: 2px 12px; border-left: 1px solid var(--ink); text-transform: uppercase; letter-spacing: 0.12em; font-size: 0.85rem; font-weight: 700; }
+.site-nav a:first-child { border-left: 0; }
+
+/* Lead */
+main { padding-top: 12px; padding-bottom: 12px; }
+.lead { border-bottom: 1px solid var(--ink); padding-bottom: 10px; margin-bottom: 12px; }
+.lead h1 {
+  text-align: center; font-weight: 900; font-size: clamp(1.6rem, 4.5vw, 3rem);
+  text-transform: uppercase; letter-spacing: 0.02em; padding: 4px 0 8px;
+  border-bottom: 1px solid var(--ink); margin-bottom: 8px;
+}
+main p.window-line { text-align: center; font-style: italic; margin-bottom: 8px; }
+.lead-note { font-size: 1.12rem; line-height: 1.35; }
+.lead-note::first-letter {
+  float: left; font-family: var(--font-display); font-weight: 900;
+  font-size: 3.6em; line-height: 0.82; padding: 6px 8px 0 0;
+}
+main p.tally { text-align: center; font-variant: small-caps; letter-spacing: 0.06em; margin-top: 8px; clear: both; }
+
+/* Section titles */
+.paper-section { margin: 0 0 16px; }
+.paper-section > h2 {
+  text-align: center; font-size: 1.1rem; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 0.2em; border-top: 4px double var(--ink); border-bottom: 1px solid var(--ink);
+  padding: 4px 0; margin-bottom: 10px;
+}
+main p.section-note { text-align: center; font-style: italic; margin-bottom: 10px; }
+
+/* Ruled newspaper grid: 1 column, 2 from 640px, 3 from 1024px. */
+.grid-cols { display: grid; grid-template-columns: minmax(0, 1fr); column-gap: 0; row-gap: 0; }
+.grid-cols > .cell { min-width: 0; padding: 0 0 14px; }
+
+/* Dispatch boxes */
+.dispatch { border: 1px solid var(--ink); padding: 8px 10px 10px; font-size: 1rem; line-height: 1.35; overflow-wrap: anywhere; break-inside: avoid; page-break-inside: avoid; }
+.dispatch.fresh-new { border: 4px double var(--ink); }
+main .dispatch p.kicker { text-align: center; font-variant: small-caps; letter-spacing: 0.1em; font-weight: 700; border-bottom: 1px solid var(--ink); padding-bottom: 3px; margin-bottom: 5px; }
+.kicker .freshness { text-transform: uppercase; letter-spacing: 0.14em; border: 1px solid var(--ink); padding: 0 5px; margin-left: 6px; font-variant: normal; font-size: 0.85rem; }
+.dispatch h3 { font-weight: 900; font-size: 1.32rem; text-transform: uppercase; text-align: center; letter-spacing: 0.005em; margin: 2px 0 6px; overflow-wrap: anywhere; }
+.dispatch.is-background h3 { font-size: 1.08rem; font-weight: 700; }
+main .dispatch p.dates { text-align: center; font-size: 0.92rem; border-bottom: 1px solid var(--ink); padding-bottom: 4px; margin-bottom: 6px; }
+.story-body p + p { margin-top: 6px; text-indent: 1.2em; }
+.analysis, .caveat, .quotes, .sources { border-top: 1px solid var(--ink); margin-top: 7px; padding-top: 5px; }
+.analysis { font-style: italic; }
+.analysis .label, .caveat .label { font-style: normal; }
+.caveat { font-weight: 700; }
+.quotes blockquote { margin: 4px 0 0; padding-left: 10px; border-left: 1px solid var(--ink); }
+.quotes blockquote + blockquote { margin-top: 6px; }
+main .quotes p.attribution { text-align: right; font-size: 0.92rem; }
+.sources ol { margin: 3px 0 0; padding-left: 1.4em; }
+main .sources li, main .box li, main .box dd { text-align: left; }
+.sources li { font-size: 0.95rem; margin-top: 3px; }
+.source-link { font-weight: 700; }
+.source-meta { font-style: italic; }
+
+/* Notices, key patterns, colophon */
+main p.empty-notice { border: 4px double var(--ink); padding: 10px 12px; text-align: center; font-style: italic; font-size: 1.1rem; margin-bottom: 14px; }
+.box { border: 1px solid var(--ink); padding: 8px 10px 10px; font-size: 0.98rem; }
+.box h3 { font-size: 1rem; text-transform: uppercase; letter-spacing: 0.12em; text-align: center; border-bottom: 1px solid var(--ink); padding-bottom: 4px; margin-bottom: 6px; }
+.box ul { list-style: none; padding: 0; }
+.box li { padding-left: 1.1em; text-indent: -1.1em; margin-top: 3px; }
+.box li::before { content: "\2014\00a0"; }
+.box dl > div { margin-top: 3px; }
+.box dt { display: inline; font-variant: small-caps; font-weight: 700; letter-spacing: 0.04em; }
+.box dt::after { content: ":"; }
+.box dd { display: inline; margin-left: 4px; }
+.engine-footer { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 0.95rem; }
+main p.engine-footer { text-align: left; }
+
+/* Archive */
+.table-scroll { width: 100%; overflow-x: auto; border-top: 4px double var(--ink); border-bottom: 1px solid var(--ink); }
+.archive-table { width: 100%; border-collapse: collapse; font-size: 1rem; }
+.archive-table th, .archive-table td { text-align: left; vertical-align: top; padding: 5px 8px; border-bottom: 1px solid var(--ink); border-left: 1px solid var(--ink); }
+.archive-table th:first-child, .archive-table td:first-child { border-left: 0; padding-left: 0; }
+.archive-table th { font-variant: small-caps; letter-spacing: 0.08em; }
+
+.site-footer { border-top: 4px double var(--ink); margin-top: 8px; padding: 8px 0 16px; font-size: 0.95rem; }
+.site-footer p + p { margin-top: 6px; }
+
+@media (min-width: 640px) {
+  :root { --gutter: 16px; }
+  .grid-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grid-cols > .cell { padding: 0 var(--half-gap) 14px; border-left: 1px solid var(--ink); }
+  .grid-cols > .cell:nth-child(2n+1) { border-left: 0; padding-left: 0; }
+  .grid-cols > .cell:nth-child(2n) { padding-right: 0; }
+}
+@media (min-width: 1024px) {
+  .grid-cols { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .grid-cols > .cell:nth-child(n) { padding: 0 var(--half-gap) 14px; border-left: 1px solid var(--ink); }
+  .grid-cols > .cell:nth-child(3n+1) { border-left: 0; padding-left: 0; }
+  .grid-cols > .cell:nth-child(3n) { padding-right: 0; }
+}
+@media (max-width: 639px) {
+  .dateline { flex-direction: column; align-items: center; gap: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+@media print {
+  @page { margin: 12mm; }
+  html, body { background: #f4ecd8 !important; color: #1a1a1a !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .skip-link, .site-nav { display: none !important; }
+  .grid-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grid-cols > .cell:nth-child(n) { padding: 0 var(--half-gap) 14px; border-left: 1px solid var(--ink); }
+  .grid-cols > .cell:nth-child(2n+1) { border-left: 0; padding-left: 0; }
+  .grid-cols > .cell:nth-child(2n) { padding-right: 0; }
+  .brand { font-size: 3.4rem; }
+  .table-scroll { overflow: visible; }
+  a.source-link::after { content: " <" attr(href) ">"; font-weight: 400; font-size: 0.85em; overflow-wrap: anywhere; }
+}
+.share-drafts { margin-top: 8px; padding-top: 5px; border-top: 1px solid var(--ink); font-size: 0.95rem;
+  text-align: left; hyphens: manual; overflow-wrap: break-word; }
+.share-drafts > summary { display: inline-block; cursor: pointer; list-style: none; font-variant: small-caps;
+  font-weight: 700; letter-spacing: 0.06em; text-decoration: underline; text-decoration-thickness: 1px;
+  text-underline-offset: 2px; }
+.share-drafts > summary::-webkit-details-marker { display: none; }
+.share-drafts > summary:hover { text-decoration-thickness: 2px; }
+.share-drafts > summary:focus, .share-drafts > summary:focus-visible,
+.share-drafts .share-text:focus { outline: 2px solid var(--ink); outline-offset: 2px; }
+.share-panel { margin-top: 5px; }
+main .share-drafts p, main .share-drafts a { text-align: left; hyphens: manual; }
+.share-field + .share-field, .share-panel > .share-actions { margin-top: 8px; }
+.share-drafts label { display: block; font-variant: small-caps; font-weight: 700; letter-spacing: 0.04em; }
+.share-text { display: block; width: 100%; max-width: 100%; margin: 3px 0 0; padding: 4px; border: 1px solid var(--ink);
+  background: transparent; color: var(--ink); font-family: var(--font-body); font-size: 1rem; line-height: 1.35;
+  resize: vertical; }
+main .share-drafts p.share-count { font-size: 0.9rem; font-style: italic; margin-top: 2px; }
+.share-drafts .share-actions { margin-top: 3px; }
+.share-drafts a { color: var(--ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 2px; }
+.share-drafts a:hover { text-decoration-thickness: 2px; }
+main .share-drafts p.share-status { font-style: italic; margin-top: 3px; }
+@media print { .share-drafts { display: none !important; } }
+/* Reader's highlighter: a muted ink wash, as if marked by hand with an old highlighter. */
+mark.hl{background:rgba(201,162,39,.30);color:inherit;padding:0;margin:0;
+  -webkit-box-decoration-break:clone;box-decoration-break:clone;
+  -webkit-print-color-adjust:exact;print-color-adjust:exact}
+.analysis mark.hl,.caveat mark.hl{background:rgba(201,162,39,.24)}
+@media print{mark.hl{background:rgba(201,162,39,.30)}}
+
+.public-nav { text-align: center; padding: 4px 0; border-bottom: 1px solid var(--ink); }
+@media print { .public-nav { display: none !important; } }
+</style>
+<!--running-head-css--><style>
+html { scroll-padding-top: 3.2rem; }
+.running-head {
+  position: sticky; top: 0; z-index: 100; width: 100%;
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 16px;
+  background: var(--paper, #f4ecd8); color: var(--ink, #1a1a1a);
+  border-bottom: 3px double var(--ink, #1a1a1a);
+  padding: 4px var(--gutter, 12px) 3px;
+  font-family: var(--font-body, Georgia, serif); font-size: 0.82rem; line-height: 1.3;
+  font-variant: small-caps; letter-spacing: 0.06em;
+}
+.running-head .rh-title { font-weight: 700; }
+.running-head .rh-url { font-variant: normal; letter-spacing: 0; font-style: italic; overflow-wrap: anywhere; }
+@media (max-width: 639px) { .running-head { font-size: 0.74rem; } }
+@media print { .running-head { display: none !important; } }
+</style><!--/running-head-css-->
+</head>
+<body class="page page-report">
+<a class="skip-link" href="#main">Skip to content</a>
+<!--running-head--><div class="running-head" role="note" aria-label="Where this page is from"><span class="rh-title">The AI Gazette · Afternoon edition · Wednesday 2 December 2026</span><span class="rh-url">luongnv.com/news/reports/2026-12-02-afternoon.html</span></div><!--/running-head-->
+<header class="site-header">
+<div class="wrap masthead">
+<a class="brand" href="../index.html">The AI Gazette</a>
+<p class="tagline">Models, machines, and matters of consequence</p>
+<div class="dateline"><p>Paris, <time datetime="2026-12-02T16:14:43+01:00">Wednesday 2 December 2026</time></p><p>Afternoon edition &middot; No. 2026-12-02-afternoon</p><p>Issued 16:14 CET</p><p>Price: Complimentary</p></div>
+</div>
+<nav class="wrap" aria-label="Site"><div class="site-nav"><a href="../index.html">Latest edition</a><a href="../archive.html">Archive</a><a href="2026-12-02-afternoon.html">This edition</a><a href="2026-12-02-afternoon.md">Markdown</a><a href="2026-12-02-afternoon.json">JSON</a></div></nav>
+<nav class="wrap" aria-label="Editions and downloads"><p class="public-nav"><a href="../index.html">Latest edition</a> &middot; <a href="../archive.html">Archive</a> &middot; <a href="2026-12-02-afternoon.html">This edition (HTML)</a></p></nav>
+</header>
+<main id="main" class="wrap">
+<section class="lead" aria-labelledby="lead-title"><h1 id="lead-title">Afternoon edition &mdash; Wednesday 2 December 2026</h1><p class="window-line">Reporting window: <time datetime="2026-12-02T05:15:00+01:00">2 Dec 2026, 05:15 CET</time> to <time datetime="2026-12-02T16:14:43+01:00">2 Dec 2026, 16:14 CET</time> (Paris time). Issued <time datetime="2026-12-02T16:14:43+01:00">2 Dec 2026, 16:14 CET</time>.</p><p class="lead-note">Since this morning&#x27;s edition, <mark class="hl">seven verified developments</mark> and <mark class="hl">no new frontier model</mark>. OpenAI put its always-on dots agents into the $20 ChatGPT Plus plan and opened them to Europe, the UK and Switzerland. A Reuters exclusive says <mark class="hl">Tencent, Alibaba and ByteDance</mark> are moving part of next year&#x27;s Nvidia budgets to Chinese chips; it was published at 05:19 Paris time, 22 minutes before this morning&#x27;s edition went out, which could not read it, so this window starts at 05:15 to carry it. Cisco released Sec-ACE, an open benchmark of real security work; Accenture and Jio formed a $480 million venture; the EU&#x27;s ban on AI nudification apps took effect; a Dutch data company sued OpenAI in Amsterdam; and Business Insider said it will cut about a quarter of its staff.</p><p class="tally">7 new or updated dispatches &middot; 0 background items &middot; Previous: <a href="2026-12-02-morning.html">2026-12-02-morning</a></p></section>
+<section class="paper-section" aria-labelledby="news-title"><h2 id="news-title">The News</h2><div class="grid-cols dispatches"><div class="cell"><article class="dispatch fresh-new" id="story-openai-dots-plus-europe" aria-labelledby="h-openai-dots-plus-europe"><p class="kicker"><span class="section-name">Coding &amp; agents</span> <span class="freshness">New</span></p><h3 id="h-openai-dots-plus-europe">OpenAI opens its always-on dots agents to $20 ChatGPT Plus subscribers worldwide and to Europe, the UK and Switzerland</h3><p class="dates"><span class="label">Published:</span> <time datetime="2026-12-02">2 Dec 2026</time></p><div class="story-body"><p>OpenAI said on Wednesday that it is bringing <mark class="hl">dots to ChatGPT Plus worldwide</mark> and expanding availability across plans to <mark class="hl">the European Economic Area, the UK and Switzerland</mark>. Dots are now available globally on the Plus, Pro, Business Standard and Business Premium plans, and are <mark class="hl">enabled by default on ChatGPT Enterprise</mark>, the company says.</p><p>Dots, launched in September, are OpenAI&#x27;s proactive assistants that take on ongoing tasks in the background. TechCrunch reports that each dot has its own virtual computer, can use more than 10,000 plugins such as Slack, Gmail and Instacart, and draws on a user&#x27;s earlier ChatGPT and Codex conversations.</p><p>OpenAI also added <mark class="hl">an activity view</mark> where users can watch ongoing tasks and stop any of them, according to TechCrunch. A dot can sign in to websites through password managers such as 1Password, and US subscribers on Plus can let it make purchases through ChatGPT&#x27;s Wallet. OpenAI says dots will soon get their own email addresses.</p><p>In the same announcement OpenAI said ChatGPT now has <mark class="hl">1.2 billion weekly active users and more than 100 million paying subscribers</mark>, TechCrunch reports. Texting a dot remains limited to some Pro users in the US, Canada and Mexico.</p></div><aside class="analysis" aria-label="Analysis"><p><span class="label">Analysis &mdash; why it matters.</span> Analysis: until now, dots were mainly sold on higher-priced plans; putting them on the <mark class="hl">$20 Plus plan</mark> in Europe and worldwide makes an always-on agent with access to accounts and payments a mass-market product.</p></aside><p class="caveat"><span class="label">Caveat.</span> The capability descriptions and user figures are <mark class="hl">OpenAI&#x27;s own claims</mark>; OpenAI&#x27;s page carries a date but no time, and the rollout may reach users gradually.</p><section class="sources" aria-label="Sources"><p class="label">Sources</p><ol><li><a class="source-link" data-source-type="primary" href="https://openai.com/index/bringing-dots-to-more-people-in-chatgpt" rel="noopener noreferrer">OpenAI: Bringing dots to more people in ChatGPT</a> <span class="source-meta">(primary source) <span class="label">Checked:</span> <time datetime="2026-12-02T16:12:11+01:00">2 Dec 2026, 16:12 CET</time></span></li><li><a class="source-link" data-source-type="reporting" href="https://techcrunch.com/2026/12/02/openai-rolls-out-dots-agent-to-chatgpt-plus/" rel="noopener noreferrer">TechCrunch: OpenAI rolls out Dots agent to ChatGPT Plus</a> <span class="source-meta">(reporting) <span class="label">Checked:</span> <time datetime="2026-12-02T16:12:13+01:00">2 Dec 2026, 16:12 CET</time></span></li></ol></section><details class="share share-drafts" data-permalink="https://luongnv.com/news/reports/2026-12-02-afternoon.html#story-openai-dots-plus-europe"><summary>Share</summary><div class="share-panel"><div class="share-field"><label for="share-x-story-openai-dots-plus-europe">Draft for X</label><textarea id="share-x-story-openai-dots-plus-europe" class="share-text share-text-x" rows="9" aria-describedby="share-x-story-openai-dots-plus-europe-count">OpenAI opens its always-on dots agents to $20 ChatGPT Plus subscribers worldwide and to Europe, the UK and Switzerland
+
+→ OpenAI says dots will soon get their own email addresses.
+
+Sources: OpenAI, TechCrunch; via The AI Gazette</textarea><p class="share-count" id="share-x-story-openai-dots-plus-europe-count">253 of 280 characters, link counted as 23; X adds the link after the text.</p><p class="share-actions"><a class="share-post-x" href="https://x.com/intent/post?text=OpenAI%20opens%20its%20always-on%20dots%20agents%20to%20%2420%20ChatGPT%20Plus%20subscribers%20worldwide%20and%20to%20Europe%2C%20the%20UK%20and%20Switzerland%0A%0A%E2%86%92%20OpenAI%20says%20dots%20will%20soon%20get%20their%20own%20email%20addresses.%0A%0ASources%3A%20OpenAI%2C%20TechCrunch%3B%20via%20The%20AI%20Gazette&amp;url=https%3A%2F%2Fluongnv.com%2Fnews%2Freports%2F2026-12-02-afternoon.html%23story-openai-dots-plus-europe" target="_blank" rel="noopener noreferrer">Post on X</a> &middot; <a class="share-copy-x" href="https://luongnv.com/news/reports/2026-12-02-afternoon.html#story-openai-dots-plus-europe">Copy X draft</a></p></div><div class="share-field"><label for="share-li-story-openai-dots-plus-europe">Draft for LinkedIn</label><textarea id="share-li-story-openai-dots-plus-europe" class="share-text share-text-li" rows="12">OpenAI opens its always-on dots agents to $20 ChatGPT Plus subscribers worldwide and to Europe, the UK and Switzerland
+
+→ OpenAI said on Wednesday that it is bringing dots to ChatGPT Plus worldwide and expanding availability across plans to the European Economic Area, the UK and Switzerland.
+
+https://luongnv.com/news/reports/2026-12-02-afternoon.html#story-openai-dots-plus-europe
+Sources: OpenAI, TechCrunch; via The AI Gazette
+#AI #AINews</textarea><p class="share-actions"><a class="share-post-li" href="https://www.linkedin.com/feed/?shareActive=true&amp;text=OpenAI%20opens%20its%20always-on%20dots%20agents%20to%20%2420%20ChatGPT%20Plus%20subscribers%20worldwide%20and%20to%20Europe%2C%20the%20UK%20and%20Switzerland%0A%0A%E2%86%92%20OpenAI%20said%20on%20Wednesday%20that%20it%20is%20bringing%20dots%20to%20ChatGPT%20Plus%20worldwide%20and%20expanding%20availability%20across%20plans%20to%20the%20European%20Economic%20Area%2C%20the%20UK%20and%20Switzerland.%0A%0Ahttps%3A%2F%2Fluongnv.com%2Fnews%2Freports%2F2026-12-02-afternoon.html%23story-openai-dots-plus-europe%0ASources%3A%20OpenAI%2C%20TechCrunch%3B%20via%20The%20AI%20Gazette%0A%23AI%20%23AINews" target="_blank" rel="noopener noreferrer">Post on LinkedIn</a> &middot; <a class="share-copy-li" href="https://luongnv.com/news/reports/2026-12-02-afternoon.html#story-openai-dots-plus-europe">Copy LinkedIn draft</a></p></div><p class="share-actions"><a class="share-copy-link" href="https://luongnv.com/news/reports/2026-12-02-afternoon.html#story-openai-dots-plus-europe">Copy link</a></p><p class="share-status" aria-live="polite"></p></div></details></article></div><div class="cell"><article class="dispatch fresh-new" id="story-cisco-sec-ace-benchmark" aria-labelledby="h-cisco-sec-ace-benchmark"><p class="kicker"><span class="section-name">Research</span> <span class="freshness">New</span></p><h3 id="h-cisco-sec-ace-benchmark">Cisco releases Sec-ACE, an open benchmark of 1,294 real security tasks, and finds no AI model leads at both attack and defence</h3><p class="dates"><span class="label">Published:</span> <time datetime="2026-12-02T14:51:45+01:00">2 Dec 2026, 14:51 CET</time></p><div class="story-body"><p>Cisco Foundation AI released <mark class="hl">Sec-ACE</mark>, an open benchmark and evaluation framework that tests whether AI agents can do real security work: solve capture-the-flag challenges, exploit live vulnerable systems, investigate intrusions and patch real vulnerabilities. The release holds <mark class="hl">1,294 challenges across 18 categories</mark>.</p><p>The tasks include 850 competition challenges from 2023 to 2026, 229 deliberately vulnerable environments (97 of them real CVEs), 37 analyst-style investigation scenarios with 325 questions, and 178 patching tasks built from GitHub security advisories in projects such as pip, LangChain and the Model Context Protocol SDKs.</p><p>On Cisco&#x27;s leaderboard of 28 models, dated 10 November, <mark class="hl">no model wins everywhere</mark>: GPT-6 Cyber leads capture-the-flag (78.9%) and exploitation (86.9%), while Claude Opus 5.5 leads defence (76.6%) and Claude Fable 5.1 leads remediation (74.7%). Ten models have no offensive results, mostly because their providers refuse or do not serve offensive tasks, and they hold <mark class="hl">seven of the eight best defence scores</mark>.</p><p>Cost did not track results: the average cost of a capture-the-flag task ranged from $0.06 to $3.84 across models, and Cisco says GPT-6 Luna scored 63.4% at $0.06 a task while the three most expensive models scored lower.</p></div><aside class="analysis" aria-label="Analysis"><p><span class="label">Analysis &mdash; why it matters.</span> Analysis: labs now sell cyber-capable models to defenders; an <mark class="hl">open, vendor-independent test</mark> that separates offence, defence and patching gives buyers a way to compare them on the job they are bought for.</p></aside><p class="caveat"><span class="label">Caveat.</span> Cisco built and ran the benchmark; patch fixes are judged by <mark class="hl">an LLM judge</mark> with two stricter checks reported alongside, and refused tasks count as unsolved.</p><section class="sources" aria-label="Sources"><p class="label">Sources</p><ol><li><a class="source-link" data-source-type="primary" href="https://blogs.cisco.com/ai/cisco-foundation-ai-sec-ace-measuring-cybersecurity-agents" rel="noopener noreferrer">Cisco Blogs: Sec-ACE: Measuring What Cybersecurity Agents Can Actually Do</a> <span class="source-meta">(primary source) <span class="label">Checked:</span> <time datetime="2026-12-02T16:12:17+01:00">2 Dec 2026, 16:12 CET</time></span></li></ol></section><details class="share share-drafts" data-permalink="https://luongnv.com/news/reports/2026-12-02-afternoon.html#story-cisco-sec-ace-benchmark"><summary>Share</summary><div class="share-panel"><div class="share-field"><label for="share-x-story-cisco-sec-ace-benchmark">Draft for X</label><textarea id="share-x-story-cisco-sec-ace-benchmark" class="share-text share-text-x" rows="9" aria-describedby="share-x-story-cisco-sec-ace-benchmark-count">Cisco releases Sec-ACE, an open benchmark of 1,294 real security tasks, and finds no AI model leads at both attack and defence
+
+→ The release holds 1,294 challenges across 18 categories.
+
+Source: Cisco Blogs; via The AI Gazette</textarea><p class="share-count" id="share-x-story-cisco-sec-ace-benchmark-count">252 of 280 characters, link counted as 23; X adds the link after the text.</p><p class="share-actions"><a class="share-post-x" href="https://x.com/intent/post?text=Cisco%20releases%20Sec-ACE%2C%20an%20open%20benchmark%20of%201%2C294%20real%20security%20tasks%2C%20and%20finds%20no%20AI%20model%20leads%20at%20both%20attack%20and%20defence%0A%0A%E2%86%92%20The%20release%20holds%201%2C294%20challenges%20across%2018%20categories.%0A%0ASource%3A%20Cisco%20Blogs%3B%20via%20The%20AI%20Gazette&amp;url=https%3A%2F%2Fluongnv.com%2Fnews%2Freports%2F2026-12-02-afternoon.html%23story-cisco-sec-ace-benchmark" target="_blank" rel="noopener noreferrer">Post on X</a> &middot; <a class="share-copy-x" href="https://luongnv.com/news/reports/2026-12-02-afternoon.html#story-cisco-sec-ace-benchmark">Copy X draft</a></p></div><div class="share-field"><label for="share-li-story-cisco-sec-ace-benchmark">Draft for LinkedIn</label><textarea id="share-li-story-cisco-sec-ace-benchmark" class="share-text share-text-li" rows="12">Cisco releases Sec-ACE, an open benchmark of 1,294 real security tasks, and finds no AI model leads at both attack and defence
+
+→ The release holds 1,294 challenges across 18 categories.
+
+https://luongnv.com/news/reports/2026-12-02-afternoon.html#story-cisco-sec-ace-benchmark
+Source: Cisco Blogs; via The AI Gazette
+#AI #AINews</textarea><p class="share-actions"><a class="share-post-li" href="https://www.linkedin.com/feed/?shareActive=true&amp;text=Cisco%20releases%20Sec-ACE%2C%20an%20open%20benchmark%20of%201%2C294%20real%20security%20tasks%2C%20and%20finds%20no%20AI%20model%20leads%20at%20both%20attack%20and%20defence%0A%0A%E2%86%92%20The%20release%20holds%201%2C294%20challenges%20across%2018%20categories.%0A%0Ahttps%3A%2F%2Fluongnv.com%2Fnews%2Freports%2F2026-12-02-afternoon.html%23story-cisco-sec-ace-benchmark%0ASource%3A%20Cisco%20Blogs%3B%20via%20The%20AI%20Gazette%0A%23AI%20%23AINews" target="_blank" rel="noopener noreferrer">Post on LinkedIn</a> &middot; <a class="share-copy-li" href="https://luongnv.com/news/reports/2026-12-02-afternoon.html#story-cisco-sec-ace-benchmark">Copy LinkedIn draft</a></p></div><p class="share-actions"><a class="share-copy-link" href="https://luongnv.com/news/reports/2026-12-02-afternoon.html#story-cisco-sec-ace-benchmark">Copy link</a></p><p class="share-status" aria-live="polite"></p></div></details></article></div><div class="cell"><article class="dispatch fresh-new" id="story-china-giants-shift-nvidia-budgets" aria-labelledby="h-china-giants-shift-nvidia-budgets"><p class="kicker"><span class="section-name">Industry &amp; policy</span> <span class="freshness">New</span></p><h3 id="h-china-giants-shift-nvidia-budgets">Tencent, Alibaba and ByteDance move part of their 2027 Nvidia budgets to Chinese chips after new US curbs, Reuters reports</h3><p class="dates"><span class="label">Published:</span> <time datetime="2026-12-02T05:19:00+01:00">2 Dec 2026, 05:19 CET</time></p><div class="story-body"><p>Reuters reported at 05:19 Paris time on Wednesday, citing four people familiar with the matter, that <mark class="hl">Tencent, Alibaba and ByteDance</mark> are redirecting part of their <mark class="hl">2027 budgets for Nvidia chips</mark> and computing services to domestic alternatives. The report came out just before this morning&#x27;s edition, which could not read it; this edition read it through a syndicated copy.</p><p>Tencent is considering moving <mark class="hl">as much as half</mark> of its budget for renting and buying Nvidia chips and related hardware to domestic suppliers, two sources said, and had planned to spend <mark class="hl">at least 30 billion yuan ($4.2 billion)</mark> on Nvidia chips next year, one source said. It may direct more spending to Enflame, a chipmaker it backs; Huawei is expected to remain its largest domestic supplier.</p><p>Alibaba plans to spend more on T-Head, its in-house chip unit, and ByteDance on its own AI chips while still buying from Huawei and Cambricon, according to the sources. The three have not decided how much to reallocate while they wait to see how hard Washington enforces last month&#x27;s rules on Chinese access to Nvidia computing in overseas data centres.</p><p>The sources also said domestic production cannot keep pace with demand, and that total AI investment by Chinese cloud providers is expected to slow. Nvidia declined to comment; the three companies did not respond to Reuters.</p></div><aside class="analysis" aria-label="Analysis"><p><span class="label">Analysis &mdash; why it matters.</span> Analysis: renting Nvidia capacity abroad was the main workaround for Chinese AI developers; if the largest buyers shift budgets home, <mark class="hl">Huawei and other Chinese chipmakers</mark> gain demand they may not yet be able to supply.</p></aside><p class="caveat"><span class="label">Caveat.</span> Based on <mark class="hl">unnamed sources</mark>; the companies have not confirmed the plans, and no reallocation amounts have been decided.</p><section class="sources" aria-label="Sources"><p class="label">Sources</p><ol><li><a class="source-link" data-source-type="reporting" href="https://www.investing.com/news/stock-market-news/exclusivetencent-alibaba-and-bytedance-shift-nvidia-budgets-to-domestic-chips-after-us-curbs-sources-say-5060309" rel="noopener noreferrer">Investing.com (Reuters): Tencent, Alibaba, and ByteDance shift Nvidia budgets to domestic chips after US curbs, sources say</a> <span class="source-meta">(reporting) <span class="label">Checked:</span> <time datetime="2026-12-02T16:09:41+01:00">2 Dec 2026, 16:09 CET</time></span></li></ol></section><details class="share share-drafts" data-permalink="https://luongnv.com/news/reports/2026-12-02-afternoon.html#story-china-giants-shift-nvidia-budgets"><summary>Share</summary><div class="share-panel"><div class="share-field"><label for="share-x-story-china-giants-shift-nvidia-budgets">Draft for X</label><textarea id="share-x-story-china-giants-shift-nvidia-budgets" class="share-text share-text-x" rows="9" aria-describedby="share-x-story-china-giants-shift-nvidia-budgets-count">Tencent, Alibaba and ByteDance move part of their 2027 Nvidia budgets to Chinese chips after new US curbs, Reuters reports
+
+→ Nvidia declined to comment; the three companies did not respond to Reuters.
+
+Source: Investing.com (Reuters); via The AI Gazette</textarea><p class="share-count" id="share-x-story-china-giants-shift-nvidia-budgets-count">279 of 280 characters, link counted as 23; X adds the link after the text.</p><p class="share-actions"><a class="share-post-x" href="https://x.com/intent/post?text=Tencent%2C%20Alibaba%20and%20ByteDance%20move%20part%20of%20their%202027%20Nvidia%20budgets%20to%20Chinese%20chips%20after%20new%20US%20curbs%2C%20Reuters%20reports%0A%0A%E2%86%92%20Nvidia%20declined%20to%20comment%3B%20the%20three%20companies%20did%20not%20respond%20to%20Reuters.%0A%0ASource%3A%20Investing.com%20%28Reuters%29%3B%20via%20The%20AI%20Gazette&amp;url=https%3A%2F%2Fluongnv.com%2Fnews%2Freports%2F2026-12-02-afternoon.html%23story-china-giants-shift-nvidia-budgets" target="_blank" rel="noopener noreferrer">Post on X</a> &middot; <a class="share-copy-x" href="https://luongnv.com/news/reports/2026-12-02-afternoon.html#story-china-giants-shift-nvidia-budgets">Copy X draft</a></p></div><div class="share-field"><label for="share-li-story-china-giants-shift-nvidia-budgets">Draft for LinkedIn</label><textarea id="share-li-story-china-giants-shift-nvidia-budgets" class="share-text share-text-li" rows="12">Tencent, Alibaba and ByteDance move part of their 2027 Nvidia budgets to Chinese chips after new US curbs, Reuters reports
+
+→ Alibaba plans to spend more on T-Head, its in-house chip unit, and ByteDance on its own AI chips while still buying from Huawei and Cambricon, according to the sources.
+
+https://luongnv.com/news/reports/2026-12-02-afternoon.html#story-china-giants-shift-nvidia-budgets
+Source: Investing.com (Reuters); via The AI Gazette
+#AI #AINews</textarea><p class="share-actions"><a class="share-post-li" href="https://www.linkedin.com/feed/?shareActive=true&amp;text=Tencent%2C%20Alibaba%20and%20ByteDance%20move%20part%20of%20their%202027%20Nvidia%20budgets%20to%20Chinese%20chips%20after%20new%20US%20curbs%2C%20Reuters%20reports%0A%0A%E2%86%92%20Alibaba%20plans%20to%20spend%20more%20on%20T-Head%2C%20its%20in-house%20chip%20unit%2C%20and%20ByteDance%20on%20its%20own%20AI%20chips%20while%20still%20buying%20from%20Huawei%20and%20Cambricon%2C%20according%20to%20the%20sources.%0A%0Ahttps%3A%2F%2Fluongnv.com%2Fnews%2Freports%2F2026-12-02-afternoon.html%23story-china-giants-shift-nvidia-budgets%0ASource%3A%20Investing.com%20%28Reuters%29%3B%20via%20The%20AI%20Gazette%0A%23AI%20%23AINews" target="_blank" rel="noopener noreferrer">Post on LinkedIn</a> &middot; <a class="share-copy-li" href="https://luongnv.com/news/reports/2026-12-02-afternoon.html#story-china-giants-shift-nvidia-budgets">Copy LinkedIn draft</a></p></div><p class="share-actions"><a class="share-copy-link" href="https://luongnv.com/news/reports/2026-12-02-afternoon.html#story-china-giants-shift-nvidia-budgets">Copy link</a></p><p class="share-status" aria-live="polite"></p></div></details></article></div><div class="cell"><article class="dispatch fresh-new" id="story-accenture-jio-autonomy-venture" aria-labelledby="h-accenture-jio-autonomy-venture"><p class="kicker"><span class="section-name">Industry &amp; policy</span> <span class="freshness">New</span></p><h3 id="h-accenture-jio-autonomy-venture">Accenture and Jio commit $480 million to a joint company that will sell AI &#x27;autonomous operations&#x27; products to US and European firms</h3><p class="dates"><span class="label">Published:</span> <time datetime="2026-12-02">2 Dec 2026</time></p><div class="story-body"><p>Accenture and Jio Platforms announced an agreement to form a new company, owned equally, that will build AI products to run complex, always-on business operations. Each has committed <mark class="hl">an initial $240 million</mark>, and the company is expected to be <mark class="hl">operational by mid-to-late 2027</mark>.</p><p>It will first develop products with Reliance group companies for their own operations, then adapt them for other customers, starting with <mark class="hl">telecom, retail and commerce, and energy</mark>. It will initially serve customers in the United States and Europe, with forward-deployed engineers working alongside customer teams.</p><p>Senthil Ramani, previously Accenture&#x27;s chief offerings and products officer, will become chief executive when the company is formed. Reuters, via CNA, notes it is Jio&#x27;s first major investment since its stock-market debut last month.</p></div><aside class="analysis" aria-label="Analysis"><p><span class="label">Analysis &mdash; why it matters.</span> Analysis: consultancies are moving from advising on AI to owning AI products; this one is built on <mark class="hl">a conglomerate&#x27;s own operations</mark> before it is sold to others.</p></aside><p class="caveat"><span class="label">Caveat.</span> An agreement to form the company; it does not exist yet, and the product claims are the companies&#x27; own.</p><section class="sources" aria-label="Sources"><p class="label">Sources</p><ol><li><a class="source-link" data-source-type="primary" href="https://newsroom.accenture.com/news/2026/accenture-and-jio-to-establish-a-new-business-to-bring-autonomy-to-enterprises-worldwide" rel="noopener noreferrer">Accenture Newsroom: Accenture and Jio to Establish a New Business to Bring Autonomy to Enterprises Worldwide</a> <span class="source-meta">(primary source) <span class="label">Checked:</span> <time datetime="2026-12-02T16:12:18+01:00">2 Dec 2026, 16:12 CET</time></span></li><li><a class="source-link" data-source-type="reporting" href="https://www.channelnewsasia.com/business/indias-jio-accenture-form-480-million-enterprise-ai-venture-6599181" rel="noopener noreferrer">CNA (Reuters): India&#x27;s Jio to form $480 million enterprise AI venture with Accenture</a> <span class="source-meta">(reporting) <span class="label">Checked:</span> <time datetime="2026-12-02T16:12:19+01:00">2 Dec 2026, 16:12 CET</time></span></li></ol></section><details class="share share-drafts" data-permalink="https://luongnv.com/news/reports/2026-12-02-afternoon.html#story-accenture-jio-autonomy-venture"><summary>Share</summary><div class="share-panel"><div class="share-field"><label for="share-x-story-accenture-jio-autonomy-venture">Draft for X</label><textarea id="share-x-story-accenture-jio-autonomy-venture" class="share-text share-text-x" rows="9" aria-describedby="share-x-story-accenture-jio-autonomy-venture-count">Accenture and Jio commit $480 million to a joint company that will sell AI &#x27;autonomous operations&#x27; products to US and European firms
+
+Sources: Accenture Newsroom, CNA (Reuters); via The AI Gazette</textarea><p class="share-count" id="share-x-story-accenture-jio-autonomy-venture-count">220 of 280 characters, link counted as 23; X adds the link after the text.</p><p class="share-actions"><a class="share-post-x" href="https://x.com/intent/post?text=Accenture%20and%20Jio%20commit%20%24480%20million%20to%20a%20joint%20company%20that%20will%20sell%20AI%20%27autonomous%20operations%27%20products%20to%20US%20and%20European%20firms%0A%0ASources%3A%20Accenture%20Newsroom%2C%20CNA%20%28Reuters%29%3B%20via%20The%20AI%20Gazette&amp;url=https%3A%2F%2Fluongnv.com%2Fnews%2Freports%2F2026-12-02-afternoon.html%23story-accenture-jio-autonomy-venture" target="_blank" rel="noopener noreferrer">Post on X</a> &middot; <a class="share-copy-x" href="https://luongnv.com/news/reports/2026-12-02-afternoon.html#story-accenture-jio-autonomy-venture">Copy X draft</a></p></div><div class="share-field"><label for="share-li-story-accenture-jio-autonomy-venture">Draft for LinkedIn</label><textarea id="share-li-story-accenture-jio-autonomy-venture" class="share-text share-text-li" rows="12">Accenture and Jio commit $480 million to a joint company that will sell AI &#x27;autonomous operations&#x27; products to US and European firms
+
+→ Accenture and Jio Platforms announced an agreement to form a new company, owned equally, that will build AI products to run complex, always-on business operations.
+
+https://luongnv.com/news/reports/2026-12-02-afternoon.html#story-accenture-jio-autonomy-venture
+Sources: Accenture Newsroom, CNA (Reuters); via The AI Gazette
+#AI #AINews</textarea><p class="share-actions"><a class="share-post-li" href="https://www.linkedin.com/feed/?shareActive=true&amp;text=Accenture%20and%20Jio%20commit%20%24480%20million%20to%20a%20joint%20company%20that%20will%20sell%20AI%20%27autonomous%20operations%27%20products%20to%20US%20and%20European%20firms%0A%0A%E2%86%92%20Accenture%20and%20Jio%20Platforms%20announced%20an%20agreement%20to%20form%20a%20new%20company%2C%20owned%20equally%2C%20that%20will%20build%20AI%20products%20to%20run%20complex%2C%20always-on%20business%20operations.%0A%0Ahttps%3A%2F%2Fluongnv.com%2Fnews%2Freports%2F2026-12-02-afternoon.html%23story-accenture-jio-autonomy-venture%0ASources%3A%20Accenture%20Newsroom%2C%20CNA%20%28Reuters%29%3B%20via%20The%20AI%20Gazette%0A%23AI%20%23AINews" target="_blank" rel="noopener noreferrer">Post on LinkedIn</a> &middot; <a class="share-copy-li" href="https://luongnv.com/news/reports/2026-12-02-afternoon.html#story-accenture-jio-autonomy-venture">Copy LinkedIn draft</a></p></div><p class="share-actions"><a class="share-copy-link" href="https://luongnv.com/news/reports/2026-12-02-afternoon.html#story-accenture-jio-autonomy-venture">Copy link</a></p><p class="share-status" aria-live="polite"></p></div></details></article></div><div class="cell"><article class="dispatch fresh-new" id="story-eu-ai-act-nudification-ban" aria-labelledby="h-eu-ai-act-nudification-ban"><p class="kicker"><span class="section-name">Industry &amp; policy</span> <span class="freshness">New</span></p><h3 id="h-eu-ai-act-nudification-ban">The EU&#x27;s ban on AI nudification apps takes effect: from 2 December, providers may sell them only with safeguards against abusive images</h3><p class="dates"><span class="label">Published:</span> <time datetime="2026-12-02">2 Dec 2026</time></p><div class="story-body"><p>The European Commission said the AI Act&#x27;s <mark class="hl">ban on nudification apps starts applying from 2 December 2026</mark>. It targets AI systems that generate or manipulate realistic images, videos or audio showing an identifiable person&#x27;s intimate parts, or depicting them in sexually explicit activities, <mark class="hl">without their consent</mark>.</p><p>From now on, providers may no longer place such systems on the EU market <mark class="hl">unless they include adequate technical safeguards</mark> to prevent the creation of non-consensual sexual and intimate content or child sexual abuse material. The prohibition also applies to anyone who runs or uses these apps for that purpose, the Commission says.</p></div><aside class="analysis" aria-label="Analysis"><p><span class="label">Analysis &mdash; why it matters.</span> Analysis: this is a new prohibition in force rather than a proposal; general-purpose image tools sold in the EU now need <mark class="hl">working safeguards</mark>, not only usage policies.</p></aside><p class="caveat"><span class="label">Caveat.</span> The Commission&#x27;s notice does not define &#x27;adequate&#x27; safeguards or describe how the ban will be enforced.</p><section class="sources" aria-label="Sources"><p class="label">Sources</p><ol><li><a class="source-link" data-source-type="primary" href="https://commission.europa.eu/news-and-media/news/ai-act-ban-nudification-apps-starts-applying-2026-12-02_en" rel="noopener noreferrer">European Commission: AI Act ban on nudification apps starts applying</a> <span class="source-meta">(primary source) <span class="label">Checked:</span> <time datetime="2026-12-02T16:12:20+01:00">2 Dec 2026, 16:12 CET</time></span></li></ol></section><details class="share share-drafts" data-permalink="https://luongnv.com/news/reports/2026-12-02-afternoon.html#story-eu-ai-act-nudification-ban"><summary>Share</summary><div class="share-panel"><div class="share-field"><label for="share-x-story-eu-ai-act-nudification-ban">Draft for X</label><textarea id="share-x-story-eu-ai-act-nudification-ban" class="share-text share-text-x" rows="9" aria-describedby="share-x-story-eu-ai-act-nudification-ban-count">The EU&#x27;s ban on AI nudification apps takes effect: from 2 December, providers may sell them only with safeguards against abusive images
+
+Source: European Commission; via The AI Gazette</textarea><p class="share-count" id="share-x-story-eu-ai-act-nudification-ban-count">208 of 280 characters, link counted as 23; X adds the link after the text.</p><p class="share-actions"><a class="share-post-x" href="https://x.com/intent/post?text=The%20EU%27s%20ban%20on%20AI%20nudification%20apps%20takes%20effect%3A%20from%202%20December%2C%20providers%20may%20sell%20them%20only%20with%20safeguards%20against%20abusive%20images%0A%0ASource%3A%20European%20Commission%3B%20via%20The%20AI%20Gazette&amp;url=https%3A%2F%2Fluongnv.com%2Fnews%2Freports%2F2026-12-02-afternoon.html%23story-eu-ai-act-nudification-ban" target="_blank" rel="noopener noreferrer">Post on X</a> &middot; <a class="share-copy-x" href="https://luongnv.com/news/reports/2026-12-02-afternoon.html#story-eu-ai-act-nudification-ban">Copy X draft</a></p></div><div class="share-field"><label for="share-li-story-eu-ai-act-nudification-ban">Draft for LinkedIn</label><textarea id="share-li-story-eu-ai-act-nudification-ban" class="share-text share-text-li" rows="12">The EU&#x27;s ban on AI nudification apps takes effect: from 2 December, providers may sell them only with safeguards against abusive images
+
+→ The European Commission said the AI Act&#x27;s ban on nudification apps starts applying from 2 December 2026.
+
+https://luongnv.com/news/reports/2026-12-02-afternoon.html#story-eu-ai-act-nudification-ban
+Source: European Commission; via The AI Gazette
+#AI #AINews</textarea><p class="share-actions"><a class="share-post-li" href="https://www.linkedin.com/feed/?shareActive=true&amp;text=The%20EU%27s%20ban%20on%20AI%20nudification%20apps%20takes%20effect%3A%20from%202%20December%2C%20providers%20may%20sell%20them%20only%20with%20safeguards%20against%20abusive%20images%0A%0A%E2%86%92%20The%20European%20Commission%20said%20the%20AI%20Act%27s%20ban%20on%20nudification%20apps%20starts%20applying%20from%202%20December%202026.%0A%0Ahttps%3A%2F%2Fluongnv.com%2Fnews%2Freports%2F2026-12-02-afternoon.html%23story-eu-ai-act-nudification-ban%0ASource%3A%20European%20Commission%3B%20via%20The%20AI%20Gazette%0A%23AI%20%23AINews" target="_blank" rel="noopener noreferrer">Post on LinkedIn</a> &middot; <a class="share-copy-li" href="https://luongnv.com/news/reports/2026-12-02-afternoon.html#story-eu-ai-act-nudification-ban">Copy LinkedIn draft</a></p></div><p class="share-actions"><a class="share-copy-link" href="https://luongnv.com/news/reports/2026-12-02-afternoon.html#story-eu-ai-act-nudification-ban">Copy link</a></p><p class="share-status" aria-live="polite"></p></div></details></article></div><div class="cell"><article class="dispatch fresh-new" id="story-icecat-sues-openai" aria-labelledby="h-icecat-sues-openai"><p class="kicker"><span class="section-name">Industry &amp; policy</span> <span class="freshness">New</span></p><h3 id="h-icecat-sues-openai">Dutch product-data firm Icecat sues OpenAI in Amsterdam, saying GPTBot scraped its 31-million-datasheet database to train ChatGPT</h3><p class="dates"><span class="label">Published:</span> <time datetime="2026-12-02T08:00:00+01:00">2 Dec 2026, 08:00 CET</time></p><div class="story-body"><p>Icecat, which licenses structured product data to retailers, said it is taking OpenAI to <mark class="hl">the District Court of Amsterdam</mark>, accusing it of unlawfully scraping and reusing its database to train ChatGPT. It demands that the infringements stop, that <mark class="hl">its data be removed from the models</mark> and that it be compensated for lost licensing revenue.</p><p>Icecat says its database holds more than 31 million product datasheets and that its server logs show OpenAI&#x27;s GPTBot crawling it at <mark class="hl">up to 1.4 million URL requests a day</mark>. It says ChatGPT can reproduce product specifications that follow its copyrighted taxonomy.</p><p>According to Icecat, OpenAI rejected the claims before the suit, citing US law and the EU&#x27;s text-and-data-mining exception; Icecat argues that the exception does not cover recognisable reproduction and that OpenAI ignored its explicit opt-outs.</p></div><aside class="analysis" aria-label="Analysis"><p><span class="label">Analysis &mdash; why it matters.</span> Analysis: the case tests the EU <mark class="hl">text-and-data-mining exception</mark> against a database right, a different legal route from the copyright suits OpenAI faces in the US.</p></aside><p class="caveat"><span class="label">Caveat.</span> These are <mark class="hl">the plaintiff&#x27;s allegations</mark>; OpenAI&#x27;s response is reported only as Icecat describes it, and the court has not ruled.</p><section class="sources" aria-label="Sources"><p class="label">Sources</p><ol><li><a class="source-link" data-source-type="primary" href="https://iceclog.com/icecat-takes-openai-to-court-over-large-scale-infringement-of-database-and-copyrights/" rel="noopener noreferrer">Iceclog (Icecat): Icecat Takes OpenAI to Court Over Large-Scale Infringement of Database and Copyrights</a> <span class="source-meta">(primary source) <span class="label">Checked:</span> <time datetime="2026-12-02T16:12:22+01:00">2 Dec 2026, 16:12 CET</time></span></li></ol></section><details class="share share-drafts" data-permalink="https://luongnv.com/news/reports/2026-12-02-afternoon.html#story-icecat-sues-openai"><summary>Share</summary><div class="share-panel"><div class="share-field"><label for="share-x-story-icecat-sues-openai">Draft for X</label><textarea id="share-x-story-icecat-sues-openai" class="share-text share-text-x" rows="9" aria-describedby="share-x-story-icecat-sues-openai-count">Dutch product-data firm Icecat sues OpenAI in Amsterdam, saying GPTBot scraped its 31-million-datasheet database to train ChatGPT
+
+Source: Iceclog (Icecat); via The AI Gazette</textarea><p class="share-count" id="share-x-story-icecat-sues-openai-count">199 of 280 characters, link counted as 23; X adds the link after the text.</p><p class="share-actions"><a class="share-post-x" href="https://x.com/intent/post?text=Dutch%20product-data%20firm%20Icecat%20sues%20OpenAI%20in%20Amsterdam%2C%20saying%20GPTBot%20scraped%20its%2031-million-datasheet%20database%20to%20train%20ChatGPT%0A%0ASource%3A%20Iceclog%20%28Icecat%29%3B%20via%20The%20AI%20Gazette&amp;url=https%3A%2F%2Fluongnv.com%2Fnews%2Freports%2F2026-12-02-afternoon.html%23story-icecat-sues-openai" target="_blank" rel="noopener noreferrer">Post on X</a> &middot; <a class="share-copy-x" href="https://luongnv.com/news/reports/2026-12-02-afternoon.html#story-icecat-sues-openai">Copy X draft</a></p></div><div class="share-field"><label for="share-li-story-icecat-sues-openai">Draft for LinkedIn</label><textarea id="share-li-story-icecat-sues-openai" class="share-text share-text-li" rows="12">Dutch product-data firm Icecat sues OpenAI in Amsterdam, saying GPTBot scraped its 31-million-datasheet database to train ChatGPT
+
+→ Icecat, which licenses structured product data to retailers, said it is taking OpenAI to the District Court of Amsterdam, accusing it of unlawfully scraping and reusing its database to train ChatGPT.
+
+https://luongnv.com/news/reports/2026-12-02-afternoon.html#story-icecat-sues-openai
+Source: Iceclog (Icecat); via The AI Gazette
+#AI #AINews</textarea><p class="share-actions"><a class="share-post-li" href="https://www.linkedin.com/feed/?shareActive=true&amp;text=Dutch%20product-data%20firm%20Icecat%20sues%20OpenAI%20in%20Amsterdam%2C%20saying%20GPTBot%20scraped%20its%2031-million-datasheet%20database%20to%20train%20ChatGPT%0A%0A%E2%86%92%20Icecat%2C%20which%20licenses%20structured%20product%20data%20to%20retailers%2C%20said%20it%20is%20taking%20OpenAI%20to%20the%20District%20Court%20of%20Amsterdam%2C%20accusing%20it%20of%20unlawfully%20scraping%20and%20reusing%20its%20database%20to%20train%20ChatGPT.%0A%0Ahttps%3A%2F%2Fluongnv.com%2Fnews%2Freports%2F2026-12-02-afternoon.html%23story-icecat-sues-openai%0ASource%3A%20Iceclog%20%28Icecat%29%3B%20via%20The%20AI%20Gazette%0A%23AI%20%23AINews" target="_blank" rel="noopener noreferrer">Post on LinkedIn</a> &middot; <a class="share-copy-li" href="https://luongnv.com/news/reports/2026-12-02-afternoon.html#story-icecat-sues-openai">Copy LinkedIn draft</a></p></div><p class="share-actions"><a class="share-copy-link" href="https://luongnv.com/news/reports/2026-12-02-afternoon.html#story-icecat-sues-openai">Copy link</a></p><p class="share-status" aria-live="polite"></p></div></details></article></div><div class="cell"><article class="dispatch fresh-new" id="story-business-insider-cuts-ai-traffic" aria-labelledby="h-business-insider-cuts-ai-traffic"><p class="kicker"><span class="section-name">Industry &amp; policy</span> <span class="freshness">New</span></p><h3 id="h-business-insider-cuts-ai-traffic">Business Insider will cut about 25% of its staff as AI answers above search results drain its traffic, Reuters reports</h3><p class="dates"><span class="label">Published:</span> <time datetime="2026-12-02T15:28:00+01:00">2 Dec 2026, 15:28 CET</time></p><div class="story-body"><p>Business Insider said on Wednesday it would <mark class="hl">cut about 25% of its staff</mark> in a broad restructuring as it grapples with declining audience traffic amid the rise of AI, Reuters reports.</p><p>In a staff memo, chief executive Christian Baesler said the Axel Springer-owned publisher would shift to <mark class="hl">a &#x27;franchise&#x27; model</mark> built around prominent journalists and specialised topics, with journalist-led products across newsletters and live events, according to Reuters.</p><p>Reuters ties the cuts to falling search traffic, as AI-generated answers from services such as Google increasingly appear <mark class="hl">above traditional website links</mark>.</p></div><aside class="analysis" aria-label="Analysis"><p><span class="label">Analysis &mdash; why it matters.</span> Analysis: a large digital publisher is now <mark class="hl">restructuring around AI-driven traffic loss</mark>, not only experimenting with AI tools.</p></aside><p class="caveat"><span class="label">Caveat.</span> Business Insider&#x27;s own announcement is paywalled and was not read; the details come from Reuters&#x27; account of the memo.</p><section class="sources" aria-label="Sources"><p class="label">Sources</p><ol><li><a class="source-link" data-source-type="reporting" href="https://www.straitstimes.com/business/business-insider-to-cut-25-of-staff-as-ai-reshapes-web-traffic" rel="noopener noreferrer">The Straits Times (Reuters): Business Insider to cut 25% of staff as AI reshapes web traffic</a> <span class="source-meta">(reporting) <span class="label">Checked:</span> <time datetime="2026-12-02T16:12:23+01:00">2 Dec 2026, 16:12 CET</time></span></li></ol></section><details class="share share-drafts" data-permalink="https://luongnv.com/news/reports/2026-12-02-afternoon.html#story-business-insider-cuts-ai-traffic"><summary>Share</summary><div class="share-panel"><div class="share-field"><label for="share-x-story-business-insider-cuts-ai-traffic">Draft for X</label><textarea id="share-x-story-business-insider-cuts-ai-traffic" class="share-text share-text-x" rows="9" aria-describedby="share-x-story-business-insider-cuts-ai-traffic-count">Business Insider will cut about 25% of its staff as AI answers above search results drain its traffic, Reuters reports
+
+Source: The Straits Times (Reuters); via The AI Gazette</textarea><p class="share-count" id="share-x-story-business-insider-cuts-ai-traffic-count">199 of 280 characters, link counted as 23; X adds the link after the text.</p><p class="share-actions"><a class="share-post-x" href="https://x.com/intent/post?text=Business%20Insider%20will%20cut%20about%2025%25%20of%20its%20staff%20as%20AI%20answers%20above%20search%20results%20drain%20its%20traffic%2C%20Reuters%20reports%0A%0ASource%3A%20The%20Straits%20Times%20%28Reuters%29%3B%20via%20The%20AI%20Gazette&amp;url=https%3A%2F%2Fluongnv.com%2Fnews%2Freports%2F2026-12-02-afternoon.html%23story-business-insider-cuts-ai-traffic" target="_blank" rel="noopener noreferrer">Post on X</a> &middot; <a class="share-copy-x" href="https://luongnv.com/news/reports/2026-12-02-afternoon.html#story-business-insider-cuts-ai-traffic">Copy X draft</a></p></div><div class="share-field"><label for="share-li-story-business-insider-cuts-ai-traffic">Draft for LinkedIn</label><textarea id="share-li-story-business-insider-cuts-ai-traffic" class="share-text share-text-li" rows="12">Business Insider will cut about 25% of its staff as AI answers above search results drain its traffic, Reuters reports
+
+→ Reuters ties the cuts to falling search traffic, as AI-generated answers from services such as Google increasingly appear above traditional website links.
+
+https://luongnv.com/news/reports/2026-12-02-afternoon.html#story-business-insider-cuts-ai-traffic
+Source: The Straits Times (Reuters); via The AI Gazette
+#AI #AINews</textarea><p class="share-actions"><a class="share-post-li" href="https://www.linkedin.com/feed/?shareActive=true&amp;text=Business%20Insider%20will%20cut%20about%2025%25%20of%20its%20staff%20as%20AI%20answers%20above%20search%20results%20drain%20its%20traffic%2C%20Reuters%20reports%0A%0A%E2%86%92%20Reuters%20ties%20the%20cuts%20to%20falling%20search%20traffic%2C%20as%20AI-generated%20answers%20from%20services%20such%20as%20Google%20increasingly%20appear%20above%20traditional%20website%20links.%0A%0Ahttps%3A%2F%2Fluongnv.com%2Fnews%2Freports%2F2026-12-02-afternoon.html%23story-business-insider-cuts-ai-traffic%0ASource%3A%20The%20Straits%20Times%20%28Reuters%29%3B%20via%20The%20AI%20Gazette%0A%23AI%20%23AINews" target="_blank" rel="noopener noreferrer">Post on LinkedIn</a> &middot; <a class="share-copy-li" href="https://luongnv.com/news/reports/2026-12-02-afternoon.html#story-business-insider-cuts-ai-traffic">Copy LinkedIn draft</a></p></div><p class="share-actions"><a class="share-copy-link" href="https://luongnv.com/news/reports/2026-12-02-afternoon.html#story-business-insider-cuts-ai-traffic">Copy link</a></p><p class="share-status" aria-live="polite"></p></div></details></article></div></div></section>
+<section class="paper-section" aria-labelledby="kp-title"><h2 id="kp-title">Key patterns &mdash; editorial analysis</h2><div class="box"><ul><li>Agents are moving down-market: OpenAI put <mark class="hl">always-on dots on its $20 plan</mark> and switched them on by default for Enterprise.</li><li>US chip rules are reshaping Chinese spending: the <mark class="hl">largest buyers are budgeting for domestic chips</mark> they may not be able to get.</li><li>Rules and courts are catching up with generative AI in Europe: <mark class="hl">a ban took effect and a data-rights suit was filed</mark> on the same day.</li><li>AI&#x27;s effect on publishers is now showing up as <mark class="hl">job cuts tied to lost search traffic</mark>.</li></ul></div></section>
+<section class="paper-section colophon" aria-labelledby="col-title"><h2 id="col-title">Source coverage &amp; colophon</h2><div class="grid-cols"><div class="cell"><div class="box"><h3>Collection engine</h3><dl><div><dt>Version</dt><dd>4.6.0</dd></div><div><dt>Ran this edition</dt><dd>yes</dd></div><div><dt>Engine look-back</dt><dd>2 days</dd></div></dl></div></div><div class="cell"><div class="box"><h3>Source status</h3><dl><div><dt>reddit</dt><dd>ok, partial (19 threads; Reddit blocked direct requests with HTTP 403; the Arctic Shift archive supplied posts)</dd></div><div><dt>hackernews</dt><dd>ok (29 stories)</dd></div><div><dt>github</dt><dd>ok (4 items)</dd></div><div><dt>devto</dt><dd>ok (12 articles; tags ai and llm)</dd></div><div><dt>youtube</dt><dd>not searched (yt-dlp not available on this machine)</dd></div><div><dt>polymarket</dt><dd>not used: blocked in France (ANJ)</dd></div><div><dt>x</dt><dd>not searched (no consent-free source configured)</dd></div></dl></div></div><div class="cell"><div class="box"><h3>Coverage notes</h3><ul><li>The installed last30days engine (4.6.0) finished (exit 0) in about 2 minutes with evidence from Reddit, Hacker News, dev.to and GitHub. Its top clusters were community discussion (code-driven AI illustrations, objections to AI, Senator Sanders and data-centre limits, criticism of Anthropic&#x27;s regulatory proposals), none of them a new verified development. This edition&#x27;s stories were found through a Hacker News scan of the window, Google News RSS queries, publisher feeds, post-engine web supplements and the source pages. Item counts are not counts of verified developments.</li><li>Window: from 05:15 Paris time, widened by 26 minutes before this morning&#x27;s edition (05:41) to carry Reuters&#x27; report on Chinese firms&#x27; Nvidia budgets, published at 05:19 and not read by the morning edition, to 16:14 Paris time.</li><li>Polymarket not used: blocked in France (ANJ). X not searched. YouTube not searched (not available on this machine). Reddit returned results only through the Arctic Shift archive, because Reddit blocked direct requests (HTTP 403), so Reddit coverage was partial. VentureBeat&#x27;s feed answered HTTP 429. No relevance-qualified community comments were found on this edition&#x27;s stories. Missing coverage does not mean nobody discussed these stories.</li><li>Read through other routes: Reuters&#x27; report on Chinese firms was read through Investing.com&#x27;s syndicated copy with fetch_source.py&#x27;s Chrome-like TLS route (plain requests answered HTTP 403); Reuters&#x27; Business Insider and Jio reports were read through The Straits Times and CNA. Not read: Business Insider&#x27;s own announcement (paywalled), The Information&#x27;s report on OpenAI&#x27;s chip plans with SB Energy (paywalled) and Senator Sanders&#x27; planned Senate speech on AI, which had not taken place when this edition was written.</li><li>Newsletter leads from the Iris mail bot: today&#x27;s file holds three leads; Anthropic&#x27;s training delay ran in the 30 November afternoon edition, Kilo Desktop&#x27;s general release was not carried (a single-vendor product update), and a reported memo from Leopold Aschenbrenner&#x27;s fund could not be verified against a primary source.</li><li>Considered and not carried: Microsoft&#x27;s report of an AI-assisted intrusion at an internet provider (posted on 1 December, before this window), DeepSeek&#x27;s Huawei Ascend inference code (pushed before this window), the House passing the permitting bill that makes data centres pay grid costs (1 December), Qwen-Audio-3.1-Live (released 23 November) and a patched Gemini CLI flaw.</li><li>No browser-cookie access, optional service or credential signup, paid enrichment, TLS bypass, Job Alerts edits or schedule changes were used. Research logs and full provenance remain private.</li></ul></div></div><div class="cell"><div class="box"><h3>Engine footer</h3><p class="engine-footer">---
+ All agents reported back!
+├─  Reddit: 19 threads │ 1,388 upvotes │ 3,104 comments
+├─  HN: 29 stories │ 2,096 points │ 1,246 comments
+├─  dev.to: 12 articles │ 180 reactions │ 138 comments
+├─  GitHub: 4 items │ 15 reactions │ 35 comments
+├─  Top voices: r/singularity, r/artificial, r/technology
+---</p></div></div><div class="cell"><div class="box"><h3>This edition</h3><ul><li><a href="2026-12-02-afternoon.json" download>Exact input JSON</a></li><li><a href="2026-12-02-afternoon.md">Markdown text</a></li><li><a href="2026-12-02-afternoon.html">Permanent page</a></li></ul></div></div></div></section>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>The AI Gazette is a locally rendered digest. Each dispatch separates reported facts, labeled analysis and caveats, and cites the sources checked at the times shown. Background items are older or undated context, not new reporting.</p>
+<p>Rendered as static HTML with inline styles and one inline share-panel script; no cookies or analytics. Typefaces are requested from Google Fonts (fonts.googleapis.com, fonts.gstatic.com); if that request is blocked, Georgia, Times or another installed serif is used.</p>
+</div></footer>
+<script id="share-drafts">(function () {
+  "use strict";
+  var LIMIT = 280;
+  var LINK = 23;
+  var LIGHT = [[0x0000, 0x10FF], [0x2000, 0x200D], [0x2010, 0x201F], [0x2032, 0x2037]];
+  var URL_RE = /https?:\/\/[!-~]*[A-Za-z0-9\/\-_+=#&@]/gi;
+  function weight(text) {
+    var total = 0;
+    for (var i = 0; i < text.length; i += 1) {
+      var cp = text.codePointAt(i);
+      var light = false;
+      if (cp > 0xFFFF) { i += 1; }
+      for (var j = 0; j < LIGHT.length; j += 1) {
+        if (cp >= LIGHT[j][0] && cp <= LIGHT[j][1]) { light = true; }
+      }
+      total += light ? 1 : 2;
+    }
+    return total;
+  }
+  function xLength(text) {
+    var total = 0;
+    var pos = 0;
+    var m;
+    URL_RE.lastIndex = 0;
+    while ((m = URL_RE.exec(text)) !== null) {
+      total += weight(text.slice(pos, m.index)) + LINK;
+      pos = m.index + m[0].length;
+    }
+    return total + weight(text.slice(pos)) + 1 + LINK;
+  }
+  function countText(n) {
+    var over = n > LIMIT ? " \u2014 " + (n - LIMIT) + " over the limit" : "";
+    return n + " of " + LIMIT + " characters, link counted as " + LINK + over + "; X adds the link after the text.";
+  }
+  function enc(text) {
+    return encodeURIComponent(text).replace(/[!'()*]/g, function (c) {
+      return "%" + c.charCodeAt(0).toString(16).toUpperCase();
+    });
+  }
+  function wire(panel) {
+    var permalink = panel.getAttribute("data-permalink");
+    var xBox = panel.querySelector("textarea.share-text-x");
+    var liBox = panel.querySelector("textarea.share-text-li");
+    var xPost = panel.querySelector("a.share-post-x");
+    var liPost = panel.querySelector("a.share-post-li");
+    var count = panel.querySelector(".share-count");
+    var status = panel.querySelector(".share-status");
+    if (!permalink || !xBox || !liBox || !xPost || !liPost || !count || !status) { return; }
+    function announce(message) { status.textContent = message; }
+    function refresh() {
+      count.textContent = countText(xLength(xBox.value));
+      xPost.setAttribute("href", "https://x.com/intent/post?text=" + enc(xBox.value) + "&url=" + enc(permalink));
+      liPost.setAttribute("href", "https://www.linkedin.com/feed/?shareActive=true&text=" + enc(liBox.value));
+    }
+    function selectFallback(box, start, end) {
+      box.focus();
+      if (typeof start === "number") { box.setSelectionRange(start, end); } else { box.select(); }
+    }
+    function copy(text, done, failed) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () { announce(done); }, failed);
+      } else {
+        failed();
+      }
+    }
+    function copyDraft(text, box, done, failedMessage) {
+      copy(text, done, function () {
+        selectFallback(box);
+        announce(failedMessage || "Copy failed \u2014 the draft is selected; press Ctrl+C or Command+C.");
+      });
+    }
+    function on(selector, handler) {
+      var el = panel.querySelector(selector);
+      if (el) { el.addEventListener("click", handler); }
+    }
+    xBox.addEventListener("input", refresh);
+    liBox.addEventListener("input", refresh);
+    refresh();
+    on("a.share-post-x", refresh);
+    on("a.share-post-li", function () {
+      refresh();
+      copyDraft(liBox.value, liBox, "Copied the LinkedIn draft. If LinkedIn opens with an empty box, paste it there.",
+        "Copy failed \u2014 if LinkedIn opened empty, come back here: the draft is selected; press Ctrl+C or Command+C.");
+    });
+    on("a.share-copy-x", function (event) {
+      event.preventDefault();
+      copyDraft(xBox.value + "\n" + permalink, xBox, "Copied the X draft and the link.");
+    });
+    on("a.share-copy-li", function (event) {
+      event.preventDefault();
+      copyDraft(liBox.value, liBox, "Copied the LinkedIn draft.");
+    });
+    on("a.share-copy-link", function (event) {
+      event.preventDefault();
+      copy(permalink, "Copied the link.", function () {
+        var at = liBox.value.indexOf(permalink);
+        if (at >= 0) {
+          selectFallback(liBox, at, at + permalink.length);
+          announce("Copy failed \u2014 the link is selected in the LinkedIn draft; press Ctrl+C or Command+C.");
+        } else {
+          announce("Copy failed \u2014 copy the link by hand: " + permalink);
+        }
+      });
+    });
+  }
+  var panels = document.querySelectorAll("details.share-drafts");
+  for (var k = 0; k < panels.length; k += 1) { wire(panels[k]); }
+}());</script>
+</body>
+</html>
