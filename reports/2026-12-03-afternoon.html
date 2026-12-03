@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The AI Gazette — Afternoon edition, Thursday 3 December 2026</title>
+<meta name="description" content="Afternoon edition of The AI Gazette, issue 2026-12-03-afternoon.">
+<meta name="referrer" content="no-referrer">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&amp;family=Playfair+Display:wght@700;900&amp;family=UnifrakturMaguntia&amp;display=swap">
+<style>
+:root {
+  --paper: #f4ecd8;
+  --ink: #1a1a1a;
+  --font-masthead: "UnifrakturMaguntia", "Old English Text MT", "Goudy Text MT", "Playfair Display", Georgia, "Times New Roman", Times, serif;
+  --font-display: "Playfair Display", Georgia, "Times New Roman", Times, serif;
+  --font-body: "Old Standard TT", Georgia, "Times New Roman", Times, serif;
+  --gutter: 12px;
+  --half-gap: 12px;
+  color-scheme: light;
+}
+*, *::before, *::after { box-sizing: border-box; border-radius: 0; box-shadow: none; text-shadow: none; }
+html { background: #f4ecd8; color: #1a1a1a; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body {
+  margin: 0; width: 100%; background: var(--paper); color: var(--ink);
+  font-family: var(--font-body); font-size: 1.0625rem; line-height: 1.35;
+  overflow-wrap: break-word;
+}
+a { color: var(--ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 2px; }
+a:hover { text-decoration-thickness: 2px; }
+a:focus, a:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+h1, h2, h3 { font-family: var(--font-display); font-weight: 700; line-height: 1.12; margin: 0; hyphens: manual; }
+p, ul, ol, dl, dd, blockquote, figure { margin: 0; }
+main p, main li, main dd, .site-footer p { text-align: justify; hyphens: auto; -webkit-hyphens: auto; orphans: 3; widows: 3; }
+.wrap { width: 100%; max-width: none; margin: 0; padding: 0 var(--gutter); }
+.skip-link { position: absolute; left: 8px; top: -200px; background: var(--paper); color: var(--ink); border: 1px solid var(--ink); padding: 4px 10px; font-weight: 700; }
+.skip-link:focus { top: 8px; }
+.label { font-variant: small-caps; font-weight: 700; letter-spacing: 0.06em; }
+
+/* Masthead */
+.site-header { padding-top: 10px; }
+.masthead { text-align: center; }
+.brand {
+  display: block; font-family: var(--font-masthead); font-weight: 400;
+  font-size: clamp(2.4rem, 10vw, 8rem); line-height: 1.05; color: var(--ink);
+  text-decoration: none; padding: 4px 0 2px; border-top: 1px solid var(--ink);
+  overflow-wrap: anywhere;
+}
+.brand:hover { text-decoration: underline; }
+.tagline { font-style: italic; font-size: 1.05rem; padding: 0 0 6px; text-align: center; }
+.dateline {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline;
+  gap: 2px 16px; border-top: 4px double var(--ink); border-bottom: 4px double var(--ink);
+  padding: 4px 0; font-size: 0.95rem; font-variant: small-caps; letter-spacing: 0.05em;
+}
+.dateline p { margin: 0; }
+.site-nav { display: flex; flex-wrap: wrap; justify-content: center; border-bottom: 1px solid var(--ink); padding: 4px 0; }
+.site-nav a { padding: 2px 12px; border-left: 1px solid var(--ink); text-transform: uppercase; letter-spacing: 0.12em; font-size: 0.85rem; font-weight: 700; }
+.site-nav a:first-child { border-left: 0; }
+
+/* Lead */
+main { padding-top: 12px; padding-bottom: 12px; }
+.lead { border-bottom: 1px solid var(--ink); padding-bottom: 10px; margin-bottom: 12px; }
+.lead h1 {
+  text-align: center; font-weight: 900; font-size: clamp(1.6rem, 4.5vw, 3rem);
+  text-transform: uppercase; letter-spacing: 0.02em; padding: 4px 0 8px;
+  border-bottom: 1px solid var(--ink); margin-bottom: 8px;
+}
+main p.window-line { text-align: center; font-style: italic; margin-bottom: 8px; }
+.lead-note { font-size: 1.12rem; line-height: 1.35; }
+.lead-note::first-letter {
+  float: left; font-family: var(--font-display); font-weight: 900;
+  font-size: 3.6em; line-height: 0.82; padding: 6px 8px 0 0;
+}
+main p.tally { text-align: center; font-variant: small-caps; letter-spacing: 0.06em; margin-top: 8px; clear: both; }
+
+/* Section titles */
+.paper-section { margin: 0 0 16px; }
+.paper-section > h2 {
+  text-align: center; font-size: 1.1rem; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 0.2em; border-top: 4px double var(--ink); border-bottom: 1px solid var(--ink);
+  padding: 4px 0; margin-bottom: 10px;
+}
+main p.section-note { text-align: center; font-style: italic; margin-bottom: 10px; }
+
+/* Ruled newspaper grid: 1 column, 2 from 640px, 3 from 1024px. */
+.grid-cols { display: grid; grid-template-columns: minmax(0, 1fr); column-gap: 0; row-gap: 0; }
+.grid-cols > .cell { min-width: 0; padding: 0 0 14px; }
+
+/* Dispatch boxes */
+.dispatch { border: 1px solid var(--ink); padding: 8px 10px 10px; font-size: 1rem; line-height: 1.35; overflow-wrap: anywhere; break-inside: avoid; page-break-inside: avoid; }
+.dispatch.fresh-new { border: 4px double var(--ink); }
+main .dispatch p.kicker { text-align: center; font-variant: small-caps; letter-spacing: 0.1em; font-weight: 700; border-bottom: 1px solid var(--ink); padding-bottom: 3px; margin-bottom: 5px; }
+.kicker .freshness { text-transform: uppercase; letter-spacing: 0.14em; border: 1px solid var(--ink); padding: 0 5px; margin-left: 6px; font-variant: normal; font-size: 0.85rem; }
+.dispatch h3 { font-weight: 900; font-size: 1.32rem; text-transform: uppercase; text-align: center; letter-spacing: 0.005em; margin: 2px 0 6px; overflow-wrap: anywhere; }
+.dispatch.is-background h3 { font-size: 1.08rem; font-weight: 700; }
+main .dispatch p.dates { text-align: center; font-size: 0.92rem; border-bottom: 1px solid var(--ink); padding-bottom: 4px; margin-bottom: 6px; }
+.story-body p + p { margin-top: 6px; text-indent: 1.2em; }
+.analysis, .caveat, .quotes, .sources { border-top: 1px solid var(--ink); margin-top: 7px; padding-top: 5px; }
+.analysis { font-style: italic; }
+.analysis .label, .caveat .label { font-style: normal; }
+.caveat { font-weight: 700; }
+.quotes blockquote { margin: 4px 0 0; padding-left: 10px; border-left: 1px solid var(--ink); }
+.quotes blockquote + blockquote { margin-top: 6px; }
+main .quotes p.attribution { text-align: right; font-size: 0.92rem; }
+.sources ol { margin: 3px 0 0; padding-left: 1.4em; }
+main .sources li, main .box li, main .box dd { text-align: left; }
+.sources li { font-size: 0.95rem; margin-top: 3px; }
+.source-link { font-weight: 700; }
+.source-meta { font-style: italic; }
+
+/* Notices, key patterns, colophon */
+main p.empty-notice { border: 4px double var(--ink); padding: 10px 12px; text-align: center; font-style: italic; font-size: 1.1rem; margin-bottom: 14px; }
+.box { border: 1px solid var(--ink); padding: 8px 10px 10px; font-size: 0.98rem; }
+.box h3 { font-size: 1rem; text-transform: uppercase; letter-spacing: 0.12em; text-align: center; border-bottom: 1px solid var(--ink); padding-bottom: 4px; margin-bottom: 6px; }
+.box ul { list-style: none; padding: 0; }
+.box li { padding-left: 1.1em; text-indent: -1.1em; margin-top: 3px; }
+.box li::before { content: "\2014\00a0"; }
+.box dl > div { margin-top: 3px; }
+.box dt { display: inline; font-variant: small-caps; font-weight: 700; letter-spacing: 0.04em; }
+.box dt::after { content: ":"; }
+.box dd { display: inline; margin-left: 4px; }
+.engine-footer { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 0.95rem; }
+main p.engine-footer { text-align: left; }
+
+/* Archive */
+.table-scroll { width: 100%; overflow-x: auto; border-top: 4px double var(--ink); border-bottom: 1px solid var(--ink); }
+.archive-table { width: 100%; border-collapse: collapse; font-size: 1rem; }
+.archive-table th, .archive-table td { text-align: left; vertical-align: top; padding: 5px 8px; border-bottom: 1px solid var(--ink); border-left: 1px solid var(--ink); }
+.archive-table th:first-child, .archive-table td:first-child { border-left: 0; padding-left: 0; }
+.archive-table th { font-variant: small-caps; letter-spacing: 0.08em; }
+
+.site-footer { border-top: 4px double var(--ink); margin-top: 8px; padding: 8px 0 16px; font-size: 0.95rem; }
+.site-footer p + p { margin-top: 6px; }
+
+@media (min-width: 640px) {
+  :root { --gutter: 16px; }
+  .grid-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grid-cols > .cell { padding: 0 var(--half-gap) 14px; border-left: 1px solid var(--ink); }
+  .grid-cols > .cell:nth-child(2n+1) { border-left: 0; padding-left: 0; }
+  .grid-cols > .cell:nth-child(2n) { padding-right: 0; }
+}
+@media (min-width: 1024px) {
+  .grid-cols { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .grid-cols > .cell:nth-child(n) { padding: 0 var(--half-gap) 14px; border-left: 1px solid var(--ink); }
+  .grid-cols > .cell:nth-child(3n+1) { border-left: 0; padding-left: 0; }
+  .grid-cols > .cell:nth-child(3n) { padding-right: 0; }
+}
+@media (max-width: 639px) {
+  .dateline { flex-direction: column; align-items: center; gap: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+@media print {
+  @page { margin: 12mm; }
+  html, body { background: #f4ecd8 !important; color: #1a1a1a !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .skip-link, .site-nav { display: none !important; }
+  .grid-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grid-cols > .cell:nth-child(n) { padding: 0 var(--half-gap) 14px; border-left: 1px solid var(--ink); }
+  .grid-cols > .cell:nth-child(2n+1) { border-left: 0; padding-left: 0; }
+  .grid-cols > .cell:nth-child(2n) { padding-right: 0; }
+  .brand { font-size: 3.4rem; }
+  .table-scroll { overflow: visible; }
+  a.source-link::after { content: " <" attr(href) ">"; font-weight: 400; font-size: 0.85em; overflow-wrap: anywhere; }
+}
+.share-drafts { margin-top: 8px; padding-top: 5px; border-top: 1px solid var(--ink); font-size: 0.95rem;
+  text-align: left; hyphens: manual; overflow-wrap: break-word; }
+.share-drafts > summary { display: inline-block; cursor: pointer; list-style: none; font-variant: small-caps;
+  font-weight: 700; letter-spacing: 0.06em; text-decoration: underline; text-decoration-thickness: 1px;
+  text-underline-offset: 2px; }
+.share-drafts > summary::-webkit-details-marker { display: none; }
+.share-drafts > summary:hover { text-decoration-thickness: 2px; }
+.share-drafts > summary:focus, .share-drafts > summary:focus-visible,
+.share-drafts .share-text:focus { outline: 2px solid var(--ink); outline-offset: 2px; }
+.share-panel { margin-top: 5px; }
+main .share-drafts p, main .share-drafts a { text-align: left; hyphens: manual; }
+.share-field + .share-field, .share-panel > .share-actions { margin-top: 8px; }
+.share-drafts label { display: block; font-variant: small-caps; font-weight: 700; letter-spacing: 0.04em; }
+.share-text { display: block; width: 100%; max-width: 100%; margin: 3px 0 0; padding: 4px; border: 1px solid var(--ink);
+  background: transparent; color: var(--ink); font-family: var(--font-body); font-size: 1rem; line-height: 1.35;
+  resize: vertical; }
+main .share-drafts p.share-count { font-size: 0.9rem; font-style: italic; margin-top: 2px; }
+.share-drafts .share-actions { margin-top: 3px; }
+.share-drafts a { color: var(--ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 2px; }
+.share-drafts a:hover { text-decoration-thickness: 2px; }
+main .share-drafts p.share-status { font-style: italic; margin-top: 3px; }
+@media print { .share-drafts { display: none !important; } }
+/* Reader's highlighter: a muted ink wash, as if marked by hand with an old highlighter. */
+mark.hl{background:rgba(201,162,39,.30);color:inherit;padding:0;margin:0;
+  -webkit-box-decoration-break:clone;box-decoration-break:clone;
+  -webkit-print-color-adjust:exact;print-color-adjust:exact}
+.analysis mark.hl,.caveat mark.hl{background:rgba(201,162,39,.24)}
+@media print{mark.hl{background:rgba(201,162,39,.30)}}
+
+.public-nav { text-align: center; padding: 4px 0; border-bottom: 1px solid var(--ink); }
+@media print { .public-nav { display: none !important; } }
+</style>
+<!--running-head-css--><style>
+html { scroll-padding-top: 3.2rem; }
+.running-head {
+  position: sticky; top: 0; z-index: 100; width: 100%;
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 16px;
+  background: var(--paper, #f4ecd8); color: var(--ink, #1a1a1a);
+  border-bottom: 3px double var(--ink, #1a1a1a);
+  padding: 4px var(--gutter, 12px) 3px;
+  font-family: var(--font-body, Georgia, serif); font-size: 0.82rem; line-height: 1.3;
+  font-variant: small-caps; letter-spacing: 0.06em;
+}
+.running-head .rh-title { font-weight: 700; }
+.running-head .rh-url { font-variant: normal; letter-spacing: 0; font-style: italic; overflow-wrap: anywhere; }
+@media (max-width: 639px) { .running-head { font-size: 0.74rem; } }
+@media print { .running-head { display: none !important; } }
+</style><!--/running-head-css-->
+</head>
+<body class="page page-report">
+<a class="skip-link" href="#main">Skip to content</a>
+<!--running-head--><div class="running-head" role="note" aria-label="Where this page is from"><span class="rh-title">The AI Gazette · Afternoon edition · Thursday 3 December 2026</span><span class="rh-url">luongnv.com/news/reports/2026-12-03-afternoon.html</span></div><!--/running-head-->
+<header class="site-header">
+<div class="wrap masthead">
+<a class="brand" href="../index.html">The AI Gazette</a>
+<p class="tagline">Models, machines, and matters of consequence</p>
+<div class="dateline"><p>Paris, <time datetime="2026-12-03T16:07:10+01:00">Thursday 3 December 2026</time></p><p>Afternoon edition &middot; No. 2026-12-03-afternoon</p><p>Issued 16:07 CET</p><p>Price: Complimentary</p></div>
+</div>
+<nav class="wrap" aria-label="Site"><div class="site-nav"><a href="../index.html">Latest edition</a><a href="../archive.html">Archive</a><a href="2026-12-03-afternoon.html">This edition</a><a href="2026-12-03-afternoon.md">Markdown</a><a href="2026-12-03-afternoon.json">JSON</a></div></nav>
+<nav class="wrap" aria-label="Editions and downloads"><p class="public-nav"><a href="../index.html">Latest edition</a> &middot; <a href="../archive.html">Archive</a> &middot; <a href="2026-12-03-afternoon.html">This edition (HTML)</a></p></nav>
+</header>
+<main id="main" class="wrap">
+<section class="lead" aria-labelledby="lead-title"><h1 id="lead-title">Afternoon edition &mdash; Thursday 3 December 2026</h1><p class="window-line">Reporting window: <time datetime="2026-12-03T05:15:00+01:00">3 Dec 2026, 05:15 CET</time> to <time datetime="2026-12-03T16:06:00+01:00">3 Dec 2026, 16:06 CET</time> (Paris time). Issued <time datetime="2026-12-03T16:07:10+01:00">3 Dec 2026, 16:07 CET</time>.</p><p class="lead-note">Seven stories since this morning&#x27;s edition, and no new frontier model. The lead is an update on Nvidia: Jensen Huang&#x27;s <mark class="hl">first public Senate hearing</mark> opened at 16:00 Paris time, hours after CNBC reported that Nvidia chips trained the image-analysis AI of a Chinese satellite network, one of whose satellites Iran used to watch US bases. Sweden&#x27;s grid operator <mark class="hl">pauses new grid connections of 50 MW or more</mark> until mid-2027 because of data-centre demand, Google DeepMind posts a claimed proof of a 1984 number-theory conjecture produced with Gemini 4 agents, Cloudflare brings its post-quantum deadline forward to 2027, Anthropic plans an applied AI lab in India, and two startups, Majestic Labs and Pangram, report orders and funding. The window was widened by 38 minutes, to 05:15 Paris time, to carry DeepMind&#x27;s papers, posted at 05:18 and not carried by the morning edition.</p><p class="tally">7 new or updated dispatches &middot; 0 background items &middot; Previous: <a href="2026-12-03-morning.html">2026-12-03-morning</a></p></section>
+<section class="paper-section" aria-labelledby="news-title"><h2 id="news-title">The News</h2><div class="grid-cols dispatches"><div class="cell"><article class="dispatch fresh-new" id="story-deepmind-cohen-lenstra-5-torsion" aria-labelledby="h-deepmind-cohen-lenstra-5-torsion"><p class="kicker"><span class="section-name">Research</span> <span class="freshness">New</span></p><h3 id="h-deepmind-cohen-lenstra-5-torsion">Google DeepMind posts a 191-page claimed proof of a 1984 number-theory prediction, produced by Gemini 4 agents steered by mathematician Carlo Pagano</h3><p class="dates"><span class="label">Published:</span> <time datetime="2026-12-03T05:18:32+01:00">3 Dec 2026, 05:18 CET</time></p><div class="story-body"><p>Google DeepMind added two preprints to its public &#x27;superhuman&#x27; repository on GitHub at 05:18 Paris time, just before this morning&#x27;s edition was issued and not carried by it. The first, <mark class="hl">191 pages</mark> long and signed by Carlo Pagano of Google DeepMind and Concordia University, states in its abstract that &#x27;the average size of the 5-torsion subgroup of the class group of an imaginary quadratic field equals 2 as predicted by Cohen and Lenstra&#x27;, a 1984 conjecture.</p><p>The second paper claims that the second moment of the 3-torsion in class groups of quadratic fields is bounded, which implies that 3 divides the class number of a positive proportion of both real and imaginary quadratic fields, according to the repository.</p><p>The repository says both papers were obtained by DeepMind&#x27;s <mark class="hl">Cogentic multi-agent harness running an internal version of Gemini 4</mark>, steered by Pagano, who also used a second DeepMind system, Aletheia 2. It says the main theorems were formalized in Lean 4 with no custom axioms, and that the Lean code &#x27;will be added here shortly&#x27;.</p></div><aside class="analysis" aria-label="Analysis"><p><span class="label">Analysis &mdash; why it matters.</span> Analysis: if it holds, this settles a case of a central question in arithmetic statistics that specialists had come to see as very hard, and it is another sign that AI labs are aiming their agents at open mathematics rather than benchmarks.</p></aside><p class="caveat"><span class="label">Caveat.</span> These are <mark class="hl">preprints, not peer reviewed</mark>, and the Lean 4 formalization had not been published when this edition went to press, so no one outside DeepMind can yet check it. The claims about how the proofs were obtained are DeepMind&#x27;s own.</p><section class="sources" aria-label="Sources"><p class="label">Sources</p><ol><li><a class="source-link" data-source-type="primary" href="https://github.com/google-deepmind/superhuman/tree/main/cohen_lenstra" rel="noopener noreferrer">GitHub, google-deepmind/superhuman: Cohen-Lenstra heuristics</a> <span class="source-meta">(primary source) <span class="label">Checked:</span> <time datetime="2026-12-03T16:04:27+01:00">3 Dec 2026, 16:04 CET</time></span></li><li><a class="source-link" data-source-type="primary" href="https://raw.githubusercontent.com/google-deepmind/superhuman/main/cohen_lenstra/average_5_torsion.pdf" rel="noopener noreferrer">Carlo Pagano: The average 5-torsion in class groups of imaginary quadratic fields (PDF)</a> <span class="source-meta">(primary source) <span class="label">Checked:</span> <time datetime="2026-12-03T16:04:32+01:00">3 Dec 2026, 16:04 CET</time></span></li></ol></section><details class="share share-drafts" data-permalink="https://luongnv.com/news/reports/2026-12-03-afternoon.html#story-deepmind-cohen-lenstra-5-torsion"><summary>Share</summary><div class="share-panel"><div class="share-field"><label for="share-x-story-deepmind-cohen-lenstra-5-torsion">Draft for X</label><textarea id="share-x-story-deepmind-cohen-lenstra-5-torsion" class="share-text share-text-x" rows="9" aria-describedby="share-x-story-deepmind-cohen-lenstra-5-torsion-count">Google DeepMind posts a 191-page claimed proof of a 1984 number-theory prediction, produced by Gemini 4 agents steered by mathematician Carlo Pagano
+
+Sources: GitHub, google-deepmind/superhuman, Carlo Pagano; via The AI Gazette</textarea><p class="share-count" id="share-x-story-deepmind-cohen-lenstra-5-torsion-count">251 of 280 characters, link counted as 23; X adds the link after the text.</p><p class="share-actions"><a class="share-post-x" href="https://x.com/intent/post?text=Google%20DeepMind%20posts%20a%20191-page%20claimed%20proof%20of%20a%201984%20number-theory%20prediction%2C%20produced%20by%20Gemini%204%20agents%20steered%20by%20mathematician%20Carlo%20Pagano%0A%0ASources%3A%20GitHub%2C%20google-deepmind%2Fsuperhuman%2C%20Carlo%20Pagano%3B%20via%20The%20AI%20Gazette&amp;url=https%3A%2F%2Fluongnv.com%2Fnews%2Freports%2F2026-12-03-afternoon.html%23story-deepmind-cohen-lenstra-5-torsion" target="_blank" rel="noopener noreferrer">Post on X</a> &middot; <a class="share-copy-x" href="https://luongnv.com/news/reports/2026-12-03-afternoon.html#story-deepmind-cohen-lenstra-5-torsion">Copy X draft</a></p></div><div class="share-field"><label for="share-li-story-deepmind-cohen-lenstra-5-torsion">Draft for LinkedIn</label><textarea id="share-li-story-deepmind-cohen-lenstra-5-torsion" class="share-text share-text-li" rows="12">Google DeepMind posts a 191-page claimed proof of a 1984 number-theory prediction, produced by Gemini 4 agents steered by mathematician Carlo Pagano
+
+https://luongnv.com/news/reports/2026-12-03-afternoon.html#story-deepmind-cohen-lenstra-5-torsion
+Sources: GitHub, google-deepmind/superhuman, Carlo Pagano; via The AI Gazette
+#AI #AINews</textarea><p class="share-actions"><a class="share-post-li" href="https://www.linkedin.com/feed/?shareActive=true&amp;text=Google%20DeepMind%20posts%20a%20191-page%20claimed%20proof%20of%20a%201984%20number-theory%20prediction%2C%20produced%20by%20Gemini%204%20agents%20steered%20by%20mathematician%20Carlo%20Pagano%0A%0Ahttps%3A%2F%2Fluongnv.com%2Fnews%2Freports%2F2026-12-03-afternoon.html%23story-deepmind-cohen-lenstra-5-torsion%0ASources%3A%20GitHub%2C%20google-deepmind%2Fsuperhuman%2C%20Carlo%20Pagano%3B%20via%20The%20AI%20Gazette%0A%23AI%20%23AINews" target="_blank" rel="noopener noreferrer">Post on LinkedIn</a> &middot; <a class="share-copy-li" href="https://luongnv.com/news/reports/2026-12-03-afternoon.html#story-deepmind-cohen-lenstra-5-torsion">Copy LinkedIn draft</a></p></div><p class="share-actions"><a class="share-copy-link" href="https://luongnv.com/news/reports/2026-12-03-afternoon.html#story-deepmind-cohen-lenstra-5-torsion">Copy link</a></p><p class="share-status" aria-live="polite"></p></div></details></article></div><div class="cell"><article class="dispatch fresh-updated" id="story-nvidia-huang-spy-report" aria-labelledby="h-nvidia-huang-spy-report"><p class="kicker"><span class="section-name">Industry &amp; policy</span> <span class="freshness">Updated</span></p><h3 id="h-nvidia-huang-spy-report">UPDATE: Huang faces senators in public as CNBC reports 16 Nvidia A800 chips trained the AI of the Chinese satellite network Iran drew on to watch US bases</h3><p class="dates"><span class="label">Published:</span> <time datetime="2026-12-03T16:00:00+01:00">3 Dec 2026, 16:00 CET</time></p><div class="story-body"><p>Update to yesterday morning&#x27;s edition, which reported Jensen Huang&#x27;s closed-door House interview and the Commerce Secretary&#x27;s withdrawal from a Senate hearing. The new developments: Huang&#x27;s <mark class="hl">first public hearing</mark>, before the Senate Banking Committee, opened at 10:00 in Washington (16:00 Paris time), and CNBC published an exclusive linking Nvidia chips to Iran&#x27;s targeting of US forces.</p><p>CNBC reported, from documents supplied by the private intelligence firm Tesari, that Chang Guang Satellite Technology, which runs China&#x27;s Jilin-1 satellite network, trained its image-analysis model CGEarthEye on <mark class="hl">16 Nvidia A800 chips</mark>, as its researchers wrote in a 2025 arXiv paper. The State Department sanctioned Chang Guang in May for imagery that it says enabled Iranian strikes on US forces; the Financial Times reported in April that Iran&#x27;s Revolutionary Guard bought a Jilin-1 satellite, TEE-01B. Nvidia told CNBC the A800 is a four-generation-old chip it has not sold since 2023, delivered to Chinese customers in compliance with export rules; CNBC says it is not clear when the chips were bought.</p><p>In his written statement to the committee, Huang says Nvidia has created the roles of <mark class="hl">Chief Compliance Officer and Vice President of Global Intelligence</mark>, that its board has set up a National Security and Export Control Oversight Committee, and that he is elevating the Chief Security Officer to report to him. He says he &#x27;did not believe Megaspeed was diverting chips to China&#x27;, wants to &#x27;get to the bottom of this&#x27;, and &#x27;did not see clearly enough, until recently, NVIDIA&#x27;s place in geopolitics&#x27;.</p><p>Chairman Tim Scott opened by telling Huang that &#x27;our national security was jeopardized&#x27; and that he could be &#x27;part of the clean-up crew or the cover-up crew&#x27;, according to the text of his opening statement published by Yahoo Finance. Commerce Secretary Howard Lutnick, who had pulled out of a Senate appearance, said on Wednesday evening he would testify publicly on 17 December.</p></div><aside class="analysis" aria-label="Analysis"><p><span class="label">Analysis &mdash; why it matters.</span> Analysis: the hearing moves the Nvidia affair from closed rooms to the public record, and the CNBC report gives lawmakers a concrete case of export-controlled chips ending up in a military supply chain, which is the question at the centre of the export-control debate.</p></aside><p class="caveat"><span class="label">Caveat.</span> The satellite link rests on documents <mark class="hl">reviewed by CNBC and supplied by Tesari</mark>, a private firm; Chang Guang and its cloud provider did not respond to CNBC, and China&#x27;s foreign ministry called the FT&#x27;s satellite report untrue. The hearing was still under way when this edition went to press, so the senators&#x27; questions and Huang&#x27;s answers are not covered here. The committee&#x27;s PDF answered HTTP 403 to plain requests and was read through the host&#x27;s web-extraction tool.</p><section class="sources" aria-label="Sources"><p class="label">Sources</p><ol><li><a class="source-link" data-source-type="reporting" href="https://www.cnbc.com/2026/12/03/nvidia-china-iran-satellite-attack.html" rel="noopener noreferrer">CNBC: Nvidia&#x27;s chips helped train a Chinese satellite&#x27;s AI. Then Iran used it to attack the U.S.</a> <span class="source-meta">(reporting) <span class="label">Checked:</span> <time datetime="2026-12-03T16:04:23+01:00">3 Dec 2026, 16:04 CET</time></span></li><li><a class="source-link" data-source-type="primary" href="https://www.banking.senate.gov/imo/media/doc/huang_testimony_12-3-26.pdf" rel="noopener noreferrer">Senate Banking Committee: Statement of Jensen Huang, 3 December 2026 (PDF)</a> <span class="source-meta">(primary source) <span class="label">Checked:</span> <time datetime="2026-12-03T16:04:24+01:00">3 Dec 2026, 16:04 CET</time></span></li><li><a class="source-link" data-source-type="reporting" href="https://finance.yahoo.com/news/live/nvidia-ceo-testimony-live-jensen-huang-appears-before-senate-banking-committee-120000965.html" rel="noopener noreferrer">Yahoo Finance: Nvidia CEO testimony live, with Senator Scott&#x27;s opening statement</a> <span class="source-meta">(reporting) <span class="label">Checked:</span> <time datetime="2026-12-03T16:04:25+01:00">3 Dec 2026, 16:04 CET</time></span></li><li><a class="source-link" data-source-type="primary" href="https://arxiv.org/abs/2507.00356" rel="noopener noreferrer">arXiv: CGEarthEye, a remote sensing vision foundation model based on the Jilin-1 satellite constellation</a> <span class="source-meta">(primary source) <span class="label">Checked:</span> <time datetime="2026-12-03T16:04:25+01:00">3 Dec 2026, 16:04 CET</time></span></li></ol></section><details class="share share-drafts" data-permalink="https://luongnv.com/news/reports/2026-12-03-afternoon.html#story-nvidia-huang-spy-report"><summary>Share</summary><div class="share-panel"><div class="share-field"><label for="share-x-story-nvidia-huang-spy-report">Draft for X</label><textarea id="share-x-story-nvidia-huang-spy-report" class="share-text share-text-x" rows="9" aria-describedby="share-x-story-nvidia-huang-spy-report-count">UPDATE: Huang faces senators in public as CNBC reports 16 Nvidia A800 chips trained the AI of the Chinese satellite network Iran drew on to watch US bases
+
+Sources: CNBC, Senate Banking Committee, Yahoo Finance; via The AI Gazette</textarea><p class="share-count" id="share-x-story-nvidia-huang-spy-report-count">254 of 280 characters, link counted as 23; X adds the link after the text.</p><p class="share-actions"><a class="share-post-x" href="https://x.com/intent/post?text=UPDATE%3A%20Huang%20faces%20senators%20in%20public%20as%20CNBC%20reports%2016%20Nvidia%20A800%20chips%20trained%20the%20AI%20of%20the%20Chinese%20satellite%20network%20Iran%20drew%20on%20to%20watch%20US%20bases%0A%0ASources%3A%20CNBC%2C%20Senate%20Banking%20Committee%2C%20Yahoo%20Finance%3B%20via%20The%20AI%20Gazette&amp;url=https%3A%2F%2Fluongnv.com%2Fnews%2Freports%2F2026-12-03-afternoon.html%23story-nvidia-huang-spy-report" target="_blank" rel="noopener noreferrer">Post on X</a> &middot; <a class="share-copy-x" href="https://luongnv.com/news/reports/2026-12-03-afternoon.html#story-nvidia-huang-spy-report">Copy X draft</a></p></div><div class="share-field"><label for="share-li-story-nvidia-huang-spy-report">Draft for LinkedIn</label><textarea id="share-li-story-nvidia-huang-spy-report" class="share-text share-text-li" rows="12">UPDATE: Huang faces senators in public as CNBC reports 16 Nvidia A800 chips trained the AI of the Chinese satellite network Iran drew on to watch US bases
+
+→ Commerce Secretary Howard Lutnick, who had pulled out of a Senate appearance, said on Wednesday evening he would testify publicly on 17 December.
+
+https://luongnv.com/news/reports/2026-12-03-afternoon.html#story-nvidia-huang-spy-report
+Sources: CNBC, Senate Banking Committee, Yahoo Finance; via The AI Gazette
+#AI #AINews</textarea><p class="share-actions"><a class="share-post-li" href="https://www.linkedin.com/feed/?shareActive=true&amp;text=UPDATE%3A%20Huang%20faces%20senators%20in%20public%20as%20CNBC%20reports%2016%20Nvidia%20A800%20chips%20trained%20the%20AI%20of%20the%20Chinese%20satellite%20network%20Iran%20drew%20on%20to%20watch%20US%20bases%0A%0A%E2%86%92%20Commerce%20Secretary%20Howard%20Lutnick%2C%20who%20had%20pulled%20out%20of%20a%20Senate%20appearance%2C%20said%20on%20Wednesday%20evening%20he%20would%20testify%20publicly%20on%2017%20December.%0A%0Ahttps%3A%2F%2Fluongnv.com%2Fnews%2Freports%2F2026-12-03-afternoon.html%23story-nvidia-huang-spy-report%0ASources%3A%20CNBC%2C%20Senate%20Banking%20Committee%2C%20Yahoo%20Finance%3B%20via%20The%20AI%20Gazette%0A%23AI%20%23AINews" target="_blank" rel="noopener noreferrer">Post on LinkedIn</a> &middot; <a class="share-copy-li" href="https://luongnv.com/news/reports/2026-12-03-afternoon.html#story-nvidia-huang-spy-report">Copy LinkedIn draft</a></p></div><p class="share-actions"><a class="share-copy-link" href="https://luongnv.com/news/reports/2026-12-03-afternoon.html#story-nvidia-huang-spy-report">Copy link</a></p><p class="share-status" aria-live="polite"></p></div></details></article></div><div class="cell"><article class="dispatch fresh-new" id="story-sweden-grid-pause-data-centres" aria-labelledby="h-sweden-grid-pause-data-centres"><p class="kicker"><span class="section-name">Industry &amp; policy</span> <span class="freshness">New</span></p><h3 id="h-sweden-grid-pause-data-centres">Sweden&#x27;s grid operator stops approving new 50 MW-plus connections until mid-2027 as data-centre requests outrun supply</h3><p class="dates"><span class="label">Published:</span> <time datetime="2026-12-03T13:00:00+01:00">3 Dec 2026, 13:00 CET</time></p><div class="story-body"><p>Svenska kraftnät, Sweden&#x27;s transmission grid operator, said on Thursday that it will give <mark class="hl">no new connection decisions until 30 June 2027</mark> for customers drawing 50 MW or more, nor approve significant changes to connection agreements already offered. It names the sharp rise in demand from large data centres, among other power-hungry businesses, as the reason.</p><p>The operator estimates that requests worth about <mark class="hl">2,750 MW</mark> are directly affected and that about 6,900 MW more could be during the pause. It has already allocated 7,150 MW for new or expanded use to be connected by 2035, close to 30 per cent of Sweden&#x27;s peak demand of about 25,000 MW, and its queue holds requests for a further 26,700 MW. Signed agreements, reserved capacity and places in the queue are not affected.</p><p>Applicants that bring new power generation matching their consumption in the same area have very good prospects of a connection, the operator says, and its main study during the pause is whether to require such investment from large new users. Director General Maja Lundbäck told Swedish Radio that letting in more and more large users risks higher prices for households and companies, SVT reported.</p></div><aside class="analysis" aria-label="Analysis"><p><span class="label">Analysis &mdash; why it matters.</span> Analysis: the Nordics have been a favoured site for AI data centres because of cheap clean power; a national pause on large connections, with a hint that new users may have to bring their own generation, changes the terms for every project in the queue.</p></aside><p class="caveat"><span class="label">Caveat.</span> This is a <mark class="hl">temporary decision by the grid operator</mark>, not a law; it says it may review the period depending on its findings. Figures are the operator&#x27;s own estimates.</p><section class="sources" aria-label="Sources"><p class="label">Sources</p><ol><li><a class="source-link" data-source-type="primary" href="https://www.svk.se/press-och-nyheter/nyheter/allmanna-nyheter/2026/besked-om-nya-stora-elanslutningar-pausas-for-att-varna-elforsorjningen/" rel="noopener noreferrer">Svenska kraftnät: Decisions on new large grid connections paused (in Swedish)</a> <span class="source-meta">(primary source) <span class="label">Checked:</span> <time datetime="2026-12-03T16:04:22+01:00">3 Dec 2026, 16:04 CET</time></span></li><li><a class="source-link" data-source-type="reporting" href="https://www.svt.se/nyheter/inrikes/nya-elanslutningar-pausas-risk-for-hogre-priser" rel="noopener noreferrer">SVT Nyheter: New grid connections paused, &#x27;risk of higher prices&#x27; (in Swedish)</a> <span class="source-meta">(reporting) <span class="label">Checked:</span> <time datetime="2026-12-03T16:04:22+01:00">3 Dec 2026, 16:04 CET</time></span></li></ol></section><details class="share share-drafts" data-permalink="https://luongnv.com/news/reports/2026-12-03-afternoon.html#story-sweden-grid-pause-data-centres"><summary>Share</summary><div class="share-panel"><div class="share-field"><label for="share-x-story-sweden-grid-pause-data-centres">Draft for X</label><textarea id="share-x-story-sweden-grid-pause-data-centres" class="share-text share-text-x" rows="9" aria-describedby="share-x-story-sweden-grid-pause-data-centres-count">Sweden&#x27;s grid operator stops approving new 50 MW-plus connections until mid-2027 as data-centre requests outrun supply
+
+Sources: Svenska kraftnät, SVT Nyheter; via The AI Gazette</textarea><p class="share-count" id="share-x-story-sweden-grid-pause-data-centres-count">202 of 280 characters, link counted as 23; X adds the link after the text.</p><p class="share-actions"><a class="share-post-x" href="https://x.com/intent/post?text=Sweden%27s%20grid%20operator%20stops%20approving%20new%2050%20MW-plus%20connections%20until%20mid-2027%20as%20data-centre%20requests%20outrun%20supply%0A%0ASources%3A%20Svenska%20kraftn%C3%A4t%2C%20SVT%20Nyheter%3B%20via%20The%20AI%20Gazette&amp;url=https%3A%2F%2Fluongnv.com%2Fnews%2Freports%2F2026-12-03-afternoon.html%23story-sweden-grid-pause-data-centres" target="_blank" rel="noopener noreferrer">Post on X</a> &middot; <a class="share-copy-x" href="https://luongnv.com/news/reports/2026-12-03-afternoon.html#story-sweden-grid-pause-data-centres">Copy X draft</a></p></div><div class="share-field"><label for="share-li-story-sweden-grid-pause-data-centres">Draft for LinkedIn</label><textarea id="share-li-story-sweden-grid-pause-data-centres" class="share-text share-text-li" rows="12">Sweden&#x27;s grid operator stops approving new 50 MW-plus connections until mid-2027 as data-centre requests outrun supply
+
+→ The operator estimates that requests worth about 2,750 MW are directly affected and that about 6,900 MW more could be during the pause.
+
+https://luongnv.com/news/reports/2026-12-03-afternoon.html#story-sweden-grid-pause-data-centres
+Sources: Svenska kraftnät, SVT Nyheter; via The AI Gazette
+#AI #AINews</textarea><p class="share-actions"><a class="share-post-li" href="https://www.linkedin.com/feed/?shareActive=true&amp;text=Sweden%27s%20grid%20operator%20stops%20approving%20new%2050%20MW-plus%20connections%20until%20mid-2027%20as%20data-centre%20requests%20outrun%20supply%0A%0A%E2%86%92%20The%20operator%20estimates%20that%20requests%20worth%20about%202%2C750%20MW%20are%20directly%20affected%20and%20that%20about%206%2C900%20MW%20more%20could%20be%20during%20the%20pause.%0A%0Ahttps%3A%2F%2Fluongnv.com%2Fnews%2Freports%2F2026-12-03-afternoon.html%23story-sweden-grid-pause-data-centres%0ASources%3A%20Svenska%20kraftn%C3%A4t%2C%20SVT%20Nyheter%3B%20via%20The%20AI%20Gazette%0A%23AI%20%23AINews" target="_blank" rel="noopener noreferrer">Post on LinkedIn</a> &middot; <a class="share-copy-li" href="https://luongnv.com/news/reports/2026-12-03-afternoon.html#story-sweden-grid-pause-data-centres">Copy LinkedIn draft</a></p></div><p class="share-actions"><a class="share-copy-link" href="https://luongnv.com/news/reports/2026-12-03-afternoon.html#story-sweden-grid-pause-data-centres">Copy link</a></p><p class="share-status" aria-live="polite"></p></div></details></article></div><div class="cell"><article class="dispatch fresh-updated" id="story-cirg-cryptanalysis-review-group" aria-labelledby="h-cirg-cryptanalysis-review-group"><p class="kicker"><span class="section-name">Industry &amp; policy</span> <span class="freshness">Updated</span></p><h3 id="h-cirg-cryptanalysis-review-group">UPDATE: Cloudflare brings its fully post-quantum deadline forward two years to 2027, citing AI-accelerated research</h3><p class="dates"><span class="label">Published:</span> <time datetime="2026-12-03T13:13:29+01:00">3 Dec 2026, 13:13 CET</time></p><div class="story-body"><p>Update to this morning&#x27;s edition, which reported the NSA&#x27;s advice to move immediately to post-quantum encryption and the joint statement from eight companies, Cloudflare among them. The new development: Cloudflare says it will make <mark class="hl">all its products and internal infrastructure fully post-quantum by the end of 2027</mark>, instead of the 2029 target it announced last year.</p><p>Cloudflare writes that &#x27;AI-accelerated research&#x27; gave it a second reason to move, after quantum computers, and that its own analysis and the US government&#x27;s joint statement led it to bring the date forward. Its timeline: key internal systems such as its certificate authority by the end of 2026, <mark class="hl">post-quantum MTC certificates</mark> ready in the first quarter of 2027, post-quantum tokens and authenticated TLS and SSH by mid-2027, then everything else, including a requirement that critical vendors use post-quantum cryptography.</p><p>The company says 73 per cent of browser connections to its network already use post-quantum encryption, but still rely on classical certificates for authentication, which is the part it is now speeding up. It says its post-quantum certificates will be free.</p></div><aside class="analysis" aria-label="Analysis"><p><span class="label">Analysis &mdash; why it matters.</span> Analysis: Cloudflare sits in front of a large share of web traffic, so its timeline sets a practical pace for sites that rely on it, and it is the first big infrastructure firm in this story to put a dated plan behind the joint statement.</p></aside><p class="caveat"><span class="label">Caveat.</span> Cloudflare does not say what the AI-related discoveries are; like the government statement, it gives no detail of any attack. The milestones are the company&#x27;s plan, not completed work.</p><aside class="quotes" aria-label="Community reaction"><p class="label">Community reaction (opinion, not verified fact)</p><blockquote><p>&ldquo;If Cloudflare issues all of your certs, proxies all of your traffic, controls your DNS and domain registrations… Then they are the biggest threat to your security.&rdquo;</p><p class="attribution">&mdash; <a href="https://news.ycombinator.com/item?id=50744676" rel="noopener noreferrer">synack on Hacker News</a></p></blockquote><blockquote><p>&ldquo;That seems... wildly unambitious? I&#x27;d expect the target to be Q1&#x27;27.&rdquo;</p><p class="attribution">&mdash; <a href="https://news.ycombinator.com/item?id=50744729" rel="noopener noreferrer">Destiner on Hacker News</a></p></blockquote></aside><section class="sources" aria-label="Sources"><p class="label">Sources</p><ol><li><a class="source-link" data-source-type="primary" href="https://blog.cloudflare.com/project-quantum-leap/" rel="noopener noreferrer">Cloudflare: Cloudflare will be fully post-quantum in 2027</a> <span class="source-meta">(primary source) <span class="label">Checked:</span> <time datetime="2026-12-03T16:04:25+01:00">3 Dec 2026, 16:04 CET</time></span></li><li><a class="source-link" data-source-type="community" href="https://news.ycombinator.com/item?id=50744609" rel="noopener noreferrer">Hacker News discussion of Cloudflare&#x27;s post</a> <span class="source-meta">(community) <span class="label">Checked:</span> <time datetime="2026-12-03T16:04:26+01:00">3 Dec 2026, 16:04 CET</time></span></li></ol></section><details class="share share-drafts" data-permalink="https://luongnv.com/news/reports/2026-12-03-afternoon.html#story-cirg-cryptanalysis-review-group"><summary>Share</summary><div class="share-panel"><div class="share-field"><label for="share-x-story-cirg-cryptanalysis-review-group">Draft for X</label><textarea id="share-x-story-cirg-cryptanalysis-review-group" class="share-text share-text-x" rows="9" aria-describedby="share-x-story-cirg-cryptanalysis-review-group-count">UPDATE: Cloudflare brings its fully post-quantum deadline forward two years to 2027, citing AI-accelerated research
+
+Source: Cloudflare; via The AI Gazette</textarea><p class="share-count" id="share-x-story-cirg-cryptanalysis-review-group-count">179 of 280 characters, link counted as 23; X adds the link after the text.</p><p class="share-actions"><a class="share-post-x" href="https://x.com/intent/post?text=UPDATE%3A%20Cloudflare%20brings%20its%20fully%20post-quantum%20deadline%20forward%20two%20years%20to%202027%2C%20citing%20AI-accelerated%20research%0A%0ASource%3A%20Cloudflare%3B%20via%20The%20AI%20Gazette&amp;url=https%3A%2F%2Fluongnv.com%2Fnews%2Freports%2F2026-12-03-afternoon.html%23story-cirg-cryptanalysis-review-group" target="_blank" rel="noopener noreferrer">Post on X</a> &middot; <a class="share-copy-x" href="https://luongnv.com/news/reports/2026-12-03-afternoon.html#story-cirg-cryptanalysis-review-group">Copy X draft</a></p></div><div class="share-field"><label for="share-li-story-cirg-cryptanalysis-review-group">Draft for LinkedIn</label><textarea id="share-li-story-cirg-cryptanalysis-review-group" class="share-text share-text-li" rows="12">UPDATE: Cloudflare brings its fully post-quantum deadline forward two years to 2027, citing AI-accelerated research
+
+→ Cloudflare writes that &#x27;AI-accelerated research&#x27; gave it a second reason to move, after quantum computers, and that its own analysis and the US government&#x27;s joint statement led it to bring the date forward.
+
+https://luongnv.com/news/reports/2026-12-03-afternoon.html#story-cirg-cryptanalysis-review-group
+Source: Cloudflare; via The AI Gazette
+#AI #AINews</textarea><p class="share-actions"><a class="share-post-li" href="https://www.linkedin.com/feed/?shareActive=true&amp;text=UPDATE%3A%20Cloudflare%20brings%20its%20fully%20post-quantum%20deadline%20forward%20two%20years%20to%202027%2C%20citing%20AI-accelerated%20research%0A%0A%E2%86%92%20Cloudflare%20writes%20that%20%27AI-accelerated%20research%27%20gave%20it%20a%20second%20reason%20to%20move%2C%20after%20quantum%20computers%2C%20and%20that%20its%20own%20analysis%20and%20the%20US%20government%27s%20joint%20statement%20led%20it%20to%20bring%20the%20date%20forward.%0A%0Ahttps%3A%2F%2Fluongnv.com%2Fnews%2Freports%2F2026-12-03-afternoon.html%23story-cirg-cryptanalysis-review-group%0ASource%3A%20Cloudflare%3B%20via%20The%20AI%20Gazette%0A%23AI%20%23AINews" target="_blank" rel="noopener noreferrer">Post on LinkedIn</a> &middot; <a class="share-copy-li" href="https://luongnv.com/news/reports/2026-12-03-afternoon.html#story-cirg-cryptanalysis-review-group">Copy LinkedIn draft</a></p></div><p class="share-actions"><a class="share-copy-link" href="https://luongnv.com/news/reports/2026-12-03-afternoon.html#story-cirg-cryptanalysis-review-group">Copy link</a></p><p class="share-status" aria-live="polite"></p></div></details></article></div><div class="cell"><article class="dispatch fresh-new" id="story-anthropic-india-applied-lab" aria-labelledby="h-anthropic-india-applied-lab"><p class="kicker"><span class="section-name">Industry &amp; policy</span> <span class="freshness">New</span></p><h3 id="h-anthropic-india-applied-lab">Anthropic plans an applied AI lab in India for early 2027 to work with government agencies on citizen services, health and farming</h3><p class="dates"><span class="label">Published:</span> <time datetime="2026-12-03">3 Dec 2026</time></p><div class="story-body"><p>Anthropic said on Thursday it will set up an applied frontier AI lab in India, expected to be <mark class="hl">operational in early 2027</mark>, with a small team of local engineers working with central and state government agencies, research institutions and non-profits, the Hindustan Times and BusinessLine reported. The lab will apply Anthropic&#x27;s existing models to problems those institutions have chosen, not build new models.</p><p>Mariano-Florentino (Tino) Cuéllar, Anthropic&#x27;s chief global affairs officer, announced it during a three-day visit to Bengaluru and New Delhi. He told reporters that early projects could include government portals such as property-tax payment, followed by health care and skilling. Anthropic says it already works with India&#x27;s National e-Governance Division on citizen services and with <mark class="hl">CERT-In</mark>, the national cyber emergency team, on AI-driven defence; it calls India the second-largest market for Claude.ai after the US.</p></div><aside class="analysis" aria-label="Analysis"><p><span class="label">Analysis &mdash; why it matters.</span> Analysis: frontier labs are competing for government partnerships in large markets; this one is framed as public-benefit work, but it also deepens Anthropic&#x27;s ties to Indian agencies in its second-largest consumer market.</p></aside><p class="caveat"><span class="label">Caveat.</span> Anthropic&#x27;s own announcement could not be found on its newsroom from here; the details come from Indian and European reporting of the company&#x27;s statement and Cuéllar&#x27;s remarks. No budget or headcount was given.</p><section class="sources" aria-label="Sources"><p class="label">Sources</p><ol><li><a class="source-link" data-source-type="reporting" href="https://www.hindustantimes.com/india-news/anthropic-to-set-up-india-lab-to-apply-ai-to-citizen-services-scientific-research-101796304431355.html" rel="noopener noreferrer">Hindustan Times: Anthropic to set up India lab to apply AI to citizen services, scientific research</a> <span class="source-meta">(reporting) <span class="label">Checked:</span> <time datetime="2026-12-03T16:04:28+01:00">3 Dec 2026, 16:04 CET</time></span></li><li><a class="source-link" data-source-type="reporting" href="https://www.thehindubusinessline.com/news/anthropic-to-start-applied-frontier-ai-lab-in-india-to-be-operational-in-early-2027/article71772792.ece" rel="noopener noreferrer">BusinessLine: Anthropic to start applied frontier AI lab in India, to be operational in early 2027</a> <span class="source-meta">(reporting) <span class="label">Checked:</span> <time datetime="2026-12-03T16:04:28+01:00">3 Dec 2026, 16:04 CET</time></span></li><li><a class="source-link" data-source-type="reporting" href="https://thenextweb.com/news/anthropic-india-applied-ai-lab-2027" rel="noopener noreferrer">The Next Web: Anthropic plans applied AI lab in India for public services by 2027</a> <span class="source-meta">(reporting) <span class="label">Checked:</span> <time datetime="2026-12-03T16:04:28+01:00">3 Dec 2026, 16:04 CET</time></span></li></ol></section><details class="share share-drafts" data-permalink="https://luongnv.com/news/reports/2026-12-03-afternoon.html#story-anthropic-india-applied-lab"><summary>Share</summary><div class="share-panel"><div class="share-field"><label for="share-x-story-anthropic-india-applied-lab">Draft for X</label><textarea id="share-x-story-anthropic-india-applied-lab" class="share-text share-text-x" rows="9" aria-describedby="share-x-story-anthropic-india-applied-lab-count">Anthropic plans an applied AI lab in India for early 2027 to work with government agencies on citizen services, health and farming
+
+Sources: Hindustan Times, BusinessLine, The Next Web; via The AI Gazette</textarea><p class="share-count" id="share-x-story-anthropic-india-applied-lab-count">228 of 280 characters, link counted as 23; X adds the link after the text.</p><p class="share-actions"><a class="share-post-x" href="https://x.com/intent/post?text=Anthropic%20plans%20an%20applied%20AI%20lab%20in%20India%20for%20early%202027%20to%20work%20with%20government%20agencies%20on%20citizen%20services%2C%20health%20and%20farming%0A%0ASources%3A%20Hindustan%20Times%2C%20BusinessLine%2C%20The%20Next%20Web%3B%20via%20The%20AI%20Gazette&amp;url=https%3A%2F%2Fluongnv.com%2Fnews%2Freports%2F2026-12-03-afternoon.html%23story-anthropic-india-applied-lab" target="_blank" rel="noopener noreferrer">Post on X</a> &middot; <a class="share-copy-x" href="https://luongnv.com/news/reports/2026-12-03-afternoon.html#story-anthropic-india-applied-lab">Copy X draft</a></p></div><div class="share-field"><label for="share-li-story-anthropic-india-applied-lab">Draft for LinkedIn</label><textarea id="share-li-story-anthropic-india-applied-lab" class="share-text share-text-li" rows="12">Anthropic plans an applied AI lab in India for early 2027 to work with government agencies on citizen services, health and farming
+
+→ The lab will apply Anthropic&#x27;s existing models to problems those institutions have chosen, not build new models.
+
+https://luongnv.com/news/reports/2026-12-03-afternoon.html#story-anthropic-india-applied-lab
+Sources: Hindustan Times, BusinessLine, The Next Web; via The AI Gazette
+#AI #AINews</textarea><p class="share-actions"><a class="share-post-li" href="https://www.linkedin.com/feed/?shareActive=true&amp;text=Anthropic%20plans%20an%20applied%20AI%20lab%20in%20India%20for%20early%202027%20to%20work%20with%20government%20agencies%20on%20citizen%20services%2C%20health%20and%20farming%0A%0A%E2%86%92%20The%20lab%20will%20apply%20Anthropic%27s%20existing%20models%20to%20problems%20those%20institutions%20have%20chosen%2C%20not%20build%20new%20models.%0A%0Ahttps%3A%2F%2Fluongnv.com%2Fnews%2Freports%2F2026-12-03-afternoon.html%23story-anthropic-india-applied-lab%0ASources%3A%20Hindustan%20Times%2C%20BusinessLine%2C%20The%20Next%20Web%3B%20via%20The%20AI%20Gazette%0A%23AI%20%23AINews" target="_blank" rel="noopener noreferrer">Post on LinkedIn</a> &middot; <a class="share-copy-li" href="https://luongnv.com/news/reports/2026-12-03-afternoon.html#story-anthropic-india-applied-lab">Copy LinkedIn draft</a></p></div><p class="share-actions"><a class="share-copy-link" href="https://luongnv.com/news/reports/2026-12-03-afternoon.html#story-anthropic-india-applied-lab">Copy link</a></p><p class="share-status" aria-live="polite"></p></div></details></article></div><div class="cell"><article class="dispatch fresh-new" id="story-majestic-labs-600m-orders" aria-labelledby="h-majestic-labs-600m-orders"><p class="kicker"><span class="section-name">Industry &amp; policy</span> <span class="freshness">New</span></p><h3 id="h-majestic-labs-600m-orders">Chip startup Majestic Labs says it has $600 million of orders for Prometheus, a memory-heavy AI server it pitches against Nvidia for agents</h3><p class="dates"><span class="label">Published:</span> <time datetime="2026-12-03">3 Dec 2026</time></p><div class="story-body"><p>Majestic Labs, a three-year-old startup founded by former Google and Meta chip engineers, said on Thursday that its order backlog for Prometheus, the AI server it unveiled in April, has reached <mark class="hl">$600 million</mark> in six months, Globes and Calcalist reported. The buyers are AI infrastructure operators and model labs; the company did not name them. Its chief executive, Ofer Shacham, told Calcalist the deliveries are due in 2027 and 2028, with the first racks reaching customers in early 2027.</p><p>The company bets that AI agents, which keep long contexts open for hours or weeks, make memory the bottleneck. It says a Prometheus server carries up to <mark class="hl">256 TB of memory</mark> and, in a new analysis, that it can serve up to 23 times as many agents per dollar as an Nvidia GB300 NVL72 system.</p></div><aside class="analysis" aria-label="Analysis"><p><span class="label">Analysis &mdash; why it matters.</span> Analysis: orders, not just funding, are the test for Nvidia challengers; a backlog of this size suggests buyers are willing to try alternative designs for agent workloads, though nothing has shipped yet.</p></aside><p class="caveat"><span class="label">Caveat.</span> The order figure and the <mark class="hl">23-times claim are the company&#x27;s own</mark>; the comparison comes from Majestic&#x27;s performance model, not measurements on shipping hardware, and the servers have not yet been delivered.</p><section class="sources" aria-label="Sources"><p class="label">Sources</p><ol><li><a class="source-link" data-source-type="reporting" href="https://en.globes.co.il/en/article-nvidia-rival-majestic-labs-reports-600m-orders-for-ai-server-1001566196" rel="noopener noreferrer">Globes: Nvidia rival Majestic Labs reports $600m orders for AI server</a> <span class="source-meta">(reporting) <span class="label">Checked:</span> <time datetime="2026-12-03T16:04:29+01:00">3 Dec 2026, 16:04 CET</time></span></li><li><a class="source-link" data-source-type="reporting" href="https://www.calcalistech.com/ctechnews/article/thnk4pzhi" rel="noopener noreferrer">Calcalist (Ctech): Majestic Labs secures $600 million in orders in six months</a> <span class="source-meta">(reporting) <span class="label">Checked:</span> <time datetime="2026-12-03T16:04:29+01:00">3 Dec 2026, 16:04 CET</time></span></li><li><a class="source-link" data-source-type="reporting" href="https://www.unite.ai/majestic-labs-books-orders-for-memory-first-prometheus-ai-server/" rel="noopener noreferrer">Unite.AI: Majestic Labs books orders for memory-first Prometheus AI server</a> <span class="source-meta">(reporting) <span class="label">Checked:</span> <time datetime="2026-12-03T16:04:29+01:00">3 Dec 2026, 16:04 CET</time></span></li></ol></section><details class="share share-drafts" data-permalink="https://luongnv.com/news/reports/2026-12-03-afternoon.html#story-majestic-labs-600m-orders"><summary>Share</summary><div class="share-panel"><div class="share-field"><label for="share-x-story-majestic-labs-600m-orders">Draft for X</label><textarea id="share-x-story-majestic-labs-600m-orders" class="share-text share-text-x" rows="9" aria-describedby="share-x-story-majestic-labs-600m-orders-count">Chip startup Majestic Labs says it has $600 million of orders for Prometheus, a memory-heavy AI server it pitches against Nvidia for agents
+
+Sources: Globes, Calcalist (Ctech), Unite.AI; via The AI Gazette</textarea><p class="share-count" id="share-x-story-majestic-labs-600m-orders-count">229 of 280 characters, link counted as 23; X adds the link after the text.</p><p class="share-actions"><a class="share-post-x" href="https://x.com/intent/post?text=Chip%20startup%20Majestic%20Labs%20says%20it%20has%20%24600%20million%20of%20orders%20for%20Prometheus%2C%20a%20memory-heavy%20AI%20server%20it%20pitches%20against%20Nvidia%20for%20agents%0A%0ASources%3A%20Globes%2C%20Calcalist%20%28Ctech%29%2C%20Unite.AI%3B%20via%20The%20AI%20Gazette&amp;url=https%3A%2F%2Fluongnv.com%2Fnews%2Freports%2F2026-12-03-afternoon.html%23story-majestic-labs-600m-orders" target="_blank" rel="noopener noreferrer">Post on X</a> &middot; <a class="share-copy-x" href="https://luongnv.com/news/reports/2026-12-03-afternoon.html#story-majestic-labs-600m-orders">Copy X draft</a></p></div><div class="share-field"><label for="share-li-story-majestic-labs-600m-orders">Draft for LinkedIn</label><textarea id="share-li-story-majestic-labs-600m-orders" class="share-text share-text-li" rows="12">Chip startup Majestic Labs says it has $600 million of orders for Prometheus, a memory-heavy AI server it pitches against Nvidia for agents
+
+→ The buyers are AI infrastructure operators and model labs; the company did not name them.
+
+https://luongnv.com/news/reports/2026-12-03-afternoon.html#story-majestic-labs-600m-orders
+Sources: Globes, Calcalist (Ctech), Unite.AI; via The AI Gazette
+#AI #AINews</textarea><p class="share-actions"><a class="share-post-li" href="https://www.linkedin.com/feed/?shareActive=true&amp;text=Chip%20startup%20Majestic%20Labs%20says%20it%20has%20%24600%20million%20of%20orders%20for%20Prometheus%2C%20a%20memory-heavy%20AI%20server%20it%20pitches%20against%20Nvidia%20for%20agents%0A%0A%E2%86%92%20The%20buyers%20are%20AI%20infrastructure%20operators%20and%20model%20labs%3B%20the%20company%20did%20not%20name%20them.%0A%0Ahttps%3A%2F%2Fluongnv.com%2Fnews%2Freports%2F2026-12-03-afternoon.html%23story-majestic-labs-600m-orders%0ASources%3A%20Globes%2C%20Calcalist%20%28Ctech%29%2C%20Unite.AI%3B%20via%20The%20AI%20Gazette%0A%23AI%20%23AINews" target="_blank" rel="noopener noreferrer">Post on LinkedIn</a> &middot; <a class="share-copy-li" href="https://luongnv.com/news/reports/2026-12-03-afternoon.html#story-majestic-labs-600m-orders">Copy LinkedIn draft</a></p></div><p class="share-actions"><a class="share-copy-link" href="https://luongnv.com/news/reports/2026-12-03-afternoon.html#story-majestic-labs-600m-orders">Copy link</a></p><p class="share-status" aria-live="polite"></p></div></details></article></div><div class="cell"><article class="dispatch fresh-new" id="story-pangram-series-a" aria-labelledby="h-pangram-series-a"><p class="kicker"><span class="section-name">Industry &amp; policy</span> <span class="freshness">New</span></p><h3 id="h-pangram-series-a">AI-text detector Pangram raises $50 million led by Andreessen Horowitz and widens detection to images and video</h3><p class="dates"><span class="label">Published:</span> <time datetime="2026-12-03">3 Dec 2026</time></p><div class="story-body"><p>Pangram, a Brooklyn startup that detects AI-written text, said on Thursday it has raised a <mark class="hl">$50 million Series A at a $250 million valuation</mark>, led by Andreessen Horowitz with Menlo Ventures, Haystack, ScOp, Script Capital and Cadenza. Its chief executive, Max Spero, wrote that the money will push AI detection for &#x27;text, images, and now video&#x27;.</p><p>Pangram says its text detector has a false-positive rate of about <mark class="hl">1 in 10,000</mark> on documents of at least 50 words in its own tests, and that it works less reliably on short passages, code, translations and formatted text such as poetry, Securities.io reported from the company&#x27;s published figures.</p></div><aside class="analysis" aria-label="Analysis"><p><span class="label">Analysis &mdash; why it matters.</span> Analysis: investors are betting that schools, publishers and platforms will pay to sort human from machine writing, even as the reliability of such detectors, especially when used to punish people, remains disputed.</p></aside><p class="caveat"><span class="label">Caveat.</span> The accuracy figures are Pangram&#x27;s own evaluations, not independent tests.</p><section class="sources" aria-label="Sources"><p class="label">Sources</p><ol><li><a class="source-link" data-source-type="primary" href="https://www.pangram.com/blog/series-a" rel="noopener noreferrer">Pangram: Series A announcement</a> <span class="source-meta">(primary source) <span class="label">Checked:</span> <time datetime="2026-12-03T16:04:30+01:00">3 Dec 2026, 16:04 CET</time></span></li><li><a class="source-link" data-source-type="reporting" href="https://www.securities.io/pangram-raises-50-million-series-a-at-250-million-valuation/" rel="noopener noreferrer">Securities.io: Pangram raises $50 million Series A at $250 million valuation</a> <span class="source-meta">(reporting) <span class="label">Checked:</span> <time datetime="2026-12-03T16:04:31+01:00">3 Dec 2026, 16:04 CET</time></span></li></ol></section><details class="share share-drafts" data-permalink="https://luongnv.com/news/reports/2026-12-03-afternoon.html#story-pangram-series-a"><summary>Share</summary><div class="share-panel"><div class="share-field"><label for="share-x-story-pangram-series-a">Draft for X</label><textarea id="share-x-story-pangram-series-a" class="share-text share-text-x" rows="9" aria-describedby="share-x-story-pangram-series-a-count">AI-text detector Pangram raises $50 million led by Andreessen Horowitz and widens detection to images and video
+
+Sources: Pangram, Securities.io; via The AI Gazette</textarea><p class="share-count" id="share-x-story-pangram-series-a-count">188 of 280 characters, link counted as 23; X adds the link after the text.</p><p class="share-actions"><a class="share-post-x" href="https://x.com/intent/post?text=AI-text%20detector%20Pangram%20raises%20%2450%20million%20led%20by%20Andreessen%20Horowitz%20and%20widens%20detection%20to%20images%20and%20video%0A%0ASources%3A%20Pangram%2C%20Securities.io%3B%20via%20The%20AI%20Gazette&amp;url=https%3A%2F%2Fluongnv.com%2Fnews%2Freports%2F2026-12-03-afternoon.html%23story-pangram-series-a" target="_blank" rel="noopener noreferrer">Post on X</a> &middot; <a class="share-copy-x" href="https://luongnv.com/news/reports/2026-12-03-afternoon.html#story-pangram-series-a">Copy X draft</a></p></div><div class="share-field"><label for="share-li-story-pangram-series-a">Draft for LinkedIn</label><textarea id="share-li-story-pangram-series-a" class="share-text share-text-li" rows="12">AI-text detector Pangram raises $50 million led by Andreessen Horowitz and widens detection to images and video
+
+https://luongnv.com/news/reports/2026-12-03-afternoon.html#story-pangram-series-a
+Sources: Pangram, Securities.io; via The AI Gazette
+#AI #AINews</textarea><p class="share-actions"><a class="share-post-li" href="https://www.linkedin.com/feed/?shareActive=true&amp;text=AI-text%20detector%20Pangram%20raises%20%2450%20million%20led%20by%20Andreessen%20Horowitz%20and%20widens%20detection%20to%20images%20and%20video%0A%0Ahttps%3A%2F%2Fluongnv.com%2Fnews%2Freports%2F2026-12-03-afternoon.html%23story-pangram-series-a%0ASources%3A%20Pangram%2C%20Securities.io%3B%20via%20The%20AI%20Gazette%0A%23AI%20%23AINews" target="_blank" rel="noopener noreferrer">Post on LinkedIn</a> &middot; <a class="share-copy-li" href="https://luongnv.com/news/reports/2026-12-03-afternoon.html#story-pangram-series-a">Copy LinkedIn draft</a></p></div><p class="share-actions"><a class="share-copy-link" href="https://luongnv.com/news/reports/2026-12-03-afternoon.html#story-pangram-series-a">Copy link</a></p><p class="share-status" aria-live="polite"></p></div></details></article></div></div></section>
+<section class="paper-section" aria-labelledby="kp-title"><h2 id="kp-title">Key patterns &mdash; editorial analysis</h2><div class="box"><ul><li>Export controls now have a concrete case to point to: CNBC&#x27;s report ties <mark class="hl">export-controlled Nvidia chips</mark> to the satellite network behind Iran&#x27;s watch on US bases, on the day Huang testified in public.</li><li>Power, not chips, is becoming the constraint in Europe: Sweden will <mark class="hl">stop approving large grid connections</mark> until mid-2027 unless new users bring their own generation.</li><li>AI labs are pointing agents at hard open problems: DeepMind claims a proof of a <mark class="hl">1984 conjecture</mark>, while Cloudflare cites AI-accelerated research as its reason to finish its post-quantum move by 2027.</li></ul></div></section>
+<section class="paper-section colophon" aria-labelledby="col-title"><h2 id="col-title">Source coverage &amp; colophon</h2><div class="grid-cols"><div class="cell"><div class="box"><h3>Collection engine</h3><dl><div><dt>Version</dt><dd>4.6.0</dd></div><div><dt>Ran this edition</dt><dd>yes</dd></div><div><dt>Engine look-back</dt><dd>2 days</dd></div></dl></div></div><div class="cell"><div class="box"><h3>Source status</h3><dl><div><dt>reddit</dt><dd>ok, partial (19 threads; Reddit blocked direct requests with HTTP 403; the Arctic Shift archive supplied posts)</dd></div><div><dt>hackernews</dt><dd>ok (37 stories)</dd></div><div><dt>github</dt><dd>ok (3 items)</dd></div><div><dt>devto</dt><dd>ok (12 articles; tags ai and llm)</dd></div><div><dt>youtube</dt><dd>not searched (yt-dlp not available on this machine)</dd></div><div><dt>polymarket</dt><dd>not used: blocked in France (ANJ)</dd></div><div><dt>x</dt><dd>not searched (no consent-free source configured)</dd></div></dl></div></div><div class="cell"><div class="box"><h3>Coverage notes</h3><ul><li>The installed last30days engine (4.6.0) finished (exit 0) in about 90 seconds with evidence from Reddit, Hacker News, dev.to and GitHub. Its top clusters were community discussion (an AI kill-chain explainer from July, AI illustrations, objections to AI, Iran&#x27;s threats against data centres, Amazon&#x27;s Ergo, Senator Sanders), none of them a new verified development in this window. The stories were found through a Hacker News scan of the window, Google News RSS queries, publisher feeds, post-engine web supplements and the source pages. Item counts are not counts of verified developments.</li><li>Window: from 05:15 Paris time on 3 December, widened by 38 minutes before the previous edition&#x27;s issue time (05:52) to carry Google DeepMind&#x27;s papers, posted at 05:18 and not carried by that edition, to 16:06.</li><li>Polymarket not used: blocked in France (ANJ). X not searched. YouTube not searched (not available on this machine). Reddit returned results only through the Arctic Shift archive, because Reddit blocked direct requests (HTTP 403), so Reddit coverage was partial. Some Google News queries and VentureBeat&#x27;s feed answered HTTP 429. Missing coverage does not mean nobody discussed these stories.</li><li>Read through other routes: the Senate Banking Committee&#x27;s copy of Huang&#x27;s statement (HTTP 403 to plain requests, and every fetch_source.py route failed) through the host&#x27;s web-extraction tool; DeepMind&#x27;s paper through GitHub&#x27;s raw file host after the GitHub page answered HTTP 429.</li><li>Not read: Anthropic&#x27;s own announcement of the India lab (not found on its newsroom), Bloomberg&#x27;s reports on Majestic Labs and Pangram and on Meta&#x27;s talks to rent Google TPUs through Crux AI (paywalled), and Politico&#x27;s live coverage (HTTP 403). The Senate hearing was still in progress at press time.</li><li>Newsletter leads from the Iris mail bot: today&#x27;s file was read; of its four leads, two (the NSA&#x27;s encryption guidance and OpenAI&#x27;s Grok Build deal) were carried by the morning edition, one (counterfeit Claude Code skills carrying malware) came without a source link and was not verified for this edition, and one (Warren Buffett&#x27;s death) is not AI news.</li><li>Considered and not carried: Microsoft AI chief Mustafa Suleyman&#x27;s criticism of Anthropic&#x27;s model-welfare work (from a podcast released on 30 November), Snowflake&#x27;s multi-billion-dollar Azure commitment (2 December, before this window), Microsoft&#x27;s standalone Copilot plan (1 December), and the joint AI projects of eight European companies announced in Paris on 2 December.</li><li>No browser-cookie access, optional service or credential signup, paid enrichment, TLS bypass, Job Alerts edits or schedule changes were used. Research logs and full provenance remain private.</li></ul></div></div><div class="cell"><div class="box"><h3>Engine footer</h3><p class="engine-footer">---
+ All agents reported back!
+├─  Reddit: 19 threads │ 792 upvotes │ 4,401 comments
+├─  HN: 37 stories │ 3,526 points │ 2,364 comments
+├─  dev.to: 12 articles │ 116 reactions │ 29 comments
+├─  GitHub: 3 items │ 9 reactions │ 22 comments
+├─  Top voices: r/artificial, r/technology, r/singularity</p></div></div><div class="cell"><div class="box"><h3>This edition</h3><ul><li><a href="2026-12-03-afternoon.json" download>Exact input JSON</a></li><li><a href="2026-12-03-afternoon.md">Markdown text</a></li><li><a href="2026-12-03-afternoon.html">Permanent page</a></li></ul></div></div></div></section>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>The AI Gazette is a locally rendered digest. Each dispatch separates reported facts, labeled analysis and caveats, and cites the sources checked at the times shown. Background items are older or undated context, not new reporting.</p>
+<p>Rendered as static HTML with inline styles and one inline share-panel script; no cookies or analytics. Typefaces are requested from Google Fonts (fonts.googleapis.com, fonts.gstatic.com); if that request is blocked, Georgia, Times or another installed serif is used.</p>
+</div></footer>
+<script id="share-drafts">(function () {
+  "use strict";
+  var LIMIT = 280;
+  var LINK = 23;
+  var LIGHT = [[0x0000, 0x10FF], [0x2000, 0x200D], [0x2010, 0x201F], [0x2032, 0x2037]];
+  var URL_RE = /https?:\/\/[!-~]*[A-Za-z0-9\/\-_+=#&@]/gi;
+  function weight(text) {
+    var total = 0;
+    for (var i = 0; i < text.length; i += 1) {
+      var cp = text.codePointAt(i);
+      var light = false;
+      if (cp > 0xFFFF) { i += 1; }
+      for (var j = 0; j < LIGHT.length; j += 1) {
+        if (cp >= LIGHT[j][0] && cp <= LIGHT[j][1]) { light = true; }
+      }
+      total += light ? 1 : 2;
+    }
+    return total;
+  }
+  function xLength(text) {
+    var total = 0;
+    var pos = 0;
+    var m;
+    URL_RE.lastIndex = 0;
+    while ((m = URL_RE.exec(text)) !== null) {
+      total += weight(text.slice(pos, m.index)) + LINK;
+      pos = m.index + m[0].length;
+    }
+    return total + weight(text.slice(pos)) + 1 + LINK;
+  }
+  function countText(n) {
+    var over = n > LIMIT ? " \u2014 " + (n - LIMIT) + " over the limit" : "";
+    return n + " of " + LIMIT + " characters, link counted as " + LINK + over + "; X adds the link after the text.";
+  }
+  function enc(text) {
+    return encodeURIComponent(text).replace(/[!'()*]/g, function (c) {
+      return "%" + c.charCodeAt(0).toString(16).toUpperCase();
+    });
+  }
+  function wire(panel) {
+    var permalink = panel.getAttribute("data-permalink");
+    var xBox = panel.querySelector("textarea.share-text-x");
+    var liBox = panel.querySelector("textarea.share-text-li");
+    var xPost = panel.querySelector("a.share-post-x");
+    var liPost = panel.querySelector("a.share-post-li");
+    var count = panel.querySelector(".share-count");
+    var status = panel.querySelector(".share-status");
+    if (!permalink || !xBox || !liBox || !xPost || !liPost || !count || !status) { return; }
+    function announce(message) { status.textContent = message; }
+    function refresh() {
+      count.textContent = countText(xLength(xBox.value));
+      xPost.setAttribute("href", "https://x.com/intent/post?text=" + enc(xBox.value) + "&url=" + enc(permalink));
+      liPost.setAttribute("href", "https://www.linkedin.com/feed/?shareActive=true&text=" + enc(liBox.value));
+    }
+    function selectFallback(box, start, end) {
+      box.focus();
+      if (typeof start === "number") { box.setSelectionRange(start, end); } else { box.select(); }
+    }
+    function copy(text, done, failed) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () { announce(done); }, failed);
+      } else {
+        failed();
+      }
+    }
+    function copyDraft(text, box, done, failedMessage) {
+      copy(text, done, function () {
+        selectFallback(box);
+        announce(failedMessage || "Copy failed \u2014 the draft is selected; press Ctrl+C or Command+C.");
+      });
+    }
+    function on(selector, handler) {
+      var el = panel.querySelector(selector);
+      if (el) { el.addEventListener("click", handler); }
+    }
+    xBox.addEventListener("input", refresh);
+    liBox.addEventListener("input", refresh);
+    refresh();
+    on("a.share-post-x", refresh);
+    on("a.share-post-li", function () {
+      refresh();
+      copyDraft(liBox.value, liBox, "Copied the LinkedIn draft. If LinkedIn opens with an empty box, paste it there.",
+        "Copy failed \u2014 if LinkedIn opened empty, come back here: the draft is selected; press Ctrl+C or Command+C.");
+    });
+    on("a.share-copy-x", function (event) {
+      event.preventDefault();
+      copyDraft(xBox.value + "\n" + permalink, xBox, "Copied the X draft and the link.");
+    });
+    on("a.share-copy-li", function (event) {
+      event.preventDefault();
+      copyDraft(liBox.value, liBox, "Copied the LinkedIn draft.");
+    });
+    on("a.share-copy-link", function (event) {
+      event.preventDefault();
+      copy(permalink, "Copied the link.", function () {
+        var at = liBox.value.indexOf(permalink);
+        if (at >= 0) {
+          selectFallback(liBox, at, at + permalink.length);
+          announce("Copy failed \u2014 the link is selected in the LinkedIn draft; press Ctrl+C or Command+C.");
+        } else {
+          announce("Copy failed \u2014 copy the link by hand: " + permalink);
+        }
+      });
+    });
+  }
+  var panels = document.querySelectorAll("details.share-drafts");
+  for (var k = 0; k < panels.length; k += 1) { wire(panels[k]); }
+}());</script>
+</body>
+</html>
