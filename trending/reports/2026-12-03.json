@@ -1,0 +1,1442 @@
+{
+  "schema_version": 2,
+  "date": "2026-12-03",
+  "issued_at": "2026-12-03T08:19:30+01:00",
+  "source": {
+    "url": "https://github.com/trending?since=daily",
+    "checked_at": "2026-12-03T07:04:33+00:00",
+    "period": "daily",
+    "total_listed": 16
+  },
+  "editorial_note": "For the eleventh morning running, GitHub listed the same sixteen projects in the same order, and every one has been featured here before, so there are no first-time cards. Three return because ==something material changed since their cards==: last30days shipped version 4.9.0 and then fixed a cleanup step that could delete user folders, AutoClip shipped a reliability release for its AI model connections, and the app-store compliance playbook marked an EU AI Act labelling deadline as live. Curation order reflects practical interest, not GitHub rank. Trending is not a release date or an endorsement.",
+  "coverage_notes": [
+    "GitHub's daily listing held 16 rows at capture, the same sixteen repositories in the same order as on 23 November to 2 December. The capture parsed exactly sixteen listing rows and is GitHub's own list, not a truncation by us; the stars-today figures did change from yesterday's capture.",
+    "All 16 listing entries were inspected. Exact public GitHub API metadata, releases since 07:00 UTC on 2 December and default-branch commits since that time were read between 07:08:29 and 07:12:16 UTC; release notes and pull requests at 07:13:03-07:14:43 UTC, and the picks' README files at 07:15:50-07:16:00 UTC. Every checked repository was active and unarchived.",
+    "Returning picks: mvanhorn/last30days-skill (cards of 17, 22, 25 and 27 November) published v4.9.0 at 15:27 UTC on 2 December and merged security pull request 1814 at 22:17 UTC; zhouxiaoka/autoclip (cards of 20, 23, 26, 29 and 30 November and 1 December) published v1.6.7 at 14:17 UTC on 2 December; mjmirza/app-store-compliance (cards of 20, 22, 27 and 29 November) merged pull request 2481 at 20:50 UTC on 2 December.",
+    "Left out although they changed: openvinotoolkit/openvino (carded on 1 December for 2026.5; master-branch GGUF support for more model architectures, no release); XiaoYouChR/Ghost-Downloader-3 (carded yesterday; browser-extension fixes and an aria2 session-info call on main, no release); cursor/plugins (an Apero plugin added and the Salesforce Headless 360 plugin removed ahead of a move to Salesforce's own repository); Tracer-Cloud/opensre (v0.1.2026.12.3 with an empty changelog); elementalsouls/Claude-BugHunter (carded yesterday; only banner and star-chart image refreshes since).",
+    "Left out as unchanged: obra/superpowers (card of 18 November), HKUDS/CLI-Anything (card of 15 October), jingyaogong/minimind and firecrawl/firecrawl (cards of 28 November), nginx/nginx (card of 24 November), toeverything/AFFiNE (card of 21 November), cathrynlavery/diagram-design (card of 1 December) and google-labs-code/stitch-skills (card of 2 December) had no default-branch commit or release since 07:00 UTC on 2 December.",
+    "The preceding seven calendar dates, 26 November to 2 December, were checked for local history; all seven editions exist.",
+    "The official listing was captured at 08:04:33 Europe/Paris. Literal stars-today labels are GitHub's displayed period figures; API total stars and README evidence were checked separately at the times shown per card. They are not an independently audited rolling 24-hour growth measurement.",
+    "Change descriptions come from each project's own release notes and pull requests and are the maintainers' or contributors' claims; the EU AI Act wording in the compliance card is quoted by that project and was not read by us in the Official Journal. No candidate code, installer, CLI, package, plugin, extension, server or model was installed, downloaded or run, and none of this is a security audit, legal advice or an endorsement."
+  ],
+  "projects": [
+    {
+      "repository": "mvanhorn/last30days-skill",
+      "url": "https://github.com/mvanhorn/last30days-skill",
+      "trending_rank": 10,
+      "description": "An agent research skill: it searches Reddit, Hacker News, GitHub, YouTube, prediction markets and the web for a topic, ==scores what people engaged with== over the last 30 days, and writes a grounded brief.",
+      "why_interesting": "Material change since the 27 November card on versions 4.7.0 and 4.8.0: version 4.9.0, released on the afternoon of 2 December, adds ==News RSS as a default-on source== for mainstream news and OPML feed lists, alongside dozens of fixes to ranking, date windows and rendering. Hours later a security pull request answered third-party skill audits: it fixed ==a cleanup trap that could recursively delete a user's own folders== when certain environment variables were already set, and removed links to a remote install script.",
+      "caveat": "The folder-deletion fix and the audit clean-up landed after the release, so ==no tagged version includes them yet==. The skill can still read X and Reddit cookies from installed browsers and pulls in prediction-market odds, and the pull request itself says some audit warnings remain by design. Disclosure: an earlier version powers part of The AI Gazette's research step.",
+      "category": "AI agents / Research / Release",
+      "language": "Python",
+      "license": "MIT",
+      "stars_total": 79765,
+      "stars_period": 693,
+      "stars_period_label": "693 stars today",
+      "archived": false,
+      "metadata_checked_at": "2026-12-03T07:10:48+00:00",
+      "readme_checked_at": "2026-12-03T07:15:50+00:00",
+      "evidence_urls": [
+        "https://github.com/mvanhorn/last30days-skill",
+        "https://api.github.com/repos/mvanhorn/last30days-skill",
+        "https://github.com/mvanhorn/last30days-skill/releases/tag/v4.9.0",
+        "https://github.com/mvanhorn/last30days-skill/pull/1814",
+        "https://github.com/mvanhorn/last30days-skill/pull/1803"
+      ],
+      "readme_source_url": "https://api.github.com/repos/mvanhorn/last30days-skill/readme"
+    },
+    {
+      "repository": "zhouxiaoka/autoclip",
+      "url": "https://github.com/zhouxiaoka/autoclip",
+      "trending_rank": 16,
+      "description": "A local-first desktop app and MCP server that ==cuts long videos into captioned short clips==: podcasts, interviews and lectures in, vertical clips with subtitles, covers and post text out.",
+      "why_interesting": "Material change since the 1 December card on version 1.6.5: version 1.6.7, released on 2 December, is ==a reliability release for its AI model connections==. The notes say it repairs the ChatGPT sign-in beta's connection tests and failed generations, falls back to other Gemini models when one is retired or overloaded, and handles missing local Ollama models instead of misreporting a bad address. Community fixes cover Final Cut Pro export, a macOS hang when rendering Chinese subtitles and Korean caption wrapping.",
+      "caveat": "The Gemini fallback can ==switch to a different, lighter model mid-job==, so output quality may change without a new setting. The installers are still not code-signed or notarized, the README now credits a second sponsor, an AI model gateway with a referral link, and clipping someone else's video needs the rights to it.",
+      "category": "Video / AI tools / Release",
+      "language": "Python",
+      "license": "MIT",
+      "stars_total": 21177,
+      "stars_period": 790,
+      "stars_period_label": "790 stars today",
+      "archived": false,
+      "metadata_checked_at": "2026-12-03T07:12:16+00:00",
+      "readme_checked_at": "2026-12-03T07:15:55+00:00",
+      "evidence_urls": [
+        "https://github.com/zhouxiaoka/autoclip",
+        "https://api.github.com/repos/zhouxiaoka/autoclip",
+        "https://github.com/zhouxiaoka/autoclip/releases/tag/v1.6.7"
+      ],
+      "readme_source_url": "https://api.github.com/repos/zhouxiaoka/autoclip/readme"
+    },
+    {
+      "repository": "mjmirza/app-store-compliance",
+      "url": "https://github.com/mjmirza/app-store-compliance",
+      "trending_rank": 12,
+      "description": "A pre-submission playbook and guard for app-store reviews: it maps ==documented Apple and Google Play rejection patterns to fixes== and can block an AI coding agent's submit command while a critical risk stands.",
+      "why_interesting": "Material change since the 29 November card on v2.5.4: on 2 December the project marked ==the EU AI Act's labelling deadline for older generative AI systems as live==. According to the pull request, which quotes the consolidated act, providers whose systems generating synthetic audio, images, video or text were on the market before 2 August 2026 had until 2 December 2026 to comply with Article 50(2), the duty to mark such output. A Google Play payments rule for Japan that took effect on 1 December was folded into the docs the same way.",
+      "caveat": "This is ==a record-keeping change, not a new check==: the deadline entry already existed, and the legal reading is the maintainer's, not legal advice, so confirm it against the Official Journal. The licence is the OpenRoots Agent License 2.3, not an OSI open-source licence.",
+      "category": "Mobile developer tools / Compliance",
+      "language": "Shell",
+      "license": "OpenRoots Agent License 2.3",
+      "stars_total": 10707,
+      "stars_period": 396,
+      "stars_period_label": "396 stars today",
+      "archived": false,
+      "metadata_checked_at": "2026-12-03T07:11:22+00:00",
+      "readme_checked_at": "2026-12-03T07:16:00+00:00",
+      "evidence_urls": [
+        "https://github.com/mjmirza/app-store-compliance",
+        "https://api.github.com/repos/mjmirza/app-store-compliance",
+        "https://github.com/mjmirza/app-store-compliance/pull/2481"
+      ],
+      "readme_source_url": "https://api.github.com/repos/mjmirza/app-store-compliance/readme"
+    }
+  ],
+  "listing": [
+    {
+      "rank": 1,
+      "repository": "elementalsouls/Claude-BugHunter",
+      "url": "https://github.com/elementalsouls/Claude-BugHunter",
+      "description": "A Claude Code skill bundle for bug hunting and external red-team work - 85 skills, 16 slash commands, 681 disclosed-report patterns curated across 24 core vulnerability classes, plus enterprise identity + infrastructure attack matrices.",
+      "language": "Python",
+      "stars_total": 33510,
+      "stars_period": 1595,
+      "stars_period_label": "1,595 stars today"
+    },
+    {
+      "rank": 2,
+      "repository": "obra/superpowers",
+      "url": "https://github.com/obra/superpowers",
+      "description": "An agentic skills framework & software development methodology that works.",
+      "language": "Shell",
+      "stars_total": 331670,
+      "stars_period": 973,
+      "stars_period_label": "973 stars today"
+    },
+    {
+      "rank": 3,
+      "repository": "HKUDS/CLI-Anything",
+      "url": "https://github.com/HKUDS/CLI-Anything",
+      "description": "\"CLI-Anything: Making ALL Software Agent-Native\" -- CLI-Hub: https://clianything.cc/",
+      "language": "Python",
+      "stars_total": 70142,
+      "stars_period": 577,
+      "stars_period_label": "577 stars today"
+    },
+    {
+      "rank": 4,
+      "repository": "jingyaogong/minimind",
+      "url": "https://github.com/jingyaogong/minimind",
+      "description": "🧠 两小时从 0 训出你的 64M 大模型。Train your own 64M LLM from scratch in 2 hours.",
+      "language": "Python",
+      "stars_total": 75003,
+      "stars_period": 557,
+      "stars_period_label": "557 stars today"
+    },
+    {
+      "rank": 5,
+      "repository": "cursor/plugins",
+      "url": "https://github.com/cursor/plugins",
+      "description": "Cursor plugin specification and official plugins",
+      "language": "TypeScript",
+      "stars_total": 21195,
+      "stars_period": 232,
+      "stars_period_label": "232 stars today"
+    },
+    {
+      "rank": 6,
+      "repository": "firecrawl/firecrawl",
+      "url": "https://github.com/firecrawl/firecrawl",
+      "description": "Firecrawl is the knowledge infrastructure to make your agents smarter. It connects your agents to the web, and to Alexandria, our library of everything else.",
+      "language": "TypeScript",
+      "stars_total": 215670,
+      "stars_period": 839,
+      "stars_period_label": "839 stars today"
+    },
+    {
+      "rank": 7,
+      "repository": "nginx/nginx",
+      "url": "https://github.com/nginx/nginx",
+      "description": "The official NGINX Open Source repository.",
+      "language": "C",
+      "stars_total": 34275,
+      "stars_period": 132,
+      "stars_period_label": "132 stars today"
+    },
+    {
+      "rank": 8,
+      "repository": "openvinotoolkit/openvino",
+      "url": "https://github.com/openvinotoolkit/openvino",
+      "description": "OpenVINO™ is an open source toolkit for optimizing and deploying AI inference",
+      "language": "C++",
+      "stars_total": 13648,
+      "stars_period": 157,
+      "stars_period_label": "157 stars today"
+    },
+    {
+      "rank": 9,
+      "repository": "cathrynlavery/diagram-design",
+      "url": "https://github.com/cathrynlavery/diagram-design",
+      "description": "Editorial diagram design for Claude Code, Codex, GitHub Copilot, Cursor, Factory Droid, Qoder, and Pi. 54 diagram types. Self-contained HTML + SVG. No shadows. No Mermaid slop.",
+      "language": "HTML",
+      "stars_total": 78098,
+      "stars_period": 809,
+      "stars_period_label": "809 stars today"
+    },
+    {
+      "rank": 10,
+      "repository": "mvanhorn/last30days-skill",
+      "url": "https://github.com/mvanhorn/last30days-skill",
+      "description": "The #1 agentic social search engine. AI agent skill that researches any topic across Reddit, X, YouTube, TikTok, HN, Polymarket & 15+ sources.",
+      "language": "Python",
+      "stars_total": 79763,
+      "stars_period": 693,
+      "stars_period_label": "693 stars today"
+    },
+    {
+      "rank": 11,
+      "repository": "google-labs-code/stitch-skills",
+      "url": "https://github.com/google-labs-code/stitch-skills",
+      "description": "A library of Agent Skills designed to work with the Stitch MCP server. Each skill follows the Agent Skills open standard, for compatibility with coding agents such as Antigravity, Gemini CLI, Claude Code, Cursor.",
+      "language": "TypeScript",
+      "stars_total": 15853,
+      "stars_period": 400,
+      "stars_period_label": "400 stars today"
+    },
+    {
+      "rank": 12,
+      "repository": "mjmirza/app-store-compliance",
+      "url": "https://github.com/mjmirza/app-store-compliance",
+      "description": "Avoid common App Store and Google Play rejections. Open playbook and pre-submission guard with 128 documented rejection patterns and fixes, privacy manifest and Data safety checks, 117 tracked deadlines (EU AI Act, DSA, COPPA, age laws), and a skill for AI coding agents.",
+      "language": "Shell",
+      "stars_total": 10704,
+      "stars_period": 396,
+      "stars_period_label": "396 stars today"
+    },
+    {
+      "rank": 13,
+      "repository": "Tracer-Cloud/opensre",
+      "url": "https://github.com/Tracer-Cloud/opensre",
+      "description": "The open-source agent for CI/CD reliability.",
+      "language": "Python",
+      "stars_total": 17719,
+      "stars_period": 302,
+      "stars_period_label": "302 stars today"
+    },
+    {
+      "rank": 14,
+      "repository": "toeverything/AFFiNE",
+      "url": "https://github.com/toeverything/AFFiNE",
+      "description": "There can be more than Notion and Miro. AFFiNE(pronounced [ə‘fain]) is a next-gen knowledge base that brings planning, sorting and creating all together. Privacy first, open-source, customizable and ready to use.",
+      "language": "TypeScript",
+      "stars_total": 81864,
+      "stars_period": 463,
+      "stars_period_label": "463 stars today"
+    },
+    {
+      "rank": 15,
+      "repository": "XiaoYouChR/Ghost-Downloader-3",
+      "url": "https://github.com/XiaoYouChR/Ghost-Downloader-3",
+      "description": "The only downloader you need. 下载器的集大成者。",
+      "language": "Python",
+      "stars_total": 23796,
+      "stars_period": 771,
+      "stars_period_label": "771 stars today"
+    },
+    {
+      "rank": 16,
+      "repository": "zhouxiaoka/autoclip",
+      "url": "https://github.com/zhouxiaoka/autoclip",
+      "description": "AutoClip｜The open-source OpusClip alternative — local-first AI clipping & MCP server, zero subscriptions. 一个链接，一键出片。开源 AI 视频剪辑桌面工具，将播客、访谈、课程等长视频自动剪成短视频，生成字幕、封面和发布文案，适配抖音、小红书、TikTok、Reels 与 YouTube Shorts。",
+      "language": "Python",
+      "stars_total": 21171,
+      "stars_period": 790,
+      "stars_period_label": "790 stars today"
+    }
+  ],
+  "tracked": [
+    {
+      "repository": "mksglu/context-mode",
+      "url": "https://github.com/mksglu/context-mode",
+      "stars_total": 34707,
+      "archived": false,
+      "checked_at": "2026-12-03T07:18:52+00:00"
+    },
+    {
+      "repository": "xtool-org/xtool",
+      "url": "https://github.com/xtool-org/xtool",
+      "stars_total": 16316,
+      "archived": false,
+      "checked_at": "2026-12-03T07:18:52+00:00"
+    },
+    {
+      "repository": "morluto/rea",
+      "url": "https://github.com/morluto/rea",
+      "stars_total": 487672,
+      "archived": false,
+      "checked_at": "2026-12-03T07:18:52+00:00"
+    },
+    {
+      "repository": "debpalash/VoiceStudio",
+      "url": "https://github.com/debpalash/VoiceStudio",
+      "stars_total": 121946,
+      "archived": false,
+      "checked_at": "2026-12-03T07:18:52+00:00"
+    },
+    {
+      "repository": "HKUDS/CLI-Anything",
+      "url": "https://github.com/HKUDS/CLI-Anything",
+      "stars_total": 70146,
+      "archived": false,
+      "checked_at": "2026-12-03T07:18:52+00:00"
+    },
+    {
+      "repository": "vxcontrol/pentagi",
+      "url": "https://github.com/vxcontrol/pentagi",
+      "stars_total": 35568,
+      "archived": false,
+      "checked_at": "2026-12-03T07:18:52+00:00"
+    },
+    {
+      "repository": "NationalSecurityAgency/ghidra",
+      "url": "https://github.com/NationalSecurityAgency/ghidra",
+      "stars_total": 102008,
+      "archived": false,
+      "checked_at": "2026-12-03T07:18:52+00:00"
+    },
+    {
+      "repository": "xerj-org/xerj",
+      "url": "https://github.com/xerj-org/xerj",
+      "stars_total": 23453,
+      "archived": false,
+      "checked_at": "2026-12-03T07:18:52+00:00"
+    },
+    {
+      "repository": "K-Dense-AI/scientific-agent-skills",
+      "url": "https://github.com/K-Dense-AI/scientific-agent-skills",
+      "stars_total": 59379,
+      "archived": false,
+      "checked_at": "2026-12-03T07:18:52+00:00"
+    },
+    {
+      "repository": "affaan-m/ECC",
+      "url": "https://github.com/affaan-m/ECC",
+      "stars_total": 315480,
+      "archived": false,
+      "checked_at": "2026-12-03T07:18:52+00:00"
+    },
+    {
+      "repository": "lightseekorg/tokenspeed",
+      "url": "https://github.com/lightseekorg/tokenspeed",
+      "stars_total": 2983,
+      "archived": false,
+      "checked_at": "2026-12-03T07:18:52+00:00"
+    },
+    {
+      "repository": "anthropics/claude-plugins-official",
+      "url": "https://github.com/anthropics/claude-plugins-official",
+      "stars_total": 49029,
+      "archived": false,
+      "checked_at": "2026-12-03T07:18:52+00:00"
+    },
+    {
+      "repository": "LibreSpark/LibreTV",
+      "url": "https://github.com/LibreSpark/LibreTV",
+      "stars_total": 26792,
+      "archived": false,
+      "checked_at": "2026-12-03T07:18:52+00:00"
+    },
+    {
+      "repository": "android/skills",
+      "url": "https://github.com/android/skills",
+      "stars_total": 10845,
+      "archived": false,
+      "checked_at": "2026-12-03T07:18:52+00:00"
+    },
+    {
+      "repository": "obra/superpowers",
+      "url": "https://github.com/obra/superpowers",
+      "stars_total": 331685,
+      "archived": false,
+      "checked_at": "2026-12-03T07:18:52+00:00"
+    },
+    {
+      "repository": "MadsLorentzen/ai-job-search",
+      "url": "https://github.com/MadsLorentzen/ai-job-search",
+      "stars_total": 74383,
+      "archived": false,
+      "checked_at": "2026-12-03T07:18:52+00:00"
+    },
+    {
+      "repository": "ruvnet/ruflo",
+      "url": "https://github.com/ruvnet/ruflo",
+      "stars_total": 82799,
+      "archived": false,
+      "checked_at": "2026-12-03T07:18:52+00:00"
+    },
+    {
+      "repository": "hmjz100/LinkSwift",
+      "url": "https://github.com/hmjz100/LinkSwift",
+      "stars_total": 42204,
+      "archived": false,
+      "checked_at": "2026-12-03T07:18:52+00:00"
+    },
+    {
+      "repository": "anomalyco/opencode",
+      "url": "https://github.com/anomalyco/opencode",
+      "stars_total": 230757,
+      "archived": false,
+      "checked_at": "2026-12-03T07:18:52+00:00"
+    },
+    {
+      "repository": "akitaonrails/ai-memory",
+      "url": "https://github.com/akitaonrails/ai-memory",
+      "stars_total": 16724,
+      "archived": false,
+      "checked_at": "2026-12-03T07:18:52+00:00"
+    },
+    {
+      "repository": "stablyai/orca",
+      "url": "https://github.com/stablyai/orca",
+      "stars_total": 152604,
+      "archived": false,
+      "checked_at": "2026-12-03T07:18:52+00:00"
+    },
+    {
+      "repository": "Comfy-Org/ComfyUI",
+      "url": "https://github.com/Comfy-Org/ComfyUI",
+      "stars_total": 149723,
+      "archived": false,
+      "checked_at": "2026-12-03T07:18:52+00:00"
+    },
+    {
+      "repository": "mlabonne/llm-course",
+      "url": "https://github.com/mlabonne/llm-course",
+      "stars_total": 85426,
+      "archived": false,
+      "checked_at": "2026-12-03T07:18:52+00:00"
+    },
+    {
+      "repository": "headroomlabs-ai/headroom",
+      "url": "https://github.com/headroomlabs-ai/headroom",
+      "stars_total": 81413,
+      "archived": false,
+      "checked_at": "2026-12-03T07:18:52+00:00"
+    },
+    {
+      "repository": "withmarbleapp/os-taxonomy",
+      "url": "https://github.com/withmarbleapp/os-taxonomy",
+      "stars_total": 7817,
+      "archived": false,
+      "checked_at": "2026-12-03T07:18:52+00:00"
+    },
+    {
+      "repository": "shiyu-coder/Kronos",
+      "url": "https://github.com/shiyu-coder/Kronos",
+      "stars_total": 48426,
+      "archived": false,
+      "checked_at": "2026-12-03T07:18:52+00:00"
+    },
+    {
+      "repository": "anthropics/claude-code",
+      "url": "https://github.com/anthropics/claude-code",
+      "stars_total": 157948,
+      "archived": false,
+      "checked_at": "2026-12-03T07:18:52+00:00"
+    },
+    {
+      "repository": "cloudflare/security-audit-skill",
+      "url": "https://github.com/cloudflare/security-audit-skill",
+      "stars_total": 81754,
+      "archived": false,
+      "checked_at": "2026-12-03T07:18:52+00:00"
+    },
+    {
+      "repository": "Graphify-Labs/graphify",
+      "url": "https://github.com/Graphify-Labs/graphify",
+      "stars_total": 156399,
+      "archived": false,
+      "checked_at": "2026-12-03T07:18:52+00:00"
+    },
+    {
+      "repository": "vllm-project/vllm",
+      "url": "https://github.com/vllm-project/vllm",
+      "stars_total": 98084,
+      "archived": false,
+      "checked_at": "2026-12-03T07:18:52+00:00"
+    },
+    {
+      "repository": "DietrichGebert/ponytail",
+      "url": "https://github.com/DietrichGebert/ponytail",
+      "stars_total": 203840,
+      "archived": false,
+      "checked_at": "2026-12-03T07:18:52+00:00"
+    },
+    {
+      "repository": "anthropics/knowledge-work-plugins",
+      "url": "https://github.com/anthropics/knowledge-work-plugins",
+      "stars_total": 37548,
+      "archived": false,
+      "checked_at": "2026-12-03T07:18:52+00:00"
+    },
+    {
+      "repository": "twentyhq/twenty",
+      "url": "https://github.com/twentyhq/twenty",
+      "stars_total": 61829,
+      "archived": false,
+      "checked_at": "2026-12-03T07:18:52+00:00"
+    },
+    {
+      "repository": "supabase/supabase",
+      "url": "https://github.com/supabase/supabase",
+      "stars_total": 115797,
+      "archived": false,
+      "checked_at": "2026-12-03T07:18:52+00:00"
+    },
+    {
+      "repository": "php/php-src",
+      "url": "https://github.com/php/php-src",
+      "stars_total": 41891,
+      "archived": false,
+      "checked_at": "2026-12-03T07:18:52+00:00"
+    },
+    {
+      "repository": "fastapi/fastapi",
+      "url": "https://github.com/fastapi/fastapi",
+      "stars_total": 105206,
+      "archived": false,
+      "checked_at": "2026-12-03T07:18:52+00:00"
+    },
+    {
+      "repository": "Meloong-Git/PCL",
+      "url": "https://github.com/Meloong-Git/PCL",
+      "stars_total": 9896,
+      "archived": false,
+      "checked_at": "2026-12-03T07:18:52+00:00"
+    },
+    {
+      "repository": "luongnv89/claude-howto",
+      "url": "https://github.com/luongnv89/claude-howto",
+      "stars_total": 47796,
+      "archived": false,
+      "checked_at": "2026-12-03T07:18:52+00:00"
+    },
+    {
+      "repository": "nodejs/node",
+      "url": "https://github.com/nodejs/node",
+      "stars_total": 123826,
+      "archived": false,
+      "checked_at": "2026-12-03T07:18:52+00:00"
+    },
+    {
+      "repository": "NVIDIA/OpenShell",
+      "url": "https://github.com/NVIDIA/OpenShell",
+      "stars_total": 22159,
+      "archived": false,
+      "checked_at": "2026-12-03T07:18:52+00:00"
+    },
+    {
+      "repository": "SnailSploit/Claude-Red",
+      "url": "https://github.com/SnailSploit/Claude-Red",
+      "stars_total": 11852,
+      "archived": false,
+      "checked_at": "2026-12-03T07:18:52+00:00"
+    },
+    {
+      "repository": "OpenBMB/VoxCPM",
+      "url": "https://github.com/OpenBMB/VoxCPM",
+      "stars_total": 43527,
+      "archived": false,
+      "checked_at": "2026-12-03T07:18:52+00:00"
+    },
+    {
+      "repository": "Renhuai123/ziwei-doushu",
+      "url": "https://github.com/Renhuai123/ziwei-doushu",
+      "stars_total": 20696,
+      "archived": false,
+      "checked_at": "2026-12-03T07:18:52+00:00"
+    },
+    {
+      "repository": "aws/agent-toolkit-for-aws",
+      "url": "https://github.com/aws/agent-toolkit-for-aws",
+      "stars_total": 3752,
+      "archived": false,
+      "checked_at": "2026-12-03T07:18:52+00:00"
+    },
+    {
+      "repository": "pbakaus/impeccable",
+      "url": "https://github.com/pbakaus/impeccable",
+      "stars_total": 121124,
+      "archived": false,
+      "checked_at": "2026-12-03T07:18:52+00:00"
+    },
+    {
+      "repository": "Nutlope/hallmark",
+      "url": "https://github.com/Nutlope/hallmark",
+      "stars_total": 65590,
+      "archived": false,
+      "checked_at": "2026-12-03T07:18:52+00:00"
+    },
+    {
+      "repository": "makecindy/cindy",
+      "url": "https://github.com/makecindy/cindy",
+      "stars_total": 10944,
+      "archived": false,
+      "checked_at": "2026-12-03T07:18:52+00:00"
+    },
+    {
+      "repository": "pollen-robotics/microduck",
+      "url": "https://github.com/pollen-robotics/microduck",
+      "stars_total": 14248,
+      "archived": false,
+      "checked_at": "2026-12-03T07:18:52+00:00"
+    },
+    {
+      "repository": "google-gemini/gemini-cli",
+      "url": "https://github.com/google-gemini/gemini-cli",
+      "stars_total": 109545,
+      "archived": false,
+      "checked_at": "2026-12-03T07:18:52+00:00"
+    },
+    {
+      "repository": "coollabsio/coolify",
+      "url": "https://github.com/coollabsio/coolify",
+      "stars_total": 67553,
+      "archived": false,
+      "checked_at": "2026-12-03T07:18:52+00:00"
+    },
+    {
+      "repository": "JetBrains/thinkrail",
+      "url": "https://github.com/JetBrains/thinkrail",
+      "stars_total": 8530,
+      "archived": false,
+      "checked_at": "2026-12-03T07:18:52+00:00"
+    },
+    {
+      "repository": "AgriciDaniel/claude-seo",
+      "url": "https://github.com/AgriciDaniel/claude-seo",
+      "stars_total": 34326,
+      "archived": false,
+      "checked_at": "2026-12-03T07:18:52+00:00"
+    },
+    {
+      "repository": "TauricResearch/TradingAgents",
+      "url": "https://github.com/TauricResearch/TradingAgents",
+      "stars_total": 124492,
+      "archived": false,
+      "checked_at": "2026-12-03T07:18:52+00:00"
+    },
+    {
+      "repository": "NVIDIA/SkillSpector",
+      "url": "https://github.com/NVIDIA/SkillSpector",
+      "stars_total": 28618,
+      "archived": false,
+      "checked_at": "2026-12-03T07:18:52+00:00"
+    },
+    {
+      "repository": "gitroomhq/postiz-app",
+      "url": "https://github.com/gitroomhq/postiz-app",
+      "stars_total": 42944,
+      "archived": false,
+      "checked_at": "2026-12-03T07:18:52+00:00"
+    },
+    {
+      "repository": "nightly-labs/openbot",
+      "url": "https://github.com/nightly-labs/openbot",
+      "stars_total": 13819,
+      "archived": false,
+      "checked_at": "2026-12-03T07:18:52+00:00"
+    },
+    {
+      "repository": "Panniantong/Agent-Reach",
+      "url": "https://github.com/Panniantong/Agent-Reach",
+      "stars_total": 116803,
+      "archived": false,
+      "checked_at": "2026-12-03T07:18:52+00:00"
+    },
+    {
+      "repository": "alchaincyf/huashu-design",
+      "url": "https://github.com/alchaincyf/huashu-design",
+      "stars_total": 31558,
+      "archived": false,
+      "checked_at": "2026-12-03T07:18:52+00:00"
+    },
+    {
+      "repository": "HKUDS/DeepTutor",
+      "url": "https://github.com/HKUDS/DeepTutor",
+      "stars_total": 65258,
+      "archived": false,
+      "checked_at": "2026-12-03T07:18:52+00:00"
+    },
+    {
+      "repository": "elayadesign/ai-design-skills",
+      "url": "https://github.com/elayadesign/ai-design-skills",
+      "stars_total": 17127,
+      "archived": false,
+      "checked_at": "2026-12-03T07:18:52+00:00"
+    },
+    {
+      "repository": "macro-inc/macro",
+      "url": "https://github.com/macro-inc/macro",
+      "stars_total": 6735,
+      "archived": false,
+      "checked_at": "2026-12-03T07:18:52+00:00"
+    },
+    {
+      "repository": "expo/skills",
+      "url": "https://github.com/expo/skills",
+      "stars_total": 4284,
+      "archived": false,
+      "checked_at": "2026-12-03T07:18:52+00:00"
+    },
+    {
+      "repository": "ruvnet/RuView",
+      "url": "https://github.com/ruvnet/RuView",
+      "stars_total": 105926,
+      "archived": false,
+      "checked_at": "2026-12-03T07:18:52+00:00"
+    },
+    {
+      "repository": "xiaolai/the-craft-of-selfteaching",
+      "url": "https://github.com/xiaolai/the-craft-of-selfteaching",
+      "stars_total": 19542,
+      "archived": false,
+      "checked_at": "2026-12-03T07:18:52+00:00"
+    },
+    {
+      "repository": "CopilotKit/OpenBot",
+      "url": "https://github.com/CopilotKit/OpenBot",
+      "stars_total": 14561,
+      "archived": false,
+      "checked_at": "2026-12-03T07:18:52+00:00"
+    },
+    {
+      "repository": "milind-soni/OpenMausBot",
+      "url": "https://github.com/milind-soni/OpenMausBot",
+      "stars_total": 30144,
+      "archived": false,
+      "checked_at": "2026-12-03T07:18:52+00:00"
+    },
+    {
+      "repository": "thedotmack/claude-mem",
+      "url": "https://github.com/thedotmack/claude-mem",
+      "stars_total": 121453,
+      "archived": false,
+      "checked_at": "2026-12-03T07:18:52+00:00"
+    },
+    {
+      "repository": "Donchitos/Claude-Code-Game-Studios",
+      "url": "https://github.com/Donchitos/Claude-Code-Game-Studios",
+      "stars_total": 41832,
+      "archived": false,
+      "checked_at": "2026-12-03T07:18:52+00:00"
+    },
+    {
+      "repository": "lightpanda-io/browser",
+      "url": "https://github.com/lightpanda-io/browser",
+      "stars_total": 42859,
+      "archived": false,
+      "checked_at": "2026-12-03T07:18:52+00:00"
+    },
+    {
+      "repository": "pingdotgg/t3code",
+      "url": "https://github.com/pingdotgg/t3code",
+      "stars_total": 87722,
+      "archived": false,
+      "checked_at": "2026-12-03T07:18:52+00:00"
+    },
+    {
+      "repository": "mattpocock/skills",
+      "url": "https://github.com/mattpocock/skills",
+      "stars_total": 338097,
+      "archived": false,
+      "checked_at": "2026-12-03T07:18:52+00:00"
+    },
+    {
+      "repository": "anthropics/skills",
+      "url": "https://github.com/anthropics/skills",
+      "stars_total": 203774,
+      "archived": false,
+      "checked_at": "2026-12-03T07:18:52+00:00"
+    },
+    {
+      "repository": "Orkas-AI/Orkas",
+      "url": "https://github.com/Orkas-AI/Orkas",
+      "stars_total": 7687,
+      "archived": false,
+      "checked_at": "2026-12-03T07:18:52+00:00"
+    },
+    {
+      "repository": "vorssaint/vorssaint-utils",
+      "url": "https://github.com/vorssaint/vorssaint-utils",
+      "stars_total": 37333,
+      "archived": false,
+      "checked_at": "2026-12-03T07:18:52+00:00"
+    },
+    {
+      "repository": "THU-MAIC/OpenMAIC",
+      "url": "https://github.com/THU-MAIC/OpenMAIC",
+      "stars_total": 45581,
+      "archived": false,
+      "checked_at": "2026-12-03T07:18:52+00:00"
+    },
+    {
+      "repository": "bregman-arie/devops-exercises",
+      "url": "https://github.com/bregman-arie/devops-exercises",
+      "stars_total": 87054,
+      "archived": false,
+      "checked_at": "2026-12-03T07:18:52+00:00"
+    },
+    {
+      "repository": "beenuar/AiSOC",
+      "url": "https://github.com/beenuar/AiSOC",
+      "stars_total": 8900,
+      "archived": false,
+      "checked_at": "2026-12-03T07:18:52+00:00"
+    },
+    {
+      "repository": "cjpais/Handy",
+      "url": "https://github.com/cjpais/Handy",
+      "stars_total": 41240,
+      "archived": false,
+      "checked_at": "2026-12-03T07:18:52+00:00"
+    },
+    {
+      "repository": "FlashML-org/FreeToken",
+      "url": "https://github.com/FlashML-org/FreeToken",
+      "stars_total": 17877,
+      "archived": false,
+      "checked_at": "2026-12-03T07:18:52+00:00"
+    },
+    {
+      "repository": "kornia/kornia",
+      "url": "https://github.com/kornia/kornia",
+      "stars_total": 12499,
+      "archived": false,
+      "checked_at": "2026-12-03T07:18:52+00:00"
+    },
+    {
+      "repository": "hyprwm/Hyprland",
+      "url": "https://github.com/hyprwm/Hyprland",
+      "stars_total": 40890,
+      "archived": false,
+      "checked_at": "2026-12-03T07:18:52+00:00"
+    },
+    {
+      "repository": "vercel-labs/agent-desktop",
+      "url": "https://github.com/vercel-labs/agent-desktop",
+      "stars_total": 27831,
+      "archived": false,
+      "checked_at": "2026-12-03T07:18:52+00:00"
+    },
+    {
+      "repository": "max-sixty/worktrunk",
+      "url": "https://github.com/max-sixty/worktrunk",
+      "stars_total": 12906,
+      "archived": false,
+      "checked_at": "2026-12-03T07:18:52+00:00"
+    },
+    {
+      "repository": "JustVugg/colibri",
+      "url": "https://github.com/JustVugg/colibri",
+      "stars_total": 54406,
+      "archived": false,
+      "checked_at": "2026-12-03T07:18:52+00:00"
+    },
+    {
+      "repository": "D4Vinci/Scrapling",
+      "url": "https://github.com/D4Vinci/Scrapling",
+      "stars_total": 107748,
+      "archived": false,
+      "checked_at": "2026-12-03T07:18:52+00:00"
+    },
+    {
+      "repository": "paperclipai/paperclip",
+      "url": "https://github.com/paperclipai/paperclip",
+      "stars_total": 119047,
+      "archived": false,
+      "checked_at": "2026-12-03T07:18:52+00:00"
+    },
+    {
+      "repository": "karpathy/nanochat",
+      "url": "https://github.com/karpathy/nanochat",
+      "stars_total": 61055,
+      "archived": false,
+      "checked_at": "2026-12-03T07:18:52+00:00"
+    },
+    {
+      "repository": "floci-io/floci",
+      "url": "https://github.com/floci-io/floci",
+      "stars_total": 32296,
+      "archived": false,
+      "checked_at": "2026-12-03T07:18:52+00:00"
+    },
+    {
+      "repository": "anomalyco/hex",
+      "url": "https://github.com/anomalyco/hex",
+      "stars_total": 9484,
+      "archived": false,
+      "checked_at": "2026-12-03T07:18:52+00:00"
+    },
+    {
+      "repository": "spotify/portal-ai-plugins",
+      "url": "https://github.com/spotify/portal-ai-plugins",
+      "stars_total": 3322,
+      "archived": false,
+      "checked_at": "2026-12-03T07:18:52+00:00"
+    },
+    {
+      "repository": "Usagi-org/ai-goofish-monitor",
+      "url": "https://github.com/Usagi-org/ai-goofish-monitor",
+      "stars_total": 21472,
+      "archived": false,
+      "checked_at": "2026-12-03T07:18:52+00:00"
+    },
+    {
+      "repository": "NVIDIA/auto-ontology",
+      "url": "https://github.com/NVIDIA/auto-ontology",
+      "stars_total": 18940,
+      "archived": false,
+      "checked_at": "2026-12-03T07:18:52+00:00"
+    },
+    {
+      "repository": "github/spec-kit",
+      "url": "https://github.com/github/spec-kit",
+      "stars_total": 153565,
+      "archived": false,
+      "checked_at": "2026-12-03T07:18:52+00:00"
+    },
+    {
+      "repository": "The-PR-Agent/pr-agent",
+      "url": "https://github.com/The-PR-Agent/pr-agent",
+      "stars_total": 16836,
+      "archived": false,
+      "checked_at": "2026-12-03T07:18:52+00:00"
+    },
+    {
+      "repository": "FareedKhan-dev/kimi-k3-in-c",
+      "url": "https://github.com/FareedKhan-dev/kimi-k3-in-c",
+      "stars_total": 12916,
+      "archived": false,
+      "checked_at": "2026-12-03T07:18:52+00:00"
+    },
+    {
+      "repository": "JiaFeiMiao-K-Cat/DiscImageStudio",
+      "url": "https://github.com/JiaFeiMiao-K-Cat/DiscImageStudio",
+      "stars_total": 11254,
+      "archived": false,
+      "checked_at": "2026-12-03T07:18:52+00:00"
+    },
+    {
+      "repository": "Thysrael/Horizon",
+      "url": "https://github.com/Thysrael/Horizon",
+      "stars_total": 15615,
+      "archived": false,
+      "checked_at": "2026-12-03T07:18:52+00:00"
+    },
+    {
+      "repository": "lz4/lz4",
+      "url": "https://github.com/lz4/lz4",
+      "stars_total": 12935,
+      "archived": false,
+      "checked_at": "2026-12-03T07:18:52+00:00"
+    },
+    {
+      "repository": "vercel-labs/agent-browser",
+      "url": "https://github.com/vercel-labs/agent-browser",
+      "stars_total": 55224,
+      "archived": false,
+      "checked_at": "2026-12-03T07:18:52+00:00"
+    },
+    {
+      "repository": "google/skills",
+      "url": "https://github.com/google/skills",
+      "stars_total": 25503,
+      "archived": false,
+      "checked_at": "2026-12-03T07:18:52+00:00"
+    },
+    {
+      "repository": "microsoft/VibeVoice",
+      "url": "https://github.com/microsoft/VibeVoice",
+      "stars_total": 57677,
+      "archived": false,
+      "checked_at": "2026-12-03T07:18:52+00:00"
+    },
+    {
+      "repository": "rails/rails",
+      "url": "https://github.com/rails/rails",
+      "stars_total": 59191,
+      "archived": false,
+      "checked_at": "2026-12-03T07:18:52+00:00"
+    },
+    {
+      "repository": "openssl/openssl",
+      "url": "https://github.com/openssl/openssl",
+      "stars_total": 31605,
+      "archived": false,
+      "checked_at": "2026-12-03T07:18:52+00:00"
+    },
+    {
+      "repository": "mpv-player/mpv",
+      "url": "https://github.com/mpv-player/mpv",
+      "stars_total": 38418,
+      "archived": false,
+      "checked_at": "2026-12-03T07:18:52+00:00"
+    },
+    {
+      "repository": "zed-industries/zed",
+      "url": "https://github.com/zed-industries/zed",
+      "stars_total": 96268,
+      "archived": false,
+      "checked_at": "2026-12-03T07:18:52+00:00"
+    },
+    {
+      "repository": "prometheus/prometheus",
+      "url": "https://github.com/prometheus/prometheus",
+      "stars_total": 68130,
+      "archived": false,
+      "checked_at": "2026-12-03T07:18:52+00:00"
+    },
+    {
+      "repository": "astral-sh/ruff",
+      "url": "https://github.com/astral-sh/ruff",
+      "stars_total": 51741,
+      "archived": false,
+      "checked_at": "2026-12-03T07:18:52+00:00"
+    },
+    {
+      "repository": "mbillow/localthings",
+      "url": "https://github.com/mbillow/localthings",
+      "stars_total": 1475,
+      "archived": false,
+      "checked_at": "2026-12-03T07:18:52+00:00"
+    },
+    {
+      "repository": "ranxianglei/billion-context",
+      "url": "https://github.com/ranxianglei/billion-context",
+      "stars_total": 8965,
+      "archived": false,
+      "checked_at": "2026-12-03T07:18:52+00:00"
+    },
+    {
+      "repository": "meta/astryx",
+      "url": "https://github.com/meta/astryx",
+      "stars_total": 34549,
+      "archived": false,
+      "checked_at": "2026-12-03T07:18:52+00:00"
+    },
+    {
+      "repository": "dsx-ai-factory/nvke",
+      "url": "https://github.com/dsx-ai-factory/nvke",
+      "stars_total": 1265,
+      "archived": false,
+      "checked_at": "2026-12-03T07:18:52+00:00"
+    },
+    {
+      "repository": "sherlock-project/sherlock",
+      "url": "https://github.com/sherlock-project/sherlock",
+      "stars_total": 120552,
+      "archived": false,
+      "checked_at": "2026-12-03T07:18:52+00:00"
+    },
+    {
+      "repository": "tailwindlabs/tailwindcss",
+      "url": "https://github.com/tailwindlabs/tailwindcss",
+      "stars_total": 99107,
+      "archived": false,
+      "checked_at": "2026-12-03T07:18:52+00:00"
+    },
+    {
+      "repository": "google-deepmind/mujoco",
+      "url": "https://github.com/google-deepmind/mujoco",
+      "stars_total": 18679,
+      "archived": false,
+      "checked_at": "2026-12-03T07:18:52+00:00"
+    },
+    {
+      "repository": "anthropics/claude-quickstarts",
+      "url": "https://github.com/anthropics/claude-quickstarts",
+      "stars_total": 22004,
+      "archived": false,
+      "checked_at": "2026-12-03T07:18:52+00:00"
+    },
+    {
+      "repository": "homeassistant-ai/ha-mcp",
+      "url": "https://github.com/homeassistant-ai/ha-mcp",
+      "stars_total": 8245,
+      "archived": false,
+      "checked_at": "2026-12-03T07:18:52+00:00"
+    },
+    {
+      "repository": "garrytan/gbrain",
+      "url": "https://github.com/garrytan/gbrain",
+      "stars_total": 33842,
+      "archived": false,
+      "checked_at": "2026-12-03T07:18:52+00:00"
+    },
+    {
+      "repository": "ZhuLinsen/daily_stock_analysis",
+      "url": "https://github.com/ZhuLinsen/daily_stock_analysis",
+      "stars_total": 75774,
+      "archived": false,
+      "checked_at": "2026-12-03T07:18:52+00:00"
+    },
+    {
+      "repository": "addyosmani/agent-skills",
+      "url": "https://github.com/addyosmani/agent-skills",
+      "stars_total": 122239,
+      "archived": false,
+      "checked_at": "2026-12-03T07:18:52+00:00"
+    },
+    {
+      "repository": "tokio-rs/topcoat",
+      "url": "https://github.com/tokio-rs/topcoat",
+      "stars_total": 7397,
+      "archived": false,
+      "checked_at": "2026-12-03T07:18:52+00:00"
+    },
+    {
+      "repository": "we-promise/sure",
+      "url": "https://github.com/we-promise/sure",
+      "stars_total": 18883,
+      "archived": false,
+      "checked_at": "2026-12-03T07:18:52+00:00"
+    },
+    {
+      "repository": "openai/codex-security",
+      "url": "https://github.com/openai/codex-security",
+      "stars_total": 14546,
+      "archived": false,
+      "checked_at": "2026-12-03T07:18:52+00:00"
+    },
+    {
+      "repository": "GoogleChrome/modern-web-guidance-src",
+      "url": "https://github.com/GoogleChrome/modern-web-guidance-src",
+      "stars_total": 12456,
+      "archived": false,
+      "checked_at": "2026-12-03T07:18:52+00:00"
+    },
+    {
+      "repository": "shadcn/improve",
+      "url": "https://github.com/shadcn/improve",
+      "stars_total": 12261,
+      "archived": false,
+      "checked_at": "2026-12-03T07:18:52+00:00"
+    },
+    {
+      "repository": "TheAlgorithms/Java",
+      "url": "https://github.com/TheAlgorithms/Java",
+      "stars_total": 67403,
+      "archived": false,
+      "checked_at": "2026-12-03T07:18:52+00:00"
+    },
+    {
+      "repository": "QwenLM/qwen-code",
+      "url": "https://github.com/QwenLM/qwen-code",
+      "stars_total": 31102,
+      "archived": false,
+      "checked_at": "2026-12-03T07:18:52+00:00"
+    },
+    {
+      "repository": "ashhart/TensorFold",
+      "url": "https://github.com/ashhart/TensorFold",
+      "stars_total": 2588,
+      "archived": false,
+      "checked_at": "2026-12-03T07:18:52+00:00"
+    },
+    {
+      "repository": "Alishahryar1/free-claude-code",
+      "url": "https://github.com/Alishahryar1/free-claude-code",
+      "stars_total": 76008,
+      "archived": false,
+      "checked_at": "2026-12-03T07:18:52+00:00"
+    },
+    {
+      "repository": "ggml-org/llama.cpp",
+      "url": "https://github.com/ggml-org/llama.cpp",
+      "stars_total": 137076,
+      "archived": false,
+      "checked_at": "2026-12-03T07:18:52+00:00"
+    },
+    {
+      "repository": "nvm-sh/nvm",
+      "url": "https://github.com/nvm-sh/nvm",
+      "stars_total": 96355,
+      "archived": false,
+      "checked_at": "2026-12-03T07:18:52+00:00"
+    },
+    {
+      "repository": "pookjw/HermesEnabler",
+      "url": "https://github.com/pookjw/HermesEnabler",
+      "stars_total": 2762,
+      "archived": false,
+      "checked_at": "2026-12-03T07:18:52+00:00"
+    },
+    {
+      "repository": "alibaba/open-code-review",
+      "url": "https://github.com/alibaba/open-code-review",
+      "stars_total": 57954,
+      "archived": false,
+      "checked_at": "2026-12-03T07:18:52+00:00"
+    },
+    {
+      "repository": "tailscale/tailcat",
+      "url": "https://github.com/tailscale/tailcat",
+      "stars_total": 11842,
+      "archived": false,
+      "checked_at": "2026-12-03T07:18:52+00:00"
+    },
+    {
+      "repository": "ChromeDevTools/chrome-devtools-mcp",
+      "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp",
+      "stars_total": 60257,
+      "archived": false,
+      "checked_at": "2026-12-03T07:18:52+00:00"
+    },
+    {
+      "repository": "louislam/uptime-kuma",
+      "url": "https://github.com/louislam/uptime-kuma",
+      "stars_total": 95145,
+      "archived": false,
+      "checked_at": "2026-12-03T07:18:52+00:00"
+    },
+    {
+      "repository": "block/buzz",
+      "url": "https://github.com/block/buzz",
+      "stars_total": 37900,
+      "archived": false,
+      "checked_at": "2026-12-03T07:18:52+00:00"
+    },
+    {
+      "repository": "backnotprop/plannotator",
+      "url": "https://github.com/backnotprop/plannotator",
+      "stars_total": 16253,
+      "archived": false,
+      "checked_at": "2026-12-03T07:18:52+00:00"
+    },
+    {
+      "repository": "tradermonty/claude-trading-skills",
+      "url": "https://github.com/tradermonty/claude-trading-skills",
+      "stars_total": 9564,
+      "archived": false,
+      "checked_at": "2026-12-03T07:18:52+00:00"
+    },
+    {
+      "repository": "JuliusBrussee/caveman",
+      "url": "https://github.com/JuliusBrussee/caveman",
+      "stars_total": 124511,
+      "archived": false,
+      "checked_at": "2026-12-03T07:18:52+00:00"
+    },
+    {
+      "repository": "Tencent/LoopForge",
+      "url": "https://github.com/Tencent/LoopForge",
+      "stars_total": 6206,
+      "archived": false,
+      "checked_at": "2026-12-03T07:18:52+00:00"
+    },
+    {
+      "repository": "dream-num/univer",
+      "url": "https://github.com/dream-num/univer",
+      "stars_total": 32440,
+      "archived": false,
+      "checked_at": "2026-12-03T07:18:52+00:00"
+    },
+    {
+      "repository": "ag-ui-protocol/ag-ui",
+      "url": "https://github.com/ag-ui-protocol/ag-ui",
+      "stars_total": 22517,
+      "archived": false,
+      "checked_at": "2026-12-03T07:18:52+00:00"
+    },
+    {
+      "repository": "martin-olivier/airgorah",
+      "url": "https://github.com/martin-olivier/airgorah",
+      "stars_total": 7352,
+      "archived": false,
+      "checked_at": "2026-12-03T07:18:52+00:00"
+    },
+    {
+      "repository": "ggml-org/ggml",
+      "url": "https://github.com/ggml-org/ggml",
+      "stars_total": 16306,
+      "archived": false,
+      "checked_at": "2026-12-03T07:18:52+00:00"
+    },
+    {
+      "repository": "NVIDIA/SkillEvaluator",
+      "url": "https://github.com/NVIDIA/SkillEvaluator",
+      "stars_total": 4779,
+      "archived": false,
+      "checked_at": "2026-12-03T07:18:52+00:00"
+    },
+    {
+      "repository": "elementalsouls/Claude-BugHunter",
+      "url": "https://github.com/elementalsouls/Claude-BugHunter",
+      "stars_total": 33529,
+      "archived": false,
+      "checked_at": "2026-12-03T07:18:52+00:00"
+    },
+    {
+      "repository": "google-labs-code/stitch-skills",
+      "url": "https://github.com/google-labs-code/stitch-skills",
+      "stars_total": 15861,
+      "archived": false,
+      "checked_at": "2026-12-03T07:18:52+00:00"
+    },
+    {
+      "repository": "getarcaneapp/arcane",
+      "url": "https://github.com/getarcaneapp/arcane",
+      "stars_total": 10797,
+      "archived": false,
+      "checked_at": "2026-12-03T07:18:52+00:00"
+    },
+    {
+      "repository": "kajisho5/ffmpeg-skill",
+      "url": "https://github.com/kajisho5/ffmpeg-skill",
+      "stars_total": 13801,
+      "archived": false,
+      "checked_at": "2026-12-03T07:18:52+00:00"
+    },
+    {
+      "repository": "DeanChensj/jiangshan-map",
+      "url": "https://github.com/DeanChensj/jiangshan-map",
+      "stars_total": 9895,
+      "archived": false,
+      "checked_at": "2026-12-03T07:18:52+00:00"
+    },
+    {
+      "repository": "google-research/paper-orchestra",
+      "url": "https://github.com/google-research/paper-orchestra",
+      "stars_total": 7184,
+      "archived": false,
+      "checked_at": "2026-12-03T07:18:52+00:00"
+    },
+    {
+      "repository": "mvanhorn/last30days-skill",
+      "url": "https://github.com/mvanhorn/last30days-skill",
+      "stars_total": 79773,
+      "archived": false,
+      "checked_at": "2026-12-03T07:18:52+00:00"
+    },
+    {
+      "repository": "jingyaogong/minimind",
+      "url": "https://github.com/jingyaogong/minimind",
+      "stars_total": 75009,
+      "archived": false,
+      "checked_at": "2026-12-03T07:18:52+00:00"
+    },
+    {
+      "repository": "cursor/plugins",
+      "url": "https://github.com/cursor/plugins",
+      "stars_total": 21198,
+      "archived": false,
+      "checked_at": "2026-12-03T07:18:52+00:00"
+    },
+    {
+      "repository": "sveltejs/svelte",
+      "url": "https://github.com/sveltejs/svelte",
+      "stars_total": 90174,
+      "archived": false,
+      "checked_at": "2026-12-03T07:18:52+00:00"
+    },
+    {
+      "repository": "solidjs/solid",
+      "url": "https://github.com/solidjs/solid",
+      "stars_total": 37079,
+      "archived": false,
+      "checked_at": "2026-12-03T07:18:52+00:00"
+    },
+    {
+      "repository": "jquery/jquery",
+      "url": "https://github.com/jquery/jquery",
+      "stars_total": 60153,
+      "archived": false,
+      "checked_at": "2026-12-03T07:18:52+00:00"
+    },
+    {
+      "repository": "astral-sh/uv",
+      "url": "https://github.com/astral-sh/uv",
+      "stars_total": 92916,
+      "archived": false,
+      "checked_at": "2026-12-03T07:18:52+00:00"
+    },
+    {
+      "repository": "n8n-io/n8n",
+      "url": "https://github.com/n8n-io/n8n",
+      "stars_total": 212934,
+      "archived": false,
+      "checked_at": "2026-12-03T07:18:52+00:00"
+    },
+    {
+      "repository": "appwrite/appwrite",
+      "url": "https://github.com/appwrite/appwrite",
+      "stars_total": 58796,
+      "archived": false,
+      "checked_at": "2026-12-03T07:18:52+00:00"
+    },
+    {
+      "repository": "nginx/nginx",
+      "url": "https://github.com/nginx/nginx",
+      "stars_total": 34277,
+      "archived": false,
+      "checked_at": "2026-12-03T07:18:52+00:00"
+    },
+    {
+      "repository": "firecrawl/firecrawl",
+      "url": "https://github.com/firecrawl/firecrawl",
+      "stars_total": 215679,
+      "archived": false,
+      "checked_at": "2026-12-03T07:18:52+00:00"
+    },
+    {
+      "repository": "Tracer-Cloud/opensre",
+      "url": "https://github.com/Tracer-Cloud/opensre",
+      "stars_total": 17722,
+      "archived": false,
+      "checked_at": "2026-12-03T07:18:52+00:00"
+    },
+    {
+      "repository": "mjmirza/app-store-compliance",
+      "url": "https://github.com/mjmirza/app-store-compliance",
+      "stars_total": 10708,
+      "archived": false,
+      "checked_at": "2026-12-03T07:18:52+00:00"
+    },
+    {
+      "repository": "cathrynlavery/diagram-design",
+      "url": "https://github.com/cathrynlavery/diagram-design",
+      "stars_total": 78112,
+      "archived": false,
+      "checked_at": "2026-12-03T07:18:52+00:00"
+    },
+    {
+      "repository": "zhouxiaoka/autoclip",
+      "url": "https://github.com/zhouxiaoka/autoclip",
+      "stars_total": 21181,
+      "archived": false,
+      "checked_at": "2026-12-03T07:18:52+00:00"
+    },
+    {
+      "repository": "openvinotoolkit/openvino",
+      "url": "https://github.com/openvinotoolkit/openvino",
+      "stars_total": 13648,
+      "archived": false,
+      "checked_at": "2026-12-03T07:18:52+00:00"
+    },
+    {
+      "repository": "toeverything/AFFiNE",
+      "url": "https://github.com/toeverything/AFFiNE",
+      "stars_total": 81866,
+      "archived": false,
+      "checked_at": "2026-12-03T07:18:52+00:00"
+    },
+    {
+      "repository": "XiaoYouChR/Ghost-Downloader-3",
+      "url": "https://github.com/XiaoYouChR/Ghost-Downloader-3",
+      "stars_total": 23808,
+      "archived": false,
+      "checked_at": "2026-12-03T07:18:52+00:00"
+    }
+  ]
+}
