@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The AI Gazette — Afternoon edition, Friday 4 December 2026</title>
+<meta name="description" content="Afternoon edition of The AI Gazette, issue 2026-12-04-afternoon.">
+<meta name="referrer" content="no-referrer">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&amp;family=Playfair+Display:wght@700;900&amp;family=UnifrakturMaguntia&amp;display=swap">
+<style>
+:root {
+  --paper: #f4ecd8;
+  --ink: #1a1a1a;
+  --font-masthead: "UnifrakturMaguntia", "Old English Text MT", "Goudy Text MT", "Playfair Display", Georgia, "Times New Roman", Times, serif;
+  --font-display: "Playfair Display", Georgia, "Times New Roman", Times, serif;
+  --font-body: "Old Standard TT", Georgia, "Times New Roman", Times, serif;
+  --gutter: 12px;
+  --half-gap: 12px;
+  color-scheme: light;
+}
+*, *::before, *::after { box-sizing: border-box; border-radius: 0; box-shadow: none; text-shadow: none; }
+html { background: #f4ecd8; color: #1a1a1a; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body {
+  margin: 0; width: 100%; background: var(--paper); color: var(--ink);
+  font-family: var(--font-body); font-size: 1.0625rem; line-height: 1.35;
+  overflow-wrap: break-word;
+}
+a { color: var(--ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 2px; }
+a:hover { text-decoration-thickness: 2px; }
+a:focus, a:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+h1, h2, h3 { font-family: var(--font-display); font-weight: 700; line-height: 1.12; margin: 0; hyphens: manual; }
+p, ul, ol, dl, dd, blockquote, figure { margin: 0; }
+main p, main li, main dd, .site-footer p { text-align: justify; hyphens: auto; -webkit-hyphens: auto; orphans: 3; widows: 3; }
+.wrap { width: 100%; max-width: none; margin: 0; padding: 0 var(--gutter); }
+.skip-link { position: absolute; left: 8px; top: -200px; background: var(--paper); color: var(--ink); border: 1px solid var(--ink); padding: 4px 10px; font-weight: 700; }
+.skip-link:focus { top: 8px; }
+.label { font-variant: small-caps; font-weight: 700; letter-spacing: 0.06em; }
+
+/* Masthead */
+.site-header { padding-top: 10px; }
+.masthead { text-align: center; }
+.brand {
+  display: block; font-family: var(--font-masthead); font-weight: 400;
+  font-size: clamp(2.4rem, 10vw, 8rem); line-height: 1.05; color: var(--ink);
+  text-decoration: none; padding: 4px 0 2px; border-top: 1px solid var(--ink);
+  overflow-wrap: anywhere;
+}
+.brand:hover { text-decoration: underline; }
+.tagline { font-style: italic; font-size: 1.05rem; padding: 0 0 6px; text-align: center; }
+.dateline {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline;
+  gap: 2px 16px; border-top: 4px double var(--ink); border-bottom: 4px double var(--ink);
+  padding: 4px 0; font-size: 0.95rem; font-variant: small-caps; letter-spacing: 0.05em;
+}
+.dateline p { margin: 0; }
+.site-nav { display: flex; flex-wrap: wrap; justify-content: center; border-bottom: 1px solid var(--ink); padding: 4px 0; }
+.site-nav a { padding: 2px 12px; border-left: 1px solid var(--ink); text-transform: uppercase; letter-spacing: 0.12em; font-size: 0.85rem; font-weight: 700; }
+.site-nav a:first-child { border-left: 0; }
+
+/* Lead */
+main { padding-top: 12px; padding-bottom: 12px; }
+.lead { border-bottom: 1px solid var(--ink); padding-bottom: 10px; margin-bottom: 12px; }
+.lead h1 {
+  text-align: center; font-weight: 900; font-size: clamp(1.6rem, 4.5vw, 3rem);
+  text-transform: uppercase; letter-spacing: 0.02em; padding: 4px 0 8px;
+  border-bottom: 1px solid var(--ink); margin-bottom: 8px;
+}
+main p.window-line { text-align: center; font-style: italic; margin-bottom: 8px; }
+.lead-note { font-size: 1.12rem; line-height: 1.35; }
+.lead-note::first-letter {
+  float: left; font-family: var(--font-display); font-weight: 900;
+  font-size: 3.6em; line-height: 0.82; padding: 6px 8px 0 0;
+}
+main p.tally { text-align: center; font-variant: small-caps; letter-spacing: 0.06em; margin-top: 8px; clear: both; }
+
+/* Section titles */
+.paper-section { margin: 0 0 16px; }
+.paper-section > h2 {
+  text-align: center; font-size: 1.1rem; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 0.2em; border-top: 4px double var(--ink); border-bottom: 1px solid var(--ink);
+  padding: 4px 0; margin-bottom: 10px;
+}
+main p.section-note { text-align: center; font-style: italic; margin-bottom: 10px; }
+
+/* Ruled newspaper grid: 1 column, 2 from 640px, 3 from 1024px. */
+.grid-cols { display: grid; grid-template-columns: minmax(0, 1fr); column-gap: 0; row-gap: 0; }
+.grid-cols > .cell { min-width: 0; padding: 0 0 14px; }
+
+/* Dispatch boxes */
+.dispatch { border: 1px solid var(--ink); padding: 8px 10px 10px; font-size: 1rem; line-height: 1.35; overflow-wrap: anywhere; break-inside: avoid; page-break-inside: avoid; }
+.dispatch.fresh-new { border: 4px double var(--ink); }
+main .dispatch p.kicker { text-align: center; font-variant: small-caps; letter-spacing: 0.1em; font-weight: 700; border-bottom: 1px solid var(--ink); padding-bottom: 3px; margin-bottom: 5px; }
+.kicker .freshness { text-transform: uppercase; letter-spacing: 0.14em; border: 1px solid var(--ink); padding: 0 5px; margin-left: 6px; font-variant: normal; font-size: 0.85rem; }
+.dispatch h3 { font-weight: 900; font-size: 1.32rem; text-transform: uppercase; text-align: center; letter-spacing: 0.005em; margin: 2px 0 6px; overflow-wrap: anywhere; }
+.dispatch.is-background h3 { font-size: 1.08rem; font-weight: 700; }
+main .dispatch p.dates { text-align: center; font-size: 0.92rem; border-bottom: 1px solid var(--ink); padding-bottom: 4px; margin-bottom: 6px; }
+.story-body p + p { margin-top: 6px; text-indent: 1.2em; }
+.analysis, .caveat, .quotes, .sources { border-top: 1px solid var(--ink); margin-top: 7px; padding-top: 5px; }
+.analysis { font-style: italic; }
+.analysis .label, .caveat .label { font-style: normal; }
+.caveat { font-weight: 700; }
+.quotes blockquote { margin: 4px 0 0; padding-left: 10px; border-left: 1px solid var(--ink); }
+.quotes blockquote + blockquote { margin-top: 6px; }
+main .quotes p.attribution { text-align: right; font-size: 0.92rem; }
+.sources ol { margin: 3px 0 0; padding-left: 1.4em; }
+main .sources li, main .box li, main .box dd { text-align: left; }
+.sources li { font-size: 0.95rem; margin-top: 3px; }
+.source-link { font-weight: 700; }
+.source-meta { font-style: italic; }
+
+/* Notices, key patterns, colophon */
+main p.empty-notice { border: 4px double var(--ink); padding: 10px 12px; text-align: center; font-style: italic; font-size: 1.1rem; margin-bottom: 14px; }
+.box { border: 1px solid var(--ink); padding: 8px 10px 10px; font-size: 0.98rem; }
+.box h3 { font-size: 1rem; text-transform: uppercase; letter-spacing: 0.12em; text-align: center; border-bottom: 1px solid var(--ink); padding-bottom: 4px; margin-bottom: 6px; }
+.box ul { list-style: none; padding: 0; }
+.box li { padding-left: 1.1em; text-indent: -1.1em; margin-top: 3px; }
+.box li::before { content: "\2014\00a0"; }
+.box dl > div { margin-top: 3px; }
+.box dt { display: inline; font-variant: small-caps; font-weight: 700; letter-spacing: 0.04em; }
+.box dt::after { content: ":"; }
+.box dd { display: inline; margin-left: 4px; }
+.engine-footer { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 0.95rem; }
+main p.engine-footer { text-align: left; }
+
+/* Archive */
+.table-scroll { width: 100%; overflow-x: auto; border-top: 4px double var(--ink); border-bottom: 1px solid var(--ink); }
+.archive-table { width: 100%; border-collapse: collapse; font-size: 1rem; }
+.archive-table th, .archive-table td { text-align: left; vertical-align: top; padding: 5px 8px; border-bottom: 1px solid var(--ink); border-left: 1px solid var(--ink); }
+.archive-table th:first-child, .archive-table td:first-child { border-left: 0; padding-left: 0; }
+.archive-table th { font-variant: small-caps; letter-spacing: 0.08em; }
+
+.site-footer { border-top: 4px double var(--ink); margin-top: 8px; padding: 8px 0 16px; font-size: 0.95rem; }
+.site-footer p + p { margin-top: 6px; }
+
+@media (min-width: 640px) {
+  :root { --gutter: 16px; }
+  .grid-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grid-cols > .cell { padding: 0 var(--half-gap) 14px; border-left: 1px solid var(--ink); }
+  .grid-cols > .cell:nth-child(2n+1) { border-left: 0; padding-left: 0; }
+  .grid-cols > .cell:nth-child(2n) { padding-right: 0; }
+}
+@media (min-width: 1024px) {
+  .grid-cols { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .grid-cols > .cell:nth-child(n) { padding: 0 var(--half-gap) 14px; border-left: 1px solid var(--ink); }
+  .grid-cols > .cell:nth-child(3n+1) { border-left: 0; padding-left: 0; }
+  .grid-cols > .cell:nth-child(3n) { padding-right: 0; }
+}
+@media (max-width: 639px) {
+  .dateline { flex-direction: column; align-items: center; gap: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+@media print {
+  @page { margin: 12mm; }
+  html, body { background: #f4ecd8 !important; color: #1a1a1a !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .skip-link, .site-nav { display: none !important; }
+  .grid-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grid-cols > .cell:nth-child(n) { padding: 0 var(--half-gap) 14px; border-left: 1px solid var(--ink); }
+  .grid-cols > .cell:nth-child(2n+1) { border-left: 0; padding-left: 0; }
+  .grid-cols > .cell:nth-child(2n) { padding-right: 0; }
+  .brand { font-size: 3.4rem; }
+  .table-scroll { overflow: visible; }
+  a.source-link::after { content: " <" attr(href) ">"; font-weight: 400; font-size: 0.85em; overflow-wrap: anywhere; }
+}
+.share-drafts { margin-top: 8px; padding-top: 5px; border-top: 1px solid var(--ink); font-size: 0.95rem;
+  text-align: left; hyphens: manual; overflow-wrap: break-word; }
+.share-drafts > summary { display: inline-block; cursor: pointer; list-style: none; font-variant: small-caps;
+  font-weight: 700; letter-spacing: 0.06em; text-decoration: underline; text-decoration-thickness: 1px;
+  text-underline-offset: 2px; }
+.share-drafts > summary::-webkit-details-marker { display: none; }
+.share-drafts > summary:hover { text-decoration-thickness: 2px; }
+.share-drafts > summary:focus, .share-drafts > summary:focus-visible,
+.share-drafts .share-text:focus { outline: 2px solid var(--ink); outline-offset: 2px; }
+.share-panel { margin-top: 5px; }
+main .share-drafts p, main .share-drafts a { text-align: left; hyphens: manual; }
+.share-field + .share-field, .share-panel > .share-actions { margin-top: 8px; }
+.share-drafts label { display: block; font-variant: small-caps; font-weight: 700; letter-spacing: 0.04em; }
+.share-text { display: block; width: 100%; max-width: 100%; margin: 3px 0 0; padding: 4px; border: 1px solid var(--ink);
+  background: transparent; color: var(--ink); font-family: var(--font-body); font-size: 1rem; line-height: 1.35;
+  resize: vertical; }
+main .share-drafts p.share-count { font-size: 0.9rem; font-style: italic; margin-top: 2px; }
+.share-drafts .share-actions { margin-top: 3px; }
+.share-drafts a { color: var(--ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 2px; }
+.share-drafts a:hover { text-decoration-thickness: 2px; }
+main .share-drafts p.share-status { font-style: italic; margin-top: 3px; }
+@media print { .share-drafts { display: none !important; } }
+/* Reader's highlighter: a muted ink wash, as if marked by hand with an old highlighter. */
+mark.hl{background:rgba(201,162,39,.30);color:inherit;padding:0;margin:0;
+  -webkit-box-decoration-break:clone;box-decoration-break:clone;
+  -webkit-print-color-adjust:exact;print-color-adjust:exact}
+.analysis mark.hl,.caveat mark.hl{background:rgba(201,162,39,.24)}
+@media print{mark.hl{background:rgba(201,162,39,.30)}}
+
+.public-nav { text-align: center; padding: 4px 0; border-bottom: 1px solid var(--ink); }
+@media print { .public-nav { display: none !important; } }
+</style>
+<!--running-head-css--><style>
+html { scroll-padding-top: 3.2rem; }
+.running-head {
+  position: sticky; top: 0; z-index: 100; width: 100%;
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 16px;
+  background: var(--paper, #f4ecd8); color: var(--ink, #1a1a1a);
+  border-bottom: 3px double var(--ink, #1a1a1a);
+  padding: 4px var(--gutter, 12px) 3px;
+  font-family: var(--font-body, Georgia, serif); font-size: 0.82rem; line-height: 1.3;
+  font-variant: small-caps; letter-spacing: 0.06em;
+}
+.running-head .rh-title { font-weight: 700; }
+.running-head .rh-url { font-variant: normal; letter-spacing: 0; font-style: italic; overflow-wrap: anywhere; }
+@media (max-width: 639px) { .running-head { font-size: 0.74rem; } }
+@media print { .running-head { display: none !important; } }
+</style><!--/running-head-css-->
+</head>
+<body class="page page-report">
+<a class="skip-link" href="#main">Skip to content</a>
+<!--running-head--><div class="running-head" role="note" aria-label="Where this page is from"><span class="rh-title">The AI Gazette · Afternoon edition · Friday 4 December 2026</span><span class="rh-url">luongnv.com/news/reports/2026-12-04-afternoon.html</span></div><!--/running-head-->
+<header class="site-header">
+<div class="wrap masthead">
+<a class="brand" href="../index.html">The AI Gazette</a>
+<p class="tagline">Models, machines, and matters of consequence</p>
+<div class="dateline"><p>Paris, <time datetime="2026-12-04T16:06:53+01:00">Friday 4 December 2026</time></p><p>Afternoon edition &middot; No. 2026-12-04-afternoon</p><p>Issued 16:06 CET</p><p>Price: Complimentary</p></div>
+</div>
+<nav class="wrap" aria-label="Site"><div class="site-nav"><a href="../index.html">Latest edition</a><a href="../archive.html">Archive</a><a href="2026-12-04-afternoon.html">This edition</a><a href="2026-12-04-afternoon.md">Markdown</a><a href="2026-12-04-afternoon.json">JSON</a></div></nav>
+<nav class="wrap" aria-label="Editions and downloads"><p class="public-nav"><a href="../index.html">Latest edition</a> &middot; <a href="../archive.html">Archive</a> &middot; <a href="2026-12-04-afternoon.html">This edition (HTML)</a></p></nav>
+</header>
+<main id="main" class="wrap">
+<section class="lead" aria-labelledby="lead-title"><h1 id="lead-title">Afternoon edition &mdash; Friday 4 December 2026</h1><p class="window-line">Reporting window: <time datetime="2026-12-03T18:00:00+01:00">3 Dec 2026, 18:00 CET</time> to <time datetime="2026-12-04T16:06:00+01:00">4 Dec 2026, 16:06 CET</time> (Paris time). Issued <time datetime="2026-12-04T16:06:53+01:00">4 Dec 2026, 16:06 CET</time>.</p><p class="lead-note">Since this morning&#x27;s edition, <mark class="hl">six verified developments</mark>, and <mark class="hl">no new frontier model</mark>. The day&#x27;s biggest story is money: the Wall Street Journal reported overnight that <mark class="hl">OpenAI&#x27;s revenue has stalled near a $50 billion annual pace</mark>, and AI-linked stocks fell through the European morning and the US pre-market. In London, the Ditchley Foundation published <mark class="hl">ten &#x27;Dumfries House Principles&#x27; for AI</mark> at a Buckingham Palace reception, drawn up with the large AI companies. Four stories from Thursday evening that no earlier edition carried complete the paper: the New York Times report that the NSA asked OpenAI and Anthropic to pause cryptography research, Microsoft&#x27;s MAI Transcribe 2.5 speech model, F5&#x27;s purchase of Zenity, and the OpenAI Foundation&#x27;s $100 million programme for nonprofits. To carry them, this edition&#x27;s window starts at 18:00 Paris time on 3 December, about eleven and a half hours before the morning edition&#x27;s issue time.</p><p class="tally">6 new or updated dispatches &middot; 0 background items &middot; Previous: <a href="2026-12-04-morning.html">2026-12-04-morning</a></p></section>
+<section class="paper-section" aria-labelledby="news-title"><h2 id="news-title">The News</h2><div class="grid-cols dispatches"><div class="cell"><article class="dispatch fresh-new" id="story-mai-transcribe-2-5" aria-labelledby="h-mai-transcribe-2-5"><p class="kicker"><span class="section-name">Models</span> <span class="freshness">New</span></p><h3 id="h-mai-transcribe-2-5">Microsoft releases MAI Transcribe 2.5, a speech-recognition model it says transcribes an hour of audio in under 6 seconds for $0.10</h3><p class="dates"><span class="label">Published:</span> <time datetime="2026-12-03T18:02:08+01:00">3 Dec 2026, 18:02 CET</time></p><div class="story-body"><p>Microsoft AI released <mark class="hl">MAI Transcribe 2.5</mark> on Thursday evening, Paris time, a speech-recognition model covering <mark class="hl">65 languages</mark> priced at <mark class="hl">$0.10 per hour of audio</mark>. It is available through Microsoft Foundry, OpenRouter, Microsoft Labs and Vercel, whose changelog confirms the model on its AI Gateway.</p><p>Microsoft says the model cuts the word error rate by 23% relative to MAI Transcribe 2 on the 60 languages that model supported, accepts up to 10,000 custom keywords per request for names and jargon, and attributes words to the right speaker far better, with a 66% lower word diarization error rate in complex meetings.</p><p>The company claims first place on the FLEURS benchmark across 64 languages, with an average word error rate of 4.5%, ahead of ElevenLabs&#x27; Scribe v3, Gemini 3.5 Transcribe and GPT-Transcribe. It says the model <mark class="hl">transcribes an hour of audio in under 6 seconds</mark>, and runs 8.7 times faster than GPT-Transcribe, based on Artificial Analysis speed factors.</p></div><aside class="analysis" aria-label="Analysis"><p><span class="label">Analysis &mdash; why it matters.</span> Analysis: speech-to-text is a large, price-sensitive market, and Microsoft&#x27;s own models now compete directly with those of its partner OpenAI.</p></aside><p class="caveat"><span class="label">Caveat.</span> Accuracy and speed figures are <mark class="hl">Microsoft&#x27;s claims</mark>; Microsoft says its throughput and latency figures come from internal measurements. The $0.10 price is labelled as limited time on Microsoft&#x27;s model page.</p><section class="sources" aria-label="Sources"><p class="label">Sources</p><ol><li><a class="source-link" data-source-type="primary" href="https://microsoft.ai/news/mai-transcribe-2-5" rel="noopener noreferrer">Microsoft AI: MAI Transcribe 2.5</a> <span class="source-meta">(primary source) <span class="label">Checked:</span> <time datetime="2026-12-04T16:05:11+01:00">4 Dec 2026, 16:05 CET</time></span></li><li><a class="source-link" data-source-type="primary" href="https://vercel.com/changelog/mai-transcribe-2-5-now-available-on-ai-gateway" rel="noopener noreferrer">Vercel changelog: MAI-Transcribe-2.5 now available on AI Gateway</a> <span class="source-meta">(primary source) <span class="label">Checked:</span> <time datetime="2026-12-04T16:05:12+01:00">4 Dec 2026, 16:05 CET</time></span></li></ol></section><details class="share share-drafts" data-permalink="https://luongnv.com/news/reports/2026-12-04-afternoon.html#story-mai-transcribe-2-5"><summary>Share</summary><div class="share-panel"><div class="share-field"><label for="share-x-story-mai-transcribe-2-5">Draft for X</label><textarea id="share-x-story-mai-transcribe-2-5" class="share-text share-text-x" rows="9" aria-describedby="share-x-story-mai-transcribe-2-5-count">Microsoft releases MAI Transcribe 2.5, a speech-recognition model it says transcribes an hour of audio in under 6 seconds for $0.10
+
+Sources: Microsoft AI, Vercel changelog; via The AI Gazette</textarea><p class="share-count" id="share-x-story-mai-transcribe-2-5-count">216 of 280 characters, link counted as 23; X adds the link after the text.</p><p class="share-actions"><a class="share-post-x" href="https://x.com/intent/post?text=Microsoft%20releases%20MAI%20Transcribe%202.5%2C%20a%20speech-recognition%20model%20it%20says%20transcribes%20an%20hour%20of%20audio%20in%20under%206%20seconds%20for%20%240.10%0A%0ASources%3A%20Microsoft%20AI%2C%20Vercel%20changelog%3B%20via%20The%20AI%20Gazette&amp;url=https%3A%2F%2Fluongnv.com%2Fnews%2Freports%2F2026-12-04-afternoon.html%23story-mai-transcribe-2-5" target="_blank" rel="noopener noreferrer">Post on X</a> &middot; <a class="share-copy-x" href="https://luongnv.com/news/reports/2026-12-04-afternoon.html#story-mai-transcribe-2-5">Copy X draft</a></p></div><div class="share-field"><label for="share-li-story-mai-transcribe-2-5">Draft for LinkedIn</label><textarea id="share-li-story-mai-transcribe-2-5" class="share-text share-text-li" rows="12">Microsoft releases MAI Transcribe 2.5, a speech-recognition model it says transcribes an hour of audio in under 6 seconds for $0.10
+
+→ The company claims first place on the FLEURS benchmark across 64 languages, with an average word error rate of 4.5%, ahead of ElevenLabs&#x27; Scribe v3, Gemini 3.5 Transcribe and GPT-Transcribe.
+
+https://luongnv.com/news/reports/2026-12-04-afternoon.html#story-mai-transcribe-2-5
+Sources: Microsoft AI, Vercel changelog; via The AI Gazette
+#AI #AINews</textarea><p class="share-actions"><a class="share-post-li" href="https://www.linkedin.com/feed/?shareActive=true&amp;text=Microsoft%20releases%20MAI%20Transcribe%202.5%2C%20a%20speech-recognition%20model%20it%20says%20transcribes%20an%20hour%20of%20audio%20in%20under%206%20seconds%20for%20%240.10%0A%0A%E2%86%92%20The%20company%20claims%20first%20place%20on%20the%20FLEURS%20benchmark%20across%2064%20languages%2C%20with%20an%20average%20word%20error%20rate%20of%204.5%25%2C%20ahead%20of%20ElevenLabs%27%20Scribe%20v3%2C%20Gemini%203.5%20Transcribe%20and%20GPT-Transcribe.%0A%0Ahttps%3A%2F%2Fluongnv.com%2Fnews%2Freports%2F2026-12-04-afternoon.html%23story-mai-transcribe-2-5%0ASources%3A%20Microsoft%20AI%2C%20Vercel%20changelog%3B%20via%20The%20AI%20Gazette%0A%23AI%20%23AINews" target="_blank" rel="noopener noreferrer">Post on LinkedIn</a> &middot; <a class="share-copy-li" href="https://luongnv.com/news/reports/2026-12-04-afternoon.html#story-mai-transcribe-2-5">Copy LinkedIn draft</a></p></div><p class="share-actions"><a class="share-copy-link" href="https://luongnv.com/news/reports/2026-12-04-afternoon.html#story-mai-transcribe-2-5">Copy link</a></p><p class="share-status" aria-live="polite"></p></div></details></article></div><div class="cell"><article class="dispatch fresh-new" id="story-f5-acquires-zenity" aria-labelledby="h-f5-acquires-zenity"><p class="kicker"><span class="section-name">Coding &amp; agents</span> <span class="freshness">New</span></p><h3 id="h-f5-acquires-zenity">F5 agrees to buy AI-agent security firm Zenity for about $700 million to police what company agents are allowed to do</h3><p class="dates"><span class="label">Published:</span> <time datetime="2026-12-03">3 Dec 2026</time></p><div class="story-body"><p>F5, the application-delivery and security company, announced on Thursday that it will acquire <mark class="hl">Zenity for approximately $700 million</mark> on a cash-free, debt-free basis, plus extra equity to retain employees. It will pay with cash and a new term loan of up to $500 million; the deal needs regulatory approval and is expected to <mark class="hl">close in F5&#x27;s second fiscal quarter of 2027</mark>.</p><p>Zenity sells software that learns what each AI agent in a company is meant to do and what it can reach, and blocks actions outside those boundaries across SaaS, endpoints and the cloud. F5 says it will fold Zenity into its AI security platform and enforce the same limits inline, in front of the apps, APIs and models that agents call. F5&#x27;s chief executive, François Locoh-Donou, said &#x27;having permission is not the same as having the right intent&#x27;.</p><p>F5 raised its fiscal 2027 revenue growth forecast to 9% to 10%, including about $20 million from Zenity, but cut its non-GAAP earnings forecast to $17.25 to $17.55 a share. SecurityWeek reports this is F5&#x27;s third AI security acquisition since September 2025, after CalypsoAI and SurePath AI.</p></div><aside class="analysis" aria-label="Analysis"><p><span class="label">Analysis &mdash; why it matters.</span> Analysis: as companies hand agents real permissions, controlling what those agents do has become a product category large enough for a $700 million purchase.</p></aside><p class="caveat"><span class="label">Caveat.</span> The deal has <mark class="hl">not yet closed</mark> and depends on regulatory approval. Descriptions of Zenity&#x27;s capabilities come from F5&#x27;s announcement.</p><section class="sources" aria-label="Sources"><p class="label">Sources</p><ol><li><a class="source-link" data-source-type="primary" href="https://www.f5.com/company/news/press-releases/f5-to-acquire-ai-agent-security-leader-zenity" rel="noopener noreferrer">F5: F5 to acquire AI agent security leader Zenity</a> <span class="source-meta">(primary source) <span class="label">Checked:</span> <time datetime="2026-12-04T16:05:12+01:00">4 Dec 2026, 16:05 CET</time></span></li><li><a class="source-link" data-source-type="reporting" href="https://www.securityweek.com/f5-bets-700-million-on-ai-agent-security-with-zenity-deal" rel="noopener noreferrer">SecurityWeek: F5 Bets $700 Million on AI Agent Security With Zenity Deal</a> <span class="source-meta">(reporting) <span class="label">Checked:</span> <time datetime="2026-12-04T16:05:12+01:00">4 Dec 2026, 16:05 CET</time></span></li></ol></section><details class="share share-drafts" data-permalink="https://luongnv.com/news/reports/2026-12-04-afternoon.html#story-f5-acquires-zenity"><summary>Share</summary><div class="share-panel"><div class="share-field"><label for="share-x-story-f5-acquires-zenity">Draft for X</label><textarea id="share-x-story-f5-acquires-zenity" class="share-text share-text-x" rows="9" aria-describedby="share-x-story-f5-acquires-zenity-count">F5 agrees to buy AI-agent security firm Zenity for about $700 million to police what company agents are allowed to do
+
+Sources: F5, SecurityWeek; via The AI Gazette</textarea><p class="share-count" id="share-x-story-f5-acquires-zenity-count">188 of 280 characters, link counted as 23; X adds the link after the text.</p><p class="share-actions"><a class="share-post-x" href="https://x.com/intent/post?text=F5%20agrees%20to%20buy%20AI-agent%20security%20firm%20Zenity%20for%20about%20%24700%20million%20to%20police%20what%20company%20agents%20are%20allowed%20to%20do%0A%0ASources%3A%20F5%2C%20SecurityWeek%3B%20via%20The%20AI%20Gazette&amp;url=https%3A%2F%2Fluongnv.com%2Fnews%2Freports%2F2026-12-04-afternoon.html%23story-f5-acquires-zenity" target="_blank" rel="noopener noreferrer">Post on X</a> &middot; <a class="share-copy-x" href="https://luongnv.com/news/reports/2026-12-04-afternoon.html#story-f5-acquires-zenity">Copy X draft</a></p></div><div class="share-field"><label for="share-li-story-f5-acquires-zenity">Draft for LinkedIn</label><textarea id="share-li-story-f5-acquires-zenity" class="share-text share-text-li" rows="12">F5 agrees to buy AI-agent security firm Zenity for about $700 million to police what company agents are allowed to do
+
+→ F5, the application-delivery and security company, announced on Thursday that it will acquire Zenity for approximately $700 million on a cash-free, debt-free basis, plus extra equity to retain employees.
+
+https://luongnv.com/news/reports/2026-12-04-afternoon.html#story-f5-acquires-zenity
+Sources: F5, SecurityWeek; via The AI Gazette
+#AI #AINews</textarea><p class="share-actions"><a class="share-post-li" href="https://www.linkedin.com/feed/?shareActive=true&amp;text=F5%20agrees%20to%20buy%20AI-agent%20security%20firm%20Zenity%20for%20about%20%24700%20million%20to%20police%20what%20company%20agents%20are%20allowed%20to%20do%0A%0A%E2%86%92%20F5%2C%20the%20application-delivery%20and%20security%20company%2C%20announced%20on%20Thursday%20that%20it%20will%20acquire%20Zenity%20for%20approximately%20%24700%20million%20on%20a%20cash-free%2C%20debt-free%20basis%2C%20plus%20extra%20equity%20to%20retain%20employees.%0A%0Ahttps%3A%2F%2Fluongnv.com%2Fnews%2Freports%2F2026-12-04-afternoon.html%23story-f5-acquires-zenity%0ASources%3A%20F5%2C%20SecurityWeek%3B%20via%20The%20AI%20Gazette%0A%23AI%20%23AINews" target="_blank" rel="noopener noreferrer">Post on LinkedIn</a> &middot; <a class="share-copy-li" href="https://luongnv.com/news/reports/2026-12-04-afternoon.html#story-f5-acquires-zenity">Copy LinkedIn draft</a></p></div><p class="share-actions"><a class="share-copy-link" href="https://luongnv.com/news/reports/2026-12-04-afternoon.html#story-f5-acquires-zenity">Copy link</a></p><p class="share-status" aria-live="polite"></p></div></details></article></div><div class="cell"><article class="dispatch fresh-new" id="story-openai-q4-revenue-shortfall" aria-labelledby="h-openai-q4-revenue-shortfall"><p class="kicker"><span class="section-name">Industry &amp; policy</span> <span class="freshness">New</span></p><h3 id="h-openai-q4-revenue-shortfall">OpenAI&#x27;s revenue has stalled at a $50 billion annual pace, nearly 20% short of its own target, the WSJ reports, and AI stocks fall</h3><p class="dates"><span class="label">Published:</span> <time datetime="2026-12-04T05:12:01+01:00">4 Dec 2026, 05:12 CET</time></p><div class="story-body"><p>OpenAI ended November with <mark class="hl">about $50 billion in annualised revenue</mark>, roughly where it stood two months earlier and <mark class="hl">almost 20% below its internal fourth-quarter target</mark>, the Wall Street Journal reported overnight, citing people familiar with the matter. Bloomberg and CNBC relayed the report; the Journal&#x27;s own article is behind a paywall and was not read for this edition.</p><p>According to the Journal, as relayed by Bloomberg, OpenAI&#x27;s revenue growth has stalled since the end of the third quarter, in large part because of a <mark class="hl">sluggish debut for GPT-6.2</mark>, its latest model. OpenAI measures this figure by combining revenue from active subscriptions with an estimate of what customers would spend over a year at their recent rate of use, CNBC says. An OpenAI representative declined to comment to Bloomberg, and OpenAI did not immediately answer CNBC.</p><p>Markets reacted on Friday. CNBC reports that <mark class="hl">Nasdaq futures dropped about 2.6%</mark> after the report and S&amp;P 500 futures 1.3%, with the &#x27;neocloud&#x27; companies that rent out AI computing hit hardest in pre-market trading: CoreWeave down 7.5%, Nebius 7% and Iren 6%. Bloomberg reports that OpenAI investor <mark class="hl">SoftBank slid as much as 10%</mark> in Tokyo.</p><p>The report lands while OpenAI is raising money. Both outlets say it is now seeking <mark class="hl">$20 billion at a $1.25 trillion valuation</mark>, down from an earlier aim of $30 billion or more at $1.4 trillion, as the Financial Times reported on Tuesday. CNBC notes that OpenAI confidentially filed for a public listing in June and is working towards a possible debut in 2027, after rival Anthropic&#x27;s listing last month.</p></div><aside class="analysis" aria-label="Analysis"><p><span class="label">Analysis &mdash; why it matters.</span> Analysis: OpenAI&#x27;s spending on computing rests on fast revenue growth, and its partners&#x27; share prices rest on that spending. A flat <mark class="hl">two months of revenue</mark> matters less as a number than as a sign, which is why the companies renting out AI capacity fell furthest.</p></aside><p class="caveat"><span class="label">Caveat.</span> The figures come from <mark class="hl">unnamed people cited by the Wall Street Journal</mark>, read here through Bloomberg&#x27;s and CNBC&#x27;s accounts; OpenAI has not confirmed or disputed them. OpenAI is private and publishes no quarterly results. Share moves are pre-market or intraday figures at the time of the cited reports.</p><aside class="quotes" aria-label="Community reaction"><p class="label">Community reaction (opinion, not verified fact)</p><blockquote><p>&ldquo;Gemini 4 might be the nail in the coffin.&rdquo;</p><p class="attribution">&mdash; <a href="https://news.ycombinator.com/item?id=50761531" rel="noopener noreferrer">rottencupcakes on Hacker News</a></p></blockquote></aside><section class="sources" aria-label="Sources"><p class="label">Sources</p><ol><li><a class="source-link" data-source-type="reporting" href="https://finance.yahoo.com/technology/ai/articles/openai-falling-behind-internal-revenue-041201719.html" rel="noopener noreferrer">Bloomberg via Yahoo Finance: OpenAI Is Falling Behind Internal Revenue Target, WSJ Says</a> <span class="source-meta">(reporting) <span class="label">Checked:</span> <time datetime="2026-12-04T16:05:09+01:00">4 Dec 2026, 16:05 CET</time></span></li><li><a class="source-link" data-source-type="reporting" href="https://www.cnbc.com/2026/12/04/openai-revenue-target-wsj.html" rel="noopener noreferrer">CNBC: OpenAI trails fourth-quarter revenue target by nearly 20%, WSJ reports</a> <span class="source-meta">(reporting) <span class="label">Checked:</span> <time datetime="2026-12-04T16:05:09+01:00">4 Dec 2026, 16:05 CET</time></span></li><li><a class="source-link" data-source-type="community" href="https://news.ycombinator.com/item?id=50761531" rel="noopener noreferrer">Hacker News: discussion of the Guardian&#x27;s report on the sell-off</a> <span class="source-meta">(community) <span class="label">Checked:</span> <time datetime="2026-12-04T16:05:10+01:00">4 Dec 2026, 16:05 CET</time></span></li></ol></section><details class="share share-drafts" data-permalink="https://luongnv.com/news/reports/2026-12-04-afternoon.html#story-openai-q4-revenue-shortfall"><summary>Share</summary><div class="share-panel"><div class="share-field"><label for="share-x-story-openai-q4-revenue-shortfall">Draft for X</label><textarea id="share-x-story-openai-q4-revenue-shortfall" class="share-text share-text-x" rows="9" aria-describedby="share-x-story-openai-q4-revenue-shortfall-count">OpenAI&#x27;s revenue has stalled at a $50 billion annual pace, nearly 20% short of its own target, the WSJ reports, and AI stocks fall
+
+→ The report lands while OpenAI is raising money.
+
+Sources: Bloomberg via Yahoo Finance, CNBC; via The AI Gazette</textarea><p class="share-count" id="share-x-story-openai-q4-revenue-shortfall-count">270 of 280 characters, link counted as 23; X adds the link after the text.</p><p class="share-actions"><a class="share-post-x" href="https://x.com/intent/post?text=OpenAI%27s%20revenue%20has%20stalled%20at%20a%20%2450%20billion%20annual%20pace%2C%20nearly%2020%25%20short%20of%20its%20own%20target%2C%20the%20WSJ%20reports%2C%20and%20AI%20stocks%20fall%0A%0A%E2%86%92%20The%20report%20lands%20while%20OpenAI%20is%20raising%20money.%0A%0ASources%3A%20Bloomberg%20via%20Yahoo%20Finance%2C%20CNBC%3B%20via%20The%20AI%20Gazette&amp;url=https%3A%2F%2Fluongnv.com%2Fnews%2Freports%2F2026-12-04-afternoon.html%23story-openai-q4-revenue-shortfall" target="_blank" rel="noopener noreferrer">Post on X</a> &middot; <a class="share-copy-x" href="https://luongnv.com/news/reports/2026-12-04-afternoon.html#story-openai-q4-revenue-shortfall">Copy X draft</a></p></div><div class="share-field"><label for="share-li-story-openai-q4-revenue-shortfall">Draft for LinkedIn</label><textarea id="share-li-story-openai-q4-revenue-shortfall" class="share-text share-text-li" rows="12">OpenAI&#x27;s revenue has stalled at a $50 billion annual pace, nearly 20% short of its own target, the WSJ reports, and AI stocks fall
+
+→ OpenAI measures this figure by combining revenue from active subscriptions with an estimate of what customers would spend over a year at their recent rate of use, CNBC says.
+
+https://luongnv.com/news/reports/2026-12-04-afternoon.html#story-openai-q4-revenue-shortfall
+Sources: Bloomberg via Yahoo Finance, CNBC; via The AI Gazette
+#AI #AINews</textarea><p class="share-actions"><a class="share-post-li" href="https://www.linkedin.com/feed/?shareActive=true&amp;text=OpenAI%27s%20revenue%20has%20stalled%20at%20a%20%2450%20billion%20annual%20pace%2C%20nearly%2020%25%20short%20of%20its%20own%20target%2C%20the%20WSJ%20reports%2C%20and%20AI%20stocks%20fall%0A%0A%E2%86%92%20OpenAI%20measures%20this%20figure%20by%20combining%20revenue%20from%20active%20subscriptions%20with%20an%20estimate%20of%20what%20customers%20would%20spend%20over%20a%20year%20at%20their%20recent%20rate%20of%20use%2C%20CNBC%20says.%0A%0Ahttps%3A%2F%2Fluongnv.com%2Fnews%2Freports%2F2026-12-04-afternoon.html%23story-openai-q4-revenue-shortfall%0ASources%3A%20Bloomberg%20via%20Yahoo%20Finance%2C%20CNBC%3B%20via%20The%20AI%20Gazette%0A%23AI%20%23AINews" target="_blank" rel="noopener noreferrer">Post on LinkedIn</a> &middot; <a class="share-copy-li" href="https://luongnv.com/news/reports/2026-12-04-afternoon.html#story-openai-q4-revenue-shortfall">Copy LinkedIn draft</a></p></div><p class="share-actions"><a class="share-copy-link" href="https://luongnv.com/news/reports/2026-12-04-afternoon.html#story-openai-q4-revenue-shortfall">Copy link</a></p><p class="share-status" aria-live="polite"></p></div></details></article></div><div class="cell"><article class="dispatch fresh-new" id="story-dumfries-house-principles" aria-labelledby="h-dumfries-house-principles"><p class="kicker"><span class="section-name">Industry &amp; policy</span> <span class="freshness">New</span></p><h3 id="h-dumfries-house-principles">Ten &#x27;Dumfries House Principles&#x27; for AI, drawn up with Google DeepMind, OpenAI, Anthropic and Nvidia after the King&#x27;s summit, are published at Buckingham Palace</h3><p class="dates"><span class="label">Published:</span> <time datetime="2026-12-04T13:54:00+01:00">4 Dec 2026, 13:54 CET</time></p><div class="story-body"><p>The Ditchley Foundation on Friday published the <mark class="hl">Dumfries House Principles on Artificial Intelligence</mark>, ten principles meant to foster what it calls &#x27;a human-centred approach to the development and application of AI&#x27;. They are named after the meeting King Charles III convened at Dumfries House in Scotland in September, and were developed in <mark class="hl">confidential discussions since September</mark> facilitated by the foundation.</p><p>The launch was marked by a reception at Buckingham Palace hosted by the King. Ditchley says it brought together those who contributed to the principles, including participants from <mark class="hl">Google DeepMind, Nvidia, OpenAI, Anthropic, Microsoft and Amazon</mark>, alongside figures from government. The BBC reports that Nvidia, Google and Microsoft are among the firms that have agreed to the principles.</p><p>The ten principles, as listed by the BBC, open with &#x27;AI is an essential engine of human progress&#x27; and &#x27;Prudence at the frontier is common sense&#x27;, and include &#x27;Power carries responsibility and should not be unaccountable&#x27;, &#x27;Human accountability must hold where stakes are ultimate&#x27; and &#x27;AI should be safe, honest, and transparent by design&#x27;. Others cover fair sharing of AI&#x27;s benefits and burdens, work and education.</p><p>Ditchley says the principles are <mark class="hl">not meant to prescribe a regulatory system</mark>. Its director, James Arroyo, called them &#x27;the beginning not the end of the AI story&#x27;. At the palace, Google DeepMind&#x27;s Demis Hassabis said AI should be built &#x27;as the ultimate tool for science and human progress, not as an unaccountable, fully autonomous, or conscious entity&#x27;, according to the BBC.</p></div><aside class="analysis" aria-label="Analysis"><p><span class="label">Analysis &mdash; why it matters.</span> Analysis: the text is voluntary and general, but it is one of the few documents the main US AI developers have shaped together. Its line on <mark class="hl">accountable power</mark> lands in a week when Washington is pressing the industry hard.</p></aside><p class="caveat"><span class="label">Caveat.</span> The principles are <mark class="hl">voluntary and carry no enforcement</mark>. Ditchley lists companies whose staff took part, not formal signatories; the claim that firms &#x27;agreed&#x27; to them is the BBC&#x27;s.</p><section class="sources" aria-label="Sources"><p class="label">Sources</p><ol><li><a class="source-link" data-source-type="primary" href="https://www.ditchley.com/news/ditchley-launches-the-dumfries-house-principles-on-ai" rel="noopener noreferrer">The Ditchley Foundation: Ditchley launches the Dumfries House Principles on AI</a> <span class="source-meta">(primary source) <span class="label">Checked:</span> <time datetime="2026-12-04T16:05:10+01:00">4 Dec 2026, 16:05 CET</time></span></li><li><a class="source-link" data-source-type="reporting" href="https://www.bbc.com/news/articles/cq4gnw481y3mo" rel="noopener noreferrer">BBC: Tech giants agree to 10 rules for AI development after meeting with the King</a> <span class="source-meta">(reporting) <span class="label">Checked:</span> <time datetime="2026-12-04T16:05:10+01:00">4 Dec 2026, 16:05 CET</time></span></li></ol></section><details class="share share-drafts" data-permalink="https://luongnv.com/news/reports/2026-12-04-afternoon.html#story-dumfries-house-principles"><summary>Share</summary><div class="share-panel"><div class="share-field"><label for="share-x-story-dumfries-house-principles">Draft for X</label><textarea id="share-x-story-dumfries-house-principles" class="share-text share-text-x" rows="9" aria-describedby="share-x-story-dumfries-house-principles-count">Ten &#x27;Dumfries House Principles&#x27; for AI, drawn up with Google DeepMind, OpenAI, Anthropic and Nvidia after the King&#x27;s summit, are published at Buckingham Palace
+
+Sources: The Ditchley Foundation, BBC; via The AI Gazette</textarea><p class="share-count" id="share-x-story-dumfries-house-principles-count">242 of 280 characters, link counted as 23; X adds the link after the text.</p><p class="share-actions"><a class="share-post-x" href="https://x.com/intent/post?text=Ten%20%27Dumfries%20House%20Principles%27%20for%20AI%2C%20drawn%20up%20with%20Google%20DeepMind%2C%20OpenAI%2C%20Anthropic%20and%20Nvidia%20after%20the%20King%27s%20summit%2C%20are%20published%20at%20Buckingham%20Palace%0A%0ASources%3A%20The%20Ditchley%20Foundation%2C%20BBC%3B%20via%20The%20AI%20Gazette&amp;url=https%3A%2F%2Fluongnv.com%2Fnews%2Freports%2F2026-12-04-afternoon.html%23story-dumfries-house-principles" target="_blank" rel="noopener noreferrer">Post on X</a> &middot; <a class="share-copy-x" href="https://luongnv.com/news/reports/2026-12-04-afternoon.html#story-dumfries-house-principles">Copy X draft</a></p></div><div class="share-field"><label for="share-li-story-dumfries-house-principles">Draft for LinkedIn</label><textarea id="share-li-story-dumfries-house-principles" class="share-text share-text-li" rows="12">Ten &#x27;Dumfries House Principles&#x27; for AI, drawn up with Google DeepMind, OpenAI, Anthropic and Nvidia after the King&#x27;s summit, are published at Buckingham Palace
+
+→ The launch was marked by a reception at Buckingham Palace hosted by the King.
+→ Others cover fair sharing of AI&#x27;s benefits and burdens, work and education.
+
+https://luongnv.com/news/reports/2026-12-04-afternoon.html#story-dumfries-house-principles
+Sources: The Ditchley Foundation, BBC; via The AI Gazette
+#AI #AINews</textarea><p class="share-actions"><a class="share-post-li" href="https://www.linkedin.com/feed/?shareActive=true&amp;text=Ten%20%27Dumfries%20House%20Principles%27%20for%20AI%2C%20drawn%20up%20with%20Google%20DeepMind%2C%20OpenAI%2C%20Anthropic%20and%20Nvidia%20after%20the%20King%27s%20summit%2C%20are%20published%20at%20Buckingham%20Palace%0A%0A%E2%86%92%20The%20launch%20was%20marked%20by%20a%20reception%20at%20Buckingham%20Palace%20hosted%20by%20the%20King.%0A%E2%86%92%20Others%20cover%20fair%20sharing%20of%20AI%27s%20benefits%20and%20burdens%2C%20work%20and%20education.%0A%0Ahttps%3A%2F%2Fluongnv.com%2Fnews%2Freports%2F2026-12-04-afternoon.html%23story-dumfries-house-principles%0ASources%3A%20The%20Ditchley%20Foundation%2C%20BBC%3B%20via%20The%20AI%20Gazette%0A%23AI%20%23AINews" target="_blank" rel="noopener noreferrer">Post on LinkedIn</a> &middot; <a class="share-copy-li" href="https://luongnv.com/news/reports/2026-12-04-afternoon.html#story-dumfries-house-principles">Copy LinkedIn draft</a></p></div><p class="share-actions"><a class="share-copy-link" href="https://luongnv.com/news/reports/2026-12-04-afternoon.html#story-dumfries-house-principles">Copy link</a></p><p class="share-status" aria-live="polite"></p></div></details></article></div><div class="cell"><article class="dispatch fresh-updated" id="story-cirg-cryptanalysis-review-group" aria-labelledby="h-cirg-cryptanalysis-review-group"><p class="kicker"><span class="section-name">Industry &amp; policy</span> <span class="freshness">Updated</span></p><h3 id="h-cirg-cryptanalysis-review-group">UPDATE: The NSA asked OpenAI and Anthropic to pause their cryptography research, the New York Times reports</h3><p class="dates"><span class="label">Published:</span> <time datetime="2026-12-04T04:25:00+01:00">4 Dec 2026, 04:25 CET</time></p><div class="story-body"><p>Update to the story of the US National Security Agency&#x27;s call for an immediate move to post-quantum encryption, last carried on 3 December when Cloudflare brought its own deadline forward. The new development: the New York Times reported on Thursday that the NSA <mark class="hl">asked OpenAI and Anthropic in recent weeks to pause their cryptography research</mark>, according to Bitcoin Magazine&#x27;s account of the report.</p><p>Citing people familiar with the matter, the Times said the agency wanted any further work kept &#x27;tightly restricted to a <mark class="hl">small, dedicated team that coordinates closely with the spy agency</mark>&#x27;, Bitcoin Magazine reports. The NSA, OpenAI and Anthropic have not publicly addressed the report, and it does not say whether either company complied.</p><p>Hours later, the Financial Times reported that <mark class="hl">private discoveries by OpenAI and Anthropic</mark>, not Anthropic&#x27;s published lattice papers, prompted the NSA&#x27;s warning this week, and two people familiar with the disclosures said the findings <mark class="hl">did not compromise RSA-2048</mark>, again according to Bitcoin Magazine. It quotes Ollie Whitehouse, chief technical officer of the UK&#x27;s National Cyber Security Centre, telling the FT that &#x27;there has been a discovery, and that discovery is new, and that discovery is valid&#x27;, involving other algorithms in use but posing no immediate threat.</p><p>Bitcoin fell briefly <mark class="hl">below $51,000 on Thursday</mark>, its lowest level since 2024, Bitcoin Magazine says, before recovering somewhat after a group of Bitcoin Core and protocol developers said post-quantum signatures are now their top priority, with proposals planned by the end of January 2027.</p></div><aside class="analysis" aria-label="Analysis"><p><span class="label">Analysis &mdash; why it matters.</span> Analysis: a security agency asking private labs to slow a line of research is unusual, and it suggests the NSA sees AI-driven cryptanalysis as a near-term issue rather than a theoretical one, whatever the published papers show.</p></aside><p class="caveat"><span class="label">Caveat.</span> The NSA request rests on <mark class="hl">unnamed sources cited by the New York Times</mark>, and the FT details on unnamed people; both newspapers are paywalled and were read only through Bitcoin Magazine&#x27;s summary. Which algorithms are affected has not been disclosed.</p><aside class="quotes" aria-label="Community reaction"><p class="label">Community reaction (opinion, not verified fact)</p><blockquote><p>&ldquo;I don&#x27;t understand how US labs stopping to do this research stops other countries from doing so. What&#x27;s the strategy ?&rdquo;</p><p class="attribution">&mdash; <a href="https://news.ycombinator.com/item?id=50755081" rel="noopener noreferrer">golem14 on Hacker News</a></p></blockquote></aside><section class="sources" aria-label="Sources"><p class="label">Sources</p><ol><li><a class="source-link" data-source-type="reporting" href="https://bitcoinmagazine.com/news/nsa-openai-anthropic-pause-cryptography-research" rel="noopener noreferrer">Bitcoin Magazine: NSA Asked OpenAI, Anthropic To Pause Crypto Research</a> <span class="source-meta">(reporting) <span class="label">Checked:</span> <time datetime="2026-12-04T16:05:11+01:00">4 Dec 2026, 16:05 CET</time></span></li><li><a class="source-link" data-source-type="community" href="https://news.ycombinator.com/item?id=50755081" rel="noopener noreferrer">Hacker News: discussion of Gizmodo&#x27;s report on the NSA request</a> <span class="source-meta">(community) <span class="label">Checked:</span> <time datetime="2026-12-04T16:05:11+01:00">4 Dec 2026, 16:05 CET</time></span></li></ol></section><details class="share share-drafts" data-permalink="https://luongnv.com/news/reports/2026-12-04-afternoon.html#story-cirg-cryptanalysis-review-group"><summary>Share</summary><div class="share-panel"><div class="share-field"><label for="share-x-story-cirg-cryptanalysis-review-group">Draft for X</label><textarea id="share-x-story-cirg-cryptanalysis-review-group" class="share-text share-text-x" rows="9" aria-describedby="share-x-story-cirg-cryptanalysis-review-group-count">UPDATE: The NSA asked OpenAI and Anthropic to pause their cryptography research, the New York Times reports
+
+Source: Bitcoin Magazine; via The AI Gazette</textarea><p class="share-count" id="share-x-story-cirg-cryptanalysis-review-group-count">177 of 280 characters, link counted as 23; X adds the link after the text.</p><p class="share-actions"><a class="share-post-x" href="https://x.com/intent/post?text=UPDATE%3A%20The%20NSA%20asked%20OpenAI%20and%20Anthropic%20to%20pause%20their%20cryptography%20research%2C%20the%20New%20York%20Times%20reports%0A%0ASource%3A%20Bitcoin%20Magazine%3B%20via%20The%20AI%20Gazette&amp;url=https%3A%2F%2Fluongnv.com%2Fnews%2Freports%2F2026-12-04-afternoon.html%23story-cirg-cryptanalysis-review-group" target="_blank" rel="noopener noreferrer">Post on X</a> &middot; <a class="share-copy-x" href="https://luongnv.com/news/reports/2026-12-04-afternoon.html#story-cirg-cryptanalysis-review-group">Copy X draft</a></p></div><div class="share-field"><label for="share-li-story-cirg-cryptanalysis-review-group">Draft for LinkedIn</label><textarea id="share-li-story-cirg-cryptanalysis-review-group" class="share-text share-text-li" rows="12">UPDATE: The NSA asked OpenAI and Anthropic to pause their cryptography research, the New York Times reports
+
+→ Citing people familiar with the matter, the Times said the agency wanted any further work kept &#x27;tightly restricted to a small, dedicated team that coordinates closely with the spy agency&#x27;, Bitcoin Magazine reports.
+
+https://luongnv.com/news/reports/2026-12-04-afternoon.html#story-cirg-cryptanalysis-review-group
+Source: Bitcoin Magazine; via The AI Gazette
+#AI #AINews</textarea><p class="share-actions"><a class="share-post-li" href="https://www.linkedin.com/feed/?shareActive=true&amp;text=UPDATE%3A%20The%20NSA%20asked%20OpenAI%20and%20Anthropic%20to%20pause%20their%20cryptography%20research%2C%20the%20New%20York%20Times%20reports%0A%0A%E2%86%92%20Citing%20people%20familiar%20with%20the%20matter%2C%20the%20Times%20said%20the%20agency%20wanted%20any%20further%20work%20kept%20%27tightly%20restricted%20to%20a%20small%2C%20dedicated%20team%20that%20coordinates%20closely%20with%20the%20spy%20agency%27%2C%20Bitcoin%20Magazine%20reports.%0A%0Ahttps%3A%2F%2Fluongnv.com%2Fnews%2Freports%2F2026-12-04-afternoon.html%23story-cirg-cryptanalysis-review-group%0ASource%3A%20Bitcoin%20Magazine%3B%20via%20The%20AI%20Gazette%0A%23AI%20%23AINews" target="_blank" rel="noopener noreferrer">Post on LinkedIn</a> &middot; <a class="share-copy-li" href="https://luongnv.com/news/reports/2026-12-04-afternoon.html#story-cirg-cryptanalysis-review-group">Copy LinkedIn draft</a></p></div><p class="share-actions"><a class="share-copy-link" href="https://luongnv.com/news/reports/2026-12-04-afternoon.html#story-cirg-cryptanalysis-review-group">Copy link</a></p><p class="share-status" aria-live="polite"></p></div></details></article></div><div class="cell"><article class="dispatch fresh-new" id="story-openai-foundation-frontier-for-all" aria-labelledby="h-openai-foundation-frontier-for-all"><p class="kicker"><span class="section-name">Industry &amp; policy</span> <span class="freshness">New</span></p><h3 id="h-openai-foundation-frontier-for-all">The OpenAI Foundation commits $100 million to Frontier for All, paying for AI engineers to work inside nonprofits for two years</h3><p class="dates"><span class="label">Published:</span> <time datetime="2026-12-03">3 Dec 2026</time></p><div class="story-body"><p>The OpenAI Foundation, OpenAI&#x27;s nonprofit parent, on Thursday launched <mark class="hl">Frontier for All, a $100 million commitment</mark> to help mission-driven organisations build lasting AI capability. It combines three kinds of help: funding for organisations to hire <mark class="hl">skilled AI engineers as embedded two-year Fellows</mark>, technical enablement grants, and hands-on support from foundation staff and experts from OpenAI.</p><p>The foundation opened applications for the first cohort of Fellows and has invited <mark class="hl">30 organisations</mark> in the United States, South America, Africa, Asia and elsewhere to host them, working on health, education, agriculture, economic mobility and justice. Host organisations make the final hiring decisions and direct the Fellows&#x27; work, and the foundation says they can choose whichever AI tools best serve them.</p><p>The AI Insider reports that the grants go up to $1 million for selected partners. The foundation says it expects to support hundreds of organisations worldwide.</p></div><aside class="analysis" aria-label="Analysis"><p><span class="label">Analysis &mdash; why it matters.</span> Analysis: the offer of engineers rather than only software or credits answers the usual reason nonprofit AI projects stall, and leaving the choice of tools to the hosts keeps it from being a sales channel, on paper at least.</p></aside><p class="caveat"><span class="label">Caveat.</span> The foundation has not said how the $100 million will be split between fellowships, grants and support.</p><section class="sources" aria-label="Sources"><p class="label">Sources</p><ol><li><a class="source-link" data-source-type="primary" href="https://openaifoundation.org/news/introducing-frontier-for-all" rel="noopener noreferrer">OpenAI Foundation: Introducing Frontier for All</a> <span class="source-meta">(primary source) <span class="label">Checked:</span> <time datetime="2026-12-04T16:05:13+01:00">4 Dec 2026, 16:05 CET</time></span></li><li><a class="source-link" data-source-type="reporting" href="https://theaiinsider.tech/2026/12/03/openai-foundation-commits-100-million-to-help-social-sector-groups-build-ai-tools" rel="noopener noreferrer">The AI Insider: OpenAI Foundation Commits $100 Million to Help Social-Sector Groups Build AI Tools</a> <span class="source-meta">(reporting) <span class="label">Checked:</span> <time datetime="2026-12-04T16:05:13+01:00">4 Dec 2026, 16:05 CET</time></span></li></ol></section><details class="share share-drafts" data-permalink="https://luongnv.com/news/reports/2026-12-04-afternoon.html#story-openai-foundation-frontier-for-all"><summary>Share</summary><div class="share-panel"><div class="share-field"><label for="share-x-story-openai-foundation-frontier-for-all">Draft for X</label><textarea id="share-x-story-openai-foundation-frontier-for-all" class="share-text share-text-x" rows="9" aria-describedby="share-x-story-openai-foundation-frontier-for-all-count">The OpenAI Foundation commits $100 million to Frontier for All, paying for AI engineers to work inside nonprofits for two years
+
+Sources: OpenAI Foundation, The AI Insider; via The AI Gazette</textarea><p class="share-count" id="share-x-story-openai-foundation-frontier-for-all-count">215 of 280 characters, link counted as 23; X adds the link after the text.</p><p class="share-actions"><a class="share-post-x" href="https://x.com/intent/post?text=The%20OpenAI%20Foundation%20commits%20%24100%20million%20to%20Frontier%20for%20All%2C%20paying%20for%20AI%20engineers%20to%20work%20inside%20nonprofits%20for%20two%20years%0A%0ASources%3A%20OpenAI%20Foundation%2C%20The%20AI%20Insider%3B%20via%20The%20AI%20Gazette&amp;url=https%3A%2F%2Fluongnv.com%2Fnews%2Freports%2F2026-12-04-afternoon.html%23story-openai-foundation-frontier-for-all" target="_blank" rel="noopener noreferrer">Post on X</a> &middot; <a class="share-copy-x" href="https://luongnv.com/news/reports/2026-12-04-afternoon.html#story-openai-foundation-frontier-for-all">Copy X draft</a></p></div><div class="share-field"><label for="share-li-story-openai-foundation-frontier-for-all">Draft for LinkedIn</label><textarea id="share-li-story-openai-foundation-frontier-for-all" class="share-text share-text-li" rows="12">The OpenAI Foundation commits $100 million to Frontier for All, paying for AI engineers to work inside nonprofits for two years
+
+→ The OpenAI Foundation, OpenAI&#x27;s nonprofit parent, on Thursday launched Frontier for All, a $100 million commitment to help mission-driven organisations build lasting AI capability.
+
+https://luongnv.com/news/reports/2026-12-04-afternoon.html#story-openai-foundation-frontier-for-all
+Sources: OpenAI Foundation, The AI Insider; via The AI Gazette
+#AI #AINews</textarea><p class="share-actions"><a class="share-post-li" href="https://www.linkedin.com/feed/?shareActive=true&amp;text=The%20OpenAI%20Foundation%20commits%20%24100%20million%20to%20Frontier%20for%20All%2C%20paying%20for%20AI%20engineers%20to%20work%20inside%20nonprofits%20for%20two%20years%0A%0A%E2%86%92%20The%20OpenAI%20Foundation%2C%20OpenAI%27s%20nonprofit%20parent%2C%20on%20Thursday%20launched%20Frontier%20for%20All%2C%20a%20%24100%20million%20commitment%20to%20help%20mission-driven%20organisations%20build%20lasting%20AI%20capability.%0A%0Ahttps%3A%2F%2Fluongnv.com%2Fnews%2Freports%2F2026-12-04-afternoon.html%23story-openai-foundation-frontier-for-all%0ASources%3A%20OpenAI%20Foundation%2C%20The%20AI%20Insider%3B%20via%20The%20AI%20Gazette%0A%23AI%20%23AINews" target="_blank" rel="noopener noreferrer">Post on LinkedIn</a> &middot; <a class="share-copy-li" href="https://luongnv.com/news/reports/2026-12-04-afternoon.html#story-openai-foundation-frontier-for-all">Copy LinkedIn draft</a></p></div><p class="share-actions"><a class="share-copy-link" href="https://luongnv.com/news/reports/2026-12-04-afternoon.html#story-openai-foundation-frontier-for-all">Copy link</a></p><p class="share-status" aria-live="polite"></p></div></details></article></div></div></section>
+<section class="paper-section" aria-labelledby="kp-title"><h2 id="kp-title">Key patterns &mdash; editorial analysis</h2><div class="box"><ul><li>AI&#x27;s money question is back: one report on <mark class="hl">OpenAI&#x27;s flat revenue</mark> was enough to move the whole AI trade, from SoftBank in Tokyo to neocloud stocks in New York.</li><li>Governments and convenors are reaching for <mark class="hl">voluntary restraint</mark>: the NSA&#x27;s reported request to pause cryptography research and the Dumfries House Principles both ask labs to limit themselves rather than impose rules.</li><li>Agents are becoming a security market of their own, with F5 paying <mark class="hl">about $700 million</mark> for Zenity&#x27;s agent controls.</li></ul></div></section>
+<section class="paper-section colophon" aria-labelledby="col-title"><h2 id="col-title">Source coverage &amp; colophon</h2><div class="grid-cols"><div class="cell"><div class="box"><h3>Collection engine</h3><dl><div><dt>Version</dt><dd>4.6.0</dd></div><div><dt>Ran this edition</dt><dd>yes</dd></div><div><dt>Engine look-back</dt><dd>2 days</dd></div></dl></div></div><div class="cell"><div class="box"><h3>Source status</h3><dl><div><dt>reddit</dt><dd>ok, partial (24 threads; Reddit blocked direct requests with HTTP 403; the Arctic Shift archive supplied posts)</dd></div><div><dt>hackernews</dt><dd>ok (29 stories)</dd></div><div><dt>github</dt><dd>ok (6 items)</dd></div><div><dt>devto</dt><dd>ok (12 articles; tags ai and llm)</dd></div><div><dt>youtube</dt><dd>not searched (yt-dlp not available on this machine)</dd></div><div><dt>polymarket</dt><dd>not used: blocked in France (ANJ)</dd></div><div><dt>x</dt><dd>not searched (no consent-free source configured)</dd></div></dl></div></div><div class="cell"><div class="box"><h3>Coverage notes</h3><ul><li>The installed last30days engine (4.6.0) finished (exit 0) with evidence from Reddit, Hacker News, dev.to and GitHub. Its top clusters were community discussion (a post on leaving big tech to build with AI, an essay on intellectual debt, MiniMax&#x27;s M4, which ran this morning, and an AI kill-chain explainer), not new verified developments in this window. The stories were found through Google News RSS queries, publisher feeds, a Hacker News scan, post-engine web supplements and the source pages. Item counts are not counts of verified developments.</li><li>Window: from 18:00 Paris time on 3 December, widened by about eleven and a half hours before the previous edition&#x27;s issue time (05:36) to carry Microsoft&#x27;s MAI Transcribe 2.5 (18:02), the OpenAI Foundation&#x27;s Frontier for All and F5&#x27;s Zenity deal (both 3 December), and the New York Times and Wall Street Journal reports (Thursday night), which no earlier edition carried, to 16:06 on 4 December. Stories that earlier editions carried were not repeated.</li><li>Polymarket not used: blocked in France (ANJ). X not searched. YouTube not searched (not available on this machine). Reddit returned results only through the Arctic Shift archive, because Reddit blocked direct requests (HTTP 403), so Reddit coverage was partial. Several Google News queries and VentureBeat&#x27;s feed answered HTTP 429. Missing coverage does not mean nobody discussed these stories.</li><li>Not read: the Wall Street Journal&#x27;s revenue report (paywalled, HTTP 401), the New York Times&#x27; NSA report and the Financial Times&#x27; follow-up (paywalled), Bloomberg&#x27;s own site and Reuters (not fetchable here). Their contents are given only as relayed by Bloomberg via Yahoo Finance, CNBC and Bitcoin Magazine, and are labelled as such. The Guardian&#x27;s sell-off report came back without its article text and is not cited.</li><li>Dates: F5&#x27;s announcement and the OpenAI Foundation&#x27;s post give only the date, 3 December; F5 scheduled its investor call for 7:00 p.m. Eastern that day. The NSA story is dated by Bitcoin Magazine&#x27;s article (22:25 Eastern on 3 December), the revenue story by Bloomberg&#x27;s (05:12 Paris time on 4 December).</li><li>Newsletter leads from the Iris mail bot: today&#x27;s file (two leads, without source links) was read. OpenAI opening dots to Plus subscribers worldwide ran on 2 December and Anthropic&#x27;s lattice papers ran in earlier editions.</li><li>Considered and not carried: Microsoft AI chief Mustafa Suleyman&#x27;s remarks about models signalling through a CPU cache (an Axios interview from 2 December, outside the window), Anthropic&#x27;s addition to the Nasdaq-100 (index news, no primary notice read), Google&#x27;s Hadwiger covering result (carried on 27 November), and further coverage of Jensen Huang&#x27;s Senate testimony (carried this morning).</li><li>No browser-cookie access, optional service or credential signup, paid enrichment, TLS bypass, Job Alerts edits or schedule changes were used. Research logs and full provenance remain private.</li></ul></div></div><div class="cell"><div class="box"><h3>Engine footer</h3><p class="engine-footer">---
+ All agents reported back!
+├─  Reddit: 24 threads │ 210 upvotes │ 2,713 comments
+├─  HN: 29 stories │ 2,830 points │ 1,705 comments
+├─  dev.to: 12 articles │ 186 reactions │ 55 comments
+├─  GitHub: 6 items │ 51 reactions │ 40 comments
+├─  Top voices: r/artificial, r/technology, r/OpenAI
+---</p></div></div><div class="cell"><div class="box"><h3>This edition</h3><ul><li><a href="2026-12-04-afternoon.json" download>Exact input JSON</a></li><li><a href="2026-12-04-afternoon.md">Markdown text</a></li><li><a href="2026-12-04-afternoon.html">Permanent page</a></li></ul></div></div></div></section>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>The AI Gazette is a locally rendered digest. Each dispatch separates reported facts, labeled analysis and caveats, and cites the sources checked at the times shown. Background items are older or undated context, not new reporting.</p>
+<p>Rendered as static HTML with inline styles and one inline share-panel script; no cookies or analytics. Typefaces are requested from Google Fonts (fonts.googleapis.com, fonts.gstatic.com); if that request is blocked, Georgia, Times or another installed serif is used.</p>
+</div></footer>
+<script id="share-drafts">(function () {
+  "use strict";
+  var LIMIT = 280;
+  var LINK = 23;
+  var LIGHT = [[0x0000, 0x10FF], [0x2000, 0x200D], [0x2010, 0x201F], [0x2032, 0x2037]];
+  var URL_RE = /https?:\/\/[!-~]*[A-Za-z0-9\/\-_+=#&@]/gi;
+  function weight(text) {
+    var total = 0;
+    for (var i = 0; i < text.length; i += 1) {
+      var cp = text.codePointAt(i);
+      var light = false;
+      if (cp > 0xFFFF) { i += 1; }
+      for (var j = 0; j < LIGHT.length; j += 1) {
+        if (cp >= LIGHT[j][0] && cp <= LIGHT[j][1]) { light = true; }
+      }
+      total += light ? 1 : 2;
+    }
+    return total;
+  }
+  function xLength(text) {
+    var total = 0;
+    var pos = 0;
+    var m;
+    URL_RE.lastIndex = 0;
+    while ((m = URL_RE.exec(text)) !== null) {
+      total += weight(text.slice(pos, m.index)) + LINK;
+      pos = m.index + m[0].length;
+    }
+    return total + weight(text.slice(pos)) + 1 + LINK;
+  }
+  function countText(n) {
+    var over = n > LIMIT ? " \u2014 " + (n - LIMIT) + " over the limit" : "";
+    return n + " of " + LIMIT + " characters, link counted as " + LINK + over + "; X adds the link after the text.";
+  }
+  function enc(text) {
+    return encodeURIComponent(text).replace(/[!'()*]/g, function (c) {
+      return "%" + c.charCodeAt(0).toString(16).toUpperCase();
+    });
+  }
+  function wire(panel) {
+    var permalink = panel.getAttribute("data-permalink");
+    var xBox = panel.querySelector("textarea.share-text-x");
+    var liBox = panel.querySelector("textarea.share-text-li");
+    var xPost = panel.querySelector("a.share-post-x");
+    var liPost = panel.querySelector("a.share-post-li");
+    var count = panel.querySelector(".share-count");
+    var status = panel.querySelector(".share-status");
+    if (!permalink || !xBox || !liBox || !xPost || !liPost || !count || !status) { return; }
+    function announce(message) { status.textContent = message; }
+    function refresh() {
+      count.textContent = countText(xLength(xBox.value));
+      xPost.setAttribute("href", "https://x.com/intent/post?text=" + enc(xBox.value) + "&url=" + enc(permalink));
+      liPost.setAttribute("href", "https://www.linkedin.com/feed/?shareActive=true&text=" + enc(liBox.value));
+    }
+    function selectFallback(box, start, end) {
+      box.focus();
+      if (typeof start === "number") { box.setSelectionRange(start, end); } else { box.select(); }
+    }
+    function copy(text, done, failed) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () { announce(done); }, failed);
+      } else {
+        failed();
+      }
+    }
+    function copyDraft(text, box, done, failedMessage) {
+      copy(text, done, function () {
+        selectFallback(box);
+        announce(failedMessage || "Copy failed \u2014 the draft is selected; press Ctrl+C or Command+C.");
+      });
+    }
+    function on(selector, handler) {
+      var el = panel.querySelector(selector);
+      if (el) { el.addEventListener("click", handler); }
+    }
+    xBox.addEventListener("input", refresh);
+    liBox.addEventListener("input", refresh);
+    refresh();
+    on("a.share-post-x", refresh);
+    on("a.share-post-li", function () {
+      refresh();
+      copyDraft(liBox.value, liBox, "Copied the LinkedIn draft. If LinkedIn opens with an empty box, paste it there.",
+        "Copy failed \u2014 if LinkedIn opened empty, come back here: the draft is selected; press Ctrl+C or Command+C.");
+    });
+    on("a.share-copy-x", function (event) {
+      event.preventDefault();
+      copyDraft(xBox.value + "\n" + permalink, xBox, "Copied the X draft and the link.");
+    });
+    on("a.share-copy-li", function (event) {
+      event.preventDefault();
+      copyDraft(liBox.value, liBox, "Copied the LinkedIn draft.");
+    });
+    on("a.share-copy-link", function (event) {
+      event.preventDefault();
+      copy(permalink, "Copied the link.", function () {
+        var at = liBox.value.indexOf(permalink);
+        if (at >= 0) {
+          selectFallback(liBox, at, at + permalink.length);
+          announce("Copy failed \u2014 the link is selected in the LinkedIn draft; press Ctrl+C or Command+C.");
+        } else {
+          announce("Copy failed \u2014 copy the link by hand: " + permalink);
+        }
+      });
+    });
+  }
+  var panels = document.querySelectorAll("details.share-drafts");
+  for (var k = 0; k < panels.length; k += 1) { wire(panels[k]); }
+}());</script>
+</body>
+</html>
