@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The AI Gazette — Afternoon edition, Saturday 5 December 2026</title>
+<meta name="description" content="Afternoon edition of The AI Gazette, issue 2026-12-05-afternoon.">
+<meta name="referrer" content="no-referrer">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&amp;family=Playfair+Display:wght@700;900&amp;family=UnifrakturMaguntia&amp;display=swap">
+<style>
+:root {
+  --paper: #f4ecd8;
+  --ink: #1a1a1a;
+  --font-masthead: "UnifrakturMaguntia", "Old English Text MT", "Goudy Text MT", "Playfair Display", Georgia, "Times New Roman", Times, serif;
+  --font-display: "Playfair Display", Georgia, "Times New Roman", Times, serif;
+  --font-body: "Old Standard TT", Georgia, "Times New Roman", Times, serif;
+  --gutter: 12px;
+  --half-gap: 12px;
+  color-scheme: light;
+}
+*, *::before, *::after { box-sizing: border-box; border-radius: 0; box-shadow: none; text-shadow: none; }
+html { background: #f4ecd8; color: #1a1a1a; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body {
+  margin: 0; width: 100%; background: var(--paper); color: var(--ink);
+  font-family: var(--font-body); font-size: 1.0625rem; line-height: 1.35;
+  overflow-wrap: break-word;
+}
+a { color: var(--ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 2px; }
+a:hover { text-decoration-thickness: 2px; }
+a:focus, a:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+h1, h2, h3 { font-family: var(--font-display); font-weight: 700; line-height: 1.12; margin: 0; hyphens: manual; }
+p, ul, ol, dl, dd, blockquote, figure { margin: 0; }
+main p, main li, main dd, .site-footer p { text-align: justify; hyphens: auto; -webkit-hyphens: auto; orphans: 3; widows: 3; }
+.wrap { width: 100%; max-width: none; margin: 0; padding: 0 var(--gutter); }
+.skip-link { position: absolute; left: 8px; top: -200px; background: var(--paper); color: var(--ink); border: 1px solid var(--ink); padding: 4px 10px; font-weight: 700; }
+.skip-link:focus { top: 8px; }
+.label { font-variant: small-caps; font-weight: 700; letter-spacing: 0.06em; }
+
+/* Masthead */
+.site-header { padding-top: 10px; }
+.masthead { text-align: center; }
+.brand {
+  display: block; font-family: var(--font-masthead); font-weight: 400;
+  font-size: clamp(2.4rem, 10vw, 8rem); line-height: 1.05; color: var(--ink);
+  text-decoration: none; padding: 4px 0 2px; border-top: 1px solid var(--ink);
+  overflow-wrap: anywhere;
+}
+.brand:hover { text-decoration: underline; }
+.tagline { font-style: italic; font-size: 1.05rem; padding: 0 0 6px; text-align: center; }
+.dateline {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline;
+  gap: 2px 16px; border-top: 4px double var(--ink); border-bottom: 4px double var(--ink);
+  padding: 4px 0; font-size: 0.95rem; font-variant: small-caps; letter-spacing: 0.05em;
+}
+.dateline p { margin: 0; }
+.site-nav { display: flex; flex-wrap: wrap; justify-content: center; border-bottom: 1px solid var(--ink); padding: 4px 0; }
+.site-nav a { padding: 2px 12px; border-left: 1px solid var(--ink); text-transform: uppercase; letter-spacing: 0.12em; font-size: 0.85rem; font-weight: 700; }
+.site-nav a:first-child { border-left: 0; }
+
+/* Lead */
+main { padding-top: 12px; padding-bottom: 12px; }
+.lead { border-bottom: 1px solid var(--ink); padding-bottom: 10px; margin-bottom: 12px; }
+.lead h1 {
+  text-align: center; font-weight: 900; font-size: clamp(1.6rem, 4.5vw, 3rem);
+  text-transform: uppercase; letter-spacing: 0.02em; padding: 4px 0 8px;
+  border-bottom: 1px solid var(--ink); margin-bottom: 8px;
+}
+main p.window-line { text-align: center; font-style: italic; margin-bottom: 8px; }
+.lead-note { font-size: 1.12rem; line-height: 1.35; }
+.lead-note::first-letter {
+  float: left; font-family: var(--font-display); font-weight: 900;
+  font-size: 3.6em; line-height: 0.82; padding: 6px 8px 0 0;
+}
+main p.tally { text-align: center; font-variant: small-caps; letter-spacing: 0.06em; margin-top: 8px; clear: both; }
+
+/* Section titles */
+.paper-section { margin: 0 0 16px; }
+.paper-section > h2 {
+  text-align: center; font-size: 1.1rem; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 0.2em; border-top: 4px double var(--ink); border-bottom: 1px solid var(--ink);
+  padding: 4px 0; margin-bottom: 10px;
+}
+main p.section-note { text-align: center; font-style: italic; margin-bottom: 10px; }
+
+/* Ruled newspaper grid: 1 column, 2 from 640px, 3 from 1024px. */
+.grid-cols { display: grid; grid-template-columns: minmax(0, 1fr); column-gap: 0; row-gap: 0; }
+.grid-cols > .cell { min-width: 0; padding: 0 0 14px; }
+
+/* Dispatch boxes */
+.dispatch { border: 1px solid var(--ink); padding: 8px 10px 10px; font-size: 1rem; line-height: 1.35; overflow-wrap: anywhere; break-inside: avoid; page-break-inside: avoid; }
+.dispatch.fresh-new { border: 4px double var(--ink); }
+main .dispatch p.kicker { text-align: center; font-variant: small-caps; letter-spacing: 0.1em; font-weight: 700; border-bottom: 1px solid var(--ink); padding-bottom: 3px; margin-bottom: 5px; }
+.kicker .freshness { text-transform: uppercase; letter-spacing: 0.14em; border: 1px solid var(--ink); padding: 0 5px; margin-left: 6px; font-variant: normal; font-size: 0.85rem; }
+.dispatch h3 { font-weight: 900; font-size: 1.32rem; text-transform: uppercase; text-align: center; letter-spacing: 0.005em; margin: 2px 0 6px; overflow-wrap: anywhere; }
+.dispatch.is-background h3 { font-size: 1.08rem; font-weight: 700; }
+main .dispatch p.dates { text-align: center; font-size: 0.92rem; border-bottom: 1px solid var(--ink); padding-bottom: 4px; margin-bottom: 6px; }
+.story-body p + p { margin-top: 6px; text-indent: 1.2em; }
+.analysis, .caveat, .quotes, .sources { border-top: 1px solid var(--ink); margin-top: 7px; padding-top: 5px; }
+.analysis { font-style: italic; }
+.analysis .label, .caveat .label { font-style: normal; }
+.caveat { font-weight: 700; }
+.quotes blockquote { margin: 4px 0 0; padding-left: 10px; border-left: 1px solid var(--ink); }
+.quotes blockquote + blockquote { margin-top: 6px; }
+main .quotes p.attribution { text-align: right; font-size: 0.92rem; }
+.sources ol { margin: 3px 0 0; padding-left: 1.4em; }
+main .sources li, main .box li, main .box dd { text-align: left; }
+.sources li { font-size: 0.95rem; margin-top: 3px; }
+.source-link { font-weight: 700; }
+.source-meta { font-style: italic; }
+
+/* Notices, key patterns, colophon */
+main p.empty-notice { border: 4px double var(--ink); padding: 10px 12px; text-align: center; font-style: italic; font-size: 1.1rem; margin-bottom: 14px; }
+.box { border: 1px solid var(--ink); padding: 8px 10px 10px; font-size: 0.98rem; }
+.box h3 { font-size: 1rem; text-transform: uppercase; letter-spacing: 0.12em; text-align: center; border-bottom: 1px solid var(--ink); padding-bottom: 4px; margin-bottom: 6px; }
+.box ul { list-style: none; padding: 0; }
+.box li { padding-left: 1.1em; text-indent: -1.1em; margin-top: 3px; }
+.box li::before { content: "\2014\00a0"; }
+.box dl > div { margin-top: 3px; }
+.box dt { display: inline; font-variant: small-caps; font-weight: 700; letter-spacing: 0.04em; }
+.box dt::after { content: ":"; }
+.box dd { display: inline; margin-left: 4px; }
+.engine-footer { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 0.95rem; }
+main p.engine-footer { text-align: left; }
+
+/* Archive */
+.table-scroll { width: 100%; overflow-x: auto; border-top: 4px double var(--ink); border-bottom: 1px solid var(--ink); }
+.archive-table { width: 100%; border-collapse: collapse; font-size: 1rem; }
+.archive-table th, .archive-table td { text-align: left; vertical-align: top; padding: 5px 8px; border-bottom: 1px solid var(--ink); border-left: 1px solid var(--ink); }
+.archive-table th:first-child, .archive-table td:first-child { border-left: 0; padding-left: 0; }
+.archive-table th { font-variant: small-caps; letter-spacing: 0.08em; }
+
+.site-footer { border-top: 4px double var(--ink); margin-top: 8px; padding: 8px 0 16px; font-size: 0.95rem; }
+.site-footer p + p { margin-top: 6px; }
+
+@media (min-width: 640px) {
+  :root { --gutter: 16px; }
+  .grid-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grid-cols > .cell { padding: 0 var(--half-gap) 14px; border-left: 1px solid var(--ink); }
+  .grid-cols > .cell:nth-child(2n+1) { border-left: 0; padding-left: 0; }
+  .grid-cols > .cell:nth-child(2n) { padding-right: 0; }
+}
+@media (min-width: 1024px) {
+  .grid-cols { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .grid-cols > .cell:nth-child(n) { padding: 0 var(--half-gap) 14px; border-left: 1px solid var(--ink); }
+  .grid-cols > .cell:nth-child(3n+1) { border-left: 0; padding-left: 0; }
+  .grid-cols > .cell:nth-child(3n) { padding-right: 0; }
+}
+@media (max-width: 639px) {
+  .dateline { flex-direction: column; align-items: center; gap: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+@media print {
+  @page { margin: 12mm; }
+  html, body { background: #f4ecd8 !important; color: #1a1a1a !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .skip-link, .site-nav { display: none !important; }
+  .grid-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grid-cols > .cell:nth-child(n) { padding: 0 var(--half-gap) 14px; border-left: 1px solid var(--ink); }
+  .grid-cols > .cell:nth-child(2n+1) { border-left: 0; padding-left: 0; }
+  .grid-cols > .cell:nth-child(2n) { padding-right: 0; }
+  .brand { font-size: 3.4rem; }
+  .table-scroll { overflow: visible; }
+  a.source-link::after { content: " <" attr(href) ">"; font-weight: 400; font-size: 0.85em; overflow-wrap: anywhere; }
+}
+.share-drafts { margin-top: 8px; padding-top: 5px; border-top: 1px solid var(--ink); font-size: 0.95rem;
+  text-align: left; hyphens: manual; overflow-wrap: break-word; }
+.share-drafts > summary { display: inline-block; cursor: pointer; list-style: none; font-variant: small-caps;
+  font-weight: 700; letter-spacing: 0.06em; text-decoration: underline; text-decoration-thickness: 1px;
+  text-underline-offset: 2px; }
+.share-drafts > summary::-webkit-details-marker { display: none; }
+.share-drafts > summary:hover { text-decoration-thickness: 2px; }
+.share-drafts > summary:focus, .share-drafts > summary:focus-visible,
+.share-drafts .share-text:focus { outline: 2px solid var(--ink); outline-offset: 2px; }
+.share-panel { margin-top: 5px; }
+main .share-drafts p, main .share-drafts a { text-align: left; hyphens: manual; }
+.share-field + .share-field, .share-panel > .share-actions { margin-top: 8px; }
+.share-drafts label { display: block; font-variant: small-caps; font-weight: 700; letter-spacing: 0.04em; }
+.share-text { display: block; width: 100%; max-width: 100%; margin: 3px 0 0; padding: 4px; border: 1px solid var(--ink);
+  background: transparent; color: var(--ink); font-family: var(--font-body); font-size: 1rem; line-height: 1.35;
+  resize: vertical; }
+main .share-drafts p.share-count { font-size: 0.9rem; font-style: italic; margin-top: 2px; }
+.share-drafts .share-actions { margin-top: 3px; }
+.share-drafts a { color: var(--ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 2px; }
+.share-drafts a:hover { text-decoration-thickness: 2px; }
+main .share-drafts p.share-status { font-style: italic; margin-top: 3px; }
+@media print { .share-drafts { display: none !important; } }
+/* Reader's highlighter: a muted ink wash, as if marked by hand with an old highlighter. */
+mark.hl{background:rgba(201,162,39,.30);color:inherit;padding:0;margin:0;
+  -webkit-box-decoration-break:clone;box-decoration-break:clone;
+  -webkit-print-color-adjust:exact;print-color-adjust:exact}
+.analysis mark.hl,.caveat mark.hl{background:rgba(201,162,39,.24)}
+@media print{mark.hl{background:rgba(201,162,39,.30)}}
+
+.public-nav { text-align: center; padding: 4px 0; border-bottom: 1px solid var(--ink); }
+@media print { .public-nav { display: none !important; } }
+</style>
+<!--running-head-css--><style>
+html { scroll-padding-top: 3.2rem; }
+.running-head {
+  position: sticky; top: 0; z-index: 100; width: 100%;
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 16px;
+  background: var(--paper, #f4ecd8); color: var(--ink, #1a1a1a);
+  border-bottom: 3px double var(--ink, #1a1a1a);
+  padding: 4px var(--gutter, 12px) 3px;
+  font-family: var(--font-body, Georgia, serif); font-size: 0.82rem; line-height: 1.3;
+  font-variant: small-caps; letter-spacing: 0.06em;
+}
+.running-head .rh-title { font-weight: 700; }
+.running-head .rh-url { font-variant: normal; letter-spacing: 0; font-style: italic; overflow-wrap: anywhere; }
+@media (max-width: 639px) { .running-head { font-size: 0.74rem; } }
+@media print { .running-head { display: none !important; } }
+</style><!--/running-head-css-->
+</head>
+<body class="page page-report">
+<a class="skip-link" href="#main">Skip to content</a>
+<!--running-head--><div class="running-head" role="note" aria-label="Where this page is from"><span class="rh-title">The AI Gazette · Afternoon edition · Saturday 5 December 2026</span><span class="rh-url">luongnv.com/news/reports/2026-12-05-afternoon.html</span></div><!--/running-head-->
+<header class="site-header">
+<div class="wrap masthead">
+<a class="brand" href="../index.html">The AI Gazette</a>
+<p class="tagline">Models, machines, and matters of consequence</p>
+<div class="dateline"><p>Paris, <time datetime="2026-12-05T16:08:10+01:00">Saturday 5 December 2026</time></p><p>Afternoon edition &middot; No. 2026-12-05-afternoon</p><p>Issued 16:08 CET</p><p>Price: Complimentary</p></div>
+</div>
+<nav class="wrap" aria-label="Site"><div class="site-nav"><a href="../index.html">Latest edition</a><a href="../archive.html">Archive</a><a href="2026-12-05-afternoon.html">This edition</a><a href="2026-12-05-afternoon.md">Markdown</a><a href="2026-12-05-afternoon.json">JSON</a></div></nav>
+<nav class="wrap" aria-label="Editions and downloads"><p class="public-nav"><a href="../index.html">Latest edition</a> &middot; <a href="../archive.html">Archive</a> &middot; <a href="2026-12-05-afternoon.html">This edition (HTML)</a></p></nav>
+</header>
+<main id="main" class="wrap">
+<section class="lead" aria-labelledby="lead-title"><h1 id="lead-title">Afternoon edition &mdash; Saturday 5 December 2026</h1><p class="window-line">Reporting window: <time datetime="2026-12-04T15:40:00+01:00">4 Dec 2026, 15:40 CET</time> to <time datetime="2026-12-05T16:06:00+01:00">5 Dec 2026, 16:06 CET</time> (Paris time). Issued <time datetime="2026-12-05T16:08:10+01:00">5 Dec 2026, 16:08 CET</time>.</p><p class="lead-note">A Saturday edition with <mark class="hl">six verified developments</mark> and <mark class="hl">no new frontier model</mark>. The lead is a speech: in Doha this morning the head of MI6 asked AI developers for <mark class="hl">testing before release, help for defenders and a human at the decision point</mark>, and said the world should expect broad cyber disruption. Italy&#x27;s cyber agency told organisations to start replacing their encryption now, and Foxconn reported record November sales on AI server demand. To carry three Friday items that no earlier edition ran (Anthropic&#x27;s refusal to give MPs the full METR report, the New York Times report that China-linked hackers used an AI tool called Artex, and Bill Gates&#x27;s letter to Congress), <mark class="hl">the window was widened to 15:40 on Friday</mark>, about fourteen hours before the previous edition&#x27;s issue time.</p><p class="tally">6 new or updated dispatches &middot; 0 background items &middot; Previous: <a href="2026-12-05-morning.html">2026-12-05-morning</a></p></section>
+<section class="paper-section" aria-labelledby="news-title"><h2 id="news-title">The News</h2><div class="grid-cols dispatches"><div class="cell"><article class="dispatch fresh-new" id="story-mi6-chief-ai-warning" aria-labelledby="h-mi6-chief-ai-warning"><p class="kicker"><span class="section-name">Industry &amp; policy</span> <span class="freshness">New</span></p><h3 id="h-mi6-chief-ai-warning">MI6 chief asks AI developers to open models to testing before release, warning of &#x27;imminent recursive self-improvement&#x27; and broad cyber disruption</h3><p class="dates"><span class="label">Published:</span> <time datetime="2026-12-05">5 Dec 2026</time></p><div class="story-body"><p>Blaise Metreweli, chief of Britain&#x27;s Secret Intelligence Service (MI6), used a speech at the <mark class="hl">24th Doha Forum</mark> in Qatar on Saturday to set out three requests to AI developers &#x27;from Silicon Valley to Shanghai&#x27;. The British government published the transcript the same day.</p><p>First, she said, give independent evaluators access <mark class="hl">before release, &#x27;not after&#x27;</mark>, as with aviation and new medicines, and for open-weight models too, because &#x27;released models cannot be recalled&#x27;. Second, prioritise defenders where a model has a serious offensive capability: she said over 2 trillion pounds a year is spent on AI, while the UK AI Security Institute&#x27;s funding is <mark class="hl">80 million pounds a year</mark>. Third, keep a human &#x27;at the decision point&#x27; in how systems are built, aligned and used.</p><p>Defenders, she said, are racing &#x27;to patch vulnerabilities discovered by AI&#x27;, and the world &#x27;should expect <mark class="hl">a period of broad, complex cyber disruption</mark> ahead&#x27;. MI6 and its partners are tracking &#x27;potentially catastrophic risks&#x27; in which AI might speed up access to chemical, biological or autonomous weapons, attacks on critical national infrastructure and &#x27;the cryptography which underpins our economy&#x27;.</p><p>&#x27;With <mark class="hl">imminent recursive self-improvement</mark> we must have the mechanisms in place to ensure AI capabilities don&#x27;t surge beyond our ability to oversee or control them,&#x27; Metreweli said, adding that the frontier labs&#x27; commitment to human supervision &#x27;needs to be made concrete&#x27;. She said Britain will use its G20 presidency next year to seek a global agreement on &#x27;AI for Good&#x27;, and that it can agree with China on crisis hotlines, incident reporting, testing and evaluation.</p></div><aside class="analysis" aria-label="Analysis"><p><span class="label">Analysis &mdash; why it matters.</span> Analysis: after a week of warnings from the NSA, the AI labs and the Prime Minister, the head of MI6 turned them into three specific requests of developers, starting with <mark class="hl">evaluator access before release</mark>. Her own figures put the AI Security Institute&#x27;s budget at about 0.004% of annual AI spending.</p></aside><p class="caveat"><span class="label">Caveat.</span> A speech, not policy: the requests carry <mark class="hl">no legal force</mark>. &#x27;Imminent recursive self-improvement&#x27; is her assessment; she gave no timeline or evidence for it in the published text. The spending figures are hers.</p><section class="sources" aria-label="Sources"><p class="label">Sources</p><ol><li><a class="source-link" data-source-type="primary" href="https://www.gov.uk/government/speeches/speech-by-blaise-metreweli-chief-of-sis-5-december-2026" rel="noopener noreferrer">GOV.UK: Speech by Blaise Metreweli, Chief of SIS, 5 December 2026</a> <span class="source-meta">(primary source) <span class="label">Checked:</span> <time datetime="2026-12-05T16:05:12+01:00">5 Dec 2026, 16:05 CET</time></span></li></ol></section><details class="share share-drafts" data-permalink="https://luongnv.com/news/reports/2026-12-05-afternoon.html#story-mi6-chief-ai-warning"><summary>Share</summary><div class="share-panel"><div class="share-field"><label for="share-x-story-mi6-chief-ai-warning">Draft for X</label><textarea id="share-x-story-mi6-chief-ai-warning" class="share-text share-text-x" rows="9" aria-describedby="share-x-story-mi6-chief-ai-warning-count">MI6 chief asks AI developers to open models to testing before release, warning of &#x27;imminent recursive self-improvement&#x27; and broad cyber disruption
+
+→ The British government published the transcript the same day.
+
+Source: GOV.UK; via The AI Gazette</textarea><p class="share-count" id="share-x-story-mi6-chief-ai-warning-count">272 of 280 characters, link counted as 23; X adds the link after the text.</p><p class="share-actions"><a class="share-post-x" href="https://x.com/intent/post?text=MI6%20chief%20asks%20AI%20developers%20to%20open%20models%20to%20testing%20before%20release%2C%20warning%20of%20%27imminent%20recursive%20self-improvement%27%20and%20broad%20cyber%20disruption%0A%0A%E2%86%92%20The%20British%20government%20published%20the%20transcript%20the%20same%20day.%0A%0ASource%3A%20GOV.UK%3B%20via%20The%20AI%20Gazette&amp;url=https%3A%2F%2Fluongnv.com%2Fnews%2Freports%2F2026-12-05-afternoon.html%23story-mi6-chief-ai-warning" target="_blank" rel="noopener noreferrer">Post on X</a> &middot; <a class="share-copy-x" href="https://luongnv.com/news/reports/2026-12-05-afternoon.html#story-mi6-chief-ai-warning">Copy X draft</a></p></div><div class="share-field"><label for="share-li-story-mi6-chief-ai-warning">Draft for LinkedIn</label><textarea id="share-li-story-mi6-chief-ai-warning" class="share-text share-text-li" rows="12">MI6 chief asks AI developers to open models to testing before release, warning of &#x27;imminent recursive self-improvement&#x27; and broad cyber disruption
+
+→ The British government published the transcript the same day.
+
+https://luongnv.com/news/reports/2026-12-05-afternoon.html#story-mi6-chief-ai-warning
+Source: GOV.UK; via The AI Gazette
+#AI #AINews</textarea><p class="share-actions"><a class="share-post-li" href="https://www.linkedin.com/feed/?shareActive=true&amp;text=MI6%20chief%20asks%20AI%20developers%20to%20open%20models%20to%20testing%20before%20release%2C%20warning%20of%20%27imminent%20recursive%20self-improvement%27%20and%20broad%20cyber%20disruption%0A%0A%E2%86%92%20The%20British%20government%20published%20the%20transcript%20the%20same%20day.%0A%0Ahttps%3A%2F%2Fluongnv.com%2Fnews%2Freports%2F2026-12-05-afternoon.html%23story-mi6-chief-ai-warning%0ASource%3A%20GOV.UK%3B%20via%20The%20AI%20Gazette%0A%23AI%20%23AINews" target="_blank" rel="noopener noreferrer">Post on LinkedIn</a> &middot; <a class="share-copy-li" href="https://luongnv.com/news/reports/2026-12-05-afternoon.html#story-mi6-chief-ai-warning">Copy LinkedIn draft</a></p></div><p class="share-actions"><a class="share-copy-link" href="https://luongnv.com/news/reports/2026-12-05-afternoon.html#story-mi6-chief-ai-warning">Copy link</a></p><p class="share-status" aria-live="polite"></p></div></details></article></div><div class="cell"><article class="dispatch fresh-updated" id="story-uk-commons-metr-unredacted-request" aria-labelledby="h-uk-commons-metr-unredacted-request"><p class="kicker"><span class="section-name">Industry &amp; policy</span> <span class="freshness">Updated</span></p><h3 id="h-uk-commons-metr-unredacted-request">UPDATE: Anthropic tells MPs it will not hand over the unredacted METR report on its AI research speed-up, and the committee asks again for a confidential copy by 11 December</h3><p class="dates"><span class="label">Published:</span> <time datetime="2026-12-04T15:45:00+01:00">4 Dec 2026, 15:45 CET</time></p><div class="story-body"><p>Update to the 28 November afternoon edition, which reported that Liam Byrne, chair of the House of Commons Business, Innovation, Science and Trade Committee, had asked Anthropic for the full METR report by 4 December. The new development: Anthropic answered on the deadline and <mark class="hl">declined to provide the unredacted report</mark> or the omitted information. The committee published its letter at 14:45 London time on Friday.</p><p>In the letter, signed by Pip White, Anthropic&#x27;s head of UK and Ireland, the company says METR found that Anthropic is likely improving its models on well-specified tasks at <mark class="hl">around twice the rate</mark> seen from March 2024 to October 2025, and estimates, with substantial uncertainty, that most of that acceleration comes from using AI to do research and development. &#x27;We broadly agree with the report&#x27;s conclusions,&#x27; it says.</p><p>Anthropic says the redactions removed information that is &#x27;highly commercially sensitive, and which could accelerate other AI developers&#x27;. &#x27;We accept that this makes it hard for others to verify METR&#x27;s work. This is a trade-off, and one that we continue to assess,&#x27; the letter says.</p><p>Byrne replied the same day, asking for the unredacted report <mark class="hl">on a confidential basis by Friday 11 December</mark>. His letter says Anthropic&#x27;s reasoning &#x27;reinforces concerns&#x27; that frontier AI companies are prioritising competition with their peers over public safety, and that withholding material from publication &#x27;does not preclude its confidential disclosure to a parliamentary committee&#x27;.</p></div><aside class="analysis" aria-label="Analysis"><p><span class="label">Analysis &mdash; why it matters.</span> Analysis: Anthropic agrees in writing that an outside evaluator found its research running <mark class="hl">about twice as fast, mostly because of AI</mark>, while keeping the underlying evidence from Parliament. The 11 December deadline tests whether a select committee can get confidential access to a lab&#x27;s safety evidence.</p></aside><p class="caveat"><span class="label">Caveat.</span> The METR figures are METR&#x27;s estimates as summarised in Anthropic&#x27;s letter; the redacted material has not been seen by this newspaper or by the committee. The committee&#x27;s request is a letter, <mark class="hl">not a legal order</mark>.</p><section class="sources" aria-label="Sources"><p class="label">Sources</p><ol><li><a class="source-link" data-source-type="primary" href="https://committees.parliament.uk/publications/56190/standard/pdf" rel="noopener noreferrer">UK Parliament: Letter from Anthropic to the Business, Innovation, Science and Trade Committee, 4 December 2026 (PDF)</a> <span class="source-meta">(primary source) <span class="label">Checked:</span> <time datetime="2026-12-05T16:05:11+01:00">5 Dec 2026, 16:05 CET</time></span></li><li><a class="source-link" data-source-type="primary" href="https://api.parliament.uk/committees/publications/56190" rel="noopener noreferrer">UK Parliament: Publication record for the Anthropic letter (published 4 December 2026, 14:45)</a> <span class="source-meta">(primary source) <span class="label">Checked:</span> <time datetime="2026-12-05T16:05:11+01:00">5 Dec 2026, 16:05 CET</time></span></li><li><a class="source-link" data-source-type="primary" href="https://committees.parliament.uk/publications/56191/documents/316863/default/" rel="noopener noreferrer">UK Parliament: Letter from Liam Byrne to Anthropic, 4 December 2026</a> <span class="source-meta">(primary source) <span class="label">Checked:</span> <time datetime="2026-12-05T16:05:13+01:00">5 Dec 2026, 16:05 CET</time></span></li><li><a class="source-link" data-source-type="reporting" href="https://the-decoder.com/anthropic-refuses-to-give-the-uk-parliament-an-unredacted-metr-safety-report" rel="noopener noreferrer">The Decoder: Anthropic refuses to give the UK Parliament an unredacted METR safety report</a> <span class="source-meta">(reporting) <span class="label">Checked:</span> <time datetime="2026-12-05T16:05:13+01:00">5 Dec 2026, 16:05 CET</time></span></li></ol></section><details class="share share-drafts" data-permalink="https://luongnv.com/news/reports/2026-12-05-afternoon.html#story-uk-commons-metr-unredacted-request"><summary>Share</summary><div class="share-panel"><div class="share-field"><label for="share-x-story-uk-commons-metr-unredacted-request">Draft for X</label><textarea id="share-x-story-uk-commons-metr-unredacted-request" class="share-text share-text-x" rows="9" aria-describedby="share-x-story-uk-commons-metr-unredacted-request-count">UPDATE: Anthropic tells MPs it will not hand over the unredacted METR report on its AI research speed-up, and the committee asks again for a confidential copy by 11 December
+
+Sources: UK Parliament, The Decoder; via The AI Gazette</textarea><p class="share-count" id="share-x-story-uk-commons-metr-unredacted-request-count">254 of 280 characters, link counted as 23; X adds the link after the text.</p><p class="share-actions"><a class="share-post-x" href="https://x.com/intent/post?text=UPDATE%3A%20Anthropic%20tells%20MPs%20it%20will%20not%20hand%20over%20the%20unredacted%20METR%20report%20on%20its%20AI%20research%20speed-up%2C%20and%20the%20committee%20asks%20again%20for%20a%20confidential%20copy%20by%2011%20December%0A%0ASources%3A%20UK%20Parliament%2C%20The%20Decoder%3B%20via%20The%20AI%20Gazette&amp;url=https%3A%2F%2Fluongnv.com%2Fnews%2Freports%2F2026-12-05-afternoon.html%23story-uk-commons-metr-unredacted-request" target="_blank" rel="noopener noreferrer">Post on X</a> &middot; <a class="share-copy-x" href="https://luongnv.com/news/reports/2026-12-05-afternoon.html#story-uk-commons-metr-unredacted-request">Copy X draft</a></p></div><div class="share-field"><label for="share-li-story-uk-commons-metr-unredacted-request">Draft for LinkedIn</label><textarea id="share-li-story-uk-commons-metr-unredacted-request" class="share-text share-text-li" rows="12">UPDATE: Anthropic tells MPs it will not hand over the unredacted METR report on its AI research speed-up, and the committee asks again for a confidential copy by 11 December
+
+→ &#x27;We broadly agree with the report&#x27;s conclusions,&#x27; it says.
+
+https://luongnv.com/news/reports/2026-12-05-afternoon.html#story-uk-commons-metr-unredacted-request
+Sources: UK Parliament, The Decoder; via The AI Gazette
+#AI #AINews</textarea><p class="share-actions"><a class="share-post-li" href="https://www.linkedin.com/feed/?shareActive=true&amp;text=UPDATE%3A%20Anthropic%20tells%20MPs%20it%20will%20not%20hand%20over%20the%20unredacted%20METR%20report%20on%20its%20AI%20research%20speed-up%2C%20and%20the%20committee%20asks%20again%20for%20a%20confidential%20copy%20by%2011%20December%0A%0A%E2%86%92%20%27We%20broadly%20agree%20with%20the%20report%27s%20conclusions%2C%27%20it%20says.%0A%0Ahttps%3A%2F%2Fluongnv.com%2Fnews%2Freports%2F2026-12-05-afternoon.html%23story-uk-commons-metr-unredacted-request%0ASources%3A%20UK%20Parliament%2C%20The%20Decoder%3B%20via%20The%20AI%20Gazette%0A%23AI%20%23AINews" target="_blank" rel="noopener noreferrer">Post on LinkedIn</a> &middot; <a class="share-copy-li" href="https://luongnv.com/news/reports/2026-12-05-afternoon.html#story-uk-commons-metr-unredacted-request">Copy LinkedIn draft</a></p></div><p class="share-actions"><a class="share-copy-link" href="https://luongnv.com/news/reports/2026-12-05-afternoon.html#story-uk-commons-metr-unredacted-request">Copy link</a></p><p class="share-status" aria-live="polite"></p></div></details></article></div><div class="cell"><article class="dispatch fresh-new" id="story-china-artex-ai-hacking-nyt" aria-labelledby="h-china-artex-ai-hacking-nyt"><p class="kicker"><span class="section-name">Industry &amp; policy</span> <span class="freshness">New</span></p><h3 id="h-china-artex-ai-hacking-nyt">China-linked hackers used an AI attack tool called Artex to breach several US agencies, including CIA and FBI networks, the New York Times reports</h3><p class="dates"><span class="label">Published:</span> <time datetime="2026-12-05T02:06:22+01:00">5 Dec 2026, 02:06 CET</time></p><div class="story-body"><p>Hackers tied to China are suspected of using an AI-powered hacking tool called <mark class="hl">Artex</mark> to breach computer systems at several US government agencies, including sensitive networks used by the CIA and FBI, the New York Times reported on Friday evening, citing US officials. This account comes from Reuters&#x27; summary of the Times report, published at 02:06 Paris time on Saturday; the new element is <mark class="hl">the suspected use of AI</mark> in breaches reported earlier.</p><p>According to the Times report as summarised by Reuters, Artex can automate cyberattacks and lets hackers target multiple organisations in rapid succession. The White House, the FBI, the Chinese Embassy in Washington and OpenAI did not immediately respond to Reuters, and CISA declined to comment. Western officials routinely accuse Chinese hackers of espionage campaigns, allegations Beijing denies.</p><p>Bennie Thompson, the top Democrat on the House Homeland Security Committee, called the news <mark class="hl">a call to action</mark> and urged the administration to rebuild CISA, which Reuters says has been depleted by job cuts and has had no Senate-confirmed leader in nearly two years. Bill Gates&#x27;s letter to Congress, published the same day, names &#x27;AI attack agents like ARTEX&#x27; as a reason to expect many more sophisticated cyberattacks.</p><p>Reuters also cited a Financial Times report on Friday that Anthropic&#x27;s and OpenAI&#x27;s models remain vulnerable to sophisticated attacks by state-backed hackers. Anthropic said those assessments were made by the RAND Corporation, which it said had no access to Anthropic&#x27;s systems.</p></div><aside class="analysis" aria-label="Analysis"><p><span class="label">Analysis &mdash; why it matters.</span> Analysis: if confirmed, the report moves AI-enabled hacking <mark class="hl">from lab evaluations to an attributed campaign</mark> against US agencies, the risk that MI6&#x27;s chief and Bill Gates both described within a day of it.</p></aside><p class="caveat"><span class="label">Caveat.</span> The account rests on anonymous US officials quoted by the New York Times, which this newspaper did not read (paywalled); the details here come from Reuters&#x27; summary. <mark class="hl">No agency has publicly confirmed the attribution</mark>, and China denies such accusations.</p><aside class="quotes" aria-label="Community reaction"><p class="label">Community reaction (opinion, not verified fact)</p><blockquote><p>&ldquo;The US has the better frontier models. They only need to use them to pentest and harden their systems, and most of the gaps will go away.&rdquo;</p><p class="attribution">&mdash; <a href="https://news.ycombinator.com/item?id=50768175" rel="noopener noreferrer">olalonde (Hacker News)</a></p></blockquote></aside><section class="sources" aria-label="Sources"><p class="label">Sources</p><ol><li><a class="source-link" data-source-type="reporting" href="https://ca.finance.yahoo.com/news/china-linked-hackers-used-ai-010622715.html" rel="noopener noreferrer">Reuters via Yahoo Finance Canada: China-linked hackers used AI to breach US agencies, NYT reports</a> <span class="source-meta">(reporting) <span class="label">Checked:</span> <time datetime="2026-12-05T16:05:13+01:00">5 Dec 2026, 16:05 CET</time></span></li><li><a class="source-link" data-source-type="primary" href="https://www.gatesnotes.com/an-open-letter-to-congress" rel="noopener noreferrer">Bill Gates, GatesNotes: An open letter to Congress</a> <span class="source-meta">(primary source) <span class="label">Checked:</span> <time datetime="2026-12-05T16:05:13+01:00">5 Dec 2026, 16:05 CET</time></span></li><li><a class="source-link" data-source-type="community" href="https://news.ycombinator.com/item?id=50768175" rel="noopener noreferrer">Hacker News discussion of the New York Times report</a> <span class="source-meta">(community) <span class="label">Checked:</span> <time datetime="2026-12-05T16:05:12+01:00">5 Dec 2026, 16:05 CET</time></span></li></ol></section><details class="share share-drafts" data-permalink="https://luongnv.com/news/reports/2026-12-05-afternoon.html#story-china-artex-ai-hacking-nyt"><summary>Share</summary><div class="share-panel"><div class="share-field"><label for="share-x-story-china-artex-ai-hacking-nyt">Draft for X</label><textarea id="share-x-story-china-artex-ai-hacking-nyt" class="share-text share-text-x" rows="9" aria-describedby="share-x-story-china-artex-ai-hacking-nyt-count">China-linked hackers used an AI attack tool called Artex to breach several US agencies, including CIA and FBI networks, the New York Times reports
+
+Sources: Reuters via Yahoo Finance Canada, Bill Gates, GatesNotes; via The AI Gazette</textarea><p class="share-count" id="share-x-story-china-artex-ai-hacking-nyt-count">257 of 280 characters, link counted as 23; X adds the link after the text.</p><p class="share-actions"><a class="share-post-x" href="https://x.com/intent/post?text=China-linked%20hackers%20used%20an%20AI%20attack%20tool%20called%20Artex%20to%20breach%20several%20US%20agencies%2C%20including%20CIA%20and%20FBI%20networks%2C%20the%20New%20York%20Times%20reports%0A%0ASources%3A%20Reuters%20via%20Yahoo%20Finance%20Canada%2C%20Bill%20Gates%2C%20GatesNotes%3B%20via%20The%20AI%20Gazette&amp;url=https%3A%2F%2Fluongnv.com%2Fnews%2Freports%2F2026-12-05-afternoon.html%23story-china-artex-ai-hacking-nyt" target="_blank" rel="noopener noreferrer">Post on X</a> &middot; <a class="share-copy-x" href="https://luongnv.com/news/reports/2026-12-05-afternoon.html#story-china-artex-ai-hacking-nyt">Copy X draft</a></p></div><div class="share-field"><label for="share-li-story-china-artex-ai-hacking-nyt">Draft for LinkedIn</label><textarea id="share-li-story-china-artex-ai-hacking-nyt" class="share-text share-text-li" rows="12">China-linked hackers used an AI attack tool called Artex to breach several US agencies, including CIA and FBI networks, the New York Times reports
+
+→ The White House, the FBI, the Chinese Embassy in Washington and OpenAI did not immediately respond to Reuters, and CISA declined to comment.
+
+https://luongnv.com/news/reports/2026-12-05-afternoon.html#story-china-artex-ai-hacking-nyt
+Sources: Reuters via Yahoo Finance Canada, Bill Gates, GatesNotes; via The AI Gazette
+#AI #AINews</textarea><p class="share-actions"><a class="share-post-li" href="https://www.linkedin.com/feed/?shareActive=true&amp;text=China-linked%20hackers%20used%20an%20AI%20attack%20tool%20called%20Artex%20to%20breach%20several%20US%20agencies%2C%20including%20CIA%20and%20FBI%20networks%2C%20the%20New%20York%20Times%20reports%0A%0A%E2%86%92%20The%20White%20House%2C%20the%20FBI%2C%20the%20Chinese%20Embassy%20in%20Washington%20and%20OpenAI%20did%20not%20immediately%20respond%20to%20Reuters%2C%20and%20CISA%20declined%20to%20comment.%0A%0Ahttps%3A%2F%2Fluongnv.com%2Fnews%2Freports%2F2026-12-05-afternoon.html%23story-china-artex-ai-hacking-nyt%0ASources%3A%20Reuters%20via%20Yahoo%20Finance%20Canada%2C%20Bill%20Gates%2C%20GatesNotes%3B%20via%20The%20AI%20Gazette%0A%23AI%20%23AINews" target="_blank" rel="noopener noreferrer">Post on LinkedIn</a> &middot; <a class="share-copy-li" href="https://luongnv.com/news/reports/2026-12-05-afternoon.html#story-china-artex-ai-hacking-nyt">Copy LinkedIn draft</a></p></div><p class="share-actions"><a class="share-copy-link" href="https://luongnv.com/news/reports/2026-12-05-afternoon.html#story-china-artex-ai-hacking-nyt">Copy link</a></p><p class="share-status" aria-live="polite"></p></div></details></article></div><div class="cell"><article class="dispatch fresh-updated" id="story-cirg-cryptanalysis-review-group" aria-labelledby="h-cirg-cryptanalysis-review-group"><p class="kicker"><span class="section-name">Industry &amp; policy</span> <span class="freshness">Updated</span></p><h3 id="h-cirg-cryptanalysis-review-group">UPDATE: Italy&#x27;s cybersecurity agency tells companies and public bodies to inventory their encryption now, warning AI could force Europe to bring post-quantum deadlines forward</h3><p class="dates"><span class="label">Published:</span> <time datetime="2026-12-05">5 Dec 2026</time></p><div class="story-body"><p>Update to this week&#x27;s cryptography story, last carried in yesterday afternoon&#x27;s edition (the New York Times report that the NSA asked OpenAI and Anthropic to pause their cryptography research). The new development: on Saturday Italy&#x27;s <mark class="hl">National Cybersecurity Agency (ACN)</mark> published a statement urging public administrations and businesses to start <mark class="hl">four priority actions</mark> at once.</p><p>Reuters lists them: take a comprehensive inventory of the encryption systems in use; assess the risks and prioritise upgrades to critical infrastructure; begin migrating to post-quantum cryptography; and adopt flexible systems so security tools can be replaced quickly if weaknesses emerge.</p><p>ACN says rapid AI progress in mathematical and cryptanalytic capability is raising questions about the long-term strength of the algorithms that protect digital infrastructure, and that further AI advances could make it necessary to <mark class="hl">bring forward significantly the deadlines</mark> set by the EU&#x27;s NIS Cooperation Group for the quantum threat. It cites the NSA&#x27;s call to adopt post-quantum cryptography &#x27;as soon as possible&#x27; and says uncertainty over the timing of the threat does not allow waiting or delays.</p><p>The agency, which recently set up a national cryptography centre, says it will monitor the situation daily with international partners and Italian researchers and may update its guidelines on cryptographic functions.</p></div><aside class="analysis" aria-label="Analysis"><p><span class="label">Analysis &mdash; why it matters.</span> Analysis: Italy is the first European national cyber agency in this newspaper&#x27;s coverage to turn the US warning into instructions for organisations, and its line on <mark class="hl">earlier EU deadlines</mark> is an official signal that Europe&#x27;s post-quantum timetable could tighten.</p></aside><p class="caveat"><span class="label">Caveat.</span> ACN gives <mark class="hl">recommendations, not binding rules</mark>, and names no specific weakness; the NSA has said the risk is not immediate. ACN&#x27;s statement is in Italian and is paraphrased here.</p><aside class="quotes" aria-label="Community reaction"><p class="label">Community reaction (opinion, not verified fact)</p><blockquote><p>&ldquo;A more plausible interpretation of the announcement is that no imminently practical attack has been discovered yet, just general advancements&rdquo;</p><p class="attribution">&mdash; <a href="https://news.ycombinator.com/item?id=50763238" rel="noopener noreferrer">layer8 (Hacker News)</a></p></blockquote></aside><section class="sources" aria-label="Sources"><p class="label">Sources</p><ol><li><a class="source-link" data-source-type="primary" href="https://www.acn.gov.it/portale/w/sicurezza-cyber-l-acn-invita-a-rafforzare-i-sistemi-digitali-protetti-dalla-crittografia-di-fronte-alle-insidie-dell-intelligenza-artificiale-e-dei-computer-quantistici" rel="noopener noreferrer">ACN (Agenzia per la cybersicurezza nazionale): statement on strengthening encryption against AI and quantum threats</a> <span class="source-meta">(primary source) <span class="label">Checked:</span> <time datetime="2026-12-05T16:05:08+01:00">5 Dec 2026, 16:05 CET</time></span></li><li><a class="source-link" data-source-type="reporting" href="https://piqmarkets.com/reuters/italy-urges-firms-to-map-encryption-systems-as-ai-quantum-threats-grow-2026-12-05-08-56-45" rel="noopener noreferrer">Reuters via PiQ Markets: Italy urges firms to map encryption systems as AI, quantum threats grow</a> <span class="source-meta">(reporting) <span class="label">Checked:</span> <time datetime="2026-12-05T16:05:11+01:00">5 Dec 2026, 16:05 CET</time></span></li><li><a class="source-link" data-source-type="reporting" href="https://en.ilsole24ore.com/art/cyber-security-acn-strengthening-secure-digital-systems-encryption-AJ25QCdC" rel="noopener noreferrer">Il Sole 24 Ore: Cybersecurity: ACN, strengthening digital systems protected by encryption</a> <span class="source-meta">(reporting) <span class="label">Checked:</span> <time datetime="2026-12-05T16:05:14+01:00">5 Dec 2026, 16:05 CET</time></span></li><li><a class="source-link" data-source-type="community" href="https://news.ycombinator.com/item?id=50763238" rel="noopener noreferrer">Hacker News discussion: Did AI rediscover a cryptographic attack NSA had known since 2015?</a> <span class="source-meta">(community) <span class="label">Checked:</span> <time datetime="2026-12-05T16:05:12+01:00">5 Dec 2026, 16:05 CET</time></span></li></ol></section><details class="share share-drafts" data-permalink="https://luongnv.com/news/reports/2026-12-05-afternoon.html#story-cirg-cryptanalysis-review-group"><summary>Share</summary><div class="share-panel"><div class="share-field"><label for="share-x-story-cirg-cryptanalysis-review-group">Draft for X</label><textarea id="share-x-story-cirg-cryptanalysis-review-group" class="share-text share-text-x" rows="9" aria-describedby="share-x-story-cirg-cryptanalysis-review-group-count">UPDATE: Italy&#x27;s cybersecurity agency tells companies and public bodies to inventory their encryption now, warning AI could force Europe to bring post-quantum deadlines forward
+
+Sources: Reuters via PiQ Markets, Il Sole 24 Ore; via The AI Gazette</textarea><p class="share-count" id="share-x-story-cirg-cryptanalysis-review-group-count">269 of 280 characters, link counted as 23; X adds the link after the text.</p><p class="share-actions"><a class="share-post-x" href="https://x.com/intent/post?text=UPDATE%3A%20Italy%27s%20cybersecurity%20agency%20tells%20companies%20and%20public%20bodies%20to%20inventory%20their%20encryption%20now%2C%20warning%20AI%20could%20force%20Europe%20to%20bring%20post-quantum%20deadlines%20forward%0A%0ASources%3A%20Reuters%20via%20PiQ%20Markets%2C%20Il%20Sole%2024%20Ore%3B%20via%20The%20AI%20Gazette&amp;url=https%3A%2F%2Fluongnv.com%2Fnews%2Freports%2F2026-12-05-afternoon.html%23story-cirg-cryptanalysis-review-group" target="_blank" rel="noopener noreferrer">Post on X</a> &middot; <a class="share-copy-x" href="https://luongnv.com/news/reports/2026-12-05-afternoon.html#story-cirg-cryptanalysis-review-group">Copy X draft</a></p></div><div class="share-field"><label for="share-li-story-cirg-cryptanalysis-review-group">Draft for LinkedIn</label><textarea id="share-li-story-cirg-cryptanalysis-review-group" class="share-text share-text-li" rows="12">UPDATE: Italy&#x27;s cybersecurity agency tells companies and public bodies to inventory their encryption now, warning AI could force Europe to bring post-quantum deadlines forward
+
+https://luongnv.com/news/reports/2026-12-05-afternoon.html#story-cirg-cryptanalysis-review-group
+Sources: Reuters via PiQ Markets, Il Sole 24 Ore; via The AI Gazette
+#AI #AINews</textarea><p class="share-actions"><a class="share-post-li" href="https://www.linkedin.com/feed/?shareActive=true&amp;text=UPDATE%3A%20Italy%27s%20cybersecurity%20agency%20tells%20companies%20and%20public%20bodies%20to%20inventory%20their%20encryption%20now%2C%20warning%20AI%20could%20force%20Europe%20to%20bring%20post-quantum%20deadlines%20forward%0A%0Ahttps%3A%2F%2Fluongnv.com%2Fnews%2Freports%2F2026-12-05-afternoon.html%23story-cirg-cryptanalysis-review-group%0ASources%3A%20Reuters%20via%20PiQ%20Markets%2C%20Il%20Sole%2024%20Ore%3B%20via%20The%20AI%20Gazette%0A%23AI%20%23AINews" target="_blank" rel="noopener noreferrer">Post on LinkedIn</a> &middot; <a class="share-copy-li" href="https://luongnv.com/news/reports/2026-12-05-afternoon.html#story-cirg-cryptanalysis-review-group">Copy LinkedIn draft</a></p></div><p class="share-actions"><a class="share-copy-link" href="https://luongnv.com/news/reports/2026-12-05-afternoon.html#story-cirg-cryptanalysis-review-group">Copy link</a></p><p class="share-status" aria-live="polite"></p></div></details></article></div><div class="cell"><article class="dispatch fresh-new" id="story-foxconn-november-revenue" aria-labelledby="h-foxconn-november-revenue"><p class="kicker"><span class="section-name">Industry &amp; policy</span> <span class="freshness">New</span></p><h3 id="h-foxconn-november-revenue">Foxconn&#x27;s November sales rise 49% to a record NT$1.26 trillion on AI server demand, and it expects strong fourth-quarter growth</h3><p class="dates"><span class="label">Published:</span> <time datetime="2026-12-05">5 Dec 2026</time></p><div class="story-body"><p>Hon Hai Precision Industry (Foxconn) reported unaudited November revenue of <mark class="hl">NT$1.2608 trillion</mark> (about 38 billion US dollars) on Saturday, <mark class="hl">up 49.33% from a year earlier</mark> and down 3.40% from October, the highest November on record, Taiwan&#x27;s Central News Agency reported.</p><p>Revenue for January to November reached NT$10.2357 trillion, up 41.44% and the highest for the period. Foxconn said all four product groups grew from a year earlier, with cloud and networking products lifted by <mark class="hl">strong pull-in demand for AI products</mark>; compared with October, continued AI demand brought significant growth in cloud and networking, while consumer electronics and computing products dipped.</p><p>For the fourth quarter, the company said its AI business will keep growing and it expects <mark class="hl">strong growth from both the third quarter and a year earlier</mark>, broadly in line with current market expectations, while it watches the global political and economic situation.</p></div><aside class="analysis" aria-label="Analysis"><p><span class="label">Analysis &mdash; why it matters.</span> Analysis: Foxconn&#x27;s monthly sales are an early hard reading of AI hardware demand, and this record month follows the report, carried in yesterday afternoon&#x27;s edition, that <mark class="hl">OpenAI&#x27;s revenue has stalled short of its own target</mark>.</p></aside><p class="caveat"><span class="label">Caveat.</span> Figures are unaudited. Foxconn gives no separate number for AI or cloud revenue, so <mark class="hl">the AI share of the growth cannot be measured</mark> from this release. The figures come from the Central News Agency&#x27;s report of the release; the company&#x27;s own page confirms the release but its figures were not machine-readable here.</p><section class="sources" aria-label="Sources"><p class="label">Sources</p><ol><li><a class="source-link" data-source-type="primary" href="https://www.honhai.com/en-us/press-center/press-releases/latest-news/2169" rel="noopener noreferrer">Hon Hai Technology Group: announcement of unaudited consolidated revenue for November 2026</a> <span class="source-meta">(primary source) <span class="label">Checked:</span> <time datetime="2026-12-05T16:05:13+01:00">5 Dec 2026, 16:05 CET</time></span></li><li><a class="source-link" data-source-type="reporting" href="https://www.cna.com.tw/news/afe/202612050152.aspx" rel="noopener noreferrer">Central News Agency (Taiwan): Hon Hai&#x27;s January to November revenue tops NT$10 trillion (in Chinese)</a> <span class="source-meta">(reporting) <span class="label">Checked:</span> <time datetime="2026-12-05T16:05:09+01:00">5 Dec 2026, 16:05 CET</time></span></li><li><a class="source-link" data-source-type="reporting" href="https://stockanalysis.com/news/foxconn-november-2026-sales-ai-demand" rel="noopener noreferrer">Stock Analysis: Foxconn&#x27;s November revenue grows 49% as AI demand holds up</a> <span class="source-meta">(reporting) <span class="label">Checked:</span> <time datetime="2026-12-05T16:05:09+01:00">5 Dec 2026, 16:05 CET</time></span></li></ol></section><details class="share share-drafts" data-permalink="https://luongnv.com/news/reports/2026-12-05-afternoon.html#story-foxconn-november-revenue"><summary>Share</summary><div class="share-panel"><div class="share-field"><label for="share-x-story-foxconn-november-revenue">Draft for X</label><textarea id="share-x-story-foxconn-november-revenue" class="share-text share-text-x" rows="9" aria-describedby="share-x-story-foxconn-november-revenue-count">Foxconn&#x27;s November sales rise 49% to a record NT$1.26 trillion on AI server demand, and it expects strong fourth-quarter growth
+
+Sources: Hon Hai Technology Group, Central News Agency (Taiwan), Stock Analysis; via The AI Gazette</textarea><p class="share-count" id="share-x-story-foxconn-november-revenue-count">252 of 280 characters, link counted as 23; X adds the link after the text.</p><p class="share-actions"><a class="share-post-x" href="https://x.com/intent/post?text=Foxconn%27s%20November%20sales%20rise%2049%25%20to%20a%20record%20NT%241.26%20trillion%20on%20AI%20server%20demand%2C%20and%20it%20expects%20strong%20fourth-quarter%20growth%0A%0ASources%3A%20Hon%20Hai%20Technology%20Group%2C%20Central%20News%20Agency%20%28Taiwan%29%2C%20Stock%20Analysis%3B%20via%20The%20AI%20Gazette&amp;url=https%3A%2F%2Fluongnv.com%2Fnews%2Freports%2F2026-12-05-afternoon.html%23story-foxconn-november-revenue" target="_blank" rel="noopener noreferrer">Post on X</a> &middot; <a class="share-copy-x" href="https://luongnv.com/news/reports/2026-12-05-afternoon.html#story-foxconn-november-revenue">Copy X draft</a></p></div><div class="share-field"><label for="share-li-story-foxconn-november-revenue">Draft for LinkedIn</label><textarea id="share-li-story-foxconn-november-revenue" class="share-text share-text-li" rows="12">Foxconn&#x27;s November sales rise 49% to a record NT$1.26 trillion on AI server demand, and it expects strong fourth-quarter growth
+
+→ Revenue for January to November reached NT$10.2357 trillion, up 41.44% and the highest for the period.
+
+https://luongnv.com/news/reports/2026-12-05-afternoon.html#story-foxconn-november-revenue
+Sources: Hon Hai Technology Group, Central News Agency (Taiwan), Stock Analysis; via The AI Gazette
+#AI #AINews</textarea><p class="share-actions"><a class="share-post-li" href="https://www.linkedin.com/feed/?shareActive=true&amp;text=Foxconn%27s%20November%20sales%20rise%2049%25%20to%20a%20record%20NT%241.26%20trillion%20on%20AI%20server%20demand%2C%20and%20it%20expects%20strong%20fourth-quarter%20growth%0A%0A%E2%86%92%20Revenue%20for%20January%20to%20November%20reached%20NT%2410.2357%20trillion%2C%20up%2041.44%25%20and%20the%20highest%20for%20the%20period.%0A%0Ahttps%3A%2F%2Fluongnv.com%2Fnews%2Freports%2F2026-12-05-afternoon.html%23story-foxconn-november-revenue%0ASources%3A%20Hon%20Hai%20Technology%20Group%2C%20Central%20News%20Agency%20%28Taiwan%29%2C%20Stock%20Analysis%3B%20via%20The%20AI%20Gazette%0A%23AI%20%23AINews" target="_blank" rel="noopener noreferrer">Post on LinkedIn</a> &middot; <a class="share-copy-li" href="https://luongnv.com/news/reports/2026-12-05-afternoon.html#story-foxconn-november-revenue">Copy LinkedIn draft</a></p></div><p class="share-actions"><a class="share-copy-link" href="https://luongnv.com/news/reports/2026-12-05-afternoon.html#story-foxconn-november-revenue">Copy link</a></p><p class="share-status" aria-live="polite"></p></div></details></article></div><div class="cell"><article class="dispatch fresh-new" id="story-gates-letter-congress" aria-labelledby="h-gates-letter-congress"><p class="kicker"><span class="section-name">Industry &amp; policy</span> <span class="freshness">New</span></p><h3 id="h-gates-letter-congress">Bill Gates asks the incoming Congress to make AI its top priority, with seven steps for its first 100 days including safety disclosures before release</h3><p class="dates"><span class="label">Published:</span> <time datetime="2026-12-04">4 Dec 2026</time></p><div class="story-body"><p>Bill Gates published <mark class="hl">an open letter to members and members-elect of the 120th Congress</mark> on Friday, subtitled &#x27;A bipartisan AI agenda for the first 100 days&#x27;, with seven steps he wants started in January. &#x27;With AI, my feelings are different,&#x27; he writes, contrasting it with his long-held wish for technology to advance as fast as possible.</p><p>The steps include using AI in congressional offices, an executive-branch office with authority to coordinate AI policy across agencies, and funding to track labour-market shifts and retrain workers, because &#x27;many jobs will disappear, some permanently&#x27;. He asks that frontier developers be required to <mark class="hl">share safety evaluations with the government before releasing</mark> their most advanced models, especially for biological, loss-of-control and cyber risks, and that models above a certain capability not be released in forms that let safeguards be stripped out.</p><p>He also asks for <mark class="hl">baseline standards for AI companions used by minors</mark> and for stronger cyber and biological defences, including an AI-enabled early-warning system. Gates says he agrees &#x27;completely&#x27; with recent essays on frontier AI rules by Anthropic&#x27;s Dario Amodei and OpenAI&#x27;s leaders, and says a framework by next year&#x27;s G7 summit will need some cooperation with China on cyberattacks and bioterrorism.</p></div><aside class="analysis" aria-label="Analysis"><p><span class="label">Analysis &mdash; why it matters.</span> Analysis: the letter&#x27;s <mark class="hl">pre-release disclosure step</mark> matches the MI6 chief&#x27;s first request a day later; neither carries legislative force, but both add establishment voices to the labs&#x27; own calls for rules.</p></aside><p class="caveat"><span class="label">Caveat.</span> An opinion letter with recommendations, <mark class="hl">not a bill</mark>. The letter page shows no exact publication time; Axios reports it was published on Friday 4 December.</p><section class="sources" aria-label="Sources"><p class="label">Sources</p><ol><li><a class="source-link" data-source-type="primary" href="https://www.gatesnotes.com/an-open-letter-to-congress" rel="noopener noreferrer">Bill Gates, GatesNotes: An open letter to Congress</a> <span class="source-meta">(primary source) <span class="label">Checked:</span> <time datetime="2026-12-05T16:05:13+01:00">5 Dec 2026, 16:05 CET</time></span></li><li><a class="source-link" data-source-type="reporting" href="https://www.axios.com/2026/12/04/bill-gates-ai-safety-jobs-children-legislation" rel="noopener noreferrer">Axios: Bill Gates urges Congress to regulate AI now</a> <span class="source-meta">(reporting) <span class="label">Checked:</span> <time datetime="2026-12-05T16:08:01+01:00">5 Dec 2026, 16:08 CET</time></span></li></ol></section><details class="share share-drafts" data-permalink="https://luongnv.com/news/reports/2026-12-05-afternoon.html#story-gates-letter-congress"><summary>Share</summary><div class="share-panel"><div class="share-field"><label for="share-x-story-gates-letter-congress">Draft for X</label><textarea id="share-x-story-gates-letter-congress" class="share-text share-text-x" rows="9" aria-describedby="share-x-story-gates-letter-congress-count">Bill Gates asks the incoming Congress to make AI its top priority, with seven steps for its first 100 days including safety disclosures before release
+
+Sources: Bill Gates, GatesNotes, Axios; via The AI Gazette</textarea><p class="share-count" id="share-x-story-gates-letter-congress-count">234 of 280 characters, link counted as 23; X adds the link after the text.</p><p class="share-actions"><a class="share-post-x" href="https://x.com/intent/post?text=Bill%20Gates%20asks%20the%20incoming%20Congress%20to%20make%20AI%20its%20top%20priority%2C%20with%20seven%20steps%20for%20its%20first%20100%20days%20including%20safety%20disclosures%20before%20release%0A%0ASources%3A%20Bill%20Gates%2C%20GatesNotes%2C%20Axios%3B%20via%20The%20AI%20Gazette&amp;url=https%3A%2F%2Fluongnv.com%2Fnews%2Freports%2F2026-12-05-afternoon.html%23story-gates-letter-congress" target="_blank" rel="noopener noreferrer">Post on X</a> &middot; <a class="share-copy-x" href="https://luongnv.com/news/reports/2026-12-05-afternoon.html#story-gates-letter-congress">Copy X draft</a></p></div><div class="share-field"><label for="share-li-story-gates-letter-congress">Draft for LinkedIn</label><textarea id="share-li-story-gates-letter-congress" class="share-text share-text-li" rows="12">Bill Gates asks the incoming Congress to make AI its top priority, with seven steps for its first 100 days including safety disclosures before release
+
+https://luongnv.com/news/reports/2026-12-05-afternoon.html#story-gates-letter-congress
+Sources: Bill Gates, GatesNotes, Axios; via The AI Gazette
+#AI #AINews</textarea><p class="share-actions"><a class="share-post-li" href="https://www.linkedin.com/feed/?shareActive=true&amp;text=Bill%20Gates%20asks%20the%20incoming%20Congress%20to%20make%20AI%20its%20top%20priority%2C%20with%20seven%20steps%20for%20its%20first%20100%20days%20including%20safety%20disclosures%20before%20release%0A%0Ahttps%3A%2F%2Fluongnv.com%2Fnews%2Freports%2F2026-12-05-afternoon.html%23story-gates-letter-congress%0ASources%3A%20Bill%20Gates%2C%20GatesNotes%2C%20Axios%3B%20via%20The%20AI%20Gazette%0A%23AI%20%23AINews" target="_blank" rel="noopener noreferrer">Post on LinkedIn</a> &middot; <a class="share-copy-li" href="https://luongnv.com/news/reports/2026-12-05-afternoon.html#story-gates-letter-congress">Copy LinkedIn draft</a></p></div><p class="share-actions"><a class="share-copy-link" href="https://luongnv.com/news/reports/2026-12-05-afternoon.html#story-gates-letter-congress">Copy link</a></p><p class="share-status" aria-live="polite"></p></div></details></article></div></div></section>
+<section class="paper-section" aria-labelledby="kp-title"><h2 id="kp-title">Key patterns &mdash; editorial analysis</h2><div class="box"><ul><li>Security services are now speaking about frontier AI in public: MI6&#x27;s chief and Italy&#x27;s cyber agency both acted on <mark class="hl">this week&#x27;s cryptography warnings</mark>.</li><li>The fight over outside access to lab evidence is moving into institutions, from a Commons committee&#x27;s <mark class="hl">11 December deadline</mark> to the calls by MI6&#x27;s chief and Bill Gates for testing before release.</li><li>AI hardware demand still shows in the numbers, with <mark class="hl">Foxconn&#x27;s record November</mark>, even as questions about AI revenue weigh on the companies building the models.</li></ul></div></section>
+<section class="paper-section colophon" aria-labelledby="col-title"><h2 id="col-title">Source coverage &amp; colophon</h2><div class="grid-cols"><div class="cell"><div class="box"><h3>Collection engine</h3><dl><div><dt>Version</dt><dd>4.6.0</dd></div><div><dt>Ran this edition</dt><dd>yes</dd></div><div><dt>Engine look-back</dt><dd>2 days</dd></div></dl></div></div><div class="cell"><div class="box"><h3>Source status</h3><dl><div><dt>reddit</dt><dd>ok, partial (19 threads; Reddit blocked direct requests with HTTP 403; the Arctic Shift archive supplied posts)</dd></div><div><dt>hackernews</dt><dd>ok (28 stories)</dd></div><div><dt>github</dt><dd>ok (4 items)</dd></div><div><dt>devto</dt><dd>ok (12 articles; tags ai and llm)</dd></div><div><dt>youtube</dt><dd>not searched (yt-dlp not available on this machine)</dd></div><div><dt>polymarket</dt><dd>not used: blocked in France (ANJ)</dd></div><div><dt>x</dt><dd>not searched (no consent-free source configured)</dd></div></dl></div></div><div class="cell"><div class="box"><h3>Coverage notes</h3><ul><li>The installed last30days engine (4.6.0) finished (exit 0) with evidence from Reddit, Hacker News, dev.to and GitHub. Its top clusters were community discussion (leaving big tech to build with AI, a late cloud billing alert, intellectual debt, a blog post speculating that AI rediscovered an elliptic-curve attack), not new verified developments; the stories here were found through news feeds, a Hacker News scan of the window and web searches, then checked against primary sources.</li><li>Window: from 15:40 Paris time on Friday 4 December, widened by about fourteen hours before the previous edition&#x27;s issue time (05:38 on 5 December), to carry three Friday items no earlier edition ran: Anthropic&#x27;s letter to the Commons committee (published 14:45 London time), Bill Gates&#x27;s letter to Congress and the New York Times report on Artex (Reuters summary at 02:06 Paris time on Saturday).</li><li>Polymarket not used: blocked in France (ANJ). X not searched. YouTube not searched (not available on this machine). Reddit returned results only through the Arctic Shift archive, because Reddit blocked direct requests (HTTP 403), so Reddit coverage was partial. Several Google News queries and VentureBeat&#x27;s feed answered HTTP 429 during the feed scan.</li><li>Read through a non-direct route: the two UK Parliament letters and Axios refused plain requests (HTTP 403) and were read with a web-extraction tool. Foxconn&#x27;s press page renders its figures with scripts, so the figures come from the Central News Agency. Not read: the New York Times (paywalled) and Reuters&#x27; own site (not fetchable here); the Artex story is told from Reuters&#x27; syndicated summary.</li><li>Dates: the MI6 speech and ACN&#x27;s statement are dated 5 December without a time; Reuters&#x27; summary of ACN&#x27;s statement and the Central News Agency&#x27;s Foxconn report both appeared on Saturday morning Paris time. The Gates letter page shows no time; Axios dates it Friday 4 December.</li><li>Newsletter leads from the Iris mail bot (file for 5 December, four leads without source links): Qwen 4 on Ollama (the open Qwen4-35B-A3B model ran in the 4 December morning edition), the Aaronson-Ambainis proof by PSI with an Anthropic model (announced 6 November, outside the 48-hour limit), Google&#x27;s school Search policy (announced 3 November) and a Reuters test of Meta&#x27;s Muse shopping agent (Reuters not readable here, no primary source); none was carried.</li><li>Considered and not carried: Epoch AI&#x27;s data-centre ranking (two sites above 1 gigawatt; the update time could not be established), YouTube&#x27;s reported plan to demonetise AI music (reported ahead of an announcement, not yet published), a 5 October gas release at a compressor station feeding xAI&#x27;s Colossus 2 (outside the window), Baseten&#x27;s 3 billion dollar round (3 December) and Micron&#x27;s exit from mobile NAND (said at a conference earlier in the week).</li><li>No browser-cookie access, optional service or credential signup, paid enrichment, TLS bypass, Job Alerts edits or schedule changes were used. Research logs and full provenance remain private.</li></ul></div></div><div class="cell"><div class="box"><h3>Engine footer</h3><p class="engine-footer">---
+ All agents reported back!
+├─  Reddit: 19 threads │ 3,070 upvotes │ 2,134 comments
+├─  HN: 28 stories │ 3,970 points │ 2,435 comments
+├─  dev.to: 12 articles │ 277 reactions │ 123 comments
+├─  GitHub: 4 items │ 47 reactions │ 23 comments
+├─  Top voices: r/singularity, r/artificial, r/technology
+---</p></div></div><div class="cell"><div class="box"><h3>This edition</h3><ul><li><a href="2026-12-05-afternoon.json" download>Exact input JSON</a></li><li><a href="2026-12-05-afternoon.md">Markdown text</a></li><li><a href="2026-12-05-afternoon.html">Permanent page</a></li></ul></div></div></div></section>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>The AI Gazette is a locally rendered digest. Each dispatch separates reported facts, labeled analysis and caveats, and cites the sources checked at the times shown. Background items are older or undated context, not new reporting.</p>
+<p>Rendered as static HTML with inline styles and one inline share-panel script; no cookies or analytics. Typefaces are requested from Google Fonts (fonts.googleapis.com, fonts.gstatic.com); if that request is blocked, Georgia, Times or another installed serif is used.</p>
+</div></footer>
+<script id="share-drafts">(function () {
+  "use strict";
+  var LIMIT = 280;
+  var LINK = 23;
+  var LIGHT = [[0x0000, 0x10FF], [0x2000, 0x200D], [0x2010, 0x201F], [0x2032, 0x2037]];
+  var URL_RE = /https?:\/\/[!-~]*[A-Za-z0-9\/\-_+=#&@]/gi;
+  function weight(text) {
+    var total = 0;
+    for (var i = 0; i < text.length; i += 1) {
+      var cp = text.codePointAt(i);
+      var light = false;
+      if (cp > 0xFFFF) { i += 1; }
+      for (var j = 0; j < LIGHT.length; j += 1) {
+        if (cp >= LIGHT[j][0] && cp <= LIGHT[j][1]) { light = true; }
+      }
+      total += light ? 1 : 2;
+    }
+    return total;
+  }
+  function xLength(text) {
+    var total = 0;
+    var pos = 0;
+    var m;
+    URL_RE.lastIndex = 0;
+    while ((m = URL_RE.exec(text)) !== null) {
+      total += weight(text.slice(pos, m.index)) + LINK;
+      pos = m.index + m[0].length;
+    }
+    return total + weight(text.slice(pos)) + 1 + LINK;
+  }
+  function countText(n) {
+    var over = n > LIMIT ? " \u2014 " + (n - LIMIT) + " over the limit" : "";
+    return n + " of " + LIMIT + " characters, link counted as " + LINK + over + "; X adds the link after the text.";
+  }
+  function enc(text) {
+    return encodeURIComponent(text).replace(/[!'()*]/g, function (c) {
+      return "%" + c.charCodeAt(0).toString(16).toUpperCase();
+    });
+  }
+  function wire(panel) {
+    var permalink = panel.getAttribute("data-permalink");
+    var xBox = panel.querySelector("textarea.share-text-x");
+    var liBox = panel.querySelector("textarea.share-text-li");
+    var xPost = panel.querySelector("a.share-post-x");
+    var liPost = panel.querySelector("a.share-post-li");
+    var count = panel.querySelector(".share-count");
+    var status = panel.querySelector(".share-status");
+    if (!permalink || !xBox || !liBox || !xPost || !liPost || !count || !status) { return; }
+    function announce(message) { status.textContent = message; }
+    function refresh() {
+      count.textContent = countText(xLength(xBox.value));
+      xPost.setAttribute("href", "https://x.com/intent/post?text=" + enc(xBox.value) + "&url=" + enc(permalink));
+      liPost.setAttribute("href", "https://www.linkedin.com/feed/?shareActive=true&text=" + enc(liBox.value));
+    }
+    function selectFallback(box, start, end) {
+      box.focus();
+      if (typeof start === "number") { box.setSelectionRange(start, end); } else { box.select(); }
+    }
+    function copy(text, done, failed) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () { announce(done); }, failed);
+      } else {
+        failed();
+      }
+    }
+    function copyDraft(text, box, done, failedMessage) {
+      copy(text, done, function () {
+        selectFallback(box);
+        announce(failedMessage || "Copy failed \u2014 the draft is selected; press Ctrl+C or Command+C.");
+      });
+    }
+    function on(selector, handler) {
+      var el = panel.querySelector(selector);
+      if (el) { el.addEventListener("click", handler); }
+    }
+    xBox.addEventListener("input", refresh);
+    liBox.addEventListener("input", refresh);
+    refresh();
+    on("a.share-post-x", refresh);
+    on("a.share-post-li", function () {
+      refresh();
+      copyDraft(liBox.value, liBox, "Copied the LinkedIn draft. If LinkedIn opens with an empty box, paste it there.",
+        "Copy failed \u2014 if LinkedIn opened empty, come back here: the draft is selected; press Ctrl+C or Command+C.");
+    });
+    on("a.share-copy-x", function (event) {
+      event.preventDefault();
+      copyDraft(xBox.value + "\n" + permalink, xBox, "Copied the X draft and the link.");
+    });
+    on("a.share-copy-li", function (event) {
+      event.preventDefault();
+      copyDraft(liBox.value, liBox, "Copied the LinkedIn draft.");
+    });
+    on("a.share-copy-link", function (event) {
+      event.preventDefault();
+      copy(permalink, "Copied the link.", function () {
+        var at = liBox.value.indexOf(permalink);
+        if (at >= 0) {
+          selectFallback(liBox, at, at + permalink.length);
+          announce("Copy failed \u2014 the link is selected in the LinkedIn draft; press Ctrl+C or Command+C.");
+        } else {
+          announce("Copy failed \u2014 copy the link by hand: " + permalink);
+        }
+      });
+    });
+  }
+  var panels = document.querySelectorAll("details.share-drafts");
+  for (var k = 0; k < panels.length; k += 1) { wire(panels[k]); }
+}());</script>
+</body>
+</html>
