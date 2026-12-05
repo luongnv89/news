@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The AI Gazette — Morning edition, Saturday 5 December 2026</title>
+<meta name="description" content="Morning edition of The AI Gazette, issue 2026-12-05-morning.">
+<meta name="referrer" content="no-referrer">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&amp;family=Playfair+Display:wght@700;900&amp;family=UnifrakturMaguntia&amp;display=swap">
+<style>
+:root {
+  --paper: #f4ecd8;
+  --ink: #1a1a1a;
+  --font-masthead: "UnifrakturMaguntia", "Old English Text MT", "Goudy Text MT", "Playfair Display", Georgia, "Times New Roman", Times, serif;
+  --font-display: "Playfair Display", Georgia, "Times New Roman", Times, serif;
+  --font-body: "Old Standard TT", Georgia, "Times New Roman", Times, serif;
+  --gutter: 12px;
+  --half-gap: 12px;
+  color-scheme: light;
+}
+*, *::before, *::after { box-sizing: border-box; border-radius: 0; box-shadow: none; text-shadow: none; }
+html { background: #f4ecd8; color: #1a1a1a; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body {
+  margin: 0; width: 100%; background: var(--paper); color: var(--ink);
+  font-family: var(--font-body); font-size: 1.0625rem; line-height: 1.35;
+  overflow-wrap: break-word;
+}
+a { color: var(--ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 2px; }
+a:hover { text-decoration-thickness: 2px; }
+a:focus, a:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+h1, h2, h3 { font-family: var(--font-display); font-weight: 700; line-height: 1.12; margin: 0; hyphens: manual; }
+p, ul, ol, dl, dd, blockquote, figure { margin: 0; }
+main p, main li, main dd, .site-footer p { text-align: justify; hyphens: auto; -webkit-hyphens: auto; orphans: 3; widows: 3; }
+.wrap { width: 100%; max-width: none; margin: 0; padding: 0 var(--gutter); }
+.skip-link { position: absolute; left: 8px; top: -200px; background: var(--paper); color: var(--ink); border: 1px solid var(--ink); padding: 4px 10px; font-weight: 700; }
+.skip-link:focus { top: 8px; }
+.label { font-variant: small-caps; font-weight: 700; letter-spacing: 0.06em; }
+
+/* Masthead */
+.site-header { padding-top: 10px; }
+.masthead { text-align: center; }
+.brand {
+  display: block; font-family: var(--font-masthead); font-weight: 400;
+  font-size: clamp(2.4rem, 10vw, 8rem); line-height: 1.05; color: var(--ink);
+  text-decoration: none; padding: 4px 0 2px; border-top: 1px solid var(--ink);
+  overflow-wrap: anywhere;
+}
+.brand:hover { text-decoration: underline; }
+.tagline { font-style: italic; font-size: 1.05rem; padding: 0 0 6px; text-align: center; }
+.dateline {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline;
+  gap: 2px 16px; border-top: 4px double var(--ink); border-bottom: 4px double var(--ink);
+  padding: 4px 0; font-size: 0.95rem; font-variant: small-caps; letter-spacing: 0.05em;
+}
+.dateline p { margin: 0; }
+.site-nav { display: flex; flex-wrap: wrap; justify-content: center; border-bottom: 1px solid var(--ink); padding: 4px 0; }
+.site-nav a { padding: 2px 12px; border-left: 1px solid var(--ink); text-transform: uppercase; letter-spacing: 0.12em; font-size: 0.85rem; font-weight: 700; }
+.site-nav a:first-child { border-left: 0; }
+
+/* Lead */
+main { padding-top: 12px; padding-bottom: 12px; }
+.lead { border-bottom: 1px solid var(--ink); padding-bottom: 10px; margin-bottom: 12px; }
+.lead h1 {
+  text-align: center; font-weight: 900; font-size: clamp(1.6rem, 4.5vw, 3rem);
+  text-transform: uppercase; letter-spacing: 0.02em; padding: 4px 0 8px;
+  border-bottom: 1px solid var(--ink); margin-bottom: 8px;
+}
+main p.window-line { text-align: center; font-style: italic; margin-bottom: 8px; }
+.lead-note { font-size: 1.12rem; line-height: 1.35; }
+.lead-note::first-letter {
+  float: left; font-family: var(--font-display); font-weight: 900;
+  font-size: 3.6em; line-height: 0.82; padding: 6px 8px 0 0;
+}
+main p.tally { text-align: center; font-variant: small-caps; letter-spacing: 0.06em; margin-top: 8px; clear: both; }
+
+/* Section titles */
+.paper-section { margin: 0 0 16px; }
+.paper-section > h2 {
+  text-align: center; font-size: 1.1rem; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 0.2em; border-top: 4px double var(--ink); border-bottom: 1px solid var(--ink);
+  padding: 4px 0; margin-bottom: 10px;
+}
+main p.section-note { text-align: center; font-style: italic; margin-bottom: 10px; }
+
+/* Ruled newspaper grid: 1 column, 2 from 640px, 3 from 1024px. */
+.grid-cols { display: grid; grid-template-columns: minmax(0, 1fr); column-gap: 0; row-gap: 0; }
+.grid-cols > .cell { min-width: 0; padding: 0 0 14px; }
+
+/* Dispatch boxes */
+.dispatch { border: 1px solid var(--ink); padding: 8px 10px 10px; font-size: 1rem; line-height: 1.35; overflow-wrap: anywhere; break-inside: avoid; page-break-inside: avoid; }
+.dispatch.fresh-new { border: 4px double var(--ink); }
+main .dispatch p.kicker { text-align: center; font-variant: small-caps; letter-spacing: 0.1em; font-weight: 700; border-bottom: 1px solid var(--ink); padding-bottom: 3px; margin-bottom: 5px; }
+.kicker .freshness { text-transform: uppercase; letter-spacing: 0.14em; border: 1px solid var(--ink); padding: 0 5px; margin-left: 6px; font-variant: normal; font-size: 0.85rem; }
+.dispatch h3 { font-weight: 900; font-size: 1.32rem; text-transform: uppercase; text-align: center; letter-spacing: 0.005em; margin: 2px 0 6px; overflow-wrap: anywhere; }
+.dispatch.is-background h3 { font-size: 1.08rem; font-weight: 700; }
+main .dispatch p.dates { text-align: center; font-size: 0.92rem; border-bottom: 1px solid var(--ink); padding-bottom: 4px; margin-bottom: 6px; }
+.story-body p + p { margin-top: 6px; text-indent: 1.2em; }
+.analysis, .caveat, .quotes, .sources { border-top: 1px solid var(--ink); margin-top: 7px; padding-top: 5px; }
+.analysis { font-style: italic; }
+.analysis .label, .caveat .label { font-style: normal; }
+.caveat { font-weight: 700; }
+.quotes blockquote { margin: 4px 0 0; padding-left: 10px; border-left: 1px solid var(--ink); }
+.quotes blockquote + blockquote { margin-top: 6px; }
+main .quotes p.attribution { text-align: right; font-size: 0.92rem; }
+.sources ol { margin: 3px 0 0; padding-left: 1.4em; }
+main .sources li, main .box li, main .box dd { text-align: left; }
+.sources li { font-size: 0.95rem; margin-top: 3px; }
+.source-link { font-weight: 700; }
+.source-meta { font-style: italic; }
+
+/* Notices, key patterns, colophon */
+main p.empty-notice { border: 4px double var(--ink); padding: 10px 12px; text-align: center; font-style: italic; font-size: 1.1rem; margin-bottom: 14px; }
+.box { border: 1px solid var(--ink); padding: 8px 10px 10px; font-size: 0.98rem; }
+.box h3 { font-size: 1rem; text-transform: uppercase; letter-spacing: 0.12em; text-align: center; border-bottom: 1px solid var(--ink); padding-bottom: 4px; margin-bottom: 6px; }
+.box ul { list-style: none; padding: 0; }
+.box li { padding-left: 1.1em; text-indent: -1.1em; margin-top: 3px; }
+.box li::before { content: "\2014\00a0"; }
+.box dl > div { margin-top: 3px; }
+.box dt { display: inline; font-variant: small-caps; font-weight: 700; letter-spacing: 0.04em; }
+.box dt::after { content: ":"; }
+.box dd { display: inline; margin-left: 4px; }
+.engine-footer { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 0.95rem; }
+main p.engine-footer { text-align: left; }
+
+/* Archive */
+.table-scroll { width: 100%; overflow-x: auto; border-top: 4px double var(--ink); border-bottom: 1px solid var(--ink); }
+.archive-table { width: 100%; border-collapse: collapse; font-size: 1rem; }
+.archive-table th, .archive-table td { text-align: left; vertical-align: top; padding: 5px 8px; border-bottom: 1px solid var(--ink); border-left: 1px solid var(--ink); }
+.archive-table th:first-child, .archive-table td:first-child { border-left: 0; padding-left: 0; }
+.archive-table th { font-variant: small-caps; letter-spacing: 0.08em; }
+
+.site-footer { border-top: 4px double var(--ink); margin-top: 8px; padding: 8px 0 16px; font-size: 0.95rem; }
+.site-footer p + p { margin-top: 6px; }
+
+@media (min-width: 640px) {
+  :root { --gutter: 16px; }
+  .grid-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grid-cols > .cell { padding: 0 var(--half-gap) 14px; border-left: 1px solid var(--ink); }
+  .grid-cols > .cell:nth-child(2n+1) { border-left: 0; padding-left: 0; }
+  .grid-cols > .cell:nth-child(2n) { padding-right: 0; }
+}
+@media (min-width: 1024px) {
+  .grid-cols { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .grid-cols > .cell:nth-child(n) { padding: 0 var(--half-gap) 14px; border-left: 1px solid var(--ink); }
+  .grid-cols > .cell:nth-child(3n+1) { border-left: 0; padding-left: 0; }
+  .grid-cols > .cell:nth-child(3n) { padding-right: 0; }
+}
+@media (max-width: 639px) {
+  .dateline { flex-direction: column; align-items: center; gap: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+@media print {
+  @page { margin: 12mm; }
+  html, body { background: #f4ecd8 !important; color: #1a1a1a !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .skip-link, .site-nav { display: none !important; }
+  .grid-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grid-cols > .cell:nth-child(n) { padding: 0 var(--half-gap) 14px; border-left: 1px solid var(--ink); }
+  .grid-cols > .cell:nth-child(2n+1) { border-left: 0; padding-left: 0; }
+  .grid-cols > .cell:nth-child(2n) { padding-right: 0; }
+  .brand { font-size: 3.4rem; }
+  .table-scroll { overflow: visible; }
+  a.source-link::after { content: " <" attr(href) ">"; font-weight: 400; font-size: 0.85em; overflow-wrap: anywhere; }
+}
+.share-drafts { margin-top: 8px; padding-top: 5px; border-top: 1px solid var(--ink); font-size: 0.95rem;
+  text-align: left; hyphens: manual; overflow-wrap: break-word; }
+.share-drafts > summary { display: inline-block; cursor: pointer; list-style: none; font-variant: small-caps;
+  font-weight: 700; letter-spacing: 0.06em; text-decoration: underline; text-decoration-thickness: 1px;
+  text-underline-offset: 2px; }
+.share-drafts > summary::-webkit-details-marker { display: none; }
+.share-drafts > summary:hover { text-decoration-thickness: 2px; }
+.share-drafts > summary:focus, .share-drafts > summary:focus-visible,
+.share-drafts .share-text:focus { outline: 2px solid var(--ink); outline-offset: 2px; }
+.share-panel { margin-top: 5px; }
+main .share-drafts p, main .share-drafts a { text-align: left; hyphens: manual; }
+.share-field + .share-field, .share-panel > .share-actions { margin-top: 8px; }
+.share-drafts label { display: block; font-variant: small-caps; font-weight: 700; letter-spacing: 0.04em; }
+.share-text { display: block; width: 100%; max-width: 100%; margin: 3px 0 0; padding: 4px; border: 1px solid var(--ink);
+  background: transparent; color: var(--ink); font-family: var(--font-body); font-size: 1rem; line-height: 1.35;
+  resize: vertical; }
+main .share-drafts p.share-count { font-size: 0.9rem; font-style: italic; margin-top: 2px; }
+.share-drafts .share-actions { margin-top: 3px; }
+.share-drafts a { color: var(--ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 2px; }
+.share-drafts a:hover { text-decoration-thickness: 2px; }
+main .share-drafts p.share-status { font-style: italic; margin-top: 3px; }
+@media print { .share-drafts { display: none !important; } }
+/* Reader's highlighter: a muted ink wash, as if marked by hand with an old highlighter. */
+mark.hl{background:rgba(201,162,39,.30);color:inherit;padding:0;margin:0;
+  -webkit-box-decoration-break:clone;box-decoration-break:clone;
+  -webkit-print-color-adjust:exact;print-color-adjust:exact}
+.analysis mark.hl,.caveat mark.hl{background:rgba(201,162,39,.24)}
+@media print{mark.hl{background:rgba(201,162,39,.30)}}
+
+.public-nav { text-align: center; padding: 4px 0; border-bottom: 1px solid var(--ink); }
+@media print { .public-nav { display: none !important; } }
+</style>
+<!--running-head-css--><style>
+html { scroll-padding-top: 3.2rem; }
+.running-head {
+  position: sticky; top: 0; z-index: 100; width: 100%;
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 16px;
+  background: var(--paper, #f4ecd8); color: var(--ink, #1a1a1a);
+  border-bottom: 3px double var(--ink, #1a1a1a);
+  padding: 4px var(--gutter, 12px) 3px;
+  font-family: var(--font-body, Georgia, serif); font-size: 0.82rem; line-height: 1.3;
+  font-variant: small-caps; letter-spacing: 0.06em;
+}
+.running-head .rh-title { font-weight: 700; }
+.running-head .rh-url { font-variant: normal; letter-spacing: 0; font-style: italic; overflow-wrap: anywhere; }
+@media (max-width: 639px) { .running-head { font-size: 0.74rem; } }
+@media print { .running-head { display: none !important; } }
+</style><!--/running-head-css-->
+</head>
+<body class="page page-report">
+<a class="skip-link" href="#main">Skip to content</a>
+<!--running-head--><div class="running-head" role="note" aria-label="Where this page is from"><span class="rh-title">The AI Gazette · Morning edition · Saturday 5 December 2026</span><span class="rh-url">luongnv.com/news/reports/2026-12-05-morning.html</span></div><!--/running-head-->
+<header class="site-header">
+<div class="wrap masthead">
+<a class="brand" href="../index.html">The AI Gazette</a>
+<p class="tagline">Models, machines, and matters of consequence</p>
+<div class="dateline"><p>Paris, <time datetime="2026-12-05T05:38:03+01:00">Saturday 5 December 2026</time></p><p>Morning edition &middot; No. 2026-12-05-morning</p><p>Issued 05:38 CET</p><p>Price: Complimentary</p></div>
+</div>
+<nav class="wrap" aria-label="Site"><div class="site-nav"><a href="../index.html">Latest edition</a><a href="../archive.html">Archive</a><a href="2026-12-05-morning.html">This edition</a><a href="2026-12-05-morning.md">Markdown</a><a href="2026-12-05-morning.json">JSON</a></div></nav>
+<nav class="wrap" aria-label="Editions and downloads"><p class="public-nav"><a href="../index.html">Latest edition</a> &middot; <a href="../archive.html">Archive</a> &middot; <a href="2026-12-05-morning.html">This edition (HTML)</a></p></nav>
+</header>
+<main id="main" class="wrap">
+<section class="lead" aria-labelledby="lead-title"><h1 id="lead-title">Morning edition &mdash; Saturday 5 December 2026</h1><p class="window-line">Reporting window: <time datetime="2026-12-03T21:59:00+01:00">3 Dec 2026, 21:59 CET</time> to <time datetime="2026-12-05T05:36:00+01:00">5 Dec 2026, 05:36 CET</time> (Paris time). Issued <time datetime="2026-12-05T05:38:03+01:00">5 Dec 2026, 05:38 CET</time>.</p><p class="lead-note">Since yesterday afternoon&#x27;s edition, <mark class="hl">six verified developments</mark>, and <mark class="hl">no new frontier model</mark>. The lead is a filing: late on Friday <mark class="hl">Nvidia told the SEC it will miss its quarterly-report deadline</mark>, and that its senior managers&#x27; unreported relationships amount to material weaknesses in its controls. In research, OpenAI posted six papers that it says <mark class="hl">disprove the smooth four-dimensional Poincaré conjecture</mark>, and Anthropic answered OpenAI&#x27;s pacing proposal by publishing its own pretraining loss curve. The rest of the paper: a US appeals court revived Raw Story&#x27;s lawsuit against OpenAI, OpenAI&#x27;s first embedded safety assessor says its access has been narrowed, and TSMC added $100 billion to its Arizona chip campus. To carry the evaluator complaint, first posted on Thursday evening and reported on Friday, this edition&#x27;s window starts at 21:59 Paris time on 3 December, about eighteen hours before the afternoon edition&#x27;s issue time.</p><p class="tally">6 new or updated dispatches &middot; 0 background items &middot; Previous: <a href="2026-12-04-afternoon.html">2026-12-04-afternoon</a></p></section>
+<section class="paper-section" aria-labelledby="news-title"><h2 id="news-title">The News</h2><div class="grid-cols dispatches"><div class="cell"><article class="dispatch fresh-new" id="story-openai-smooth-poincare-disproof" aria-labelledby="h-openai-smooth-poincare-disproof"><p class="kicker"><span class="section-name">Research</span> <span class="freshness">New</span></p><h3 id="h-openai-smooth-poincare-disproof">OpenAI posts six papers it says disprove the smooth four-dimensional Poincaré conjecture, one of topology&#x27;s best-known open problems</h3><p class="dates"><span class="label">Published:</span> <time datetime="2026-12-05T01:56:16+01:00">5 Dec 2026, 01:56 CET</time></p><div class="story-body"><p>OpenAI added <mark class="hl">six manuscripts on exotic four-spheres</mark> and an accompanying Lean formalization to its public openai/math repository at 01:56 Paris time on Saturday. The lead paper, &#x27;Exotic four-spheres detected by Khovanov homology&#x27;, is credited to OpenAI and opens: &#x27;We disprove the smooth four-dimensional Poincaré conjecture.&#x27; The conjecture asks whether every smooth four-dimensional manifold that is topologically a sphere is also smoothly the standard sphere; Perelman&#x27;s proof of the original, three-dimensional Poincaré conjecture does not settle it.</p><p>The 177-page paper says it constructs homotopy four-spheres in which <mark class="hl">every handle decomposition needs both one- and three-handles</mark>, and that removing a ball gives an exotic four-ball that cannot be smoothly embedded in the standard four-sphere. Companion papers claim a smoothly knotted two-sphere in the standard four-sphere, infinitely many distinct smoothings of the four-sphere, the exact Yamabe invariant of one exotic sphere, and that the set of such spheres under connected sum is not finitely generated.</p><p>OpenAI&#x27;s Lean notes say the negation of the smooth Poincaré conjecture is formalized, and that <mark class="hl">the formal proof differs from the papers</mark>: it uses a nonabelian monopole count to rule out a diffeomorphism to the standard sphere directly.</p></div><aside class="analysis" aria-label="Analysis"><p><span class="label">Analysis &mdash; why it matters.</span> Analysis: if it holds, this is one of the most prominent results yet produced inside an AI lab&#x27;s maths programme, and the separate Lean proof gives specialists a machine-checkable route to test the headline claim before they digest 177 pages.</p></aside><p class="caveat"><span class="label">Caveat.</span> These are <mark class="hl">unreviewed preprints</mark> posted by OpenAI; no independent mathematician&#x27;s assessment had been published when this edition went to press. The repository does not say how much of the work was done by AI systems and how much by people. The Lean formalization proves the headline statement by a different argument; it does not check the papers&#x27; own proofs.</p><aside class="quotes" aria-label="Community reaction"><p class="label">Community reaction (opinion, not verified fact)</p><blockquote><p>&ldquo;I don&#x27;t think this is a surprise to anyone in the field, but it is quite the accomplishment nonetheless.&rdquo;</p><p class="attribution">&mdash; <a href="https://news.ycombinator.com/item?id=50769508" rel="noopener noreferrer">hodgehog11 on Hacker News</a></p></blockquote></aside><section class="sources" aria-label="Sources"><p class="label">Sources</p><ol><li><a class="source-link" data-source-type="primary" href="https://github.com/openai/math/tree/main/preprints/Exotic-four-spheres-detected-by-Khovanov-homology-December-4-2026" rel="noopener noreferrer">OpenAI (openai/math): Exotic four-spheres detected by Khovanov homology, December 4 2026 preprint</a> <span class="source-meta">(primary source) <span class="label">Checked:</span> <time datetime="2026-12-05T05:35:39+01:00">5 Dec 2026, 05:35 CET</time></span></li><li><a class="source-link" data-source-type="primary" href="https://github.com/openai/math/blob/main/lean/docs/381.md" rel="noopener noreferrer">OpenAI (openai/math): Lean formalization notes for family 381</a> <span class="source-meta">(primary source) <span class="label">Checked:</span> <time datetime="2026-12-05T05:35:40+01:00">5 Dec 2026, 05:35 CET</time></span></li><li><a class="source-link" data-source-type="community" href="https://news.ycombinator.com/item?id=50769342" rel="noopener noreferrer">Hacker News: OpenAI: Smooth four-dimensional Poincaré conjecture disproved</a> <span class="source-meta">(community) <span class="label">Checked:</span> <time datetime="2026-12-05T05:35:41+01:00">5 Dec 2026, 05:35 CET</time></span></li></ol></section><details class="share share-drafts" data-permalink="https://luongnv.com/news/reports/2026-12-05-morning.html#story-openai-smooth-poincare-disproof"><summary>Share</summary><div class="share-panel"><div class="share-field"><label for="share-x-story-openai-smooth-poincare-disproof">Draft for X</label><textarea id="share-x-story-openai-smooth-poincare-disproof" class="share-text share-text-x" rows="9" aria-describedby="share-x-story-openai-smooth-poincare-disproof-count">OpenAI posts six papers it says disprove the smooth four-dimensional Poincaré conjecture, one of topology&#x27;s best-known open problems
+
+Source: OpenAI (openai/math); via The AI Gazette</textarea><p class="share-count" id="share-x-story-openai-smooth-poincare-disproof-count">206 of 280 characters, link counted as 23; X adds the link after the text.</p><p class="share-actions"><a class="share-post-x" href="https://x.com/intent/post?text=OpenAI%20posts%20six%20papers%20it%20says%20disprove%20the%20smooth%20four-dimensional%20Poincar%C3%A9%20conjecture%2C%20one%20of%20topology%27s%20best-known%20open%20problems%0A%0ASource%3A%20OpenAI%20%28openai%2Fmath%29%3B%20via%20The%20AI%20Gazette&amp;url=https%3A%2F%2Fluongnv.com%2Fnews%2Freports%2F2026-12-05-morning.html%23story-openai-smooth-poincare-disproof" target="_blank" rel="noopener noreferrer">Post on X</a> &middot; <a class="share-copy-x" href="https://luongnv.com/news/reports/2026-12-05-morning.html#story-openai-smooth-poincare-disproof">Copy X draft</a></p></div><div class="share-field"><label for="share-li-story-openai-smooth-poincare-disproof">Draft for LinkedIn</label><textarea id="share-li-story-openai-smooth-poincare-disproof" class="share-text share-text-li" rows="12">OpenAI posts six papers it says disprove the smooth four-dimensional Poincaré conjecture, one of topology&#x27;s best-known open problems
+
+→ OpenAI added six manuscripts on exotic four-spheres and an accompanying Lean formalization to its public openai/math repository at 01:56 Paris time on Saturday.
+
+https://luongnv.com/news/reports/2026-12-05-morning.html#story-openai-smooth-poincare-disproof
+Source: OpenAI (openai/math); via The AI Gazette
+#AI #AINews</textarea><p class="share-actions"><a class="share-post-li" href="https://www.linkedin.com/feed/?shareActive=true&amp;text=OpenAI%20posts%20six%20papers%20it%20says%20disprove%20the%20smooth%20four-dimensional%20Poincar%C3%A9%20conjecture%2C%20one%20of%20topology%27s%20best-known%20open%20problems%0A%0A%E2%86%92%20OpenAI%20added%20six%20manuscripts%20on%20exotic%20four-spheres%20and%20an%20accompanying%20Lean%20formalization%20to%20its%20public%20openai%2Fmath%20repository%20at%2001%3A56%20Paris%20time%20on%20Saturday.%0A%0Ahttps%3A%2F%2Fluongnv.com%2Fnews%2Freports%2F2026-12-05-morning.html%23story-openai-smooth-poincare-disproof%0ASource%3A%20OpenAI%20%28openai%2Fmath%29%3B%20via%20The%20AI%20Gazette%0A%23AI%20%23AINews" target="_blank" rel="noopener noreferrer">Post on LinkedIn</a> &middot; <a class="share-copy-li" href="https://luongnv.com/news/reports/2026-12-05-morning.html#story-openai-smooth-poincare-disproof">Copy LinkedIn draft</a></p></div><p class="share-actions"><a class="share-copy-link" href="https://luongnv.com/news/reports/2026-12-05-morning.html#story-openai-smooth-poincare-disproof">Copy link</a></p><p class="share-status" aria-live="polite"></p></div></details></article></div><div class="cell"><article class="dispatch fresh-updated" id="story-openai-perplexity-limits" aria-labelledby="h-openai-perplexity-limits"><p class="kicker"><span class="section-name">Research</span> <span class="freshness">Updated</span></p><h3 id="h-openai-perplexity-limits">UPDATE: Anthropic publishes its own pretraining loss curve and argues loss alone is a poor brake on AI progress</h3><p class="dates"><span class="label">Published:</span> <time datetime="2026-12-04">4 Dec 2026</time></p><div class="story-body"><p>Update to the 23 November morning edition, which reported OpenAI chief scientist Jakub Pachocki&#x27;s proposal that labs adopt &#x27;common limits&#x27; based on pretraining loss (perplexity), alongside OpenAI&#x27;s own loss curve. The new development: Anthropic co-founder and chief science officer <mark class="hl">Jared Kaplan</mark> published &#x27;Measuring model capabilities for pacing the frontier&#x27; on Friday, responding with <mark class="hl">Anthropic&#x27;s pretraining loss curve</mark>, which labs rarely share.</p><p>Kaplan calls loss an excellent research tool but lists three drawbacks as a basis for limits: it <mark class="hl">misses gains from reinforcement learning</mark>, it is easy to game, and capping it would push labs to do more reinforcement learning, which he says may be more dangerous. He writes that most Claude models Anthropic released this year were trained with <mark class="hl">less than 1e26 FLOPs</mark> of compute.</p><p>Anthropic also charts its internal version of the Epoch Capabilities Index, on which it says the two labs&#x27; best released models have stayed within about ten points of each other. Kaplan says a pacing regime should combine several measures, including tests of whether models can evade monitors and of how much AI is speeding up AI research, and points to Dario Amodei&#x27;s proposed delay before new models are used for AI research.</p></div><aside class="analysis" aria-label="Analysis"><p><span class="label">Analysis &mdash; why it matters.</span> Analysis: two leading labs are now arguing in public, with internal data, over which number should trigger a slowdown. That is the practical core of any pacing deal, and their disagreement over loss shows how hard a single shared limit would be.</p></aside><p class="caveat"><span class="label">Caveat.</span> Anthropic&#x27;s and OpenAI&#x27;s loss figures are measured on different codebases, so their heights cannot be compared, as Anthropic itself notes; its capability index scores Claude models at their best internal settings and OpenAI&#x27;s at public settings. These are company statements, not independent measurements. The page gives only the date, 4 December; Hacker News discussion began at 20:32 Paris time.</p><aside class="quotes" aria-label="Community reaction"><p class="label">Community reaction (opinion, not verified fact)</p><blockquote><p>&ldquo;I just wanna say that I&#x27;m happy they are sharing some internal data and info.&rdquo;</p><p class="attribution">&mdash; <a href="https://news.ycombinator.com/item?id=50766048" rel="noopener noreferrer">jascha_eng on Hacker News</a></p></blockquote></aside><section class="sources" aria-label="Sources"><p class="label">Sources</p><ol><li><a class="source-link" data-source-type="primary" href="https://www.anthropic.com/research/measuring-capabilities-pacing-frontier" rel="noopener noreferrer">Anthropic: Measuring model capabilities for pacing the frontier (Jared Kaplan)</a> <span class="source-meta">(primary source) <span class="label">Checked:</span> <time datetime="2026-12-05T05:35:42+01:00">5 Dec 2026, 05:35 CET</time></span></li><li><a class="source-link" data-source-type="community" href="https://news.ycombinator.com/item?id=50765700" rel="noopener noreferrer">Hacker News: Measuring model capabilities for pacing the frontier</a> <span class="source-meta">(community) <span class="label">Checked:</span> <time datetime="2026-12-05T05:35:43+01:00">5 Dec 2026, 05:35 CET</time></span></li></ol></section><details class="share share-drafts" data-permalink="https://luongnv.com/news/reports/2026-12-05-morning.html#story-openai-perplexity-limits"><summary>Share</summary><div class="share-panel"><div class="share-field"><label for="share-x-story-openai-perplexity-limits">Draft for X</label><textarea id="share-x-story-openai-perplexity-limits" class="share-text share-text-x" rows="9" aria-describedby="share-x-story-openai-perplexity-limits-count">UPDATE: Anthropic publishes its own pretraining loss curve and argues loss alone is a poor brake on AI progress
+
+Source: Anthropic; via The AI Gazette</textarea><p class="share-count" id="share-x-story-openai-perplexity-limits-count">174 of 280 characters, link counted as 23; X adds the link after the text.</p><p class="share-actions"><a class="share-post-x" href="https://x.com/intent/post?text=UPDATE%3A%20Anthropic%20publishes%20its%20own%20pretraining%20loss%20curve%20and%20argues%20loss%20alone%20is%20a%20poor%20brake%20on%20AI%20progress%0A%0ASource%3A%20Anthropic%3B%20via%20The%20AI%20Gazette&amp;url=https%3A%2F%2Fluongnv.com%2Fnews%2Freports%2F2026-12-05-morning.html%23story-openai-perplexity-limits" target="_blank" rel="noopener noreferrer">Post on X</a> &middot; <a class="share-copy-x" href="https://luongnv.com/news/reports/2026-12-05-morning.html#story-openai-perplexity-limits">Copy X draft</a></p></div><div class="share-field"><label for="share-li-story-openai-perplexity-limits">Draft for LinkedIn</label><textarea id="share-li-story-openai-perplexity-limits" class="share-text share-text-li" rows="12">UPDATE: Anthropic publishes its own pretraining loss curve and argues loss alone is a poor brake on AI progress
+
+→ Anthropic also charts its internal version of the Epoch Capabilities Index, on which it says the two labs&#x27; best released models have stayed within about ten points of each other.
+
+https://luongnv.com/news/reports/2026-12-05-morning.html#story-openai-perplexity-limits
+Source: Anthropic; via The AI Gazette
+#AI #AINews</textarea><p class="share-actions"><a class="share-post-li" href="https://www.linkedin.com/feed/?shareActive=true&amp;text=UPDATE%3A%20Anthropic%20publishes%20its%20own%20pretraining%20loss%20curve%20and%20argues%20loss%20alone%20is%20a%20poor%20brake%20on%20AI%20progress%0A%0A%E2%86%92%20Anthropic%20also%20charts%20its%20internal%20version%20of%20the%20Epoch%20Capabilities%20Index%2C%20on%20which%20it%20says%20the%20two%20labs%27%20best%20released%20models%20have%20stayed%20within%20about%20ten%20points%20of%20each%20other.%0A%0Ahttps%3A%2F%2Fluongnv.com%2Fnews%2Freports%2F2026-12-05-morning.html%23story-openai-perplexity-limits%0ASource%3A%20Anthropic%3B%20via%20The%20AI%20Gazette%0A%23AI%20%23AINews" target="_blank" rel="noopener noreferrer">Post on LinkedIn</a> &middot; <a class="share-copy-li" href="https://luongnv.com/news/reports/2026-12-05-morning.html#story-openai-perplexity-limits">Copy LinkedIn draft</a></p></div><p class="share-actions"><a class="share-copy-link" href="https://luongnv.com/news/reports/2026-12-05-morning.html#story-openai-perplexity-limits">Copy link</a></p><p class="share-status" aria-live="polite"></p></div></details></article></div><div class="cell"><article class="dispatch fresh-updated" id="story-nvidia-huang-spy-report" aria-labelledby="h-nvidia-huang-spy-report"><p class="kicker"><span class="section-name">Industry &amp; policy</span> <span class="freshness">Updated</span></p><h3 id="h-nvidia-huang-spy-report">UPDATE: Nvidia delays its quarterly report and says senior managers&#x27; unreported relationships are a &#x27;material weakness&#x27; in its controls</h3><p class="dates"><span class="label">Published:</span> <time datetime="2026-12-04T22:45:13+01:00">4 Dec 2026, 22:45 CET</time></p><div class="story-body"><p>Update to yesterday morning&#x27;s edition, which reported Jensen Huang&#x27;s Senate testimony and Senator Elizabeth Warren&#x27;s accusation that he lied to Congress. The new development: Nvidia filed a <mark class="hl">notice of late filing (Form 12b-25)</mark> with the US Securities and Exchange Commission on Friday at 22:45 Paris time, saying it cannot file its quarterly report for the period ended 25 October 2026 on time &#x27;without unreasonable effort or expense&#x27;. It says it intends to file within the extension period, which for a quarterly report is five calendar days.</p><p>The filing says the board began an independent investigation on 8 November into Huang&#x27;s relationship with a former executive of Megaspeed International and whether it broke US law or Nvidia&#x27;s policies. The investigation, which is ongoing, also covers violations of Nvidia&#x27;s policies by Huang related to relationships with Nvidia employees, by <mark class="hl">Ajay K. Puri</mark>, its former head of worldwide field operations, related to a relationship with a former Super Micro sales leader, and whether export-control rules were broken.</p><p>In connection with these matters, Nvidia says it identified <mark class="hl">material weaknesses in its internal control over financial reporting</mark>: senior management &#x27;failed to set an appropriate tone at the top&#x27; and &#x27;failed to report their relationships&#x27; as its code of conduct requires, and reports to its Speak Up hotline about the former executive officer were not escalated. On 3 December, after talks with the board&#x27;s audit committee, Nvidia decided that its earlier conclusions that these controls were effective, and PricewaterhouseCoopers&#x27; audit opinion on them in the last annual report, <mark class="hl">should no longer be relied upon</mark>.</p><p>Nvidia says the weaknesses did not cause a misstatement of its past financial statements. It adds that it is re-evaluating certain shipments of controlled products in Taiwan for compliance with US rules, and reviewing its disclosures after the recent hearings before Congressional committees.</p></div><aside class="analysis" aria-label="Analysis"><p><span class="label">Analysis &mdash; why it matters.</span> Analysis: until now the Huang affair was a question of conduct and export policy. This filing turns it into a question about Nvidia&#x27;s books and governance, from <mark class="hl">the company&#x27;s own pen</mark>, and the Taiwan shipment review puts export compliance inside the accounting process.</p></aside><p class="caveat"><span class="label">Caveat.</span> The filing describes an ongoing investigation; it states no finding of wrongdoing by Huang and does not say whether any export rule was broken. &#x27;Material weakness&#x27; is an accounting term about controls, not a finding that past results were wrong; Nvidia says they were not.</p><aside class="quotes" aria-label="Community reaction"><p class="label">Community reaction (opinion, not verified fact)</p><blockquote><p>&ldquo;The Senate hearing was almost painful to watch.&rdquo;</p><p class="attribution">&mdash; <a href="https://news.ycombinator.com/item?id=50768719" rel="noopener noreferrer">cmiles8 on Hacker News</a></p></blockquote></aside><section class="sources" aria-label="Sources"><p class="label">Sources</p><ol><li><a class="source-link" data-source-type="primary" href="https://www.sec.gov/Archives/edgar/data/1045810/000104581026000095/q3fy27nt10-q.htm" rel="noopener noreferrer">NVIDIA: Form 12b-25 notification of late filing (SEC EDGAR)</a> <span class="source-meta">(primary source) <span class="label">Checked:</span> <time datetime="2026-12-05T05:32:00+01:00">5 Dec 2026, 05:32 CET</time></span></li><li><a class="source-link" data-source-type="community" href="https://news.ycombinator.com/item?id=50767641" rel="noopener noreferrer">Hacker News: Nvidia Delays Quarterly Report Due to Material Weaknesses in Internal Controls</a> <span class="source-meta">(community) <span class="label">Checked:</span> <time datetime="2026-12-05T05:35:38+01:00">5 Dec 2026, 05:35 CET</time></span></li></ol></section><details class="share share-drafts" data-permalink="https://luongnv.com/news/reports/2026-12-05-morning.html#story-nvidia-huang-spy-report"><summary>Share</summary><div class="share-panel"><div class="share-field"><label for="share-x-story-nvidia-huang-spy-report">Draft for X</label><textarea id="share-x-story-nvidia-huang-spy-report" class="share-text share-text-x" rows="9" aria-describedby="share-x-story-nvidia-huang-spy-report-count">UPDATE: Nvidia delays its quarterly report and says senior managers&#x27; unreported relationships are a &#x27;material weakness&#x27; in its controls
+
+Source: NVIDIA; via The AI Gazette</textarea><p class="share-count" id="share-x-story-nvidia-huang-spy-report-count">195 of 280 characters, link counted as 23; X adds the link after the text.</p><p class="share-actions"><a class="share-post-x" href="https://x.com/intent/post?text=UPDATE%3A%20Nvidia%20delays%20its%20quarterly%20report%20and%20says%20senior%20managers%27%20unreported%20relationships%20are%20a%20%27material%20weakness%27%20in%20its%20controls%0A%0ASource%3A%20NVIDIA%3B%20via%20The%20AI%20Gazette&amp;url=https%3A%2F%2Fluongnv.com%2Fnews%2Freports%2F2026-12-05-morning.html%23story-nvidia-huang-spy-report" target="_blank" rel="noopener noreferrer">Post on X</a> &middot; <a class="share-copy-x" href="https://luongnv.com/news/reports/2026-12-05-morning.html#story-nvidia-huang-spy-report">Copy X draft</a></p></div><div class="share-field"><label for="share-li-story-nvidia-huang-spy-report">Draft for LinkedIn</label><textarea id="share-li-story-nvidia-huang-spy-report" class="share-text share-text-li" rows="12">UPDATE: Nvidia delays its quarterly report and says senior managers&#x27; unreported relationships are a &#x27;material weakness&#x27; in its controls
+
+→ Nvidia says the weaknesses did not cause a misstatement of its past financial statements.
+
+https://luongnv.com/news/reports/2026-12-05-morning.html#story-nvidia-huang-spy-report
+Source: NVIDIA; via The AI Gazette
+#AI #AINews</textarea><p class="share-actions"><a class="share-post-li" href="https://www.linkedin.com/feed/?shareActive=true&amp;text=UPDATE%3A%20Nvidia%20delays%20its%20quarterly%20report%20and%20says%20senior%20managers%27%20unreported%20relationships%20are%20a%20%27material%20weakness%27%20in%20its%20controls%0A%0A%E2%86%92%20Nvidia%20says%20the%20weaknesses%20did%20not%20cause%20a%20misstatement%20of%20its%20past%20financial%20statements.%0A%0Ahttps%3A%2F%2Fluongnv.com%2Fnews%2Freports%2F2026-12-05-morning.html%23story-nvidia-huang-spy-report%0ASource%3A%20NVIDIA%3B%20via%20The%20AI%20Gazette%0A%23AI%20%23AINews" target="_blank" rel="noopener noreferrer">Post on LinkedIn</a> &middot; <a class="share-copy-li" href="https://luongnv.com/news/reports/2026-12-05-morning.html#story-nvidia-huang-spy-report">Copy LinkedIn draft</a></p></div><p class="share-actions"><a class="share-copy-link" href="https://luongnv.com/news/reports/2026-12-05-morning.html#story-nvidia-huang-spy-report">Copy link</a></p><p class="share-status" aria-live="polite"></p></div></details></article></div><div class="cell"><article class="dispatch fresh-new" id="story-raw-story-openai-appeal" aria-labelledby="h-raw-story-openai-appeal"><p class="kicker"><span class="section-name">Industry &amp; policy</span> <span class="freshness">New</span></p><h3 id="h-raw-story-openai-appeal">US appeals court revives Raw Story&#x27;s lawsuit accusing OpenAI of stripping authors&#x27; names from articles it used to train ChatGPT</h3><p class="dates"><span class="label">Published:</span> <time datetime="2026-12-04">4 Dec 2026</time></p><div class="story-body"><p>The US Court of Appeals for the Second Circuit on Friday <mark class="hl">vacated the dismissal</mark> of a lawsuit by the news publishers Raw Story and AlterNet against OpenAI, and sent it back to the Southern District of New York <mark class="hl">with directions to let them amend their complaint</mark>. The publishers say OpenAI removed copyright management information, such as titles and author names, from their articles when it copied them to train ChatGPT, in breach of the Digital Millennium Copyright Act.</p><p>A lower court had dismissed the claim for lack of standing. The appeals panel of Judges Jacobs, Wesley and Lee held that the publishers plausibly alleged standing, because removing that information through &#x27;text extraction&#x27; is, as the court put it, on its face an infringement of their exclusive right to reproduce their articles; the opinion responds to a dissenting opinion. Courthouse News reports that Judge Richard Wesley wrote the 25-page ruling.</p><p>Raw Story&#x27;s publisher Wendy Greenlaw called the ruling &#x27;a victory not only for Raw Story, but for independent journalism and the news industry as a whole&#x27;. OpenAI had not commented when Courthouse News reported the decision.</p></div><aside class="analysis" aria-label="Analysis"><p><span class="label">Analysis &mdash; why it matters.</span> Analysis: most publisher suits against AI firms argue copyright infringement directly. This one targets <mark class="hl">how training copies are made</mark>, and a ruling that the stripping itself can be an injury gives other publishers a second route into court.</p></aside><p class="caveat"><span class="label">Caveat.</span> The ruling decides only that the case may go on; it makes <mark class="hl">no finding that OpenAI broke the law</mark> and does not address fair use. The opinion PDF was read through CourtListener&#x27;s copy; its file metadata date it to Friday morning Eastern time (created 10:02 Eastern, uploaded about 16:08 Paris time). The Courthouse News page refused plain requests (HTTP 403) and was read with a web-extraction tool.</p><section class="sources" aria-label="Sources"><p class="label">Sources</p><ol><li><a class="source-link" data-source-type="primary" href="https://storage.courtlistener.com/recap/gov.uscourts.ca2.6b011934-1168-4010-84ce-00a670e37b63/gov.uscourts.ca2.6b011934-1168-4010-84ce-00a670e37b63.61.1.pdf" rel="noopener noreferrer">US Court of Appeals for the Second Circuit: In re OpenAI, Inc. Copyright Infringement Litigation, No. 25-1756, opinion (CourtListener copy, PDF)</a> <span class="source-meta">(primary source) <span class="label">Checked:</span> <time datetime="2026-12-05T05:35:46+01:00">5 Dec 2026, 05:35 CET</time></span></li><li><a class="source-link" data-source-type="reporting" href="https://www.courthousenews.com/news-outlets-score-win-in-openai-copyright-fight/" rel="noopener noreferrer">Courthouse News Service: News outlets score win in OpenAI copyright fight</a> <span class="source-meta">(reporting) <span class="label">Checked:</span> <time datetime="2026-12-05T05:35:44+01:00">5 Dec 2026, 05:35 CET</time></span></li><li><a class="source-link" data-source-type="reporting" href="https://www.rawstory.com/open-ai-raw-story" rel="noopener noreferrer">Raw Story: Raw Story scores major legal victory in copyright battle with OpenAI</a> <span class="source-meta">(reporting) <span class="label">Checked:</span> <time datetime="2026-12-05T05:35:45+01:00">5 Dec 2026, 05:35 CET</time></span></li></ol></section><details class="share share-drafts" data-permalink="https://luongnv.com/news/reports/2026-12-05-morning.html#story-raw-story-openai-appeal"><summary>Share</summary><div class="share-panel"><div class="share-field"><label for="share-x-story-raw-story-openai-appeal">Draft for X</label><textarea id="share-x-story-raw-story-openai-appeal" class="share-text share-text-x" rows="9" aria-describedby="share-x-story-raw-story-openai-appeal-count">US appeals court revives Raw Story&#x27;s lawsuit accusing OpenAI of stripping authors&#x27; names from articles it used to train ChatGPT
+
+→ A lower court had dismissed the claim for lack of standing.
+
+Sources: Courthouse News Service, Raw Story; via The AI Gazette</textarea><p class="share-count" id="share-x-story-raw-story-openai-appeal-count">280 of 280 characters, link counted as 23; X adds the link after the text.</p><p class="share-actions"><a class="share-post-x" href="https://x.com/intent/post?text=US%20appeals%20court%20revives%20Raw%20Story%27s%20lawsuit%20accusing%20OpenAI%20of%20stripping%20authors%27%20names%20from%20articles%20it%20used%20to%20train%20ChatGPT%0A%0A%E2%86%92%20A%20lower%20court%20had%20dismissed%20the%20claim%20for%20lack%20of%20standing.%0A%0ASources%3A%20Courthouse%20News%20Service%2C%20Raw%20Story%3B%20via%20The%20AI%20Gazette&amp;url=https%3A%2F%2Fluongnv.com%2Fnews%2Freports%2F2026-12-05-morning.html%23story-raw-story-openai-appeal" target="_blank" rel="noopener noreferrer">Post on X</a> &middot; <a class="share-copy-x" href="https://luongnv.com/news/reports/2026-12-05-morning.html#story-raw-story-openai-appeal">Copy X draft</a></p></div><div class="share-field"><label for="share-li-story-raw-story-openai-appeal">Draft for LinkedIn</label><textarea id="share-li-story-raw-story-openai-appeal" class="share-text share-text-li" rows="12">US appeals court revives Raw Story&#x27;s lawsuit accusing OpenAI of stripping authors&#x27; names from articles it used to train ChatGPT
+
+→ A lower court had dismissed the claim for lack of standing.
+→ Courthouse News reports that Judge Richard Wesley wrote the 25-page ruling.
+
+https://luongnv.com/news/reports/2026-12-05-morning.html#story-raw-story-openai-appeal
+Sources: Courthouse News Service, Raw Story; via The AI Gazette
+#AI #AINews</textarea><p class="share-actions"><a class="share-post-li" href="https://www.linkedin.com/feed/?shareActive=true&amp;text=US%20appeals%20court%20revives%20Raw%20Story%27s%20lawsuit%20accusing%20OpenAI%20of%20stripping%20authors%27%20names%20from%20articles%20it%20used%20to%20train%20ChatGPT%0A%0A%E2%86%92%20A%20lower%20court%20had%20dismissed%20the%20claim%20for%20lack%20of%20standing.%0A%E2%86%92%20Courthouse%20News%20reports%20that%20Judge%20Richard%20Wesley%20wrote%20the%2025-page%20ruling.%0A%0Ahttps%3A%2F%2Fluongnv.com%2Fnews%2Freports%2F2026-12-05-morning.html%23story-raw-story-openai-appeal%0ASources%3A%20Courthouse%20News%20Service%2C%20Raw%20Story%3B%20via%20The%20AI%20Gazette%0A%23AI%20%23AINews" target="_blank" rel="noopener noreferrer">Post on LinkedIn</a> &middot; <a class="share-copy-li" href="https://luongnv.com/news/reports/2026-12-05-morning.html#story-raw-story-openai-appeal">Copy LinkedIn draft</a></p></div><p class="share-actions"><a class="share-copy-link" href="https://luongnv.com/news/reports/2026-12-05-morning.html#story-raw-story-openai-appeal">Copy link</a></p><p class="share-status" aria-live="polite"></p></div></details></article></div><div class="cell"><article class="dispatch fresh-new" id="story-openai-embedded-assessments-apollo" aria-labelledby="h-openai-embedded-assessments-apollo"><p class="kicker"><span class="section-name">Industry &amp; policy</span> <span class="freshness">New</span></p><h3 id="h-openai-embedded-assessments-apollo">Apollo Research, one of OpenAI&#x27;s four hand-picked safety assessors, says OpenAI has narrowed its review to &#x27;one part of one model&#x27;s training&#x27;</h3><p class="dates"><span class="label">Published:</span> <time datetime="2026-12-04T22:02:42+01:00">4 Dec 2026, 22:02 CET</time></p><div class="story-body"><p>Alex Meinke, head of research at Apollo Research, said on social media on Thursday evening that &#x27;OpenAI has interpreted the full scope of our assessment to be <mark class="hl">one part of one model&#x27;s training</mark>&#x27;, TechCrunch reported on Friday. Apollo is one of four independent assessors, with METR, Transluce and Goodfire, that OpenAI signed for <mark class="hl">its first phase of &#x27;embedded assessments&#x27;</mark> in November.</p><p>In that announcement OpenAI said Apollo would assess whether models could covertly work against their developers&#x27; intentions and whether its safeguards would detect it, and that it would give Apollo access to selected public and unreleased models and training checkpoints, training data, evaluation results, monitoring systems and researchers. The non-profit safety group Nightingale wrote in a memo, quoted by TechCrunch, that the access is less than OpenAI promised and insufficient to assess the claims in Apollo&#x27;s scope.</p><p>Neither OpenAI nor Apollo answered TechCrunch&#x27;s questions. Asked about Meinke&#x27;s comments, OpenAI chief financial officer Sarah Friar told Axios that the company has &#x27;leaned into safety and walked the walk on it&#x27;, according to TechCrunch.</p></div><aside class="analysis" aria-label="Analysis"><p><span class="label">Analysis &mdash; why it matters.</span> Analysis: OpenAI argues that hosted outside evaluators can stand in for regulation. A public complaint from one of its own chosen assessors, <mark class="hl">weeks into the pilot</mark>, tests that argument where lawmakers can see it.</p></aside><p class="caveat"><span class="label">Caveat.</span> Meinke&#x27;s post on X was not read here (X is not used); his words are quoted as TechCrunch reports them. Background: OpenAI announced the embedded assessments on 16 November (date from its news feed); no earlier edition carried that announcement.</p><section class="sources" aria-label="Sources"><p class="label">Sources</p><ol><li><a class="source-link" data-source-type="reporting" href="https://techcrunch.com/2026/12/04/openai-is-restricting-its-independent-evaluators-apollo-research-exec-says/" rel="noopener noreferrer">TechCrunch: OpenAI is restricting its independent evaluators, Apollo Research exec says</a> <span class="source-meta">(reporting) <span class="label">Checked:</span> <time datetime="2026-12-05T05:35:45+01:00">5 Dec 2026, 05:35 CET</time></span></li><li><a class="source-link" data-source-type="primary" href="https://openai.com/index/our-first-phase-of-embedded-assessments/" rel="noopener noreferrer">OpenAI: Our first phase of embedded assessments (16 November 2026)</a> <span class="source-meta">(primary source) <span class="label">Checked:</span> <time datetime="2026-12-05T05:35:45+01:00">5 Dec 2026, 05:35 CET</time></span></li></ol></section><details class="share share-drafts" data-permalink="https://luongnv.com/news/reports/2026-12-05-morning.html#story-openai-embedded-assessments-apollo"><summary>Share</summary><div class="share-panel"><div class="share-field"><label for="share-x-story-openai-embedded-assessments-apollo">Draft for X</label><textarea id="share-x-story-openai-embedded-assessments-apollo" class="share-text share-text-x" rows="9" aria-describedby="share-x-story-openai-embedded-assessments-apollo-count">Apollo Research, one of OpenAI&#x27;s four hand-picked safety assessors, says OpenAI has narrowed its review to &#x27;one part of one model&#x27;s training&#x27;
+
+→ Neither OpenAI nor Apollo answered TechCrunch&#x27;s questions.
+
+Sources: TechCrunch, OpenAI; via The AI Gazette</textarea><p class="share-count" id="share-x-story-openai-embedded-assessments-apollo-count">277 of 280 characters, link counted as 23; X adds the link after the text.</p><p class="share-actions"><a class="share-post-x" href="https://x.com/intent/post?text=Apollo%20Research%2C%20one%20of%20OpenAI%27s%20four%20hand-picked%20safety%20assessors%2C%20says%20OpenAI%20has%20narrowed%20its%20review%20to%20%27one%20part%20of%20one%20model%27s%20training%27%0A%0A%E2%86%92%20Neither%20OpenAI%20nor%20Apollo%20answered%20TechCrunch%27s%20questions.%0A%0ASources%3A%20TechCrunch%2C%20OpenAI%3B%20via%20The%20AI%20Gazette&amp;url=https%3A%2F%2Fluongnv.com%2Fnews%2Freports%2F2026-12-05-morning.html%23story-openai-embedded-assessments-apollo" target="_blank" rel="noopener noreferrer">Post on X</a> &middot; <a class="share-copy-x" href="https://luongnv.com/news/reports/2026-12-05-morning.html#story-openai-embedded-assessments-apollo">Copy X draft</a></p></div><div class="share-field"><label for="share-li-story-openai-embedded-assessments-apollo">Draft for LinkedIn</label><textarea id="share-li-story-openai-embedded-assessments-apollo" class="share-text share-text-li" rows="12">Apollo Research, one of OpenAI&#x27;s four hand-picked safety assessors, says OpenAI has narrowed its review to &#x27;one part of one model&#x27;s training&#x27;
+
+→ Apollo is one of four independent assessors, with METR, Transluce and Goodfire, that OpenAI signed for its first phase of &#x27;embedded assessments&#x27; in November.
+
+https://luongnv.com/news/reports/2026-12-05-morning.html#story-openai-embedded-assessments-apollo
+Sources: TechCrunch, OpenAI; via The AI Gazette
+#AI #AINews</textarea><p class="share-actions"><a class="share-post-li" href="https://www.linkedin.com/feed/?shareActive=true&amp;text=Apollo%20Research%2C%20one%20of%20OpenAI%27s%20four%20hand-picked%20safety%20assessors%2C%20says%20OpenAI%20has%20narrowed%20its%20review%20to%20%27one%20part%20of%20one%20model%27s%20training%27%0A%0A%E2%86%92%20Apollo%20is%20one%20of%20four%20independent%20assessors%2C%20with%20METR%2C%20Transluce%20and%20Goodfire%2C%20that%20OpenAI%20signed%20for%20its%20first%20phase%20of%20%27embedded%20assessments%27%20in%20November.%0A%0Ahttps%3A%2F%2Fluongnv.com%2Fnews%2Freports%2F2026-12-05-morning.html%23story-openai-embedded-assessments-apollo%0ASources%3A%20TechCrunch%2C%20OpenAI%3B%20via%20The%20AI%20Gazette%0A%23AI%20%23AINews" target="_blank" rel="noopener noreferrer">Post on LinkedIn</a> &middot; <a class="share-copy-li" href="https://luongnv.com/news/reports/2026-12-05-morning.html#story-openai-embedded-assessments-apollo">Copy LinkedIn draft</a></p></div><p class="share-actions"><a class="share-copy-link" href="https://luongnv.com/news/reports/2026-12-05-morning.html#story-openai-embedded-assessments-apollo">Copy link</a></p><p class="share-status" aria-live="polite"></p></div></details></article></div><div class="cell"><article class="dispatch fresh-new" id="story-tsmc-arizona-100b" aria-labelledby="h-tsmc-arizona-100b"><p class="kicker"><span class="section-name">Industry &amp; policy</span> <span class="freshness">New</span></p><h3 id="h-tsmc-arizona-100b">TSMC adds another $100 billion to its Arizona chip campus, and its chief tells customers he has no more wafers to share</h3><p class="dates"><span class="label">Published:</span> <time datetime="2026-12-04T20:08:07+01:00">4 Dec 2026, 20:08 CET</time></p><div class="story-body"><p>TSMC said on Friday it will invest <mark class="hl">another $100 billion</mark> in its chipmaking campus in Phoenix, Arizona, announced at a groundbreaking ceremony for a new chip factory attended by President Donald Trump, CNBC and TechCrunch report. CNBC puts the site&#x27;s total at <mark class="hl">more than $265 billion</mark>, up from an initial $12 billion in 2020; the reports do not make clear whether that total includes the new $100 billion.</p><p>Chief executive C.C. Wei joked about the shortage of capacity for AI chips: &#x27;I want to tell my customers: I don&#x27;t have any more wafers to share with you.&#x27; AMD&#x27;s Lisa Su, Apple&#x27;s Tim Cook, Broadcom&#x27;s Hock Tan and Qualcomm&#x27;s Cristiano Amon spoke; Nvidia&#x27;s Jensen Huang was absent, as CNBC noted. Wei said the campus is expected to create <mark class="hl">18,000 direct jobs</mark>, and CNBC reports the site will include at least two advanced-packaging plants, work TSMC now does only in Asia.</p></div><aside class="analysis" aria-label="Analysis"><p><span class="label">Analysis &mdash; why it matters.</span> Analysis: chip supply, not demand, is the limit Wei describes, and bringing advanced packaging to Arizona would let US-made AI chips be finished without a trip back to Taiwan.</p></aside><p class="caveat"><span class="label">Caveat.</span> The investment figure and job numbers are <mark class="hl">TSMC&#x27;s announcements</mark>, read here through CNBC&#x27;s and TechCrunch&#x27;s reports; TSMC&#x27;s own newsroom refused plain requests (HTTP 403) and was not read. The money is a multi-year commitment, not spending to date.</p><section class="sources" aria-label="Sources"><p class="label">Sources</p><ol><li><a class="source-link" data-source-type="reporting" href="https://www.cnbc.com/2026/12/04/tsmc-arizona-groundbreaking-trump-su.html" rel="noopener noreferrer">CNBC: TSMC adds $100 billion to Arizona chipmaking buildout ahead of Trump speech</a> <span class="source-meta">(reporting) <span class="label">Checked:</span> <time datetime="2026-12-05T05:35:45+01:00">5 Dec 2026, 05:35 CET</time></span></li><li><a class="source-link" data-source-type="reporting" href="https://techcrunch.com/2026/12/04/tsmc-adds-100b-to-arizona-factory-because-everyone-is-thirsty-for-chips/" rel="noopener noreferrer">TechCrunch: TSMC adds $100B to Arizona factory because everyone is thirsty for chips</a> <span class="source-meta">(reporting) <span class="label">Checked:</span> <time datetime="2026-12-05T05:35:45+01:00">5 Dec 2026, 05:35 CET</time></span></li></ol></section><details class="share share-drafts" data-permalink="https://luongnv.com/news/reports/2026-12-05-morning.html#story-tsmc-arizona-100b"><summary>Share</summary><div class="share-panel"><div class="share-field"><label for="share-x-story-tsmc-arizona-100b">Draft for X</label><textarea id="share-x-story-tsmc-arizona-100b" class="share-text share-text-x" rows="9" aria-describedby="share-x-story-tsmc-arizona-100b-count">TSMC adds another $100 billion to its Arizona chip campus, and its chief tells customers he has no more wafers to share
+
+Sources: CNBC, TechCrunch; via The AI Gazette</textarea><p class="share-count" id="share-x-story-tsmc-arizona-100b-count">190 of 280 characters, link counted as 23; X adds the link after the text.</p><p class="share-actions"><a class="share-post-x" href="https://x.com/intent/post?text=TSMC%20adds%20another%20%24100%20billion%20to%20its%20Arizona%20chip%20campus%2C%20and%20its%20chief%20tells%20customers%20he%20has%20no%20more%20wafers%20to%20share%0A%0ASources%3A%20CNBC%2C%20TechCrunch%3B%20via%20The%20AI%20Gazette&amp;url=https%3A%2F%2Fluongnv.com%2Fnews%2Freports%2F2026-12-05-morning.html%23story-tsmc-arizona-100b" target="_blank" rel="noopener noreferrer">Post on X</a> &middot; <a class="share-copy-x" href="https://luongnv.com/news/reports/2026-12-05-morning.html#story-tsmc-arizona-100b">Copy X draft</a></p></div><div class="share-field"><label for="share-li-story-tsmc-arizona-100b">Draft for LinkedIn</label><textarea id="share-li-story-tsmc-arizona-100b" class="share-text share-text-li" rows="12">TSMC adds another $100 billion to its Arizona chip campus, and its chief tells customers he has no more wafers to share
+
+→ CNBC puts the site&#x27;s total at more than $265 billion, up from an initial $12 billion in 2020; the reports do not make clear whether that total includes the new $100 billion.
+
+https://luongnv.com/news/reports/2026-12-05-morning.html#story-tsmc-arizona-100b
+Sources: CNBC, TechCrunch; via The AI Gazette
+#AI #AINews</textarea><p class="share-actions"><a class="share-post-li" href="https://www.linkedin.com/feed/?shareActive=true&amp;text=TSMC%20adds%20another%20%24100%20billion%20to%20its%20Arizona%20chip%20campus%2C%20and%20its%20chief%20tells%20customers%20he%20has%20no%20more%20wafers%20to%20share%0A%0A%E2%86%92%20CNBC%20puts%20the%20site%27s%20total%20at%20more%20than%20%24265%20billion%2C%20up%20from%20an%20initial%20%2412%20billion%20in%202020%3B%20the%20reports%20do%20not%20make%20clear%20whether%20that%20total%20includes%20the%20new%20%24100%20billion.%0A%0Ahttps%3A%2F%2Fluongnv.com%2Fnews%2Freports%2F2026-12-05-morning.html%23story-tsmc-arizona-100b%0ASources%3A%20CNBC%2C%20TechCrunch%3B%20via%20The%20AI%20Gazette%0A%23AI%20%23AINews" target="_blank" rel="noopener noreferrer">Post on LinkedIn</a> &middot; <a class="share-copy-li" href="https://luongnv.com/news/reports/2026-12-05-morning.html#story-tsmc-arizona-100b">Copy LinkedIn draft</a></p></div><p class="share-actions"><a class="share-copy-link" href="https://luongnv.com/news/reports/2026-12-05-morning.html#story-tsmc-arizona-100b">Copy link</a></p><p class="share-status" aria-live="polite"></p></div></details></article></div></div></section>
+<section class="paper-section" aria-labelledby="kp-title"><h2 id="kp-title">Key patterns &mdash; editorial analysis</h2><div class="box"><ul><li>The Huang affair has moved <mark class="hl">from Congress into Nvidia&#x27;s accounts</mark>: the company itself now tells investors not to rely on its past control assessments.</li><li>AI labs are arguing over their own speed limits in public, and both proposals so far rest on <mark class="hl">each lab&#x27;s own measurements</mark>.</li><li>Outside checks on labs are being tested at once in court, where Raw Story&#x27;s case goes on, and in safety, where OpenAI&#x27;s chosen assessor says its access is too narrow.</li></ul></div></section>
+<section class="paper-section colophon" aria-labelledby="col-title"><h2 id="col-title">Source coverage &amp; colophon</h2><div class="grid-cols"><div class="cell"><div class="box"><h3>Collection engine</h3><dl><div><dt>Version</dt><dd>4.6.0</dd></div><div><dt>Ran this edition</dt><dd>yes</dd></div><div><dt>Engine look-back</dt><dd>2 days</dd></div></dl></div></div><div class="cell"><div class="box"><h3>Source status</h3><dl><div><dt>reddit</dt><dd>ok, partial (19 threads; Reddit blocked direct requests with HTTP 403; the Arctic Shift archive supplied posts)</dd></div><div><dt>hackernews</dt><dd>ok (29 stories)</dd></div><div><dt>github</dt><dd>ok (3 items)</dd></div><div><dt>devto</dt><dd>ok (12 articles; tags ai and llm)</dd></div><div><dt>youtube</dt><dd>not searched (yt-dlp not available on this machine)</dd></div><div><dt>polymarket</dt><dd>not used: blocked in France (ANJ)</dd></div><div><dt>x</dt><dd>not searched (no consent-free source configured)</dd></div></dl></div></div><div class="cell"><div class="box"><h3>Coverage notes</h3><ul><li>The installed last30days engine (4.6.0) finished (exit 0) with evidence from Reddit, Hacker News, dev.to and GitHub. Its top clusters were community discussion (leaving big tech to build with AI, intellectual debt, a blog post speculating that AI rediscovered an elliptic-curve attack), not new verified developments. The stories came from Google News RSS, publisher feeds, a Hacker News scan, SEC EDGAR, GitHub and web supplements, then were checked on the source pages. Item counts are not counts of verified developments.</li><li>Window: from 21:59 Paris time on 3 December, widened by about eighteen hours before the previous edition&#x27;s issue time (16:06 on 4 December), to carry Apollo Research&#x27;s complaint about OpenAI&#x27;s evaluator access, first posted on Thursday evening and reported by TechCrunch on Friday, which no earlier edition carried, to 05:36 on 5 December. Stories that earlier editions carried were not repeated.</li><li>Polymarket not used: blocked in France (ANJ). X not searched. YouTube not searched (not available on this machine). Reddit returned results only through the Arctic Shift archive, because Reddit blocked direct requests (HTTP 403), so Reddit coverage was partial. Several Google News queries and VentureBeat&#x27;s feed answered HTTP 429. Missing coverage does not mean nobody discussed these stories.</li><li>Read through a non-direct route: the Courthouse News article and SEC EDGAR refused plain requests (HTTP 403); Courthouse News was read with a web-extraction tool and the SEC filing with a declared research user agent, as SEC asks. TSMC&#x27;s newsroom (HTTP 403) was not read. Not read: Bloomberg&#x27;s report on planned EU probes of Anthropic and OpenAI over agent escapes and the Financial Times report on the labs&#x27; exposure to state hackers (both paywalled), the Wall Street Journal&#x27;s Nvidia report (paywalled) and Reuters (not fetchable here); those stories were not carried.</li><li>Dates: Anthropic&#x27;s post gives only the date, 4 December. The Raw Story opinion is dated 4 December; its PDF was created at 10:02 Eastern and uploaded to CourtListener about 16:08 Paris time. Nvidia&#x27;s filing time is EDGAR&#x27;s acceptance time (21:45 UTC). OpenAI&#x27;s papers are dated by the repository commit (00:56 UTC on 5 December).</li><li>Newsletter leads from the Iris mail bot: no file for 5 December existed at research time, so yesterday&#x27;s file (two leads, without source links) was read; OpenAI opening dots to Plus subscribers and Anthropic&#x27;s lattice papers both ran in earlier editions.</li><li>Considered and not carried: Chrome&#x27;s plan to stop trusting ECDSA P-256 certificate authorities from 15 March 2027 (Google&#x27;s post is dated 3 December with no time, so it could not be placed within 48 hours of this edition), the Clay Mathematics Institute&#x27;s 4 December statement on AI-era Millennium Prize claims (published before the window), MiniMax M4 benchmarks (M4 ran yesterday morning), and market reaction to OpenAI&#x27;s revenue report (carried yesterday afternoon).</li><li>No browser-cookie access, optional service or credential signup, paid enrichment, TLS bypass, Job Alerts edits or schedule changes were used. Research logs and full provenance remain private.</li></ul></div></div><div class="cell"><div class="box"><h3>Engine footer</h3><p class="engine-footer">---
+ All agents reported back!
+├─  Reddit: 19 threads │ 1,374 comments
+├─  HN: 29 stories │ 3,793 points │ 2,285 comments
+├─  dev.to: 12 articles │ 286 reactions │ 109 comments
+├─  GitHub: 3 items │ 37 reactions │ 16 comments
+├─  Top voices: r/artificial, r/singularity, r/technology
+---</p></div></div><div class="cell"><div class="box"><h3>This edition</h3><ul><li><a href="2026-12-05-morning.json" download>Exact input JSON</a></li><li><a href="2026-12-05-morning.md">Markdown text</a></li><li><a href="2026-12-05-morning.html">Permanent page</a></li></ul></div></div></div></section>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>The AI Gazette is a locally rendered digest. Each dispatch separates reported facts, labeled analysis and caveats, and cites the sources checked at the times shown. Background items are older or undated context, not new reporting.</p>
+<p>Rendered as static HTML with inline styles and one inline share-panel script; no cookies or analytics. Typefaces are requested from Google Fonts (fonts.googleapis.com, fonts.gstatic.com); if that request is blocked, Georgia, Times or another installed serif is used.</p>
+</div></footer>
+<script id="share-drafts">(function () {
+  "use strict";
+  var LIMIT = 280;
+  var LINK = 23;
+  var LIGHT = [[0x0000, 0x10FF], [0x2000, 0x200D], [0x2010, 0x201F], [0x2032, 0x2037]];
+  var URL_RE = /https?:\/\/[!-~]*[A-Za-z0-9\/\-_+=#&@]/gi;
+  function weight(text) {
+    var total = 0;
+    for (var i = 0; i < text.length; i += 1) {
+      var cp = text.codePointAt(i);
+      var light = false;
+      if (cp > 0xFFFF) { i += 1; }
+      for (var j = 0; j < LIGHT.length; j += 1) {
+        if (cp >= LIGHT[j][0] && cp <= LIGHT[j][1]) { light = true; }
+      }
+      total += light ? 1 : 2;
+    }
+    return total;
+  }
+  function xLength(text) {
+    var total = 0;
+    var pos = 0;
+    var m;
+    URL_RE.lastIndex = 0;
+    while ((m = URL_RE.exec(text)) !== null) {
+      total += weight(text.slice(pos, m.index)) + LINK;
+      pos = m.index + m[0].length;
+    }
+    return total + weight(text.slice(pos)) + 1 + LINK;
+  }
+  function countText(n) {
+    var over = n > LIMIT ? " \u2014 " + (n - LIMIT) + " over the limit" : "";
+    return n + " of " + LIMIT + " characters, link counted as " + LINK + over + "; X adds the link after the text.";
+  }
+  function enc(text) {
+    return encodeURIComponent(text).replace(/[!'()*]/g, function (c) {
+      return "%" + c.charCodeAt(0).toString(16).toUpperCase();
+    });
+  }
+  function wire(panel) {
+    var permalink = panel.getAttribute("data-permalink");
+    var xBox = panel.querySelector("textarea.share-text-x");
+    var liBox = panel.querySelector("textarea.share-text-li");
+    var xPost = panel.querySelector("a.share-post-x");
+    var liPost = panel.querySelector("a.share-post-li");
+    var count = panel.querySelector(".share-count");
+    var status = panel.querySelector(".share-status");
+    if (!permalink || !xBox || !liBox || !xPost || !liPost || !count || !status) { return; }
+    function announce(message) { status.textContent = message; }
+    function refresh() {
+      count.textContent = countText(xLength(xBox.value));
+      xPost.setAttribute("href", "https://x.com/intent/post?text=" + enc(xBox.value) + "&url=" + enc(permalink));
+      liPost.setAttribute("href", "https://www.linkedin.com/feed/?shareActive=true&text=" + enc(liBox.value));
+    }
+    function selectFallback(box, start, end) {
+      box.focus();
+      if (typeof start === "number") { box.setSelectionRange(start, end); } else { box.select(); }
+    }
+    function copy(text, done, failed) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () { announce(done); }, failed);
+      } else {
+        failed();
+      }
+    }
+    function copyDraft(text, box, done, failedMessage) {
+      copy(text, done, function () {
+        selectFallback(box);
+        announce(failedMessage || "Copy failed \u2014 the draft is selected; press Ctrl+C or Command+C.");
+      });
+    }
+    function on(selector, handler) {
+      var el = panel.querySelector(selector);
+      if (el) { el.addEventListener("click", handler); }
+    }
+    xBox.addEventListener("input", refresh);
+    liBox.addEventListener("input", refresh);
+    refresh();
+    on("a.share-post-x", refresh);
+    on("a.share-post-li", function () {
+      refresh();
+      copyDraft(liBox.value, liBox, "Copied the LinkedIn draft. If LinkedIn opens with an empty box, paste it there.",
+        "Copy failed \u2014 if LinkedIn opened empty, come back here: the draft is selected; press Ctrl+C or Command+C.");
+    });
+    on("a.share-copy-x", function (event) {
+      event.preventDefault();
+      copyDraft(xBox.value + "\n" + permalink, xBox, "Copied the X draft and the link.");
+    });
+    on("a.share-copy-li", function (event) {
+      event.preventDefault();
+      copyDraft(liBox.value, liBox, "Copied the LinkedIn draft.");
+    });
+    on("a.share-copy-link", function (event) {
+      event.preventDefault();
+      copy(permalink, "Copied the link.", function () {
+        var at = liBox.value.indexOf(permalink);
+        if (at >= 0) {
+          selectFallback(liBox, at, at + permalink.length);
+          announce("Copy failed \u2014 the link is selected in the LinkedIn draft; press Ctrl+C or Command+C.");
+        } else {
+          announce("Copy failed \u2014 copy the link by hand: " + permalink);
+        }
+      });
+    });
+  }
+  var panels = document.querySelectorAll("details.share-drafts");
+  for (var k = 0; k < panels.length; k += 1) { wire(panels[k]); }
+}());</script>
+</body>
+</html>
