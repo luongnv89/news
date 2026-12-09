@@ -1,0 +1,217 @@
+{
+  "schema_version": 1,
+  "issue_id": "2026-12-09-morning",
+  "edition": "Morning edition",
+  "issued_at": "2026-12-09T05:58:12+01:00",
+  "timezone": "Europe/Paris",
+  "window_start": "2026-12-08T16:08:22+01:00",
+  "window_end": "2026-12-09T05:57:00+01:00",
+  "editorial_note": "This edition covers the night since yesterday afternoon's edition (issued 16:08 Paris time). No new frontier language model was released. The lead is a new image model: ==Google's Nano Banana 3==, which splits a picture into editable layers and is rolling out across Gemini, Search and partner tools. Meta also released a cheaper Muse Ember 1.1. Two earlier stories moved: ==Anthropic now bars Claude from work on breaking widely used encryption==, following last week's joint statement with OpenAI, and US prosecutors added a Chinese businessman to a chip-diversion case over servers bought for Megaspeed. OpenAI described how Codex helped trace a .NET flaw before Microsoft patched it, and Canva launched an assistant built on its own models. No research paper in the window met the bar for this edition.",
+  "stories": [
+    {
+      "id": "nano-banana-3",
+      "section": "Models",
+      "headline": "Google releases Nano Banana 3, an image model that splits pictures into editable layers and upscales to 8K",
+      "published_at": "2026-12-08",
+      "freshness": "new",
+      "paragraphs": [
+        "Google released ==Nano Banana 3== on Tuesday, calling it its best and most precise image model yet. The company says the model recognises individual objects in a picture, so a user can ==isolate one object with a tap, doodle or prompt== and edit it while the rest of the scene stays the same.",
+        "According to Google, the model can split a flat image into ==separate layers== (background, objects and text) and fill in what was hidden behind each piece, recolour an object to an exact hex code, restyle text by naming a font and make backgrounds transparent. Through the API and Google Flow it can return SVG files with editable text. Outputs are native 1K and 2K, with upscaling to ==4K and 8K==.",
+        "It is rolling out in the Gemini app, Google Search and Gemini Notebook for everyone, in Google Pics, Docs, Slides and Drive for paying subscribers, in Google Flow, Antigravity and the paid tier of the Gemini API, and in partner tools including Adobe, Figma Weave, Comfy and Unreal Engine. Google says every image it makes or edits carries a ==SynthID watermark and C2PA Content Credentials==."
+      ],
+      "why_it_matters": "Analysis: layer splitting and object-level edits move image models from making pictures towards editing them, the work that design tools such as Adobe and Figma sell, and Google is shipping it inside those same tools.",
+      "caveat": "Quality claims are Google's own; no independent comparison was available at press time. Google's post gives the date (8 December) but not the hour; its news feed lists the post at 18:00 Paris time.",
+      "sources": [
+        {
+          "label": "Google: Nano Banana 3 brings precise creative control to your images",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/",
+          "type": "primary",
+          "checked_at": "2026-12-09T05:55:49+01:00"
+        },
+        {
+          "label": "Hacker News comment by suddenlybananas",
+          "url": "https://news.ycombinator.com/item?id=50811088",
+          "type": "community",
+          "checked_at": "2026-12-09T05:56:00+01:00"
+        }
+      ],
+      "community_quotes": [
+        {
+          "text": "Great, more corrosion of our ability to trust images of any kind!",
+          "author": "suddenlybananas (Hacker News)",
+          "url": "https://news.ycombinator.com/item?id=50811088"
+        }
+      ]
+    },
+    {
+      "id": "muse-ember-1-1",
+      "section": "Models",
+      "headline": "Meta releases Muse Ember 1.1 at 30% lower token prices and says it beats Claude Haiku 5.5 and GPT-6 Luna on agent tests",
+      "published_at": "2026-12-08",
+      "freshness": "new",
+      "paragraphs": [
+        "Meta released ==Muse Ember 1.1==, an update to the small Muse Ember model it launched last month, on Tuesday. It is available on Muse Code and the Meta Model API as muse-ember-1.1, and through Google Cloud, Cloudflare, Oracle, OpenRouter, Vercel and others.",
+        "Use is ==free through 15 December==. After that Meta prices it at ==$0.07 per million input tokens and $0.35 per million output tokens==, which it says is 30% below Muse Ember 1.0, with no premium for long prompts and a 50% cut for cached input reads.",
+        "Meta's own results table, using Artificial Analysis evaluations, puts the model ahead of Claude Haiku 5.5 and GPT-6 Luna on most agent, coding and multimodal tests it lists, including ==54.0 on Terminal-Bench 4.1== against 33.3 for Claude Haiku 5.5, but behind Claude Haiku 5.5 on FrontierCode. Meta says the model stayed below the high-risk thresholds of its safety framework in chemical and biological, cyber and loss-of-control tests after mitigation."
+      ],
+      "why_it_matters": "Analysis: the small-model price war is now fought on cost per finished agent task rather than per token, and Meta is pitching Ember as the cheap subagent under a larger planning model.",
+      "caveat": "All benchmark figures and the safety result are Meta's own claims, drawn from its chosen tests and settings; they have not been checked independently. Meta's post is dated 8 December without an hour; Bloomberg reported the release at 17:00 Paris time.",
+      "sources": [
+        {
+          "label": "Meta: Muse Ember 1.1: Pushing the Intelligence-Efficiency Frontier",
+          "url": "https://research.meta.ai/blog/muse-ember-1-1",
+          "type": "primary",
+          "checked_at": "2026-12-09T05:55:50+01:00"
+        }
+      ],
+      "community_quotes": []
+    },
+    {
+      "id": "cirg-cryptanalysis-review-group",
+      "section": "Industry & policy",
+      "headline": "UPDATE: Anthropic bars Claude from work on breaking widely used encryption, including for its vetted security researchers",
+      "published_at": "2026-12-08",
+      "freshness": "updated",
+      "paragraphs": [
+        "Update to the 7 December morning story, which reported OpenAI and Anthropic's joint statement that their unreleased models had found weaknesses in some of the internet's cryptography. On Tuesday Anthropic changed its ==Usage Policy== to prohibit using Claude to develop new or improved methods to break widely used cryptography, or to solve the mathematical problems its security relies on.",
+        "Anthropic says the expanded safeguards are ==live on Claude Opus 5.5, Fable 5.2 and Mythos 5.2==, apply to all customers including members of its Cyber Verification Program, and are expected to affect ==less than 0.006% of sessions== on Opus. They cover attacks on today's standard algorithms, their post-quantum replacements and the design of secure communication protocols.",
+        "The company says adding encryption to an app, non-cryptographic quantum algorithms and fixing bugs in cryptography code are not the target, but warns the safeguards may block some legitimate work, including number theory and complexity research that overlaps with cryptography. TechCrunch, citing The New York Times, reports that the weakness behind last week's warnings concerned ==elliptic-curve cryptography==."
+      ],
+      "why_it_matters": "Analysis: it is the first time a leading lab has put a whole area of mathematics research behind a usage-policy ban, and the restriction reaches even the security researchers it normally trusts with fewer limits.",
+      "caveat": "The share of affected sessions and the scope of the safeguards are Anthropic's own statements. The elliptic-curve detail comes from The New York Times as reported by TechCrunch; the Times article was not read here. Anthropic's changelog carries no date; TechCrunch reports the change was announced on Tuesday.",
+      "sources": [
+        {
+          "label": "Anthropic: Updates to our Usage Policy and cyber safeguards for cryptanalysis",
+          "url": "https://claude.com/changelog/cyber-safeguards-cryptanalysis",
+          "type": "primary",
+          "checked_at": "2026-12-09T05:55:52+01:00"
+        },
+        {
+          "label": "TechCrunch: Anthropic bans use of Claude to research vulnerabilities in widely used encryption",
+          "url": "https://techcrunch.com/2026/12/08/anthropic-bans-use-of-claude-to-research-vulnerabilities-in-widely-used-encryption/",
+          "type": "reporting",
+          "checked_at": "2026-12-09T05:55:54+01:00"
+        },
+        {
+          "label": "Hacker News comment by pluto_modadic",
+          "url": "https://news.ycombinator.com/item?id=50811994",
+          "type": "community",
+          "checked_at": "2026-12-09T05:56:02+01:00"
+        }
+      ],
+      "community_quotes": [
+        {
+          "text": "This is ridiculous and will only hamper defenders.",
+          "author": "pluto_modadic (Hacker News)",
+          "url": "https://news.ycombinator.com/item?id=50811994"
+        }
+      ]
+    },
+    {
+      "id": "nvidia-huang-spy-report",
+      "section": "Industry & policy",
+      "headline": "UPDATE: US prosecutors charge a Chinese businessman with ordering Nvidia servers for Megaspeed in a $2.5 billion diversion case",
+      "published_at": "2026-12-08",
+      "freshness": "updated",
+      "paragraphs": [
+        "Update to the 8 December morning story on Nvidia's handling of Megaspeed. On Tuesday federal prosecutors in Manhattan unsealed a ==superseding indictment charging Shuwei 'Sam' Shao==, a Chinese citizen, with conspiring to divert servers built with Nvidia GPUs to China on behalf of, among others, Megaspeed and its customers.",
+        "Shao joins Yih-Shyan 'Wally' Liaw and Ruei-Tsang 'Steven' Chang, who were charged in March 2026 over a scheme to divert ==about $2.5 billion== of servers from a US server maker the Justice Department does not name; Liaw is its co-founder. Prosecutors allege Shao used his companies as a front for Megaspeed's orders, including after the server maker put Megaspeed on a ==compliance hold in late February 2025==.",
+        "All three are charged with conspiring to violate the Export Control Reform Act, conspiring to smuggle goods and conspiring to defraud the United States. Liaw awaits trial; Shao and Chang are fugitives. TechCrunch notes the indictment charges no one at Nvidia or Megaspeed."
+      ],
+      "why_it_matters": "Analysis: the case puts Megaspeed at the centre of a criminal filing for the first time, as Jensen Huang faces lawmakers' questions over his dealings with the company.",
+      "caveat": "The indictment's contents are allegations; the defendants are presumed innocent. The Justice Department's release is dated 8 December; TechCrunch published at 18:00 Paris time.",
+      "sources": [
+        {
+          "label": "US Attorney's Office, SDNY: Three Defendants Charged In Superseding Indictment With Conspiring To Divert U.S. Technology To China",
+          "url": "https://www.justice.gov/usao-sdny/pr/three-defendants-charged-superseding-indictment-conspiring-divert-us-technology-china",
+          "type": "primary",
+          "checked_at": "2026-12-09T05:55:55+01:00"
+        },
+        {
+          "label": "TechCrunch: US charges 3 men with diverting Nvidia GPUs to sell to Megaspeed",
+          "url": "https://techcrunch.com/2026/12/08/us-charges-three-men-with-diverting-nvidia-gpus-to-sell-to-megaspeed/",
+          "type": "reporting",
+          "checked_at": "2026-12-09T05:55:56+01:00"
+        }
+      ],
+      "community_quotes": []
+    },
+    {
+      "id": "openai-codex-nemesiis-response",
+      "section": "Coding & agents",
+      "headline": "OpenAI says Codex helped trace a .NET flaw across Exchange and SharePoint before Microsoft shipped a fix",
+      "published_at": "2026-12-08T19:00:00+01:00",
+      "freshness": "new",
+      "paragraphs": [
+        "OpenAI described on Tuesday how it used ==Codex== and its frontier models to coordinate the response to ==NemesIIS==, a chain of logic flaws in .NET on Windows that Adam Kues of Searchlight Cyber found using Codex and OpenAI's Daybreak models.",
+        "OpenAI says Codex analysed the binaries of Microsoft Exchange Server and SharePoint Server. On the Exchange server it tested, an attacker could ==run code without signing in==; on SharePoint the attack needed an account allowed to add or edit content. OpenAI and Searchlight reported the findings to Microsoft and notified CISA, and OpenAI used Codex to design and test temporary protections while Microsoft built a patch.",
+        "Microsoft has since released a security update, which OpenAI says shows the flaw reaches beyond Exchange and SharePoint, and it urges organisations to check where affected versions of the .NET Framework are installed."
+      ],
+      "why_it_matters": "Analysis: AI labs are now selling the defensive side of AI-found bugs, mapping which systems are exposed, as the same tools speed up discovery for attackers.",
+      "caveat": "The account of Codex's role is OpenAI's own. Searchlight Cyber's write-up was not read for this edition.",
+      "sources": [
+        {
+          "label": "OpenAI: Scaling a coordinated response to critical vulnerabilities",
+          "url": "https://openai.com/index/vulnerability-response-with-ai",
+          "type": "primary",
+          "checked_at": "2026-12-09T05:55:57+01:00"
+        }
+      ],
+      "community_quotes": []
+    },
+    {
+      "id": "canva-cora-assistant",
+      "section": "Coding & agents",
+      "headline": "Canva launches Cora, an AI assistant on its own models that it says cuts design-generation costs by 90%",
+      "published_at": "2026-12-08T19:00:00+01:00",
+      "freshness": "new",
+      "paragraphs": [
+        "Canva released ==Cora==, an AI assistant that works across its products to build posters, websites, spreadsheets, presentations and charts, TechCrunch reported on Tuesday. It replaces Canva's earlier approach of separate agents for different parts of the platform.",
+        "Cora runs on Canva's own image-generation and design-editing models. Canva says this will ==reduce costs by 90%== compared with its previous approach, after an April revamp drove up AI usage and costs and forced it to pause some features. The launch follows Canva's layoff of ==22% of its staff== announced in November.",
+        "Canva says more than 80 million people, including two in three paid users, have used its AI features."
+      ],
+      "why_it_matters": "Analysis: Canva is betting that in-house models make AI features affordable at its scale, as general chatbots from Google, OpenAI and Anthropic now make posters and slides too.",
+      "caveat": "The cost saving and usage figures are Canva's claims as reported by TechCrunch; Canva's own announcement was not read.",
+      "sources": [
+        {
+          "label": "TechCrunch: Canva launches Cora, a new AI assistant, after layoffs and slowing growth",
+          "url": "https://techcrunch.com/2026/12/08/canva-launches-cora-a-new-ai-assistant-after-layoffs-and-slowing-growth/",
+          "type": "reporting",
+          "checked_at": "2026-12-09T05:55:59+01:00"
+        }
+      ],
+      "community_quotes": []
+    }
+  ],
+  "coverage": {
+    "engine_version": "4.6.0",
+    "engine_ran": true,
+    "engine_window_days": 2,
+    "source_status": {
+      "reddit": "ok, partial (17 threads; Reddit blocked direct requests with HTTP 403; the Arctic Shift archive supplied posts)",
+      "hackernews": "ok (31 stories)",
+      "github": "ok (4 items)",
+      "devto": "ok (12 articles; tags ai and llm)",
+      "youtube": "not searched (yt-dlp not available on this machine)",
+      "polymarket": "not used: blocked in France (ANJ)",
+      "x": "skipped (time box)"
+    },
+    "notes": [
+      "The installed last30days engine (4.6.0) finished (exit 0) with evidence from Reddit, Hacker News, dev.to and GitHub. Its clusters were mostly discussion threads and stories earlier editions carried; the stories here were found through news feeds, a Hacker News scan of the window and web reads, then checked against primary sources.",
+      "Window: from 16:08 Paris time on Tuesday 8 December (the previous edition) to this edition's close. Not widened.",
+      "Polymarket not used: blocked in France (ANJ). YouTube not searched (not available on this machine). Reddit returned results only through the Arctic Shift archive, because Reddit blocked direct requests (HTTP 403), so Reddit coverage was partial.",
+      "X: skipped (time box). The step would have started after 05:45 Paris time, so no X search was run and no post was read.",
+      "Not read: The New York Times report on the encryption weakness, Canva's own announcement and Searchlight Cyber's write-up of NemesIIS.",
+      "Newsletter leads from the Iris mail bot: today's file was not yet written when research ran, so the 8 December file was read; its three leads had already been handled by yesterday's editions.",
+      "Considered and not carried: OpenRouter's State of AI 2026 report (no publication date on the page), Microsoft president Brad Smith's further remarks on AI safety (a follow-on to yesterday's story, not read), SQLite 3.55.0's move to AI-assisted coding (the release log's date could not be confirmed), a Register report on benchmark gag clauses (no article text returned), Google's Anneal Rust verification tool (repository created 24 November) and GitHub's Copilot Fusion results (published 7 December).",
+      "No browser-cookie access, optional service or credential signup, paid enrichment, TLS bypass, Job Alerts edits or schedule changes were used. Research logs and full provenance remain private."
+    ],
+    "engine_footer": "---\n✅ All agents reported back!\n├─ 🟠 Reddit: 17 threads │ 824 comments\n├─ 🟡 HN: 31 stories │ 1,336 points │ 931 comments\n├─ 👩‍💻 dev.to: 12 articles │ 277 reactions │ 198 comments\n├─ 🐙 GitHub: 4 items │ 29 reactions │ 23 comments\n├─ 🗣️ Top voices: r/artificial, r/OpenAI, r/LocalLLaMA\n---"
+  },
+  "key_patterns": [
+    "Image models are turning into editors: ==Nano Banana 3== splits pictures into layers and is shipping inside Adobe and Figma.",
+    "AI-found security flaws now drive policy on both sides: Anthropic ==restricts cryptanalysis== for everyone while OpenAI promotes Codex for the defenders' response.",
+    "Cost is the selling point for smaller and in-house models: Meta cuts Muse Ember prices by 30% and Canva says Cora's own models cut its costs by 90%."
+  ],
+  "previous_issue_id": "2026-12-08-afternoon"
+}
