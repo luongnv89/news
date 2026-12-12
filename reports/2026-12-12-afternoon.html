@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The AI Gazette — Afternoon edition, Saturday 12 December 2026</title>
+<meta name="description" content="Afternoon edition of The AI Gazette, issue 2026-12-12-afternoon.">
+<meta name="referrer" content="no-referrer">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&amp;family=Playfair+Display:wght@700;900&amp;family=UnifrakturMaguntia&amp;display=swap">
+<style>
+:root {
+  --paper: #f4ecd8;
+  --ink: #1a1a1a;
+  --font-masthead: "UnifrakturMaguntia", "Old English Text MT", "Goudy Text MT", "Playfair Display", Georgia, "Times New Roman", Times, serif;
+  --font-display: "Playfair Display", Georgia, "Times New Roman", Times, serif;
+  --font-body: "Old Standard TT", Georgia, "Times New Roman", Times, serif;
+  --gutter: 12px;
+  --half-gap: 12px;
+  color-scheme: light;
+}
+*, *::before, *::after { box-sizing: border-box; border-radius: 0; box-shadow: none; text-shadow: none; }
+html { background: #f4ecd8; color: #1a1a1a; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body {
+  margin: 0; width: 100%; background: var(--paper); color: var(--ink);
+  font-family: var(--font-body); font-size: 1.0625rem; line-height: 1.35;
+  overflow-wrap: break-word;
+}
+a { color: var(--ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 2px; }
+a:hover { text-decoration-thickness: 2px; }
+a:focus, a:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+h1, h2, h3 { font-family: var(--font-display); font-weight: 700; line-height: 1.12; margin: 0; hyphens: manual; }
+p, ul, ol, dl, dd, blockquote, figure { margin: 0; }
+main p, main li, main dd, .site-footer p { text-align: justify; hyphens: auto; -webkit-hyphens: auto; orphans: 3; widows: 3; }
+.wrap { width: 100%; max-width: none; margin: 0; padding: 0 var(--gutter); }
+.skip-link { position: absolute; left: 8px; top: -200px; background: var(--paper); color: var(--ink); border: 1px solid var(--ink); padding: 4px 10px; font-weight: 700; }
+.skip-link:focus { top: 8px; }
+.label { font-variant: small-caps; font-weight: 700; letter-spacing: 0.06em; }
+
+/* Masthead */
+.site-header { padding-top: 10px; }
+.masthead { text-align: center; }
+.brand {
+  display: block; font-family: var(--font-masthead); font-weight: 400;
+  font-size: clamp(2.4rem, 10vw, 8rem); line-height: 1.05; color: var(--ink);
+  text-decoration: none; padding: 4px 0 2px; border-top: 1px solid var(--ink);
+  overflow-wrap: anywhere;
+}
+.brand:hover { text-decoration: underline; }
+.tagline { font-style: italic; font-size: 1.05rem; padding: 0 0 6px; text-align: center; }
+.dateline {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline;
+  gap: 2px 16px; border-top: 4px double var(--ink); border-bottom: 4px double var(--ink);
+  padding: 4px 0; font-size: 0.95rem; font-variant: small-caps; letter-spacing: 0.05em;
+}
+.dateline p { margin: 0; }
+.site-nav { display: flex; flex-wrap: wrap; justify-content: center; border-bottom: 1px solid var(--ink); padding: 4px 0; }
+.site-nav a { padding: 2px 12px; border-left: 1px solid var(--ink); text-transform: uppercase; letter-spacing: 0.12em; font-size: 0.85rem; font-weight: 700; }
+.site-nav a:first-child { border-left: 0; }
+
+/* Lead */
+main { padding-top: 12px; padding-bottom: 12px; }
+.lead { border-bottom: 1px solid var(--ink); padding-bottom: 10px; margin-bottom: 12px; }
+.lead h1 {
+  text-align: center; font-weight: 900; font-size: clamp(1.6rem, 4.5vw, 3rem);
+  text-transform: uppercase; letter-spacing: 0.02em; padding: 4px 0 8px;
+  border-bottom: 1px solid var(--ink); margin-bottom: 8px;
+}
+main p.window-line { text-align: center; font-style: italic; margin-bottom: 8px; }
+.lead-note { font-size: 1.12rem; line-height: 1.35; }
+.lead-note::first-letter {
+  float: left; font-family: var(--font-display); font-weight: 900;
+  font-size: 3.6em; line-height: 0.82; padding: 6px 8px 0 0;
+}
+main p.tally { text-align: center; font-variant: small-caps; letter-spacing: 0.06em; margin-top: 8px; clear: both; }
+
+/* Section titles */
+.paper-section { margin: 0 0 16px; }
+.paper-section > h2 {
+  text-align: center; font-size: 1.1rem; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 0.2em; border-top: 4px double var(--ink); border-bottom: 1px solid var(--ink);
+  padding: 4px 0; margin-bottom: 10px;
+}
+main p.section-note { text-align: center; font-style: italic; margin-bottom: 10px; }
+
+/* Ruled newspaper grid: 1 column, 2 from 640px, 3 from 1024px. */
+.grid-cols { display: grid; grid-template-columns: minmax(0, 1fr); column-gap: 0; row-gap: 0; }
+.grid-cols > .cell { min-width: 0; padding: 0 0 14px; }
+
+/* Dispatch boxes */
+.dispatch { border: 1px solid var(--ink); padding: 8px 10px 10px; font-size: 1rem; line-height: 1.35; overflow-wrap: anywhere; break-inside: avoid; page-break-inside: avoid; }
+.dispatch.fresh-new { border: 4px double var(--ink); }
+main .dispatch p.kicker { text-align: center; font-variant: small-caps; letter-spacing: 0.1em; font-weight: 700; border-bottom: 1px solid var(--ink); padding-bottom: 3px; margin-bottom: 5px; }
+.kicker .freshness { text-transform: uppercase; letter-spacing: 0.14em; border: 1px solid var(--ink); padding: 0 5px; margin-left: 6px; font-variant: normal; font-size: 0.85rem; }
+.dispatch h3 { font-weight: 900; font-size: 1.32rem; text-transform: uppercase; text-align: center; letter-spacing: 0.005em; margin: 2px 0 6px; overflow-wrap: anywhere; }
+.dispatch.is-background h3 { font-size: 1.08rem; font-weight: 700; }
+main .dispatch p.dates { text-align: center; font-size: 0.92rem; border-bottom: 1px solid var(--ink); padding-bottom: 4px; margin-bottom: 6px; }
+.story-body p + p { margin-top: 6px; text-indent: 1.2em; }
+.analysis, .caveat, .quotes, .sources { border-top: 1px solid var(--ink); margin-top: 7px; padding-top: 5px; }
+.analysis { font-style: italic; }
+.analysis .label, .caveat .label { font-style: normal; }
+.caveat { font-weight: 700; }
+.quotes blockquote { margin: 4px 0 0; padding-left: 10px; border-left: 1px solid var(--ink); }
+.quotes blockquote + blockquote { margin-top: 6px; }
+main .quotes p.attribution { text-align: right; font-size: 0.92rem; }
+.sources ol { margin: 3px 0 0; padding-left: 1.4em; }
+main .sources li, main .box li, main .box dd { text-align: left; }
+.sources li { font-size: 0.95rem; margin-top: 3px; }
+.source-link { font-weight: 700; }
+.source-meta { font-style: italic; }
+
+/* Notices, key patterns, colophon */
+main p.empty-notice { border: 4px double var(--ink); padding: 10px 12px; text-align: center; font-style: italic; font-size: 1.1rem; margin-bottom: 14px; }
+.box { border: 1px solid var(--ink); padding: 8px 10px 10px; font-size: 0.98rem; }
+.box h3 { font-size: 1rem; text-transform: uppercase; letter-spacing: 0.12em; text-align: center; border-bottom: 1px solid var(--ink); padding-bottom: 4px; margin-bottom: 6px; }
+.box ul { list-style: none; padding: 0; }
+.box li { padding-left: 1.1em; text-indent: -1.1em; margin-top: 3px; }
+.box li::before { content: "\2014\00a0"; }
+.box dl > div { margin-top: 3px; }
+.box dt { display: inline; font-variant: small-caps; font-weight: 700; letter-spacing: 0.04em; }
+.box dt::after { content: ":"; }
+.box dd { display: inline; margin-left: 4px; }
+.engine-footer { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 0.95rem; }
+main p.engine-footer { text-align: left; }
+
+/* Archive */
+.table-scroll { width: 100%; overflow-x: auto; border-top: 4px double var(--ink); border-bottom: 1px solid var(--ink); }
+.archive-table { width: 100%; border-collapse: collapse; font-size: 1rem; }
+.archive-table th, .archive-table td { text-align: left; vertical-align: top; padding: 5px 8px; border-bottom: 1px solid var(--ink); border-left: 1px solid var(--ink); }
+.archive-table th:first-child, .archive-table td:first-child { border-left: 0; padding-left: 0; }
+.archive-table th { font-variant: small-caps; letter-spacing: 0.08em; }
+
+.site-footer { border-top: 4px double var(--ink); margin-top: 8px; padding: 8px 0 16px; font-size: 0.95rem; }
+.site-footer p + p { margin-top: 6px; }
+
+@media (min-width: 640px) {
+  :root { --gutter: 16px; }
+  .grid-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grid-cols > .cell { padding: 0 var(--half-gap) 14px; border-left: 1px solid var(--ink); }
+  .grid-cols > .cell:nth-child(2n+1) { border-left: 0; padding-left: 0; }
+  .grid-cols > .cell:nth-child(2n) { padding-right: 0; }
+}
+@media (min-width: 1024px) {
+  .grid-cols { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .grid-cols > .cell:nth-child(n) { padding: 0 var(--half-gap) 14px; border-left: 1px solid var(--ink); }
+  .grid-cols > .cell:nth-child(3n+1) { border-left: 0; padding-left: 0; }
+  .grid-cols > .cell:nth-child(3n) { padding-right: 0; }
+}
+@media (max-width: 639px) {
+  .dateline { flex-direction: column; align-items: center; gap: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+@media print {
+  @page { margin: 12mm; }
+  html, body { background: #f4ecd8 !important; color: #1a1a1a !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .skip-link, .site-nav { display: none !important; }
+  .grid-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grid-cols > .cell:nth-child(n) { padding: 0 var(--half-gap) 14px; border-left: 1px solid var(--ink); }
+  .grid-cols > .cell:nth-child(2n+1) { border-left: 0; padding-left: 0; }
+  .grid-cols > .cell:nth-child(2n) { padding-right: 0; }
+  .brand { font-size: 3.4rem; }
+  .table-scroll { overflow: visible; }
+  a.source-link::after { content: " <" attr(href) ">"; font-weight: 400; font-size: 0.85em; overflow-wrap: anywhere; }
+}
+.share-drafts { margin-top: 8px; padding-top: 5px; border-top: 1px solid var(--ink); font-size: 0.95rem;
+  text-align: left; hyphens: manual; overflow-wrap: break-word; }
+.share-drafts > summary { display: inline-block; cursor: pointer; list-style: none; font-variant: small-caps;
+  font-weight: 700; letter-spacing: 0.06em; text-decoration: underline; text-decoration-thickness: 1px;
+  text-underline-offset: 2px; }
+.share-drafts > summary::-webkit-details-marker { display: none; }
+.share-drafts > summary:hover { text-decoration-thickness: 2px; }
+.share-drafts > summary:focus, .share-drafts > summary:focus-visible,
+.share-drafts .share-text:focus { outline: 2px solid var(--ink); outline-offset: 2px; }
+.share-panel { margin-top: 5px; }
+main .share-drafts p, main .share-drafts a { text-align: left; hyphens: manual; }
+.share-field + .share-field, .share-panel > .share-actions { margin-top: 8px; }
+.share-drafts label { display: block; font-variant: small-caps; font-weight: 700; letter-spacing: 0.04em; }
+.share-text { display: block; width: 100%; max-width: 100%; margin: 3px 0 0; padding: 4px; border: 1px solid var(--ink);
+  background: transparent; color: var(--ink); font-family: var(--font-body); font-size: 1rem; line-height: 1.35;
+  resize: vertical; }
+main .share-drafts p.share-count { font-size: 0.9rem; font-style: italic; margin-top: 2px; }
+.share-drafts .share-actions { margin-top: 3px; }
+.share-drafts a { color: var(--ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 2px; }
+.share-drafts a:hover { text-decoration-thickness: 2px; }
+main .share-drafts p.share-status { font-style: italic; margin-top: 3px; }
+@media print { .share-drafts { display: none !important; } }
+/* Reader's highlighter: a muted ink wash, as if marked by hand with an old highlighter. */
+mark.hl{background:rgba(201,162,39,.30);color:inherit;padding:0;margin:0;
+  -webkit-box-decoration-break:clone;box-decoration-break:clone;
+  -webkit-print-color-adjust:exact;print-color-adjust:exact}
+.analysis mark.hl,.caveat mark.hl{background:rgba(201,162,39,.24)}
+@media print{mark.hl{background:rgba(201,162,39,.30)}}
+
+.public-nav { text-align: center; padding: 4px 0; border-bottom: 1px solid var(--ink); }
+@media print { .public-nav { display: none !important; } }
+</style>
+<!--running-head-css--><style>
+html { scroll-padding-top: 3.2rem; }
+.running-head {
+  position: sticky; top: 0; z-index: 100; width: 100%;
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 16px;
+  background: var(--paper, #f4ecd8); color: var(--ink, #1a1a1a);
+  border-bottom: 3px double var(--ink, #1a1a1a);
+  padding: 4px var(--gutter, 12px) 3px;
+  font-family: var(--font-body, Georgia, serif); font-size: 0.82rem; line-height: 1.3;
+  font-variant: small-caps; letter-spacing: 0.06em;
+}
+.running-head .rh-title { font-weight: 700; }
+.running-head .rh-url { font-variant: normal; letter-spacing: 0; font-style: italic; overflow-wrap: anywhere; }
+@media (max-width: 639px) { .running-head { font-size: 0.74rem; } }
+@media print { .running-head { display: none !important; } }
+</style><!--/running-head-css-->
+</head>
+<body class="page page-report">
+<a class="skip-link" href="#main">Skip to content</a>
+<!--running-head--><div class="running-head" role="note" aria-label="Where this page is from"><span class="rh-title">The AI Gazette · Afternoon edition · Saturday 12 December 2026</span><span class="rh-url">luongnv.com/news/reports/2026-12-12-afternoon.html</span></div><!--/running-head-->
+<header class="site-header">
+<div class="wrap masthead">
+<a class="brand" href="../index.html">The AI Gazette</a>
+<p class="tagline">Models, machines, and matters of consequence</p>
+<div class="dateline"><p>Paris, <time datetime="2026-12-12T16:06:59+01:00">Saturday 12 December 2026</time></p><p>Afternoon edition &middot; No. 2026-12-12-afternoon</p><p>Issued 16:06 CET</p><p>Price: Complimentary</p></div>
+</div>
+<nav class="wrap" aria-label="Site"><div class="site-nav"><a href="../index.html">Latest edition</a><a href="../archive.html">Archive</a><a href="2026-12-12-afternoon.html">This edition</a><a href="2026-12-12-afternoon.md">Markdown</a><a href="2026-12-12-afternoon.json">JSON</a></div></nav>
+<nav class="wrap" aria-label="Editions and downloads"><p class="public-nav"><a href="../index.html">Latest edition</a> &middot; <a href="../archive.html">Archive</a> &middot; <a href="2026-12-12-afternoon.html">This edition (HTML)</a></p></nav>
+</header>
+<main id="main" class="wrap">
+<section class="lead" aria-labelledby="lead-title"><h1 id="lead-title">Afternoon edition &mdash; Saturday 12 December 2026</h1><p class="window-line">Reporting window: <time datetime="2026-12-11T00:00:00+01:00">11 Dec 2026, 00:00 CET</time> to <time datetime="2026-12-12T16:06:45+01:00">12 Dec 2026, 16:06 CET</time> (Paris time). Issued <time datetime="2026-12-12T16:06:59+01:00">12 Dec 2026, 16:06 CET</time>.</p><p class="lead-note">A quiet Saturday, and no new frontier model. The day&#x27;s news is about who gets AI&#x27;s gains and who controls its rules: <mark class="hl">Huawei</mark> says it shipped more than a million Ascend AI chips this year and is limited by supply, not demand; Vice President Vance&#x27;s prepared speech tells big-company chiefs to share AI gains with workers; Congress has passed a bill letting the president appoint the head of the <mark class="hl">Copyright Office</mark>; and Kaiser nurses have set a strike date over AI. Google also put a price on Gemini 4 cache writes, and Grok Bot can now look at whatever is on a Mac&#x27;s screen. To carry Friday&#x27;s stories that neither of the last two editions ran, the window is widened to start at midnight on Friday 11 December, Paris time, about 30 hours before the morning edition&#x27;s issue time; nothing those editions carried is repeated. Company figures are labelled as claims.</p><p class="tally">6 new or updated dispatches &middot; 0 background items &middot; Previous: <a href="2026-12-12-morning.html">2026-12-12-morning</a></p></section>
+<section class="paper-section" aria-labelledby="news-title"><h2 id="news-title">The News</h2><div class="grid-cols dispatches"><div class="cell"><article class="dispatch fresh-new" id="story-gemini-4-cache-write-pricing" aria-labelledby="h-gemini-4-cache-write-pricing"><p class="kicker"><span class="section-name">Models</span> <span class="freshness">New</span></p><h3 id="h-gemini-4-cache-write-pricing">Google will bill Gemini 4 cache writes at 1.25 times the input price from 12 January, ending free writes in the Gemini API</h3><p class="dates"><span class="label">Published:</span> <time datetime="2026-12-11">11 Dec 2026</time></p><div class="story-body"><p>Google&#x27;s Gemini API release notes for 11 December announce that from <mark class="hl">12 January 2027</mark> tokens written to the prompt cache on all Gemini 4 models will cost <mark class="hl">1.25 times</mark> the service tier&#x27;s base input rate. Cache writes carry no surcharge today.</p><p>In return, cached context stays eligible for the 95 per cent read discount for a <mark class="hl">minimum of 5 minutes</mark>, which Google says makes cache hits more predictable for workloads that repeat prefixes, such as agent loops. Caching stays on by default, so single-turn or one-off prompts will pay the higher rate on cacheable input unless developers turn cache writes off per request, an option they can add now.</p></div><aside class="analysis" aria-label="Analysis"><p><span class="label">Analysis &mdash; why it matters.</span> Analysis: this moves Google to the same structure Anthropic already charges for Claude&#x27;s five-minute cache writes. Teams running many unique prompts through Gemini 4 should check whether to opt out before 12 January.</p></aside><section class="sources" aria-label="Sources"><p class="label">Sources</p><ol><li><a class="source-link" data-source-type="primary" href="https://ai.google.dev/gemini-api/docs/changelog" rel="noopener noreferrer">Google AI for Developers: Gemini API release notes</a> <span class="source-meta">(primary source) <span class="label">Checked:</span> <time datetime="2026-12-12T16:04:24+01:00">12 Dec 2026, 16:04 CET</time></span></li><li><a class="source-link" data-source-type="primary" href="https://ai.google.dev/gemini-api/docs/caching" rel="noopener noreferrer">Google AI for Developers: Context caching</a> <span class="source-meta">(primary source) <span class="label">Checked:</span> <time datetime="2026-12-12T16:04:25+01:00">12 Dec 2026, 16:04 CET</time></span></li><li><a class="source-link" data-source-type="reporting" href="https://platform.claude.com/docs/en/build-with-claude/prompt-caching" rel="noopener noreferrer">Anthropic: Prompt caching (Claude Platform docs)</a> <span class="source-meta">(reporting) <span class="label">Checked:</span> <time datetime="2026-12-12T16:06:40+01:00">12 Dec 2026, 16:06 CET</time></span></li></ol></section><details class="share share-drafts" data-permalink="https://luongnv.com/news/reports/2026-12-12-afternoon.html#story-gemini-4-cache-write-pricing"><summary>Share</summary><div class="share-panel"><div class="share-field"><label for="share-x-story-gemini-4-cache-write-pricing">Draft for X</label><textarea id="share-x-story-gemini-4-cache-write-pricing" class="share-text share-text-x" rows="9" aria-describedby="share-x-story-gemini-4-cache-write-pricing-count">Google will bill Gemini 4 cache writes at 1.25 times the input price from 12 January, ending free writes in the Gemini API
+
+→ Cache writes carry no surcharge today.
+
+Sources: Google AI for Developers, Anthropic; via The AI Gazette</textarea><p class="share-count" id="share-x-story-gemini-4-cache-write-pricing-count">255 of 280 characters, link counted as 23; X adds the link after the text.</p><p class="share-actions"><a class="share-post-x" href="https://x.com/intent/post?text=Google%20will%20bill%20Gemini%204%20cache%20writes%20at%201.25%20times%20the%20input%20price%20from%2012%20January%2C%20ending%20free%20writes%20in%20the%20Gemini%20API%0A%0A%E2%86%92%20Cache%20writes%20carry%20no%20surcharge%20today.%0A%0ASources%3A%20Google%20AI%20for%20Developers%2C%20Anthropic%3B%20via%20The%20AI%20Gazette&amp;url=https%3A%2F%2Fluongnv.com%2Fnews%2Freports%2F2026-12-12-afternoon.html%23story-gemini-4-cache-write-pricing" target="_blank" rel="noopener noreferrer">Post on X</a> &middot; <a class="share-copy-x" href="https://luongnv.com/news/reports/2026-12-12-afternoon.html#story-gemini-4-cache-write-pricing">Copy X draft</a></p></div><div class="share-field"><label for="share-li-story-gemini-4-cache-write-pricing">Draft for LinkedIn</label><textarea id="share-li-story-gemini-4-cache-write-pricing" class="share-text share-text-li" rows="12">Google will bill Gemini 4 cache writes at 1.25 times the input price from 12 January, ending free writes in the Gemini API
+
+→ Cache writes carry no surcharge today.
+
+https://luongnv.com/news/reports/2026-12-12-afternoon.html#story-gemini-4-cache-write-pricing
+Sources: Google AI for Developers, Anthropic; via The AI Gazette
+#AI #AINews</textarea><p class="share-actions"><a class="share-post-li" href="https://www.linkedin.com/feed/?shareActive=true&amp;text=Google%20will%20bill%20Gemini%204%20cache%20writes%20at%201.25%20times%20the%20input%20price%20from%2012%20January%2C%20ending%20free%20writes%20in%20the%20Gemini%20API%0A%0A%E2%86%92%20Cache%20writes%20carry%20no%20surcharge%20today.%0A%0Ahttps%3A%2F%2Fluongnv.com%2Fnews%2Freports%2F2026-12-12-afternoon.html%23story-gemini-4-cache-write-pricing%0ASources%3A%20Google%20AI%20for%20Developers%2C%20Anthropic%3B%20via%20The%20AI%20Gazette%0A%23AI%20%23AINews" target="_blank" rel="noopener noreferrer">Post on LinkedIn</a> &middot; <a class="share-copy-li" href="https://luongnv.com/news/reports/2026-12-12-afternoon.html#story-gemini-4-cache-write-pricing">Copy LinkedIn draft</a></p></div><p class="share-actions"><a class="share-copy-link" href="https://luongnv.com/news/reports/2026-12-12-afternoon.html#story-gemini-4-cache-write-pricing">Copy link</a></p><p class="share-status" aria-live="polite"></p></div></details></article></div><div class="cell"><article class="dispatch fresh-new" id="story-grok-bot-point-and-chat" aria-labelledby="h-grok-bot-point-and-chat"><p class="kicker"><span class="section-name">Coding &amp; agents</span> <span class="freshness">New</span></p><h3 id="h-grok-bot-point-and-chat">Grok Bot 1.11.1 lets Mac users point the agent at anything on their screen and approve purchases from chat</h3><p class="dates"><span class="label">Published:</span> <time datetime="2026-12-11">11 Dec 2026</time></p><div class="story-body"><p>Grok Bot, the agent app from Elon Musk&#x27;s AI company, shipped version <mark class="hl">1.11.1</mark> on 11 December. Its headline feature, <mark class="hl">Point and Chat</mark> on macOS, opens from the menu bar or a keyboard shortcut so users can point a Bot at anything on the screen, such as a Slack thread, a table in a spreadsheet or a calendar day, and ask about it or start work without switching apps.</p><p>The same release lets users ask a Bot in chat to turn <mark class="hl">purchase auto-approve</mark> on or off, or say &#x27;pay now, auto approve&#x27; to approve an order on the spot, and the team audit log now records when a guardrail or hook blocks or pauses an agent&#x27;s action. The official Grok Bot account announced the screen feature on Friday evening, Paris time, Tao Media reports.</p></div><aside class="analysis" aria-label="Analysis"><p><span class="label">Analysis &mdash; why it matters.</span> Analysis: agents are moving from separate chat windows into whatever app is open, and from asking before every purchase to spending on a spoken instruction. The audit-log entry is the counterweight teams will need.</p></aside><p class="caveat"><span class="label">Caveat.</span> The changelog lists Point and Chat for macOS; Tao Media cites the announcement as covering Mac, Windows and Linux, which was not checked. The demo&#x27;s claims were not tested here.</p><section class="sources" aria-label="Sources"><p class="label">Sources</p><ol><li><a class="source-link" data-source-type="primary" href="https://grok.com/product/bot/changelog" rel="noopener noreferrer">Grok: Grok Bot changelog (1.11.1)</a> <span class="source-meta">(primary source) <span class="label">Checked:</span> <time datetime="2026-12-12T16:04:25+01:00">12 Dec 2026, 16:04 CET</time></span></li><li><a class="source-link" data-source-type="reporting" href="https://www.tao.media/grok-bot-adds-screen-selection-for-questions-across-desktop-apps/" rel="noopener noreferrer">Tao Media: Grok Bot adds screen selection for questions across desktop apps</a> <span class="source-meta">(reporting) <span class="label">Checked:</span> <time datetime="2026-12-12T16:04:25+01:00">12 Dec 2026, 16:04 CET</time></span></li></ol></section><details class="share share-drafts" data-permalink="https://luongnv.com/news/reports/2026-12-12-afternoon.html#story-grok-bot-point-and-chat"><summary>Share</summary><div class="share-panel"><div class="share-field"><label for="share-x-story-grok-bot-point-and-chat">Draft for X</label><textarea id="share-x-story-grok-bot-point-and-chat" class="share-text share-text-x" rows="9" aria-describedby="share-x-story-grok-bot-point-and-chat-count">Grok Bot 1.11.1 lets Mac users point the agent at anything on their screen and approve purchases from chat
+
+→ Grok Bot, the agent app from Elon Musk&#x27;s AI company, shipped version 1.11.1 on 11 December.
+
+Sources: Grok, Tao Media; via The AI Gazette</textarea><p class="share-count" id="share-x-story-grok-bot-point-and-chat-count">272 of 280 characters, link counted as 23; X adds the link after the text.</p><p class="share-actions"><a class="share-post-x" href="https://x.com/intent/post?text=Grok%20Bot%201.11.1%20lets%20Mac%20users%20point%20the%20agent%20at%20anything%20on%20their%20screen%20and%20approve%20purchases%20from%20chat%0A%0A%E2%86%92%20Grok%20Bot%2C%20the%20agent%20app%20from%20Elon%20Musk%27s%20AI%20company%2C%20shipped%20version%201.11.1%20on%2011%20December.%0A%0ASources%3A%20Grok%2C%20Tao%20Media%3B%20via%20The%20AI%20Gazette&amp;url=https%3A%2F%2Fluongnv.com%2Fnews%2Freports%2F2026-12-12-afternoon.html%23story-grok-bot-point-and-chat" target="_blank" rel="noopener noreferrer">Post on X</a> &middot; <a class="share-copy-x" href="https://luongnv.com/news/reports/2026-12-12-afternoon.html#story-grok-bot-point-and-chat">Copy X draft</a></p></div><div class="share-field"><label for="share-li-story-grok-bot-point-and-chat">Draft for LinkedIn</label><textarea id="share-li-story-grok-bot-point-and-chat" class="share-text share-text-li" rows="12">Grok Bot 1.11.1 lets Mac users point the agent at anything on their screen and approve purchases from chat
+
+→ Grok Bot, the agent app from Elon Musk&#x27;s AI company, shipped version 1.11.1 on 11 December.
+→ The official Grok Bot account announced the screen feature on Friday evening, Paris time, Tao Media reports.
+
+https://luongnv.com/news/reports/2026-12-12-afternoon.html#story-grok-bot-point-and-chat
+Sources: Grok, Tao Media; via The AI Gazette
+#AI #AINews</textarea><p class="share-actions"><a class="share-post-li" href="https://www.linkedin.com/feed/?shareActive=true&amp;text=Grok%20Bot%201.11.1%20lets%20Mac%20users%20point%20the%20agent%20at%20anything%20on%20their%20screen%20and%20approve%20purchases%20from%20chat%0A%0A%E2%86%92%20Grok%20Bot%2C%20the%20agent%20app%20from%20Elon%20Musk%27s%20AI%20company%2C%20shipped%20version%201.11.1%20on%2011%20December.%0A%E2%86%92%20The%20official%20Grok%20Bot%20account%20announced%20the%20screen%20feature%20on%20Friday%20evening%2C%20Paris%20time%2C%20Tao%20Media%20reports.%0A%0Ahttps%3A%2F%2Fluongnv.com%2Fnews%2Freports%2F2026-12-12-afternoon.html%23story-grok-bot-point-and-chat%0ASources%3A%20Grok%2C%20Tao%20Media%3B%20via%20The%20AI%20Gazette%0A%23AI%20%23AINews" target="_blank" rel="noopener noreferrer">Post on LinkedIn</a> &middot; <a class="share-copy-li" href="https://luongnv.com/news/reports/2026-12-12-afternoon.html#story-grok-bot-point-and-chat">Copy LinkedIn draft</a></p></div><p class="share-actions"><a class="share-copy-link" href="https://luongnv.com/news/reports/2026-12-12-afternoon.html#story-grok-bot-point-and-chat">Copy link</a></p><p class="share-status" aria-live="polite"></p></div></details></article></div><div class="cell"><article class="dispatch fresh-new" id="story-huawei-ascend-one-million" aria-labelledby="h-huawei-ascend-one-million"><p class="kicker"><span class="section-name">Industry &amp; policy</span> <span class="freshness">New</span></p><h3 id="h-huawei-ascend-one-million">Huawei says it shipped more than 1 million Ascend AI computing products in 2026 and expects tenfold growth in five years, with supply the limit</h3><p class="dates"><span class="label">Published:</span> <time datetime="2026-12-11">11 Dec 2026</time></p><div class="story-body"><p>Huawei shipped <mark class="hl">more than 1 million Ascend AI computing products</mark> in 2026, beating the company&#x27;s own expectations, rotating chairman Eric Xu told Huawei&#x27;s annual conference for its core suppliers. His speech was posted on Huawei&#x27;s internal Xinsheng community and was reported on Saturday by Bloomberg, the South China Morning Post and The Next Web; no earlier edition carried it.</p><p>Xu said Ascend sales should grow <mark class="hl">tenfold over the next five years</mark>, with a new chip generation roughly every year and computing power about doubling each time, The Next Web reports. He also said Huawei&#x27;s business should pass a record <mark class="hl">1 trillion yuan</mark> (about 150 billion dollars) this year, which is a projection, not a reported result.</p><p>He named supply as the brake. &#x27;The main bottleneck restricting our development over the next few years is still insufficient supply,&#x27; Xu said, according to the SCMP, pointing to limits on advanced chipmaking processes, key equipment and raw materials, and he urged suppliers to build capacity early and develop local alternatives.</p></div><aside class="analysis" aria-label="Analysis"><p><span class="label">Analysis &mdash; why it matters.</span> Analysis: a million-unit year makes Huawei the clearest alternative to Nvidia inside China, at the moment US rules and the Megaspeed case are squeezing Nvidia&#x27;s path there. Xu&#x27;s own words put the limit on factories and materials, not on demand.</p></aside><p class="caveat"><span class="label">Caveat.</span> The shipment figure is <mark class="hl">Huawei&#x27;s own count</mark>, given to suppliers; it did not say which products or units it counts. The speech itself sits on Huawei&#x27;s internal site and was not read here: the figures come from The Next Web&#x27;s report, and the SCMP article (bot wall, HTTP 403) was not read. Reports differ on whether the speech went up on 11 or 12 December, Beijing time.</p><aside class="quotes" aria-label="Community reaction"><p class="label">Community reaction (opinion, not verified fact)</p><blockquote><p>&ldquo;Huawei&#x27;s Ascend AI chips passed one million shipments in 2026, by Huawei&#x27;s count. Supply is still the main weakness.&rdquo;</p><p class="attribution">&mdash; <a href="https://x.com/poezhao0605/status/2131601197366997035" rel="noopener noreferrer">Poe Zhao (@poezhao0605)</a></p></blockquote><blockquote><p>&ldquo;ByteDance, Alibaba, Tencent, and DeepSeek are scaling on Ascend not out of charity, but because Washington blocked Nvidia&rdquo;</p><p class="attribution">&mdash; <a href="https://x.com/pstAsiatech/status/2131600996476334590" rel="noopener noreferrer">Paul Triolo (@pstAsiatech)</a></p></blockquote></aside><section class="sources" aria-label="Sources"><p class="label">Sources</p><ol><li><a class="source-link" data-source-type="reporting" href="https://thenextweb.com/news/huawei-says-it-shipped-more-than-1-million-ascend-ai-products-in-2026" rel="noopener noreferrer">The Next Web: Huawei says it shipped more than 1 million Ascend AI products in 2026</a> <span class="source-meta">(reporting) <span class="label">Checked:</span> <time datetime="2026-12-12T16:04:19+01:00">12 Dec 2026, 16:04 CET</time></span></li><li><a class="source-link" data-source-type="community" href="https://x.com/business/status/2131616294474494076" rel="noopener noreferrer">Bloomberg on X: Ascend shipments exceeded 1 million in 2026</a> <span class="source-meta">(community) <span class="label">Checked:</span> <time datetime="2026-12-12T16:02:57+01:00">12 Dec 2026, 16:02 CET</time></span></li><li><a class="source-link" data-source-type="community" href="https://x.com/poezhao0605/status/2131601197366997035" rel="noopener noreferrer">Poe Zhao on X</a> <span class="source-meta">(community) <span class="label">Checked:</span> <time datetime="2026-12-12T16:02:57+01:00">12 Dec 2026, 16:02 CET</time></span></li><li><a class="source-link" data-source-type="community" href="https://x.com/pstAsiatech/status/2131600996476334590" rel="noopener noreferrer">Paul Triolo on X</a> <span class="source-meta">(community) <span class="label">Checked:</span> <time datetime="2026-12-12T16:02:57+01:00">12 Dec 2026, 16:02 CET</time></span></li></ol></section><details class="share share-drafts" data-permalink="https://luongnv.com/news/reports/2026-12-12-afternoon.html#story-huawei-ascend-one-million"><summary>Share</summary><div class="share-panel"><div class="share-field"><label for="share-x-story-huawei-ascend-one-million">Draft for X</label><textarea id="share-x-story-huawei-ascend-one-million" class="share-text share-text-x" rows="9" aria-describedby="share-x-story-huawei-ascend-one-million-count">Huawei says it shipped more than 1 million Ascend AI computing products in 2026 and expects tenfold growth in five years, with supply the limit
+
+Source: The Next Web; via The AI Gazette</textarea><p class="share-count" id="share-x-story-huawei-ascend-one-million-count">209 of 280 characters, link counted as 23; X adds the link after the text.</p><p class="share-actions"><a class="share-post-x" href="https://x.com/intent/post?text=Huawei%20says%20it%20shipped%20more%20than%201%20million%20Ascend%20AI%20computing%20products%20in%202026%20and%20expects%20tenfold%20growth%20in%20five%20years%2C%20with%20supply%20the%20limit%0A%0ASource%3A%20The%20Next%20Web%3B%20via%20The%20AI%20Gazette&amp;url=https%3A%2F%2Fluongnv.com%2Fnews%2Freports%2F2026-12-12-afternoon.html%23story-huawei-ascend-one-million" target="_blank" rel="noopener noreferrer">Post on X</a> &middot; <a class="share-copy-x" href="https://luongnv.com/news/reports/2026-12-12-afternoon.html#story-huawei-ascend-one-million">Copy X draft</a></p></div><div class="share-field"><label for="share-li-story-huawei-ascend-one-million">Draft for LinkedIn</label><textarea id="share-li-story-huawei-ascend-one-million" class="share-text share-text-li" rows="12">Huawei says it shipped more than 1 million Ascend AI computing products in 2026 and expects tenfold growth in five years, with supply the limit
+
+→ Huawei shipped more than 1 million Ascend AI computing products in 2026, beating the company&#x27;s own expectations, rotating chairman Eric Xu told Huawei&#x27;s annual conference for its core suppliers.
+
+https://luongnv.com/news/reports/2026-12-12-afternoon.html#story-huawei-ascend-one-million
+Source: The Next Web; via The AI Gazette
+#AI #AINews</textarea><p class="share-actions"><a class="share-post-li" href="https://www.linkedin.com/feed/?shareActive=true&amp;text=Huawei%20says%20it%20shipped%20more%20than%201%20million%20Ascend%20AI%20computing%20products%20in%202026%20and%20expects%20tenfold%20growth%20in%20five%20years%2C%20with%20supply%20the%20limit%0A%0A%E2%86%92%20Huawei%20shipped%20more%20than%201%20million%20Ascend%20AI%20computing%20products%20in%202026%2C%20beating%20the%20company%27s%20own%20expectations%2C%20rotating%20chairman%20Eric%20Xu%20told%20Huawei%27s%20annual%20conference%20for%20its%20core%20suppliers.%0A%0Ahttps%3A%2F%2Fluongnv.com%2Fnews%2Freports%2F2026-12-12-afternoon.html%23story-huawei-ascend-one-million%0ASource%3A%20The%20Next%20Web%3B%20via%20The%20AI%20Gazette%0A%23AI%20%23AINews" target="_blank" rel="noopener noreferrer">Post on LinkedIn</a> &middot; <a class="share-copy-li" href="https://luongnv.com/news/reports/2026-12-12-afternoon.html#story-huawei-ascend-one-million">Copy LinkedIn draft</a></p></div><p class="share-actions"><a class="share-copy-link" href="https://luongnv.com/news/reports/2026-12-12-afternoon.html#story-huawei-ascend-one-million">Copy link</a></p><p class="share-status" aria-live="polite"></p></div></details></article></div><div class="cell"><article class="dispatch fresh-new" id="story-vance-ceos-share-ai-gains" aria-labelledby="h-vance-ceos-share-ai-gains"><p class="kicker"><span class="section-name">Industry &amp; policy</span> <span class="freshness">New</span></p><h3 id="h-vance-ceos-share-ai-gains">Vance&#x27;s prepared speech tells America&#x27;s top CEOs to share AI gains through wages and worker stock, or face a &#x27;revolution&#x27;, Axios reports</h3><p class="dates"><span class="label">Published:</span> <time datetime="2026-12-12">12 Dec 2026</time></p><div class="story-body"><p>Vice President JD Vance will tell a special <mark class="hl">Business Roundtable</mark> meeting in Miami on Saturday that companies must share the gains from AI with their workers, according to remarks prepared for the speech and obtained by Axios. The group represents more than 250 chief executives of the largest US companies; the meeting comes ahead of the G20 summit at Trump Doral on Monday and Tuesday.</p><p>&#x27;Super intelligence will cause productivity to explode,&#x27; Vance says in the prepared text. &#x27;But if that boom in productivity isn&#x27;t accompanied by an increase in workers&#x27; wages, we&#x27;ll have a <mark class="hl">revolution on our hands</mark>.&#x27; He urges executives to let <mark class="hl">workers&#x27; ownership stakes</mark> grow with AI-driven productivity and to give stock to employees &#x27;on the line, at the counter, and driving the trucks&#x27;.</p><p>Vance also rejects universal basic income, Anadolu reports from the same remarks: &#x27;We don&#x27;t need a society of dependents desperate for a government check. We need more owners.&#x27; He used the word &#x27;revolution&#x27; in a Wall Street Journal interview on Friday as well.</p></div><aside class="analysis" aria-label="Analysis"><p><span class="label">Analysis &mdash; why it matters.</span> Analysis: the White House&#x27;s second-ranking official is framing AI&#x27;s economic gains as a political risk for business, not only a growth story, in front of the executives who decide how those gains are paid out. It is a speech, not a policy: no rule or incentive was announced.</p></aside><p class="caveat"><span class="label">Caveat.</span> These are <mark class="hl">prepared remarks</mark> reported by Axios before delivery; what Vance actually said on stage was not checked. Axios answered plain requests with HTTP 403 and was read through a web-extraction tool.</p><section class="sources" aria-label="Sources"><p class="label">Sources</p><ol><li><a class="source-link" data-source-type="reporting" href="https://www.axios.com/2026/12/12/vance-anti-ai-revolution-ceos-share-gains" rel="noopener noreferrer">Axios: Exclusive: Vance speech will prod CEOs to share AI gains with workers</a> <span class="source-meta">(reporting) <span class="label">Checked:</span> <time datetime="2026-12-12T16:04:19+01:00">12 Dec 2026, 16:04 CET</time></span></li><li><a class="source-link" data-source-type="reporting" href="https://www.aa.com.tr/en/americas/vance-to-urge-us-ceos-to-share-ai-driven-wealth-with-workers-report/4156902" rel="noopener noreferrer">Anadolu Agency: Vance to urge US CEOs to share AI-driven wealth with workers</a> <span class="source-meta">(reporting) <span class="label">Checked:</span> <time datetime="2026-12-12T16:04:19+01:00">12 Dec 2026, 16:04 CET</time></span></li></ol></section><details class="share share-drafts" data-permalink="https://luongnv.com/news/reports/2026-12-12-afternoon.html#story-vance-ceos-share-ai-gains"><summary>Share</summary><div class="share-panel"><div class="share-field"><label for="share-x-story-vance-ceos-share-ai-gains">Draft for X</label><textarea id="share-x-story-vance-ceos-share-ai-gains" class="share-text share-text-x" rows="9" aria-describedby="share-x-story-vance-ceos-share-ai-gains-count">Vance&#x27;s prepared speech tells America&#x27;s top CEOs to share AI gains through wages and worker stock, or face a &#x27;revolution&#x27;, Axios reports
+
+Sources: Axios, Anadolu Agency; via The AI Gazette</textarea><p class="share-count" id="share-x-story-vance-ceos-share-ai-gains-count">212 of 280 characters, link counted as 23; X adds the link after the text.</p><p class="share-actions"><a class="share-post-x" href="https://x.com/intent/post?text=Vance%27s%20prepared%20speech%20tells%20America%27s%20top%20CEOs%20to%20share%20AI%20gains%20through%20wages%20and%20worker%20stock%2C%20or%20face%20a%20%27revolution%27%2C%20Axios%20reports%0A%0ASources%3A%20Axios%2C%20Anadolu%20Agency%3B%20via%20The%20AI%20Gazette&amp;url=https%3A%2F%2Fluongnv.com%2Fnews%2Freports%2F2026-12-12-afternoon.html%23story-vance-ceos-share-ai-gains" target="_blank" rel="noopener noreferrer">Post on X</a> &middot; <a class="share-copy-x" href="https://luongnv.com/news/reports/2026-12-12-afternoon.html#story-vance-ceos-share-ai-gains">Copy X draft</a></p></div><div class="share-field"><label for="share-li-story-vance-ceos-share-ai-gains">Draft for LinkedIn</label><textarea id="share-li-story-vance-ceos-share-ai-gains" class="share-text share-text-li" rows="12">Vance&#x27;s prepared speech tells America&#x27;s top CEOs to share AI gains through wages and worker stock, or face a &#x27;revolution&#x27;, Axios reports
+
+→ The group represents more than 250 chief executives of the largest US companies; the meeting comes ahead of the G20 summit at Trump Doral on Monday and Tuesday.
+
+https://luongnv.com/news/reports/2026-12-12-afternoon.html#story-vance-ceos-share-ai-gains
+Sources: Axios, Anadolu Agency; via The AI Gazette
+#AI #AINews</textarea><p class="share-actions"><a class="share-post-li" href="https://www.linkedin.com/feed/?shareActive=true&amp;text=Vance%27s%20prepared%20speech%20tells%20America%27s%20top%20CEOs%20to%20share%20AI%20gains%20through%20wages%20and%20worker%20stock%2C%20or%20face%20a%20%27revolution%27%2C%20Axios%20reports%0A%0A%E2%86%92%20The%20group%20represents%20more%20than%20250%20chief%20executives%20of%20the%20largest%20US%20companies%3B%20the%20meeting%20comes%20ahead%20of%20the%20G20%20summit%20at%20Trump%20Doral%20on%20Monday%20and%20Tuesday.%0A%0Ahttps%3A%2F%2Fluongnv.com%2Fnews%2Freports%2F2026-12-12-afternoon.html%23story-vance-ceos-share-ai-gains%0ASources%3A%20Axios%2C%20Anadolu%20Agency%3B%20via%20The%20AI%20Gazette%0A%23AI%20%23AINews" target="_blank" rel="noopener noreferrer">Post on LinkedIn</a> &middot; <a class="share-copy-li" href="https://luongnv.com/news/reports/2026-12-12-afternoon.html#story-vance-ceos-share-ai-gains">Copy LinkedIn draft</a></p></div><p class="share-actions"><a class="share-copy-link" href="https://luongnv.com/news/reports/2026-12-12-afternoon.html#story-vance-ceos-share-ai-gains">Copy link</a></p><p class="share-status" aria-live="polite"></p></div></details></article></div><div class="cell"><article class="dispatch fresh-new" id="story-copyright-office-appointment-bill" aria-labelledby="h-copyright-office-appointment-bill"><p class="kicker"><span class="section-name">Industry &amp; policy</span> <span class="freshness">New</span></p><h3 id="h-copyright-office-appointment-bill">Congress passes a funding bill, 82-14 in the Senate, that lets the president appoint the head of the US Copyright Office</h3><p class="dates"><span class="label">Published:</span> <time datetime="2026-12-11">11 Dec 2026</time></p><div class="story-body"><p>The US Senate voted <mark class="hl">82-14</mark> late on Friday, US time, to pass the stopgap funding bill the House had approved 344-74 on Wednesday, sending it to President Trump hours before a midnight shutdown deadline. Besides funding most agencies until <mark class="hl">19 March 2027</mark>, the package carries a full-year legislative-branch spending bill that changes who runs the Copyright Office.</p><p>Under that provision the register of copyrights, who heads the office, becomes a <mark class="hl">presidential appointee</mark> confirmed by the Senate, instead of being chosen by the Librarian of Congress, Roll Call and Reuters report. Reuters says it clears the way for Trump to replace Shira Perlmutter, whose office said in May 2025 that training AI on copyrighted works may not always be legal, and whom the administration has tried to remove since.</p><p>This morning&#x27;s edition named the provision but had not checked the final text or the vote; both are now confirmed by reporting. As of Saturday the White House had not announced that Trump had signed the bill.</p></div><aside class="analysis" aria-label="Analysis"><p><span class="label">Analysis &mdash; why it matters.</span> Analysis: the Copyright Office does not decide court cases, but judges do look to its reports on whether AI training is fair use. Putting its head under presidential appointment gives an administration that has sided with AI developers a say over that guidance.</p></aside><p class="caveat"><span class="label">Caveat.</span> The signing had not been confirmed when this edition went to press. The provision&#x27;s details come from Roll Call (8 December) and Reuters, read through its CNA copy; the bill text itself was not read.</p><section class="sources" aria-label="Sources"><p class="label">Sources</p><ol><li><a class="source-link" data-source-type="reporting" href="https://www.channelnewsasia.com/business/us-senate-passes-funding-bill-also-gives-trump-control-over-copyright-office-6711391" rel="noopener noreferrer">CNA (Reuters): US Senate passes funding bill that also gives Trump control over Copyright Office</a> <span class="source-meta">(reporting) <span class="label">Checked:</span> <time datetime="2026-12-12T16:04:22+01:00">12 Dec 2026, 16:04 CET</time></span></li><li><a class="source-link" data-source-type="reporting" href="https://www.govexec.com/management/2026/12/stopgap-funding-bill-avert-government-shutdown-clears-early-senate-vote/417736/" rel="noopener noreferrer">Government Executive: Government shutdown averted after Senate passes stopgap funding bill</a> <span class="source-meta">(reporting) <span class="label">Checked:</span> <time datetime="2026-12-12T16:04:22+01:00">12 Dec 2026, 16:04 CET</time></span></li><li><a class="source-link" data-source-type="reporting" href="https://rollcall.com/2026/12/08/legislative-branch-spending-bill-would-change-control-of-copyright-office" rel="noopener noreferrer">Roll Call: Legislative Branch spending bill would change control of copyright office</a> <span class="source-meta">(reporting) <span class="label">Checked:</span> <time datetime="2026-12-12T16:04:23+01:00">12 Dec 2026, 16:04 CET</time></span></li><li><a class="source-link" data-source-type="primary" href="https://appropriations.house.gov/news/press-releases/house-passes-bill-keep-government-open-enact-milcon-va-and-leg-branch" rel="noopener noreferrer">House Appropriations Committee: House passes bill to keep government open</a> <span class="source-meta">(primary source) <span class="label">Checked:</span> <time datetime="2026-12-12T16:04:25+01:00">12 Dec 2026, 16:04 CET</time></span></li></ol></section><details class="share share-drafts" data-permalink="https://luongnv.com/news/reports/2026-12-12-afternoon.html#story-copyright-office-appointment-bill"><summary>Share</summary><div class="share-panel"><div class="share-field"><label for="share-x-story-copyright-office-appointment-bill">Draft for X</label><textarea id="share-x-story-copyright-office-appointment-bill" class="share-text share-text-x" rows="9" aria-describedby="share-x-story-copyright-office-appointment-bill-count">Congress passes a funding bill, 82-14 in the Senate, that lets the president appoint the head of the US Copyright Office
+
+Sources: CNA (Reuters), Government Executive, Roll Call; via The AI Gazette</textarea><p class="share-count" id="share-x-story-copyright-office-appointment-bill-count">221 of 280 characters, link counted as 23; X adds the link after the text.</p><p class="share-actions"><a class="share-post-x" href="https://x.com/intent/post?text=Congress%20passes%20a%20funding%20bill%2C%2082-14%20in%20the%20Senate%2C%20that%20lets%20the%20president%20appoint%20the%20head%20of%20the%20US%20Copyright%20Office%0A%0ASources%3A%20CNA%20%28Reuters%29%2C%20Government%20Executive%2C%20Roll%20Call%3B%20via%20The%20AI%20Gazette&amp;url=https%3A%2F%2Fluongnv.com%2Fnews%2Freports%2F2026-12-12-afternoon.html%23story-copyright-office-appointment-bill" target="_blank" rel="noopener noreferrer">Post on X</a> &middot; <a class="share-copy-x" href="https://luongnv.com/news/reports/2026-12-12-afternoon.html#story-copyright-office-appointment-bill">Copy X draft</a></p></div><div class="share-field"><label for="share-li-story-copyright-office-appointment-bill">Draft for LinkedIn</label><textarea id="share-li-story-copyright-office-appointment-bill" class="share-text share-text-li" rows="12">Congress passes a funding bill, 82-14 in the Senate, that lets the president appoint the head of the US Copyright Office
+
+→ Besides funding most agencies until 19 March 2027, the package carries a full-year legislative-branch spending bill that changes who runs the Copyright Office.
+
+https://luongnv.com/news/reports/2026-12-12-afternoon.html#story-copyright-office-appointment-bill
+Sources: CNA (Reuters), Government Executive, Roll Call; via The AI Gazette
+#AI #AINews</textarea><p class="share-actions"><a class="share-post-li" href="https://www.linkedin.com/feed/?shareActive=true&amp;text=Congress%20passes%20a%20funding%20bill%2C%2082-14%20in%20the%20Senate%2C%20that%20lets%20the%20president%20appoint%20the%20head%20of%20the%20US%20Copyright%20Office%0A%0A%E2%86%92%20Besides%20funding%20most%20agencies%20until%2019%20March%202027%2C%20the%20package%20carries%20a%20full-year%20legislative-branch%20spending%20bill%20that%20changes%20who%20runs%20the%20Copyright%20Office.%0A%0Ahttps%3A%2F%2Fluongnv.com%2Fnews%2Freports%2F2026-12-12-afternoon.html%23story-copyright-office-appointment-bill%0ASources%3A%20CNA%20%28Reuters%29%2C%20Government%20Executive%2C%20Roll%20Call%3B%20via%20The%20AI%20Gazette%0A%23AI%20%23AINews" target="_blank" rel="noopener noreferrer">Post on LinkedIn</a> &middot; <a class="share-copy-li" href="https://luongnv.com/news/reports/2026-12-12-afternoon.html#story-copyright-office-appointment-bill">Copy LinkedIn draft</a></p></div><p class="share-actions"><a class="share-copy-link" href="https://luongnv.com/news/reports/2026-12-12-afternoon.html#story-copyright-office-appointment-bill">Copy link</a></p><p class="share-status" aria-live="polite"></p></div></details></article></div><div class="cell"><article class="dispatch fresh-new" id="story-kaiser-nurses-ai-strike" aria-labelledby="h-kaiser-nurses-ai-strike"><p class="kicker"><span class="section-name">Industry &amp; policy</span> <span class="freshness">New</span></p><h3 id="h-kaiser-nurses-ai-strike">Kaiser Permanente nurses at 22 California facilities give notice of a two-day strike on 21-22 December over the use of AI</h3><p class="dates"><span class="label">Published:</span> <time datetime="2026-12-11">11 Dec 2026</time></p><div class="story-body"><p>Nurses at 22 Kaiser Permanente facilities in northern and central California and Los Angeles have given notice of a <mark class="hl">two-day strike from 7 a.m. on 21 December</mark> to 7 a.m. on 23 December, the California Nurses Association/National Nurses United said on Friday. The union names the hospital group&#x27;s use of artificial intelligence as the core unresolved issue.</p><p>The union says it has held dozens of bargaining sessions since July 2026 with little movement on its proposed contract language, which would <mark class="hl">protect nurse and patient data</mark> and <mark class="hl">limit nurses&#x27; liability</mark> for what it calls unsafe, untested technology. &#x27;We believe our patients should not be treated like guinea pigs and we want written protections against unsafe A.I. for ourselves and our patients,&#x27; said Michelle Gutierrez Vo, who chairs the bargaining council.</p><p>The association represents 25,000 registered nurses and nurse practitioners at the 22 facilities; that is the bargaining unit, not a count of nurses expected to walk out.</p></div><aside class="analysis" aria-label="Analysis"><p><span class="label">Analysis &mdash; why it matters.</span> Analysis: this puts AI rules for clinical work into a union contract fight with a date and picket lines attached, rather than leaving them to vendor policies or state law. Other health systems in bargaining will watch the outcome.</p></aside><p class="caveat"><span class="label">Caveat.</span> A strike notice is not a strike: talks can settle it before 21 December. Kaiser&#x27;s response was not read for this edition, and the union names no specific AI product.</p><section class="sources" aria-label="Sources"><p class="label">Sources</p><ol><li><a class="source-link" data-source-type="primary" href="https://www.nationalnursesunited.org/press/kaiser-permanente-nurses-give-notice-they-plan-to-hold-two-day-strike-over-unsafe-ai" rel="noopener noreferrer">National Nurses United: Kaiser Permanente nurses give notice they plan to hold two-day strike over unsafe A.I.</a> <span class="source-meta">(primary source) <span class="label">Checked:</span> <time datetime="2026-12-12T16:04:23+01:00">12 Dec 2026, 16:04 CET</time></span></li></ol></section><details class="share share-drafts" data-permalink="https://luongnv.com/news/reports/2026-12-12-afternoon.html#story-kaiser-nurses-ai-strike"><summary>Share</summary><div class="share-panel"><div class="share-field"><label for="share-x-story-kaiser-nurses-ai-strike">Draft for X</label><textarea id="share-x-story-kaiser-nurses-ai-strike" class="share-text share-text-x" rows="9" aria-describedby="share-x-story-kaiser-nurses-ai-strike-count">Kaiser Permanente nurses at 22 California facilities give notice of a two-day strike on 21-22 December over the use of AI
+
+Source: National Nurses United; via The AI Gazette</textarea><p class="share-count" id="share-x-story-kaiser-nurses-ai-strike-count">197 of 280 characters, link counted as 23; X adds the link after the text.</p><p class="share-actions"><a class="share-post-x" href="https://x.com/intent/post?text=Kaiser%20Permanente%20nurses%20at%2022%20California%20facilities%20give%20notice%20of%20a%20two-day%20strike%20on%2021-22%20December%20over%20the%20use%20of%20AI%0A%0ASource%3A%20National%20Nurses%20United%3B%20via%20The%20AI%20Gazette&amp;url=https%3A%2F%2Fluongnv.com%2Fnews%2Freports%2F2026-12-12-afternoon.html%23story-kaiser-nurses-ai-strike" target="_blank" rel="noopener noreferrer">Post on X</a> &middot; <a class="share-copy-x" href="https://luongnv.com/news/reports/2026-12-12-afternoon.html#story-kaiser-nurses-ai-strike">Copy X draft</a></p></div><div class="share-field"><label for="share-li-story-kaiser-nurses-ai-strike">Draft for LinkedIn</label><textarea id="share-li-story-kaiser-nurses-ai-strike" class="share-text share-text-li" rows="12">Kaiser Permanente nurses at 22 California facilities give notice of a two-day strike on 21-22 December over the use of AI
+
+→ The union names the hospital group&#x27;s use of artificial intelligence as the core unresolved issue.
+
+https://luongnv.com/news/reports/2026-12-12-afternoon.html#story-kaiser-nurses-ai-strike
+Source: National Nurses United; via The AI Gazette
+#AI #AINews</textarea><p class="share-actions"><a class="share-post-li" href="https://www.linkedin.com/feed/?shareActive=true&amp;text=Kaiser%20Permanente%20nurses%20at%2022%20California%20facilities%20give%20notice%20of%20a%20two-day%20strike%20on%2021-22%20December%20over%20the%20use%20of%20AI%0A%0A%E2%86%92%20The%20union%20names%20the%20hospital%20group%27s%20use%20of%20artificial%20intelligence%20as%20the%20core%20unresolved%20issue.%0A%0Ahttps%3A%2F%2Fluongnv.com%2Fnews%2Freports%2F2026-12-12-afternoon.html%23story-kaiser-nurses-ai-strike%0ASource%3A%20National%20Nurses%20United%3B%20via%20The%20AI%20Gazette%0A%23AI%20%23AINews" target="_blank" rel="noopener noreferrer">Post on LinkedIn</a> &middot; <a class="share-copy-li" href="https://luongnv.com/news/reports/2026-12-12-afternoon.html#story-kaiser-nurses-ai-strike">Copy LinkedIn draft</a></p></div><p class="share-actions"><a class="share-copy-link" href="https://luongnv.com/news/reports/2026-12-12-afternoon.html#story-kaiser-nurses-ai-strike">Copy link</a></p><p class="share-status" aria-live="polite"></p></div></details></article></div></div></section>
+<section class="paper-section" aria-labelledby="kp-title"><h2 id="kp-title">Key patterns &mdash; editorial analysis</h2><div class="box"><ul><li>China&#x27;s AI chip supply is now limited by <mark class="hl">factories and materials</mark>, not buyers: Huawei&#x27;s own chairman says so while reporting a million-unit year.</li><li>AI&#x27;s gains are becoming a <mark class="hl">labour issue</mark> in public: a vice president tells CEOs to share them, and nurses set a strike date over AI rules.</li><li>Platform pricing and agent features are converging on the same patterns: paid cache writes as Claude already has, and agents that act on whatever is on screen.</li></ul></div></section>
+<section class="paper-section colophon" aria-labelledby="col-title"><h2 id="col-title">Source coverage &amp; colophon</h2><div class="grid-cols"><div class="cell"><div class="box"><h3>Collection engine</h3><dl><div><dt>Version</dt><dd>4.6.0</dd></div><div><dt>Ran this edition</dt><dd>yes</dd></div><div><dt>Engine look-back</dt><dd>2 days</dd></div></dl></div></div><div class="cell"><div class="box"><h3>Source status</h3><dl><div><dt>reddit</dt><dd>ok, partial (19 threads; Reddit blocked direct requests with HTTP 403; the Arctic Shift archive supplied posts)</dd></div><div><dt>hackernews</dt><dd>ok (36 stories)</dd></div><div><dt>github</dt><dd>ok (5 items)</dd></div><div><dt>devto</dt><dd>ok (12 articles; tags ai and llm)</dd></div><div><dt>youtube</dt><dd>not searched (yt-dlp not available on this machine)</dd></div><div><dt>polymarket</dt><dd>not used: blocked in France (ANJ)</dd></div><div><dt>x</dt><dd>5 posts read via web search + public oEmbed (partial; not a full X search)</dd></div></dl></div></div><div class="cell"><div class="box"><h3>Coverage notes</h3><ul><li>The installed last30days engine (4.6.0) finished (exit 0) with evidence from Reddit, Hacker News, dev.to and GitHub. Its clusters were mostly Hacker News discussion of earlier stories (open-weight bills) and a resurfaced 8 December blog post on agents that bias their own searches; the stories here were found through news feeds, a Hacker News scan of the window and web reads, then checked against primary sources where they exist.</li><li>Window widened: it starts at 00:00 Paris time on Friday 11 December rather than at the morning edition (05:37 on Saturday), to carry Friday&#x27;s Huawei, Senate, Kaiser, Gemini API and Grok Bot news that neither the 11 December afternoon edition nor this morning&#x27;s edition ran. Nothing those editions carried is repeated.</li><li>Polymarket not used: blocked in France (ANJ). YouTube not searched (not available on this machine). Reddit returned results only through the Arctic Shift archive, because Reddit blocked direct requests (HTTP 403), so Reddit coverage was partial.</li><li>X: 5 posts read via web search + public oEmbed (partial; not a full X search). Four site:x.com searches (Vance, Huawei Ascend, the Copyright Office bill, a resurfaced blog post); two posts are quoted as community reaction in the Huawei story and the others only helped date when the news became public.</li><li>Read through a non-direct route: Axios refused plain requests (HTTP 403) and was read through a web-extraction tool. Not read: the South China Morning Post (HTTP 403 on every request), Bloomberg&#x27;s Huawei article, Huawei&#x27;s internal posting of the speech, the funding bill&#x27;s text and Kaiser&#x27;s response to the strike notice.</li><li>Considered and not carried: Jaan Tallinn&#x27;s new call in the Financial Times for a pause on training (FT paywalled; his BBC call ran on 7 December), David Sacks&#x27;s podcast accusation that Anthropic has captured Washington (commentary), Daniela Amodei&#x27;s interview with The Atlantic (published 10 December), a study mapping AI labs&#x27; shared data suppliers (posted 9 December, outside the window), MiniMax&#x27;s limited tests of a stronger internal model (its access limits ran on 8 December) and Nasdaq&#x27;s index reshuffle confirming Anthropic&#x27;s entry on 21 December (announced 3 December).</li><li>Newsletter leads from the Iris mail bot (12 December file, 6 leads after her 15:00 update): TIME&#x27;s Person of the Year, Claude Duet and GPT-6.3 Astra were carried by earlier editions; Anthropic&#x27;s agent-harness anti-patterns (8 December) and the US sale of Google&#x27;s Gemini glasses (10 December, whose announcement an earlier edition carried) fall outside the 48-hour newsletter window; Beijing&#x27;s digital-artist card for an AI idol could not be checked against a primary source and is left out.</li><li>No browser-cookie access, optional service or credential signup, paid enrichment, TLS bypass, Job Alerts edits or schedule changes were used. Research logs and full provenance remain private.</li></ul></div></div><div class="cell"><div class="box"><h3>Engine footer</h3><p class="engine-footer">---
+ All agents reported back!
+├─  Reddit: 19 threads │ 330 upvotes │ 4,089 comments
+├─  HN: 36 stories │ 4,722 points │ 1,576 comments
+├─  dev.to: 12 articles │ 186 reactions │ 148 comments
+├─  GitHub: 5 items │ 15 reactions │ 45 comments
+├─  Top voices: r/technology, r/artificial, r/OpenAI
+---</p></div></div><div class="cell"><div class="box"><h3>This edition</h3><ul><li><a href="2026-12-12-afternoon.json" download>Exact input JSON</a></li><li><a href="2026-12-12-afternoon.md">Markdown text</a></li><li><a href="2026-12-12-afternoon.html">Permanent page</a></li></ul></div></div></div></section>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>The AI Gazette is a locally rendered digest. Each dispatch separates reported facts, labeled analysis and caveats, and cites the sources checked at the times shown. Background items are older or undated context, not new reporting.</p>
+<p>Rendered as static HTML with inline styles and one inline share-panel script; no cookies or analytics. Typefaces are requested from Google Fonts (fonts.googleapis.com, fonts.gstatic.com); if that request is blocked, Georgia, Times or another installed serif is used.</p>
+</div></footer>
+<script id="share-drafts">(function () {
+  "use strict";
+  var LIMIT = 280;
+  var LINK = 23;
+  var LIGHT = [[0x0000, 0x10FF], [0x2000, 0x200D], [0x2010, 0x201F], [0x2032, 0x2037]];
+  var URL_RE = /https?:\/\/[!-~]*[A-Za-z0-9\/\-_+=#&@]/gi;
+  function weight(text) {
+    var total = 0;
+    for (var i = 0; i < text.length; i += 1) {
+      var cp = text.codePointAt(i);
+      var light = false;
+      if (cp > 0xFFFF) { i += 1; }
+      for (var j = 0; j < LIGHT.length; j += 1) {
+        if (cp >= LIGHT[j][0] && cp <= LIGHT[j][1]) { light = true; }
+      }
+      total += light ? 1 : 2;
+    }
+    return total;
+  }
+  function xLength(text) {
+    var total = 0;
+    var pos = 0;
+    var m;
+    URL_RE.lastIndex = 0;
+    while ((m = URL_RE.exec(text)) !== null) {
+      total += weight(text.slice(pos, m.index)) + LINK;
+      pos = m.index + m[0].length;
+    }
+    return total + weight(text.slice(pos)) + 1 + LINK;
+  }
+  function countText(n) {
+    var over = n > LIMIT ? " \u2014 " + (n - LIMIT) + " over the limit" : "";
+    return n + " of " + LIMIT + " characters, link counted as " + LINK + over + "; X adds the link after the text.";
+  }
+  function enc(text) {
+    return encodeURIComponent(text).replace(/[!'()*]/g, function (c) {
+      return "%" + c.charCodeAt(0).toString(16).toUpperCase();
+    });
+  }
+  function wire(panel) {
+    var permalink = panel.getAttribute("data-permalink");
+    var xBox = panel.querySelector("textarea.share-text-x");
+    var liBox = panel.querySelector("textarea.share-text-li");
+    var xPost = panel.querySelector("a.share-post-x");
+    var liPost = panel.querySelector("a.share-post-li");
+    var count = panel.querySelector(".share-count");
+    var status = panel.querySelector(".share-status");
+    if (!permalink || !xBox || !liBox || !xPost || !liPost || !count || !status) { return; }
+    function announce(message) { status.textContent = message; }
+    function refresh() {
+      count.textContent = countText(xLength(xBox.value));
+      xPost.setAttribute("href", "https://x.com/intent/post?text=" + enc(xBox.value) + "&url=" + enc(permalink));
+      liPost.setAttribute("href", "https://www.linkedin.com/feed/?shareActive=true&text=" + enc(liBox.value));
+    }
+    function selectFallback(box, start, end) {
+      box.focus();
+      if (typeof start === "number") { box.setSelectionRange(start, end); } else { box.select(); }
+    }
+    function copy(text, done, failed) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () { announce(done); }, failed);
+      } else {
+        failed();
+      }
+    }
+    function copyDraft(text, box, done, failedMessage) {
+      copy(text, done, function () {
+        selectFallback(box);
+        announce(failedMessage || "Copy failed \u2014 the draft is selected; press Ctrl+C or Command+C.");
+      });
+    }
+    function on(selector, handler) {
+      var el = panel.querySelector(selector);
+      if (el) { el.addEventListener("click", handler); }
+    }
+    xBox.addEventListener("input", refresh);
+    liBox.addEventListener("input", refresh);
+    refresh();
+    on("a.share-post-x", refresh);
+    on("a.share-post-li", function () {
+      refresh();
+      copyDraft(liBox.value, liBox, "Copied the LinkedIn draft. If LinkedIn opens with an empty box, paste it there.",
+        "Copy failed \u2014 if LinkedIn opened empty, come back here: the draft is selected; press Ctrl+C or Command+C.");
+    });
+    on("a.share-copy-x", function (event) {
+      event.preventDefault();
+      copyDraft(xBox.value + "\n" + permalink, xBox, "Copied the X draft and the link.");
+    });
+    on("a.share-copy-li", function (event) {
+      event.preventDefault();
+      copyDraft(liBox.value, liBox, "Copied the LinkedIn draft.");
+    });
+    on("a.share-copy-link", function (event) {
+      event.preventDefault();
+      copy(permalink, "Copied the link.", function () {
+        var at = liBox.value.indexOf(permalink);
+        if (at >= 0) {
+          selectFallback(liBox, at, at + permalink.length);
+          announce("Copy failed \u2014 the link is selected in the LinkedIn draft; press Ctrl+C or Command+C.");
+        } else {
+          announce("Copy failed \u2014 copy the link by hand: " + permalink);
+        }
+      });
+    });
+  }
+  var panels = document.querySelectorAll("details.share-drafts");
+  for (var k = 0; k < panels.length; k += 1) { wire(panels[k]); }
+}());</script>
+</body>
+</html>
