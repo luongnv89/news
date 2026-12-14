@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The AI Gazette — Morning edition, Monday 14 December 2026</title>
+<meta name="description" content="Morning edition of The AI Gazette, issue 2026-12-14-morning.">
+<meta name="referrer" content="no-referrer">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&amp;family=Playfair+Display:wght@700;900&amp;family=UnifrakturMaguntia&amp;display=swap">
+<style>
+:root {
+  --paper: #f4ecd8;
+  --ink: #1a1a1a;
+  --font-masthead: "UnifrakturMaguntia", "Old English Text MT", "Goudy Text MT", "Playfair Display", Georgia, "Times New Roman", Times, serif;
+  --font-display: "Playfair Display", Georgia, "Times New Roman", Times, serif;
+  --font-body: "Old Standard TT", Georgia, "Times New Roman", Times, serif;
+  --gutter: 12px;
+  --half-gap: 12px;
+  color-scheme: light;
+}
+*, *::before, *::after { box-sizing: border-box; border-radius: 0; box-shadow: none; text-shadow: none; }
+html { background: #f4ecd8; color: #1a1a1a; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body {
+  margin: 0; width: 100%; background: var(--paper); color: var(--ink);
+  font-family: var(--font-body); font-size: 1.0625rem; line-height: 1.35;
+  overflow-wrap: break-word;
+}
+a { color: var(--ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 2px; }
+a:hover { text-decoration-thickness: 2px; }
+a:focus, a:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+h1, h2, h3 { font-family: var(--font-display); font-weight: 700; line-height: 1.12; margin: 0; hyphens: manual; }
+p, ul, ol, dl, dd, blockquote, figure { margin: 0; }
+main p, main li, main dd, .site-footer p { text-align: justify; hyphens: auto; -webkit-hyphens: auto; orphans: 3; widows: 3; }
+.wrap { width: 100%; max-width: none; margin: 0; padding: 0 var(--gutter); }
+.skip-link { position: absolute; left: 8px; top: -200px; background: var(--paper); color: var(--ink); border: 1px solid var(--ink); padding: 4px 10px; font-weight: 700; }
+.skip-link:focus { top: 8px; }
+.label { font-variant: small-caps; font-weight: 700; letter-spacing: 0.06em; }
+
+/* Masthead */
+.site-header { padding-top: 10px; }
+.masthead { text-align: center; }
+.brand {
+  display: block; font-family: var(--font-masthead); font-weight: 400;
+  font-size: clamp(2.4rem, 10vw, 8rem); line-height: 1.05; color: var(--ink);
+  text-decoration: none; padding: 4px 0 2px; border-top: 1px solid var(--ink);
+  overflow-wrap: anywhere;
+}
+.brand:hover { text-decoration: underline; }
+.tagline { font-style: italic; font-size: 1.05rem; padding: 0 0 6px; text-align: center; }
+.dateline {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline;
+  gap: 2px 16px; border-top: 4px double var(--ink); border-bottom: 4px double var(--ink);
+  padding: 4px 0; font-size: 0.95rem; font-variant: small-caps; letter-spacing: 0.05em;
+}
+.dateline p { margin: 0; }
+.site-nav { display: flex; flex-wrap: wrap; justify-content: center; border-bottom: 1px solid var(--ink); padding: 4px 0; }
+.site-nav a { padding: 2px 12px; border-left: 1px solid var(--ink); text-transform: uppercase; letter-spacing: 0.12em; font-size: 0.85rem; font-weight: 700; }
+.site-nav a:first-child { border-left: 0; }
+
+/* Lead */
+main { padding-top: 12px; padding-bottom: 12px; }
+.lead { border-bottom: 1px solid var(--ink); padding-bottom: 10px; margin-bottom: 12px; }
+.lead h1 {
+  text-align: center; font-weight: 900; font-size: clamp(1.6rem, 4.5vw, 3rem);
+  text-transform: uppercase; letter-spacing: 0.02em; padding: 4px 0 8px;
+  border-bottom: 1px solid var(--ink); margin-bottom: 8px;
+}
+main p.window-line { text-align: center; font-style: italic; margin-bottom: 8px; }
+.lead-note { font-size: 1.12rem; line-height: 1.35; }
+.lead-note::first-letter {
+  float: left; font-family: var(--font-display); font-weight: 900;
+  font-size: 3.6em; line-height: 0.82; padding: 6px 8px 0 0;
+}
+main p.tally { text-align: center; font-variant: small-caps; letter-spacing: 0.06em; margin-top: 8px; clear: both; }
+
+/* Section titles */
+.paper-section { margin: 0 0 16px; }
+.paper-section > h2 {
+  text-align: center; font-size: 1.1rem; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 0.2em; border-top: 4px double var(--ink); border-bottom: 1px solid var(--ink);
+  padding: 4px 0; margin-bottom: 10px;
+}
+main p.section-note { text-align: center; font-style: italic; margin-bottom: 10px; }
+
+/* Ruled newspaper grid: 1 column, 2 from 640px, 3 from 1024px. */
+.grid-cols { display: grid; grid-template-columns: minmax(0, 1fr); column-gap: 0; row-gap: 0; }
+.grid-cols > .cell { min-width: 0; padding: 0 0 14px; }
+
+/* Dispatch boxes */
+.dispatch { border: 1px solid var(--ink); padding: 8px 10px 10px; font-size: 1rem; line-height: 1.35; overflow-wrap: anywhere; break-inside: avoid; page-break-inside: avoid; }
+.dispatch.fresh-new { border: 4px double var(--ink); }
+main .dispatch p.kicker { text-align: center; font-variant: small-caps; letter-spacing: 0.1em; font-weight: 700; border-bottom: 1px solid var(--ink); padding-bottom: 3px; margin-bottom: 5px; }
+.kicker .freshness { text-transform: uppercase; letter-spacing: 0.14em; border: 1px solid var(--ink); padding: 0 5px; margin-left: 6px; font-variant: normal; font-size: 0.85rem; }
+.dispatch h3 { font-weight: 900; font-size: 1.32rem; text-transform: uppercase; text-align: center; letter-spacing: 0.005em; margin: 2px 0 6px; overflow-wrap: anywhere; }
+.dispatch.is-background h3 { font-size: 1.08rem; font-weight: 700; }
+main .dispatch p.dates { text-align: center; font-size: 0.92rem; border-bottom: 1px solid var(--ink); padding-bottom: 4px; margin-bottom: 6px; }
+.story-body p + p { margin-top: 6px; text-indent: 1.2em; }
+.analysis, .caveat, .quotes, .sources { border-top: 1px solid var(--ink); margin-top: 7px; padding-top: 5px; }
+.analysis { font-style: italic; }
+.analysis .label, .caveat .label { font-style: normal; }
+.caveat { font-weight: 700; }
+.quotes blockquote { margin: 4px 0 0; padding-left: 10px; border-left: 1px solid var(--ink); }
+.quotes blockquote + blockquote { margin-top: 6px; }
+main .quotes p.attribution { text-align: right; font-size: 0.92rem; }
+.sources ol { margin: 3px 0 0; padding-left: 1.4em; }
+main .sources li, main .box li, main .box dd { text-align: left; }
+.sources li { font-size: 0.95rem; margin-top: 3px; }
+.source-link { font-weight: 700; }
+.source-meta { font-style: italic; }
+
+/* Notices, key patterns, colophon */
+main p.empty-notice { border: 4px double var(--ink); padding: 10px 12px; text-align: center; font-style: italic; font-size: 1.1rem; margin-bottom: 14px; }
+.box { border: 1px solid var(--ink); padding: 8px 10px 10px; font-size: 0.98rem; }
+.box h3 { font-size: 1rem; text-transform: uppercase; letter-spacing: 0.12em; text-align: center; border-bottom: 1px solid var(--ink); padding-bottom: 4px; margin-bottom: 6px; }
+.box ul { list-style: none; padding: 0; }
+.box li { padding-left: 1.1em; text-indent: -1.1em; margin-top: 3px; }
+.box li::before { content: "\2014\00a0"; }
+.box dl > div { margin-top: 3px; }
+.box dt { display: inline; font-variant: small-caps; font-weight: 700; letter-spacing: 0.04em; }
+.box dt::after { content: ":"; }
+.box dd { display: inline; margin-left: 4px; }
+.engine-footer { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 0.95rem; }
+main p.engine-footer { text-align: left; }
+
+/* Archive */
+.table-scroll { width: 100%; overflow-x: auto; border-top: 4px double var(--ink); border-bottom: 1px solid var(--ink); }
+.archive-table { width: 100%; border-collapse: collapse; font-size: 1rem; }
+.archive-table th, .archive-table td { text-align: left; vertical-align: top; padding: 5px 8px; border-bottom: 1px solid var(--ink); border-left: 1px solid var(--ink); }
+.archive-table th:first-child, .archive-table td:first-child { border-left: 0; padding-left: 0; }
+.archive-table th { font-variant: small-caps; letter-spacing: 0.08em; }
+
+.site-footer { border-top: 4px double var(--ink); margin-top: 8px; padding: 8px 0 16px; font-size: 0.95rem; }
+.site-footer p + p { margin-top: 6px; }
+
+@media (min-width: 640px) {
+  :root { --gutter: 16px; }
+  .grid-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grid-cols > .cell { padding: 0 var(--half-gap) 14px; border-left: 1px solid var(--ink); }
+  .grid-cols > .cell:nth-child(2n+1) { border-left: 0; padding-left: 0; }
+  .grid-cols > .cell:nth-child(2n) { padding-right: 0; }
+}
+@media (min-width: 1024px) {
+  .grid-cols { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .grid-cols > .cell:nth-child(n) { padding: 0 var(--half-gap) 14px; border-left: 1px solid var(--ink); }
+  .grid-cols > .cell:nth-child(3n+1) { border-left: 0; padding-left: 0; }
+  .grid-cols > .cell:nth-child(3n) { padding-right: 0; }
+}
+@media (max-width: 639px) {
+  .dateline { flex-direction: column; align-items: center; gap: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+@media print {
+  @page { margin: 12mm; }
+  html, body { background: #f4ecd8 !important; color: #1a1a1a !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .skip-link, .site-nav { display: none !important; }
+  .grid-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grid-cols > .cell:nth-child(n) { padding: 0 var(--half-gap) 14px; border-left: 1px solid var(--ink); }
+  .grid-cols > .cell:nth-child(2n+1) { border-left: 0; padding-left: 0; }
+  .grid-cols > .cell:nth-child(2n) { padding-right: 0; }
+  .brand { font-size: 3.4rem; }
+  .table-scroll { overflow: visible; }
+  a.source-link::after { content: " <" attr(href) ">"; font-weight: 400; font-size: 0.85em; overflow-wrap: anywhere; }
+}
+.share-drafts { margin-top: 8px; padding-top: 5px; border-top: 1px solid var(--ink); font-size: 0.95rem;
+  text-align: left; hyphens: manual; overflow-wrap: break-word; }
+.share-drafts > summary { display: inline-block; cursor: pointer; list-style: none; font-variant: small-caps;
+  font-weight: 700; letter-spacing: 0.06em; text-decoration: underline; text-decoration-thickness: 1px;
+  text-underline-offset: 2px; }
+.share-drafts > summary::-webkit-details-marker { display: none; }
+.share-drafts > summary:hover { text-decoration-thickness: 2px; }
+.share-drafts > summary:focus, .share-drafts > summary:focus-visible,
+.share-drafts .share-text:focus { outline: 2px solid var(--ink); outline-offset: 2px; }
+.share-panel { margin-top: 5px; }
+main .share-drafts p, main .share-drafts a { text-align: left; hyphens: manual; }
+.share-field + .share-field, .share-panel > .share-actions { margin-top: 8px; }
+.share-drafts label { display: block; font-variant: small-caps; font-weight: 700; letter-spacing: 0.04em; }
+.share-text { display: block; width: 100%; max-width: 100%; margin: 3px 0 0; padding: 4px; border: 1px solid var(--ink);
+  background: transparent; color: var(--ink); font-family: var(--font-body); font-size: 1rem; line-height: 1.35;
+  resize: vertical; }
+main .share-drafts p.share-count { font-size: 0.9rem; font-style: italic; margin-top: 2px; }
+.share-drafts .share-actions { margin-top: 3px; }
+.share-drafts a { color: var(--ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 2px; }
+.share-drafts a:hover { text-decoration-thickness: 2px; }
+main .share-drafts p.share-status { font-style: italic; margin-top: 3px; }
+@media print { .share-drafts { display: none !important; } }
+/* Reader's highlighter: a muted ink wash, as if marked by hand with an old highlighter. */
+mark.hl{background:rgba(201,162,39,.30);color:inherit;padding:0;margin:0;
+  -webkit-box-decoration-break:clone;box-decoration-break:clone;
+  -webkit-print-color-adjust:exact;print-color-adjust:exact}
+.analysis mark.hl,.caveat mark.hl{background:rgba(201,162,39,.24)}
+@media print{mark.hl{background:rgba(201,162,39,.30)}}
+
+.public-nav { text-align: center; padding: 4px 0; border-bottom: 1px solid var(--ink); }
+@media print { .public-nav { display: none !important; } }
+</style>
+<!--running-head-css--><style>
+html { scroll-padding-top: 3.2rem; }
+.running-head {
+  position: sticky; top: 0; z-index: 100; width: 100%;
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 16px;
+  background: var(--paper, #f4ecd8); color: var(--ink, #1a1a1a);
+  border-bottom: 3px double var(--ink, #1a1a1a);
+  padding: 4px var(--gutter, 12px) 3px;
+  font-family: var(--font-body, Georgia, serif); font-size: 0.82rem; line-height: 1.3;
+  font-variant: small-caps; letter-spacing: 0.06em;
+}
+.running-head .rh-title { font-weight: 700; }
+.running-head .rh-url { font-variant: normal; letter-spacing: 0; font-style: italic; overflow-wrap: anywhere; }
+@media (max-width: 639px) { .running-head { font-size: 0.74rem; } }
+@media print { .running-head { display: none !important; } }
+</style><!--/running-head-css-->
+</head>
+<body class="page page-report">
+<a class="skip-link" href="#main">Skip to content</a>
+<!--running-head--><div class="running-head" role="note" aria-label="Where this page is from"><span class="rh-title">The AI Gazette · Morning edition · Monday 14 December 2026</span><span class="rh-url">luongnv.com/news/reports/2026-12-14-morning.html</span></div><!--/running-head-->
+<header class="site-header">
+<div class="wrap masthead">
+<a class="brand" href="../index.html">The AI Gazette</a>
+<p class="tagline">Models, machines, and matters of consequence</p>
+<div class="dateline"><p>Paris, <time datetime="2026-12-14T05:40:59+01:00">Monday 14 December 2026</time></p><p>Morning edition &middot; No. 2026-12-14-morning</p><p>Issued 05:40 CET</p><p>Price: Complimentary</p></div>
+</div>
+<nav class="wrap" aria-label="Site"><div class="site-nav"><a href="../index.html">Latest edition</a><a href="../archive.html">Archive</a><a href="2026-12-14-morning.html">This edition</a><a href="2026-12-14-morning.md">Markdown</a><a href="2026-12-14-morning.json">JSON</a></div></nav>
+<nav class="wrap" aria-label="Editions and downloads"><p class="public-nav"><a href="../index.html">Latest edition</a> &middot; <a href="../archive.html">Archive</a> &middot; <a href="2026-12-14-morning.html">This edition (HTML)</a></p></nav>
+</header>
+<main id="main" class="wrap">
+<section class="lead" aria-labelledby="lead-title"><h1 id="lead-title">Morning edition &mdash; Monday 14 December 2026</h1><p class="window-line">Reporting window: <time datetime="2026-12-12T16:06:59+01:00">12 Dec 2026, 16:06 CET</time> to <time datetime="2026-12-14T05:39:59+01:00">14 Dec 2026, 05:39 CET</time> (Paris time). Issued <time datetime="2026-12-14T05:40:59+01:00">14 Dec 2026, 05:40 CET</time>.</p><p class="lead-note">No new frontier model since Saturday afternoon&#x27;s edition. The weekend&#x27;s biggest claim is mathematical: OpenAI says an unreleased model has proved <mark class="hl">the extended Riemann hypothesis</mark> and the abc conjecture, a week after Anthropic&#x27;s Levent Alpöge claimed abc with Claude, and two outside Lean replays of the Riemann proof passed within hours, though the papers have not been peer reviewed. Also inside: Dario Amodei&#x27;s full 60 Minutes interview, a Wall Street Journal report that OpenAI missed most of its November revenue targets, and Australia&#x27;s prime minister pressing AI lab chiefs for access to frontier models after a wave of cyberattacks. Four stories, no padding; vendor and reported figures are labelled as claims.</p><p class="tally">4 new or updated dispatches &middot; 0 background items &middot; Previous: <a href="2026-12-12-afternoon.html">2026-12-12-afternoon</a></p></section>
+<section class="paper-section" aria-labelledby="news-title"><h2 id="news-title">The News</h2><div class="grid-cols dispatches"><div class="cell"><article class="dispatch fresh-new" id="story-openai-math-erh-abc-schanuel" aria-labelledby="h-openai-math-erh-abc-schanuel"><p class="kicker"><span class="section-name">Research</span> <span class="freshness">New</span></p><h3 id="h-openai-math-erh-abc-schanuel">OpenAI says an unreleased model proved the extended Riemann hypothesis and the abc conjecture; two outside Lean checks of the Riemann proof pass</h3><p class="dates"><span class="label">Published:</span> <time datetime="2026-12-12T18:28:30+01:00">12 Dec 2026, 18:28 CET</time></p><div class="story-body"><p>OpenAI added <mark class="hl">twelve new manuscripts</mark> to its public openai/math repository on Saturday evening (the pull request was merged at 18:28 Paris time), claiming that an unreleased internal model has proved <mark class="hl">the extended Riemann hypothesis</mark>, the <mark class="hl">abc conjecture</mark> and Schanuel&#x27;s conjecture. The manuscripts are dated 11 December.</p><p>The release notes group them in three families. Eight papers on transcendence include Schanuel&#x27;s conjecture, the Mumford-Tate conjecture for abelian varieties and the algebraic independence of odd zeta values. Three on Diophantine problems give an explicit bound for the abc conjecture and effective forms of the Vojta and Zilber-Pink conjectures. A single paper claims that for every number field the nontrivial zeros of the Dedekind zeta function lie on the critical line; for the rational numbers that is <mark class="hl">the Riemann hypothesis</mark> itself.</p><p>It follows the claim carried in the <mark class="hl">8 December morning edition</mark>: Anthropic mathematician Levent Alpöge said on 7 December that he and a colleague had used Claude to prove the abc conjecture and related results, but released only Lean statements with the proofs left blank. OpenAI&#x27;s notes cite that announcement and say the company wanted &#x27;to share our own approach&#x27;, built on its November work on the geometry of tensors. Alpöge&#x27;s separate Claude-assisted Lean proof of the Riemann hypothesis was reported here from 20 November.</p><p>The pull request adds <mark class="hl">27 Lean challenge files</mark> for selected statements and says Lean and its Comparator checker were not run while preparing it. Two independent replays followed within hours. Michael Rubinstein&#x27;s check, finished at 22:19 UTC on Saturday, reports that all 1,083 modules (about 200,000 lines) compile, rely only on Lean&#x27;s three standard axioms and pass the comparator and five separate proof checkers for the Riemann hypothesis, its version for Dirichlet L-functions and the extended form. A verification page on MIT&#x27;s mathematics server, in the web space of number theorist Andrew Sutherland, reports &#x27;all pass&#x27; for the same family and also replays 927 modules of the abc proof.</p><p>The checks stop short of the papers. Rubinstein&#x27;s page says the theorem statements were read by hand and say what they should; the MIT page notes that whether the formal statements say what the papers claim &#x27;is a separate question, not settled by these checks&#x27;. OpenAI&#x27;s own README calls the collection &#x27;raw research data, rather than polished academic papers&#x27;, says about <mark class="hl">42% of top-line results</mark> across the repository are formalized and warns that some unformalized results could have issues. None of the twelve papers has been peer reviewed.</p></div><aside class="analysis" aria-label="Analysis"><p><span class="label">Analysis &mdash; why it matters.</span> Analysis: if the Riemann proof holds up, it settles the most famous open problem in mathematics, and two AI labs now claim overlapping results within a week. The Lean replays show that the code proves the statements OpenAI wrote, and the statements have been read by hand in one check; the papers themselves, including the abc and transcendence results, still need <mark class="hl">review by human mathematicians</mark>.</p></aside><p class="caveat"><span class="label">Caveat.</span> These are <mark class="hl">OpenAI&#x27;s claims, not refereed results</mark>. The outside checks cover the Lean challenge files OpenAI wrote for the Riemann family (and a replay of the abc modules), not the papers&#x27; prose. Times come from GitHub&#x27;s merge record and the checkers&#x27; own pages.</p><aside class="quotes" aria-label="Community reaction"><p class="label">Community reaction (opinion, not verified fact)</p><blockquote><p>&ldquo;The game theory behind Anthropic/Alpöge not releasing their proof of the conjecture immediately with OpenAI scooping it instead&rdquo;</p><p class="attribution">&mdash; <a href="https://news.ycombinator.com/item?id=50867942" rel="noopener noreferrer">minimaxir on Hacker News</a></p></blockquote><blockquote><p>&ldquo;Taking this with a grain of salt since OpenAI dumps proofs without getting them checked by mathematicians and has retracted ones in the past.&rdquo;</p><p class="attribution">&mdash; <a href="https://news.ycombinator.com/item?id=50867964" rel="noopener noreferrer">knowknow on Hacker News</a></p></blockquote></aside><section class="sources" aria-label="Sources"><p class="label">Sources</p><ol><li><a class="source-link" data-source-type="primary" href="https://github.com/openai/math/blob/main/history.md" rel="noopener noreferrer">OpenAI, openai/math release notes (history.md): December 12, 2026</a> <span class="source-meta">(primary source) <span class="label">Checked:</span> <time datetime="2026-12-14T05:37:16+01:00">14 Dec 2026, 05:37 CET</time></span></li><li><a class="source-link" data-source-type="primary" href="https://github.com/openai/math/pull/8" rel="noopener noreferrer">OpenAI, openai/math pull request 8: Add December 12 mathematics manuscripts and Lean formalizations</a> <span class="source-meta">(primary source) <span class="label">Checked:</span> <time datetime="2026-12-14T05:37:16+01:00">14 Dec 2026, 05:37 CET</time></span></li><li><a class="source-link" data-source-type="primary" href="https://github.com/openai/math" rel="noopener noreferrer">OpenAI, openai/math README (how the results were produced, verification caveats)</a> <span class="source-meta">(primary source) <span class="label">Checked:</span> <time datetime="2026-12-14T05:37:17+01:00">14 Dec 2026, 05:37 CET</time></span></li><li><a class="source-link" data-source-type="primary" href="https://mrubinst.github.io/openai-erh-lean-check/" rel="noopener noreferrer">Michael Rubinstein: An independent check of the Lean proof of the extended Riemann hypothesis in openai/math</a> <span class="source-meta">(primary source) <span class="label">Checked:</span> <time datetime="2026-12-14T05:37:17+01:00">14 Dec 2026, 05:37 CET</time></span></li><li><a class="source-link" data-source-type="primary" href="https://math.mit.edu/~drew/erh/" rel="noopener noreferrer">MIT mathematics server (math.mit.edu/~drew): The extended Riemann hypothesis, verification status</a> <span class="source-meta">(primary source) <span class="label">Checked:</span> <time datetime="2026-12-14T05:37:17+01:00">14 Dec 2026, 05:37 CET</time></span></li><li><a class="source-link" data-source-type="community" href="https://news.ycombinator.com/item?id=50867942" rel="noopener noreferrer">Hacker News comment by minimaxir</a> <span class="source-meta">(community) <span class="label">Checked:</span> <time datetime="2026-12-14T05:37:18+01:00">14 Dec 2026, 05:37 CET</time></span></li><li><a class="source-link" data-source-type="community" href="https://news.ycombinator.com/item?id=50867964" rel="noopener noreferrer">Hacker News comment by knowknow</a> <span class="source-meta">(community) <span class="label">Checked:</span> <time datetime="2026-12-14T05:37:18+01:00">14 Dec 2026, 05:37 CET</time></span></li></ol></section><details class="share share-drafts" data-permalink="https://luongnv.com/news/reports/2026-12-14-morning.html#story-openai-math-erh-abc-schanuel"><summary>Share</summary><div class="share-panel"><div class="share-field"><label for="share-x-story-openai-math-erh-abc-schanuel">Draft for X</label><textarea id="share-x-story-openai-math-erh-abc-schanuel" class="share-text share-text-x" rows="9" aria-describedby="share-x-story-openai-math-erh-abc-schanuel-count">OpenAI says an unreleased model proved the extended Riemann hypothesis and the abc conjecture; two outside Lean checks of the Riemann proof pass
+
+Sources: OpenAI, openai/math pull request 8, Michael Rubinstein; via The AI Gazette</textarea><p class="share-count" id="share-x-story-openai-math-erh-abc-schanuel-count">253 of 280 characters, link counted as 23; X adds the link after the text.</p><p class="share-actions"><a class="share-post-x" href="https://x.com/intent/post?text=OpenAI%20says%20an%20unreleased%20model%20proved%20the%20extended%20Riemann%20hypothesis%20and%20the%20abc%20conjecture%3B%20two%20outside%20Lean%20checks%20of%20the%20Riemann%20proof%20pass%0A%0ASources%3A%20OpenAI%2C%20openai%2Fmath%20pull%20request%208%2C%20Michael%20Rubinstein%3B%20via%20The%20AI%20Gazette&amp;url=https%3A%2F%2Fluongnv.com%2Fnews%2Freports%2F2026-12-14-morning.html%23story-openai-math-erh-abc-schanuel" target="_blank" rel="noopener noreferrer">Post on X</a> &middot; <a class="share-copy-x" href="https://luongnv.com/news/reports/2026-12-14-morning.html#story-openai-math-erh-abc-schanuel">Copy X draft</a></p></div><div class="share-field"><label for="share-li-story-openai-math-erh-abc-schanuel">Draft for LinkedIn</label><textarea id="share-li-story-openai-math-erh-abc-schanuel" class="share-text share-text-li" rows="12">OpenAI says an unreleased model proved the extended Riemann hypothesis and the abc conjecture; two outside Lean checks of the Riemann proof pass
+
+→ The manuscripts are dated 11 December.
+→ Alpöge&#x27;s separate Claude-assisted Lean proof of the Riemann hypothesis was reported here from 20 November.
+
+https://luongnv.com/news/reports/2026-12-14-morning.html#story-openai-math-erh-abc-schanuel
+Sources: OpenAI, openai/math pull request 8, Michael Rubinstein; via The AI Gazette
+#AI #AINews</textarea><p class="share-actions"><a class="share-post-li" href="https://www.linkedin.com/feed/?shareActive=true&amp;text=OpenAI%20says%20an%20unreleased%20model%20proved%20the%20extended%20Riemann%20hypothesis%20and%20the%20abc%20conjecture%3B%20two%20outside%20Lean%20checks%20of%20the%20Riemann%20proof%20pass%0A%0A%E2%86%92%20The%20manuscripts%20are%20dated%2011%20December.%0A%E2%86%92%20Alp%C3%B6ge%27s%20separate%20Claude-assisted%20Lean%20proof%20of%20the%20Riemann%20hypothesis%20was%20reported%20here%20from%2020%20November.%0A%0Ahttps%3A%2F%2Fluongnv.com%2Fnews%2Freports%2F2026-12-14-morning.html%23story-openai-math-erh-abc-schanuel%0ASources%3A%20OpenAI%2C%20openai%2Fmath%20pull%20request%208%2C%20Michael%20Rubinstein%3B%20via%20The%20AI%20Gazette%0A%23AI%20%23AINews" target="_blank" rel="noopener noreferrer">Post on LinkedIn</a> &middot; <a class="share-copy-li" href="https://luongnv.com/news/reports/2026-12-14-morning.html#story-openai-math-erh-abc-schanuel">Copy LinkedIn draft</a></p></div><p class="share-actions"><a class="share-copy-link" href="https://luongnv.com/news/reports/2026-12-14-morning.html#story-openai-math-erh-abc-schanuel">Copy link</a></p><p class="share-status" aria-live="polite"></p></div></details></article></div><div class="cell"><article class="dispatch fresh-new" id="story-amodei-60-minutes-interview" aria-labelledby="h-amodei-60-minutes-interview"><p class="kicker"><span class="section-name">Industry &amp; policy</span> <span class="freshness">New</span></p><h3 id="h-amodei-60-minutes-interview">Amodei tells 60 Minutes the odds of AI destroying humanity are below one in ten, and argues for a slowdown rather than a stop</h3><p class="dates"><span class="label">Published:</span> <time datetime="2026-12-14T01:27:16+01:00">14 Dec 2026, 01:27 CET</time></p><div class="story-body"><p>Anthropic chief executive <mark class="hl">Dario Amodei</mark>&#x27;s interview with 60 Minutes correspondent Ross Douthat aired on CBS on Sunday evening, US time (01:00 on Monday in Paris). The 11 December afternoon edition carried an excerpt CBS released the day before; the full interview adds his answers on risk, regulation and China, according to CBS News&#x27;s written account of the broadcast.</p><p>Asked about the view that AI has a one-in-ten chance of destroying humanity, Amodei said he thinks <mark class="hl">the odds are lower than that</mark> and does not see the risk in probabilistic terms: &#x27;our job is to make sure at each step that we take, we believe that step has very close to a zero percent chance of causing any catastrophe like that.&#x27;</p><p>He backed &#x27;common-sense guardrails&#x27; and <mark class="hl">an industry slowdown</mark>, but not a ban on AI improving itself, which he said could amount to barring companies from using AI to write code. &#x27;We don&#x27;t need to stop the car,&#x27; he said, adding that if improving models turns out to be &#x27;fundamentally unsafe&#x27;, &#x27;maybe we should stop making AI models altogether.&#x27;</p><p>Amodei said people from the chip and ordinary-software industries &#x27;don&#x27;t understand the nature of these systems&#x27;, comparing AI to pharmaceutical design. He said &#x27;I absolutely believe that we have to stay ahead of China&#x27;, while hoping for a safety deal with Beijing like the Cold War nuclear accords, and said he asks Claude for advice on company decisions but does not think it should be trained &#x27;to take away people&#x27;s agency or tell them what to do&#x27;.</p></div><aside class="analysis" aria-label="Analysis"><p><span class="label">Analysis &mdash; why it matters.</span> Analysis: the head of the company whose unreleased <mark class="hl">Model 7 crossed its own AI-research risk threshold</mark> (reported in the 11 December afternoon edition) is now arguing on prime-time television for a slower industry, while ruling out a full stop for now. Expect the interview to be quoted in the state and federal fights over slowdown bills.</p></aside><p class="caveat"><span class="label">Caveat.</span> Quotes come from CBS News&#x27;s written account of the interview, published at 19:27 US Eastern time on Sunday; the full broadcast transcript was not read.</p><section class="sources" aria-label="Sources"><p class="label">Sources</p><ol><li><a class="source-link" data-source-type="primary" href="https://www.cbsnews.com/news/9-takeaways-anthropic-ceo-dario-amodeis-60-minutes-interview" rel="noopener noreferrer">CBS News: 9 takeaways from Anthropic CEO Dario Amodei&#x27;s 60 Minutes interview</a> <span class="source-meta">(primary source) <span class="label">Checked:</span> <time datetime="2026-12-14T05:37:19+01:00">14 Dec 2026, 05:37 CET</time></span></li></ol></section><details class="share share-drafts" data-permalink="https://luongnv.com/news/reports/2026-12-14-morning.html#story-amodei-60-minutes-interview"><summary>Share</summary><div class="share-panel"><div class="share-field"><label for="share-x-story-amodei-60-minutes-interview">Draft for X</label><textarea id="share-x-story-amodei-60-minutes-interview" class="share-text share-text-x" rows="9" aria-describedby="share-x-story-amodei-60-minutes-interview-count">Amodei tells 60 Minutes the odds of AI destroying humanity are below one in ten, and argues for a slowdown rather than a stop
+
+Source: CBS News; via The AI Gazette</textarea><p class="share-count" id="share-x-story-amodei-60-minutes-interview-count">187 of 280 characters, link counted as 23; X adds the link after the text.</p><p class="share-actions"><a class="share-post-x" href="https://x.com/intent/post?text=Amodei%20tells%2060%20Minutes%20the%20odds%20of%20AI%20destroying%20humanity%20are%20below%20one%20in%20ten%2C%20and%20argues%20for%20a%20slowdown%20rather%20than%20a%20stop%0A%0ASource%3A%20CBS%20News%3B%20via%20The%20AI%20Gazette&amp;url=https%3A%2F%2Fluongnv.com%2Fnews%2Freports%2F2026-12-14-morning.html%23story-amodei-60-minutes-interview" target="_blank" rel="noopener noreferrer">Post on X</a> &middot; <a class="share-copy-x" href="https://luongnv.com/news/reports/2026-12-14-morning.html#story-amodei-60-minutes-interview">Copy X draft</a></p></div><div class="share-field"><label for="share-li-story-amodei-60-minutes-interview">Draft for LinkedIn</label><textarea id="share-li-story-amodei-60-minutes-interview" class="share-text share-text-li" rows="12">Amodei tells 60 Minutes the odds of AI destroying humanity are below one in ten, and argues for a slowdown rather than a stop
+
+→ Anthropic chief executive Dario Amodei&#x27;s interview with 60 Minutes correspondent Ross Douthat aired on CBS on Sunday evening, US time (01:00 on Monday in Paris).
+
+https://luongnv.com/news/reports/2026-12-14-morning.html#story-amodei-60-minutes-interview
+Source: CBS News; via The AI Gazette
+#AI #AINews</textarea><p class="share-actions"><a class="share-post-li" href="https://www.linkedin.com/feed/?shareActive=true&amp;text=Amodei%20tells%2060%20Minutes%20the%20odds%20of%20AI%20destroying%20humanity%20are%20below%20one%20in%20ten%2C%20and%20argues%20for%20a%20slowdown%20rather%20than%20a%20stop%0A%0A%E2%86%92%20Anthropic%20chief%20executive%20Dario%20Amodei%27s%20interview%20with%2060%20Minutes%20correspondent%20Ross%20Douthat%20aired%20on%20CBS%20on%20Sunday%20evening%2C%20US%20time%20%2801%3A00%20on%20Monday%20in%20Paris%29.%0A%0Ahttps%3A%2F%2Fluongnv.com%2Fnews%2Freports%2F2026-12-14-morning.html%23story-amodei-60-minutes-interview%0ASource%3A%20CBS%20News%3B%20via%20The%20AI%20Gazette%0A%23AI%20%23AINews" target="_blank" rel="noopener noreferrer">Post on LinkedIn</a> &middot; <a class="share-copy-li" href="https://luongnv.com/news/reports/2026-12-14-morning.html#story-amodei-60-minutes-interview">Copy LinkedIn draft</a></p></div><p class="share-actions"><a class="share-copy-link" href="https://luongnv.com/news/reports/2026-12-14-morning.html#story-amodei-60-minutes-interview">Copy link</a></p><p class="share-status" aria-live="polite"></p></div></details></article></div><div class="cell"><article class="dispatch fresh-updated" id="story-openai-q4-revenue-shortfall" aria-labelledby="h-openai-q4-revenue-shortfall"><p class="kicker"><span class="section-name">Industry &amp; policy</span> <span class="freshness">Updated</span></p><h3 id="h-openai-q4-revenue-shortfall">UPDATE: OpenAI missed most of its November revenue targets, with enterprise sales 42% short of plan, the WSJ reports</h3><p class="dates"><span class="label">Published:</span> <time datetime="2026-12-12T18:27:55+01:00">12 Dec 2026, 18:27 CET</time></p><div class="story-body"><p>OpenAI <mark class="hl">missed most of its revenue targets in November</mark>, and its growth has slowed sharply since the summer and early autumn, the Wall Street Journal reports, as summarised by TechCrunch on Saturday evening. The <mark class="hl">4 December afternoon edition</mark> carried the Journal&#x27;s earlier report that OpenAI&#x27;s revenue had stalled near a $50 billion annual pace; the new report adds month-by-month figures.</p><p>Sales of OpenAI&#x27;s <mark class="hl">enterprise product missed the company&#x27;s target by 42%</mark>, consumer subscriptions also fell short, and the company struggled to grow spending from large advertisers, according to the report. Sales to corporate customers grew <mark class="hl">1% month over month</mark> and the consumer business 6%, and spending by key customers including GitHub, Jane Street and OpenRouter fell sharply, the Journal says.</p><p>TechCrunch points to price cuts earlier this year and the poorly received GPT-6.2 launch, quoting chief executive Sam Altman: &#x27;Clearly, there was stuff people didn&#x27;t like about 6.2.&#x27; OpenAI is counting on GPT-6.3 Astra, released last week, to turn things around, TechCrunch writes.</p></div><aside class="analysis" aria-label="Analysis"><p><span class="label">Analysis &mdash; why it matters.</span> Analysis: these are internal figures seen by the Journal, not audited results. Still, a 42% miss against OpenAI&#x27;s own enterprise target is a sharper signal than the stalled annual pace reported ten days ago, and it arrives while investors are already questioning AI spending.</p></aside><p class="caveat"><span class="label">Caveat.</span> Reported figures from OpenAI documents seen by the WSJ; OpenAI has not published them. <mark class="hl">The WSJ article is paywalled and was not read</mark>; the figures are as TechCrunch reports them.</p><aside class="quotes" aria-label="Community reaction"><p class="label">Community reaction (opinion, not verified fact)</p><blockquote><p>&ldquo;I wouldn&#x27;t be surprised if the frequent refusals are a big reason for the revenue slowdown.&rdquo;</p><p class="attribution">&mdash; <a href="https://news.ycombinator.com/item?id=50870050" rel="noopener noreferrer">arend321 on Hacker News</a></p></blockquote></aside><section class="sources" aria-label="Sources"><p class="label">Sources</p><ol><li><a class="source-link" data-source-type="reporting" href="https://techcrunch.com/2026/12/12/openai-reportedly-sees-major-revenue-slowdown/" rel="noopener noreferrer">TechCrunch: OpenAI reportedly sees major revenue slowdown</a> <span class="source-meta">(reporting) <span class="label">Checked:</span> <time datetime="2026-12-14T05:37:19+01:00">14 Dec 2026, 05:37 CET</time></span></li><li><a class="source-link" data-source-type="community" href="https://news.ycombinator.com/item?id=50870050" rel="noopener noreferrer">Hacker News comment by arend321</a> <span class="source-meta">(community) <span class="label">Checked:</span> <time datetime="2026-12-14T05:37:19+01:00">14 Dec 2026, 05:37 CET</time></span></li></ol></section><details class="share share-drafts" data-permalink="https://luongnv.com/news/reports/2026-12-14-morning.html#story-openai-q4-revenue-shortfall"><summary>Share</summary><div class="share-panel"><div class="share-field"><label for="share-x-story-openai-q4-revenue-shortfall">Draft for X</label><textarea id="share-x-story-openai-q4-revenue-shortfall" class="share-text share-text-x" rows="9" aria-describedby="share-x-story-openai-q4-revenue-shortfall-count">UPDATE: OpenAI missed most of its November revenue targets, with enterprise sales 42% short of plan, the WSJ reports
+
+Source: TechCrunch; via The AI Gazette</textarea><p class="share-count" id="share-x-story-openai-q4-revenue-shortfall-count">180 of 280 characters, link counted as 23; X adds the link after the text.</p><p class="share-actions"><a class="share-post-x" href="https://x.com/intent/post?text=UPDATE%3A%20OpenAI%20missed%20most%20of%20its%20November%20revenue%20targets%2C%20with%20enterprise%20sales%2042%25%20short%20of%20plan%2C%20the%20WSJ%20reports%0A%0ASource%3A%20TechCrunch%3B%20via%20The%20AI%20Gazette&amp;url=https%3A%2F%2Fluongnv.com%2Fnews%2Freports%2F2026-12-14-morning.html%23story-openai-q4-revenue-shortfall" target="_blank" rel="noopener noreferrer">Post on X</a> &middot; <a class="share-copy-x" href="https://luongnv.com/news/reports/2026-12-14-morning.html#story-openai-q4-revenue-shortfall">Copy X draft</a></p></div><div class="share-field"><label for="share-li-story-openai-q4-revenue-shortfall">Draft for LinkedIn</label><textarea id="share-li-story-openai-q4-revenue-shortfall" class="share-text share-text-li" rows="12">UPDATE: OpenAI missed most of its November revenue targets, with enterprise sales 42% short of plan, the WSJ reports
+
+→ OpenAI missed most of its revenue targets in November, and its growth has slowed sharply since the summer and early autumn, the Wall Street Journal reports, as summarised by TechCrunch on Saturday evening.
+
+https://luongnv.com/news/reports/2026-12-14-morning.html#story-openai-q4-revenue-shortfall
+Source: TechCrunch; via The AI Gazette
+#AI #AINews</textarea><p class="share-actions"><a class="share-post-li" href="https://www.linkedin.com/feed/?shareActive=true&amp;text=UPDATE%3A%20OpenAI%20missed%20most%20of%20its%20November%20revenue%20targets%2C%20with%20enterprise%20sales%2042%25%20short%20of%20plan%2C%20the%20WSJ%20reports%0A%0A%E2%86%92%20OpenAI%20missed%20most%20of%20its%20revenue%20targets%20in%20November%2C%20and%20its%20growth%20has%20slowed%20sharply%20since%20the%20summer%20and%20early%20autumn%2C%20the%20Wall%20Street%20Journal%20reports%2C%20as%20summarised%20by%20TechCrunch%20on%20Saturday%20evening.%0A%0Ahttps%3A%2F%2Fluongnv.com%2Fnews%2Freports%2F2026-12-14-morning.html%23story-openai-q4-revenue-shortfall%0ASource%3A%20TechCrunch%3B%20via%20The%20AI%20Gazette%0A%23AI%20%23AINews" target="_blank" rel="noopener noreferrer">Post on LinkedIn</a> &middot; <a class="share-copy-li" href="https://luongnv.com/news/reports/2026-12-14-morning.html#story-openai-q4-revenue-shortfall">Copy LinkedIn draft</a></p></div><p class="share-actions"><a class="share-copy-link" href="https://luongnv.com/news/reports/2026-12-14-morning.html#story-openai-q4-revenue-shortfall">Copy link</a></p><p class="share-status" aria-live="polite"></p></div></details></article></div><div class="cell"><article class="dispatch fresh-new" id="story-albanese-frontier-model-access" aria-labelledby="h-albanese-frontier-model-access"><p class="kicker"><span class="section-name">Industry &amp; policy</span> <span class="freshness">New</span></p><h3 id="h-albanese-frontier-model-access">Albanese presses the heads of Anthropic, OpenAI and Google for Australian access to frontier AI models after a wave of AI-powered cyberattacks</h3><p class="dates"><span class="label">Published:</span> <time datetime="2026-12-14T03:16:14+01:00">14 Dec 2026, 03:16 CET</time></p><div class="story-body"><p>Australian Prime Minister <mark class="hl">Anthony Albanese</mark> met the chief executives of Anthropic, OpenAI and Google on the sidelines of the G20 leaders&#x27; summit in Miami and raised Australia&#x27;s <mark class="hl">access to frontier AI models</mark> for cyber defence, ABC News reports.</p><p>Australian businesses including <mark class="hl">Woolworths, NAB, Australia Post and Bunnings</mark> have been hit by what ABC calls major AI-powered cyberattacks over the past two weeks, along with government departments such as the federal Attorney-General&#x27;s Department.</p><p>&#x27;We very explicitly today have spoken about access to the frontier models and indeed, without going into all of the detail for security reasons, they have been of great assistance to the Australian Signals Directorate,&#x27; Albanese said. Before the meeting, OpenAI chief executive Sam Altman said in a statement that the company had written to the prime minister and had <mark class="hl">found no evidence linking its models</mark> to the Australian incidents it examined.</p></div><aside class="analysis" aria-label="Analysis"><p><span class="label">Analysis &mdash; why it matters.</span> Analysis: governments are starting to treat access to the strongest models as part of national cyber defence, negotiated directly between heads of government and lab chiefs. Countries without a seat at that table may find their defenders a step behind attackers.</p></aside><p class="caveat"><span class="label">Caveat.</span> ABC News is the only source read. No joint statement or agreement was published, and which tools the attackers used has not been established publicly. The Australian Financial Review reported that OpenAI told the prime minister that criminals used Chinese AI models; that article is paywalled and was not read.</p><section class="sources" aria-label="Sources"><p class="label">Sources</p><ol><li><a class="source-link" data-source-type="reporting" href="https://www.abc.net.au/news/2026-12-14/albanese-meets-ai-ceos/107496640" rel="noopener noreferrer">ABC News (Australia): Albanese pushes for frontier AI model access in meeting with Anthropic, OpenAI, Google CEOs in Miami</a> <span class="source-meta">(reporting) <span class="label">Checked:</span> <time datetime="2026-12-14T05:37:20+01:00">14 Dec 2026, 05:37 CET</time></span></li></ol></section><details class="share share-drafts" data-permalink="https://luongnv.com/news/reports/2026-12-14-morning.html#story-albanese-frontier-model-access"><summary>Share</summary><div class="share-panel"><div class="share-field"><label for="share-x-story-albanese-frontier-model-access">Draft for X</label><textarea id="share-x-story-albanese-frontier-model-access" class="share-text share-text-x" rows="9" aria-describedby="share-x-story-albanese-frontier-model-access-count">Albanese presses the heads of Anthropic, OpenAI and Google for Australian access to frontier AI models after a wave of AI-powered cyberattacks
+
+Source: ABC News (Australia); via The AI Gazette</textarea><p class="share-count" id="share-x-story-albanese-frontier-model-access-count">216 of 280 characters, link counted as 23; X adds the link after the text.</p><p class="share-actions"><a class="share-post-x" href="https://x.com/intent/post?text=Albanese%20presses%20the%20heads%20of%20Anthropic%2C%20OpenAI%20and%20Google%20for%20Australian%20access%20to%20frontier%20AI%20models%20after%20a%20wave%20of%20AI-powered%20cyberattacks%0A%0ASource%3A%20ABC%20News%20%28Australia%29%3B%20via%20The%20AI%20Gazette&amp;url=https%3A%2F%2Fluongnv.com%2Fnews%2Freports%2F2026-12-14-morning.html%23story-albanese-frontier-model-access" target="_blank" rel="noopener noreferrer">Post on X</a> &middot; <a class="share-copy-x" href="https://luongnv.com/news/reports/2026-12-14-morning.html#story-albanese-frontier-model-access">Copy X draft</a></p></div><div class="share-field"><label for="share-li-story-albanese-frontier-model-access">Draft for LinkedIn</label><textarea id="share-li-story-albanese-frontier-model-access" class="share-text share-text-li" rows="12">Albanese presses the heads of Anthropic, OpenAI and Google for Australian access to frontier AI models after a wave of AI-powered cyberattacks
+
+https://luongnv.com/news/reports/2026-12-14-morning.html#story-albanese-frontier-model-access
+Source: ABC News (Australia); via The AI Gazette
+#AI #AINews</textarea><p class="share-actions"><a class="share-post-li" href="https://www.linkedin.com/feed/?shareActive=true&amp;text=Albanese%20presses%20the%20heads%20of%20Anthropic%2C%20OpenAI%20and%20Google%20for%20Australian%20access%20to%20frontier%20AI%20models%20after%20a%20wave%20of%20AI-powered%20cyberattacks%0A%0Ahttps%3A%2F%2Fluongnv.com%2Fnews%2Freports%2F2026-12-14-morning.html%23story-albanese-frontier-model-access%0ASource%3A%20ABC%20News%20%28Australia%29%3B%20via%20The%20AI%20Gazette%0A%23AI%20%23AINews" target="_blank" rel="noopener noreferrer">Post on LinkedIn</a> &middot; <a class="share-copy-li" href="https://luongnv.com/news/reports/2026-12-14-morning.html#story-albanese-frontier-model-access">Copy LinkedIn draft</a></p></div><p class="share-actions"><a class="share-copy-link" href="https://luongnv.com/news/reports/2026-12-14-morning.html#story-albanese-frontier-model-access">Copy link</a></p><p class="share-status" aria-live="polite"></p></div></details></article></div></div></section>
+<section class="paper-section" aria-labelledby="kp-title"><h2 id="kp-title">Key patterns &mdash; editorial analysis</h2><div class="box"><ul><li>AI-produced mathematics is now checked by <mark class="hl">machines within hours</mark>, but peer review of the papers themselves has not caught up.</li><li>Frontier-lab chiefs are arguing about pace and safety in public, while their companies&#x27; revenue and access deals face more scrutiny from investors and governments.</li></ul></div></section>
+<section class="paper-section colophon" aria-labelledby="col-title"><h2 id="col-title">Source coverage &amp; colophon</h2><div class="grid-cols"><div class="cell"><div class="box"><h3>Collection engine</h3><dl><div><dt>Version</dt><dd>4.6.0</dd></div><div><dt>Ran this edition</dt><dd>yes</dd></div><div><dt>Engine look-back</dt><dd>2 days</dd></div></dl></div></div><div class="cell"><div class="box"><h3>Source status</h3><dl><div><dt>reddit</dt><dd>ok, partial (24 threads; Reddit blocked direct requests with HTTP 403; the Arctic Shift archive supplied posts)</dd></div><div><dt>hackernews</dt><dd>ok (26 stories)</dd></div><div><dt>github</dt><dd>ok (6 items)</dd></div><div><dt>devto</dt><dd>ok (12 articles; tags ai and llm)</dd></div><div><dt>youtube</dt><dd>not searched (yt-dlp not available on this machine)</dd></div><div><dt>polymarket</dt><dd>not used: blocked in France (ANJ)</dd></div><div><dt>x</dt><dd>6 posts read via web search + public oEmbed (partial; not a full X search)</dd></div></dl></div></div><div class="cell"><div class="box"><h3>Coverage notes</h3><ul><li>The installed last30days engine (4.6.0) finished (exit 0) with evidence from Reddit, Hacker News, dev.to and GitHub. Its clusters were mostly resurfaced items (a November paper on how much text AI writes, a May survey on AI-made content) and a security write-up first published on 11 December; the stories here were found through news feeds, a Hacker News scan of the window and web reads, then checked against primary sources where they exist.</li><li>Polymarket not used: blocked in France (ANJ). YouTube not searched (not available on this machine). Reddit returned results only through the Arctic Shift archive, because Reddit blocked direct requests (HTTP 403), so Reddit coverage was partial.</li><li>X: 6 posts read via web search + public oEmbed (partial; not a full X search). Four site:x.com searches (OpenAI&#x27;s math papers, the 60 Minutes interview, WhatsApp&#x27;s AI-agent cut-off, Anthropic&#x27;s user survey); the 60 Minutes and CBS News posts only confirmed when the interview aired, and none is quoted.</li><li>Paywalled and not read: the Wall Street Journal&#x27;s OpenAI revenue report (cited through TechCrunch) and the Australian Financial Review&#x27;s report on what OpenAI told the prime minister. CBS News&#x27;s page refused a plain request (HTTP 406) and was read through a web-extraction tool and a browser-like request.</li><li>Considered and not carried, all published before this window: Tracebit&#x27;s video-game lures for AI hacking agents (9 December), AIR Security&#x27;s AI Hulud report on poisoned agent configuration files (11 December), the cryptographers&#x27; open letter asking Anthropic and OpenAI for research access (11 December), Senator Cotton&#x27;s open-model bill (10 December), Google&#x27;s pause of work with Mercor (reported by Forbes on 11 December), Nasdaq&#x27;s index changes adding Anthropic (11 December) and Nvidia&#x27;s Nanolize code-shrinking harness (7 December).</li><li>Meta&#x27;s WhatsApp cut-off for rival AI agents takes effect today as announced; the UK investigation was carried on 10 December, and Israel&#x27;s reported move to seek an injunction could not be checked against a primary source in time.</li><li>Newsletter leads from the Iris mail bot (13 and 14 December files): the GPT-6.3 Astra system card and Newsom&#x27;s AI shutdown order were carried by earlier editions; the WhatsApp cut-off is covered by the note above; the cryptographers&#x27; letter falls outside the window; Google&#x27;s Gemini Live redesign, an interface change, is left out; Microsoft&#x27;s Copilot Code preview, the Character.AI bankruptcy sale, the Pangram detector rows, Lieferando&#x27;s AI menu photos and an Oregon cheese shop&#x27;s AI mix-up could not be checked against primary sources in time and are left out.</li><li>No browser-cookie access, optional service or credential signup, paid enrichment, TLS bypass, Job Alerts edits or schedule changes were used. Research logs and full provenance remain private.</li></ul></div></div><div class="cell"><div class="box"><h3>Engine footer</h3><p class="engine-footer">---
+ All agents reported back!
+├─  Reddit: 24 threads │ 10 upvotes │ 1,969 comments
+├─  HN: 26 stories │ 991 points │ 595 comments
+├─  dev.to: 12 articles │ 65 reactions │ 13 comments
+├─  GitHub: 6 items │ 29 reactions │ 18 comments
+├─  Top voices: r/artificial, r/technology, r/singularity
+---</p></div></div><div class="cell"><div class="box"><h3>This edition</h3><ul><li><a href="2026-12-14-morning.json" download>Exact input JSON</a></li><li><a href="2026-12-14-morning.md">Markdown text</a></li><li><a href="2026-12-14-morning.html">Permanent page</a></li></ul></div></div></div></section>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>The AI Gazette is a locally rendered digest. Each dispatch separates reported facts, labeled analysis and caveats, and cites the sources checked at the times shown. Background items are older or undated context, not new reporting.</p>
+<p>Rendered as static HTML with inline styles and one inline share-panel script; no cookies or analytics. Typefaces are requested from Google Fonts (fonts.googleapis.com, fonts.gstatic.com); if that request is blocked, Georgia, Times or another installed serif is used.</p>
+</div></footer>
+<script id="share-drafts">(function () {
+  "use strict";
+  var LIMIT = 280;
+  var LINK = 23;
+  var LIGHT = [[0x0000, 0x10FF], [0x2000, 0x200D], [0x2010, 0x201F], [0x2032, 0x2037]];
+  var URL_RE = /https?:\/\/[!-~]*[A-Za-z0-9\/\-_+=#&@]/gi;
+  function weight(text) {
+    var total = 0;
+    for (var i = 0; i < text.length; i += 1) {
+      var cp = text.codePointAt(i);
+      var light = false;
+      if (cp > 0xFFFF) { i += 1; }
+      for (var j = 0; j < LIGHT.length; j += 1) {
+        if (cp >= LIGHT[j][0] && cp <= LIGHT[j][1]) { light = true; }
+      }
+      total += light ? 1 : 2;
+    }
+    return total;
+  }
+  function xLength(text) {
+    var total = 0;
+    var pos = 0;
+    var m;
+    URL_RE.lastIndex = 0;
+    while ((m = URL_RE.exec(text)) !== null) {
+      total += weight(text.slice(pos, m.index)) + LINK;
+      pos = m.index + m[0].length;
+    }
+    return total + weight(text.slice(pos)) + 1 + LINK;
+  }
+  function countText(n) {
+    var over = n > LIMIT ? " \u2014 " + (n - LIMIT) + " over the limit" : "";
+    return n + " of " + LIMIT + " characters, link counted as " + LINK + over + "; X adds the link after the text.";
+  }
+  function enc(text) {
+    return encodeURIComponent(text).replace(/[!'()*]/g, function (c) {
+      return "%" + c.charCodeAt(0).toString(16).toUpperCase();
+    });
+  }
+  function wire(panel) {
+    var permalink = panel.getAttribute("data-permalink");
+    var xBox = panel.querySelector("textarea.share-text-x");
+    var liBox = panel.querySelector("textarea.share-text-li");
+    var xPost = panel.querySelector("a.share-post-x");
+    var liPost = panel.querySelector("a.share-post-li");
+    var count = panel.querySelector(".share-count");
+    var status = panel.querySelector(".share-status");
+    if (!permalink || !xBox || !liBox || !xPost || !liPost || !count || !status) { return; }
+    function announce(message) { status.textContent = message; }
+    function refresh() {
+      count.textContent = countText(xLength(xBox.value));
+      xPost.setAttribute("href", "https://x.com/intent/post?text=" + enc(xBox.value) + "&url=" + enc(permalink));
+      liPost.setAttribute("href", "https://www.linkedin.com/feed/?shareActive=true&text=" + enc(liBox.value));
+    }
+    function selectFallback(box, start, end) {
+      box.focus();
+      if (typeof start === "number") { box.setSelectionRange(start, end); } else { box.select(); }
+    }
+    function copy(text, done, failed) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () { announce(done); }, failed);
+      } else {
+        failed();
+      }
+    }
+    function copyDraft(text, box, done, failedMessage) {
+      copy(text, done, function () {
+        selectFallback(box);
+        announce(failedMessage || "Copy failed \u2014 the draft is selected; press Ctrl+C or Command+C.");
+      });
+    }
+    function on(selector, handler) {
+      var el = panel.querySelector(selector);
+      if (el) { el.addEventListener("click", handler); }
+    }
+    xBox.addEventListener("input", refresh);
+    liBox.addEventListener("input", refresh);
+    refresh();
+    on("a.share-post-x", refresh);
+    on("a.share-post-li", function () {
+      refresh();
+      copyDraft(liBox.value, liBox, "Copied the LinkedIn draft. If LinkedIn opens with an empty box, paste it there.",
+        "Copy failed \u2014 if LinkedIn opened empty, come back here: the draft is selected; press Ctrl+C or Command+C.");
+    });
+    on("a.share-copy-x", function (event) {
+      event.preventDefault();
+      copyDraft(xBox.value + "\n" + permalink, xBox, "Copied the X draft and the link.");
+    });
+    on("a.share-copy-li", function (event) {
+      event.preventDefault();
+      copyDraft(liBox.value, liBox, "Copied the LinkedIn draft.");
+    });
+    on("a.share-copy-link", function (event) {
+      event.preventDefault();
+      copy(permalink, "Copied the link.", function () {
+        var at = liBox.value.indexOf(permalink);
+        if (at >= 0) {
+          selectFallback(liBox, at, at + permalink.length);
+          announce("Copy failed \u2014 the link is selected in the LinkedIn draft; press Ctrl+C or Command+C.");
+        } else {
+          announce("Copy failed \u2014 copy the link by hand: " + permalink);
+        }
+      });
+    });
+  }
+  var panels = document.querySelectorAll("details.share-drafts");
+  for (var k = 0; k < panels.length; k += 1) { wire(panels[k]); }
+}());</script>
+</body>
+</html>
