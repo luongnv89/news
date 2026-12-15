@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The AI Gazette — Morning edition, Tuesday 15 December 2026</title>
+<meta name="description" content="Morning edition of The AI Gazette, issue 2026-12-15-morning.">
+<meta name="referrer" content="no-referrer">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&amp;family=Playfair+Display:wght@700;900&amp;family=UnifrakturMaguntia&amp;display=swap">
+<style>
+:root {
+  --paper: #f4ecd8;
+  --ink: #1a1a1a;
+  --font-masthead: "UnifrakturMaguntia", "Old English Text MT", "Goudy Text MT", "Playfair Display", Georgia, "Times New Roman", Times, serif;
+  --font-display: "Playfair Display", Georgia, "Times New Roman", Times, serif;
+  --font-body: "Old Standard TT", Georgia, "Times New Roman", Times, serif;
+  --gutter: 12px;
+  --half-gap: 12px;
+  color-scheme: light;
+}
+*, *::before, *::after { box-sizing: border-box; border-radius: 0; box-shadow: none; text-shadow: none; }
+html { background: #f4ecd8; color: #1a1a1a; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body {
+  margin: 0; width: 100%; background: var(--paper); color: var(--ink);
+  font-family: var(--font-body); font-size: 1.0625rem; line-height: 1.35;
+  overflow-wrap: break-word;
+}
+a { color: var(--ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 2px; }
+a:hover { text-decoration-thickness: 2px; }
+a:focus, a:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+h1, h2, h3 { font-family: var(--font-display); font-weight: 700; line-height: 1.12; margin: 0; hyphens: manual; }
+p, ul, ol, dl, dd, blockquote, figure { margin: 0; }
+main p, main li, main dd, .site-footer p { text-align: justify; hyphens: auto; -webkit-hyphens: auto; orphans: 3; widows: 3; }
+.wrap { width: 100%; max-width: none; margin: 0; padding: 0 var(--gutter); }
+.skip-link { position: absolute; left: 8px; top: -200px; background: var(--paper); color: var(--ink); border: 1px solid var(--ink); padding: 4px 10px; font-weight: 700; }
+.skip-link:focus { top: 8px; }
+.label { font-variant: small-caps; font-weight: 700; letter-spacing: 0.06em; }
+
+/* Masthead */
+.site-header { padding-top: 10px; }
+.masthead { text-align: center; }
+.brand {
+  display: block; font-family: var(--font-masthead); font-weight: 400;
+  font-size: clamp(2.4rem, 10vw, 8rem); line-height: 1.05; color: var(--ink);
+  text-decoration: none; padding: 4px 0 2px; border-top: 1px solid var(--ink);
+  overflow-wrap: anywhere;
+}
+.brand:hover { text-decoration: underline; }
+.tagline { font-style: italic; font-size: 1.05rem; padding: 0 0 6px; text-align: center; }
+.dateline {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline;
+  gap: 2px 16px; border-top: 4px double var(--ink); border-bottom: 4px double var(--ink);
+  padding: 4px 0; font-size: 0.95rem; font-variant: small-caps; letter-spacing: 0.05em;
+}
+.dateline p { margin: 0; }
+.site-nav { display: flex; flex-wrap: wrap; justify-content: center; border-bottom: 1px solid var(--ink); padding: 4px 0; }
+.site-nav a { padding: 2px 12px; border-left: 1px solid var(--ink); text-transform: uppercase; letter-spacing: 0.12em; font-size: 0.85rem; font-weight: 700; }
+.site-nav a:first-child { border-left: 0; }
+
+/* Lead */
+main { padding-top: 12px; padding-bottom: 12px; }
+.lead { border-bottom: 1px solid var(--ink); padding-bottom: 10px; margin-bottom: 12px; }
+.lead h1 {
+  text-align: center; font-weight: 900; font-size: clamp(1.6rem, 4.5vw, 3rem);
+  text-transform: uppercase; letter-spacing: 0.02em; padding: 4px 0 8px;
+  border-bottom: 1px solid var(--ink); margin-bottom: 8px;
+}
+main p.window-line { text-align: center; font-style: italic; margin-bottom: 8px; }
+.lead-note { font-size: 1.12rem; line-height: 1.35; }
+.lead-note::first-letter {
+  float: left; font-family: var(--font-display); font-weight: 900;
+  font-size: 3.6em; line-height: 0.82; padding: 6px 8px 0 0;
+}
+main p.tally { text-align: center; font-variant: small-caps; letter-spacing: 0.06em; margin-top: 8px; clear: both; }
+
+/* Section titles */
+.paper-section { margin: 0 0 16px; }
+.paper-section > h2 {
+  text-align: center; font-size: 1.1rem; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 0.2em; border-top: 4px double var(--ink); border-bottom: 1px solid var(--ink);
+  padding: 4px 0; margin-bottom: 10px;
+}
+main p.section-note { text-align: center; font-style: italic; margin-bottom: 10px; }
+
+/* Ruled newspaper grid: 1 column, 2 from 640px, 3 from 1024px. */
+.grid-cols { display: grid; grid-template-columns: minmax(0, 1fr); column-gap: 0; row-gap: 0; }
+.grid-cols > .cell { min-width: 0; padding: 0 0 14px; }
+
+/* Dispatch boxes */
+.dispatch { border: 1px solid var(--ink); padding: 8px 10px 10px; font-size: 1rem; line-height: 1.35; overflow-wrap: anywhere; break-inside: avoid; page-break-inside: avoid; }
+.dispatch.fresh-new { border: 4px double var(--ink); }
+main .dispatch p.kicker { text-align: center; font-variant: small-caps; letter-spacing: 0.1em; font-weight: 700; border-bottom: 1px solid var(--ink); padding-bottom: 3px; margin-bottom: 5px; }
+.kicker .freshness { text-transform: uppercase; letter-spacing: 0.14em; border: 1px solid var(--ink); padding: 0 5px; margin-left: 6px; font-variant: normal; font-size: 0.85rem; }
+.dispatch h3 { font-weight: 900; font-size: 1.32rem; text-transform: uppercase; text-align: center; letter-spacing: 0.005em; margin: 2px 0 6px; overflow-wrap: anywhere; }
+.dispatch.is-background h3 { font-size: 1.08rem; font-weight: 700; }
+main .dispatch p.dates { text-align: center; font-size: 0.92rem; border-bottom: 1px solid var(--ink); padding-bottom: 4px; margin-bottom: 6px; }
+.story-body p + p { margin-top: 6px; text-indent: 1.2em; }
+.analysis, .caveat, .quotes, .sources { border-top: 1px solid var(--ink); margin-top: 7px; padding-top: 5px; }
+.analysis { font-style: italic; }
+.analysis .label, .caveat .label { font-style: normal; }
+.caveat { font-weight: 700; }
+.quotes blockquote { margin: 4px 0 0; padding-left: 10px; border-left: 1px solid var(--ink); }
+.quotes blockquote + blockquote { margin-top: 6px; }
+main .quotes p.attribution { text-align: right; font-size: 0.92rem; }
+.sources ol { margin: 3px 0 0; padding-left: 1.4em; }
+main .sources li, main .box li, main .box dd { text-align: left; }
+.sources li { font-size: 0.95rem; margin-top: 3px; }
+.source-link { font-weight: 700; }
+.source-meta { font-style: italic; }
+
+/* Notices, key patterns, colophon */
+main p.empty-notice { border: 4px double var(--ink); padding: 10px 12px; text-align: center; font-style: italic; font-size: 1.1rem; margin-bottom: 14px; }
+.box { border: 1px solid var(--ink); padding: 8px 10px 10px; font-size: 0.98rem; }
+.box h3 { font-size: 1rem; text-transform: uppercase; letter-spacing: 0.12em; text-align: center; border-bottom: 1px solid var(--ink); padding-bottom: 4px; margin-bottom: 6px; }
+.box ul { list-style: none; padding: 0; }
+.box li { padding-left: 1.1em; text-indent: -1.1em; margin-top: 3px; }
+.box li::before { content: "\2014\00a0"; }
+.box dl > div { margin-top: 3px; }
+.box dt { display: inline; font-variant: small-caps; font-weight: 700; letter-spacing: 0.04em; }
+.box dt::after { content: ":"; }
+.box dd { display: inline; margin-left: 4px; }
+.engine-footer { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 0.95rem; }
+main p.engine-footer { text-align: left; }
+
+/* Archive */
+.table-scroll { width: 100%; overflow-x: auto; border-top: 4px double var(--ink); border-bottom: 1px solid var(--ink); }
+.archive-table { width: 100%; border-collapse: collapse; font-size: 1rem; }
+.archive-table th, .archive-table td { text-align: left; vertical-align: top; padding: 5px 8px; border-bottom: 1px solid var(--ink); border-left: 1px solid var(--ink); }
+.archive-table th:first-child, .archive-table td:first-child { border-left: 0; padding-left: 0; }
+.archive-table th { font-variant: small-caps; letter-spacing: 0.08em; }
+
+.site-footer { border-top: 4px double var(--ink); margin-top: 8px; padding: 8px 0 16px; font-size: 0.95rem; }
+.site-footer p + p { margin-top: 6px; }
+
+@media (min-width: 640px) {
+  :root { --gutter: 16px; }
+  .grid-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grid-cols > .cell { padding: 0 var(--half-gap) 14px; border-left: 1px solid var(--ink); }
+  .grid-cols > .cell:nth-child(2n+1) { border-left: 0; padding-left: 0; }
+  .grid-cols > .cell:nth-child(2n) { padding-right: 0; }
+}
+@media (min-width: 1024px) {
+  .grid-cols { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .grid-cols > .cell:nth-child(n) { padding: 0 var(--half-gap) 14px; border-left: 1px solid var(--ink); }
+  .grid-cols > .cell:nth-child(3n+1) { border-left: 0; padding-left: 0; }
+  .grid-cols > .cell:nth-child(3n) { padding-right: 0; }
+}
+@media (max-width: 639px) {
+  .dateline { flex-direction: column; align-items: center; gap: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+@media print {
+  @page { margin: 12mm; }
+  html, body { background: #f4ecd8 !important; color: #1a1a1a !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .skip-link, .site-nav { display: none !important; }
+  .grid-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grid-cols > .cell:nth-child(n) { padding: 0 var(--half-gap) 14px; border-left: 1px solid var(--ink); }
+  .grid-cols > .cell:nth-child(2n+1) { border-left: 0; padding-left: 0; }
+  .grid-cols > .cell:nth-child(2n) { padding-right: 0; }
+  .brand { font-size: 3.4rem; }
+  .table-scroll { overflow: visible; }
+  a.source-link::after { content: " <" attr(href) ">"; font-weight: 400; font-size: 0.85em; overflow-wrap: anywhere; }
+}
+.share-drafts { margin-top: 8px; padding-top: 5px; border-top: 1px solid var(--ink); font-size: 0.95rem;
+  text-align: left; hyphens: manual; overflow-wrap: break-word; }
+.share-drafts > summary { display: inline-block; cursor: pointer; list-style: none; font-variant: small-caps;
+  font-weight: 700; letter-spacing: 0.06em; text-decoration: underline; text-decoration-thickness: 1px;
+  text-underline-offset: 2px; }
+.share-drafts > summary::-webkit-details-marker { display: none; }
+.share-drafts > summary:hover { text-decoration-thickness: 2px; }
+.share-drafts > summary:focus, .share-drafts > summary:focus-visible,
+.share-drafts .share-text:focus { outline: 2px solid var(--ink); outline-offset: 2px; }
+.share-panel { margin-top: 5px; }
+main .share-drafts p, main .share-drafts a { text-align: left; hyphens: manual; }
+.share-field + .share-field, .share-panel > .share-actions { margin-top: 8px; }
+.share-drafts label { display: block; font-variant: small-caps; font-weight: 700; letter-spacing: 0.04em; }
+.share-text { display: block; width: 100%; max-width: 100%; margin: 3px 0 0; padding: 4px; border: 1px solid var(--ink);
+  background: transparent; color: var(--ink); font-family: var(--font-body); font-size: 1rem; line-height: 1.35;
+  resize: vertical; }
+main .share-drafts p.share-count { font-size: 0.9rem; font-style: italic; margin-top: 2px; }
+.share-drafts .share-actions { margin-top: 3px; }
+.share-drafts a { color: var(--ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 2px; }
+.share-drafts a:hover { text-decoration-thickness: 2px; }
+main .share-drafts p.share-status { font-style: italic; margin-top: 3px; }
+@media print { .share-drafts { display: none !important; } }
+/* Reader's highlighter: a muted ink wash, as if marked by hand with an old highlighter. */
+mark.hl{background:rgba(201,162,39,.30);color:inherit;padding:0;margin:0;
+  -webkit-box-decoration-break:clone;box-decoration-break:clone;
+  -webkit-print-color-adjust:exact;print-color-adjust:exact}
+.analysis mark.hl,.caveat mark.hl{background:rgba(201,162,39,.24)}
+@media print{mark.hl{background:rgba(201,162,39,.30)}}
+
+.public-nav { text-align: center; padding: 4px 0; border-bottom: 1px solid var(--ink); }
+@media print { .public-nav { display: none !important; } }
+</style>
+<!--running-head-css--><style>
+html { scroll-padding-top: 3.2rem; }
+.running-head {
+  position: sticky; top: 0; z-index: 100; width: 100%;
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 16px;
+  background: var(--paper, #f4ecd8); color: var(--ink, #1a1a1a);
+  border-bottom: 3px double var(--ink, #1a1a1a);
+  padding: 4px var(--gutter, 12px) 3px;
+  font-family: var(--font-body, Georgia, serif); font-size: 0.82rem; line-height: 1.3;
+  font-variant: small-caps; letter-spacing: 0.06em;
+}
+.running-head .rh-title { font-weight: 700; }
+.running-head .rh-url { font-variant: normal; letter-spacing: 0; font-style: italic; overflow-wrap: anywhere; }
+@media (max-width: 639px) { .running-head { font-size: 0.74rem; } }
+@media print { .running-head { display: none !important; } }
+</style><!--/running-head-css-->
+</head>
+<body class="page page-report">
+<a class="skip-link" href="#main">Skip to content</a>
+<!--running-head--><div class="running-head" role="note" aria-label="Where this page is from"><span class="rh-title">The AI Gazette · Morning edition · Tuesday 15 December 2026</span><span class="rh-url">luongnv.com/news/reports/2026-12-15-morning.html</span></div><!--/running-head-->
+<header class="site-header">
+<div class="wrap masthead">
+<a class="brand" href="../index.html">The AI Gazette</a>
+<p class="tagline">Models, machines, and matters of consequence</p>
+<div class="dateline"><p>Paris, <time datetime="2026-12-15T05:39:30+01:00">Tuesday 15 December 2026</time></p><p>Morning edition &middot; No. 2026-12-15-morning</p><p>Issued 05:39 CET</p><p>Price: Complimentary</p></div>
+</div>
+<nav class="wrap" aria-label="Site"><div class="site-nav"><a href="../index.html">Latest edition</a><a href="../archive.html">Archive</a><a href="2026-12-15-morning.html">This edition</a><a href="2026-12-15-morning.md">Markdown</a><a href="2026-12-15-morning.json">JSON</a></div></nav>
+<nav class="wrap" aria-label="Editions and downloads"><p class="public-nav"><a href="../index.html">Latest edition</a> &middot; <a href="../archive.html">Archive</a> &middot; <a href="2026-12-15-morning.html">This edition (HTML)</a></p></nav>
+</header>
+<main id="main" class="wrap">
+<section class="lead" aria-labelledby="lead-title"><h1 id="lead-title">Morning edition &mdash; Tuesday 15 December 2026</h1><p class="window-line">Reporting window: <time datetime="2026-12-14T11:00:00+01:00">14 Dec 2026, 11:00 CET</time> to <time datetime="2026-12-15T05:37:00+01:00">15 Dec 2026, 05:37 CET</time> (Paris time). Issued <time datetime="2026-12-15T05:39:30+01:00">15 Dec 2026, 05:39 CET</time>.</p><p class="lead-note">Monday evening turned into a race for the user&#x27;s screen. OpenAI launched <mark class="hl">Skydive</mark>, a voice-driven mode of the ChatGPT Mac app that watches a live feed of the desktop and clicks and types for the user, an hour after Google opened its new <mark class="hl">Gemini agent</mark> tab to consumers in four countries. The same evening, security firms tied an AI attack framework to a wave of break-ins at US government websites through the NemesIIS flaw, Britain&#x27;s competition regulator ordered Meta to keep rival AI agents on WhatsApp, and Oracle reported <mark class="hl">$42 billion</mark> of new cloud contracts. Also inside: Perplexity&#x27;s $35 billion valuation and Senator Hawley&#x27;s bill to ban AI exports to China. This edition&#x27;s window starts at 11:00 Paris time on 14 December rather than at the afternoon edition&#x27;s 16:15, so that Hawley&#x27;s bill, first reported by CBS News at 11:01 and not carried by the afternoon edition, can run; nothing an earlier edition carried is repeated. No new frontier model was released. Seven stories, no padding; vendor speed figures and the security firms&#x27; counts are labelled as claims.</p><p class="tally">7 new or updated dispatches &middot; 0 background items &middot; Previous: <a href="2026-12-14-afternoon.html">2026-12-14-afternoon</a></p></section>
+<section class="paper-section" aria-labelledby="news-title"><h2 id="news-title">The News</h2><div class="grid-cols dispatches"><div class="cell"><article class="dispatch fresh-new" id="story-openai-skydive" aria-labelledby="h-openai-skydive"><p class="kicker"><span class="section-name">Coding &amp; agents</span> <span class="freshness">New</span></p><h3 id="h-openai-skydive">OpenAI launches Skydive, which runs a Mac by voice and, OpenAI says, finishes desktop test tasks in about 2 minutes instead of 11</h3><p class="dates"><span class="label">Published:</span> <time datetime="2026-12-14T19:00:00+01:00">14 Dec 2026, 19:00 CET</time></p><div class="story-body"><p>OpenAI on Monday launched <mark class="hl">Skydive</mark>, a new mode of the ChatGPT desktop app for macOS that sees the screen and clicks, types and moves between apps while the user speaks or types instructions. It is rolling out to <mark class="hl">all Pro users outside the European Economic Area, the UK and Switzerland</mark> and to all Business Premium users worldwide; OpenAI says Windows and the excluded countries will follow.</p><p>Instead of the screenshot-by-screenshot loop of earlier computer use, Skydive sends the model a <mark class="hl">live video feed of the whole desktop</mark>, and the user&#x27;s voice goes in as a stream of audio tokens. OpenAI says the model&#x27;s response time is 17 times faster on its Default tier, and 26 times faster on the Fastest tier, than the same GPT-6.1 Terra model in ChatGPT&#x27;s existing computer use. On the OSWorld 2.1 desktop benchmark, it says accuracy was similar but each task took <mark class="hl">about 2 minutes instead of 11</mark>; the reported average human time is 1.6 hours per task.</p><p>Use draws on ChatGPT and Codex limits. OpenAI says a Pro 100 subscriber who spent the whole allowance on Skydive would get 5 hours a week, Pro 200 10 hours, Pro 500 25 hours at Default speed or 2.7 hours at Fastest, and Business Premium 5 hours. TechCrunch reports OpenAI researcher Hanson Wang saying the Fastest mode can click 300 times a minute.</p><p>OpenAI says images, video and audio from the Skydive app are never stored, though it may keep a transcript, a text summary of the screen and a record of actions if its safety checks flag a concern. A redesigned safety stack checks what Skydive is about to say or do in real time; TechCrunch reports it pairs a probe on the model&#x27;s internal activations with a second reasoning system. Skydive pauses for review before actions such as sending a message or permanently deleting files, and the user can take over by moving the mouse.</p></div><aside class="analysis" aria-label="Analysis"><p><span class="label">Analysis &mdash; why it matters.</span> Analysis: computer-use agents have been slow enough that people watched them rather than worked with them; a mode that reacts in real time, if OpenAI&#x27;s figures hold, makes talking to the desktop a practical interface. The weekly hour caps show how compute-hungry it is.</p></aside><p class="caveat"><span class="label">Caveat.</span> All speed and benchmark figures are <mark class="hl">OpenAI&#x27;s own</mark> and have not been reproduced outside the company. OpenAI&#x27;s RSS feed dates the post 19:00 Paris time; the page shows only the date.</p><aside class="quotes" aria-label="Community reaction"><p class="label">Community reaction (opinion, not verified fact)</p><blockquote><p>&ldquo;This is crazy. This is what Siri promised to be but never achieved.&rdquo;</p><p class="attribution">&mdash; <a href="https://news.ycombinator.com/item?id=50895621" rel="noopener noreferrer">dinga on Hacker News</a></p></blockquote><blockquote><p>&ldquo;I would be a late adopter due to the privacy implications.&rdquo;</p><p class="attribution">&mdash; <a href="https://news.ycombinator.com/item?id=50895475" rel="noopener noreferrer">metabagel on Hacker News</a></p></blockquote></aside><section class="sources" aria-label="Sources"><p class="label">Sources</p><ol><li><a class="source-link" data-source-type="primary" href="https://openai.com/index/meet-skydive/" rel="noopener noreferrer">OpenAI: Meet Skydive</a> <span class="source-meta">(primary source) <span class="label">Checked:</span> <time datetime="2026-12-15T05:36:16+01:00">15 Dec 2026, 05:36 CET</time></span></li><li><a class="source-link" data-source-type="reporting" href="https://techcrunch.com/2026/12/14/openais-skydive-offers-high-speed-voice-controlled-computer-use/" rel="noopener noreferrer">TechCrunch: OpenAI&#x27;s Skydive offers high-speed voice-controlled computer use</a> <span class="source-meta">(reporting) <span class="label">Checked:</span> <time datetime="2026-12-15T05:36:16+01:00">15 Dec 2026, 05:36 CET</time></span></li><li><a class="source-link" data-source-type="community" href="https://news.ycombinator.com/item?id=50895017" rel="noopener noreferrer">Hacker News discussion</a> <span class="source-meta">(community) <span class="label">Checked:</span> <time datetime="2026-12-15T05:36:19+01:00">15 Dec 2026, 05:36 CET</time></span></li></ol></section><details class="share share-drafts" data-permalink="https://luongnv.com/news/reports/2026-12-15-morning.html#story-openai-skydive"><summary>Share</summary><div class="share-panel"><div class="share-field"><label for="share-x-story-openai-skydive">Draft for X</label><textarea id="share-x-story-openai-skydive" class="share-text share-text-x" rows="9" aria-describedby="share-x-story-openai-skydive-count">OpenAI launches Skydive, which runs a Mac by voice and, OpenAI says, finishes desktop test tasks in about 2 minutes instead of 11
+
+→ Use draws on ChatGPT and Codex limits.
+
+Sources: OpenAI, TechCrunch; via The AI Gazette</textarea><p class="share-count" id="share-x-story-openai-skydive-count">245 of 280 characters, link counted as 23; X adds the link after the text.</p><p class="share-actions"><a class="share-post-x" href="https://x.com/intent/post?text=OpenAI%20launches%20Skydive%2C%20which%20runs%20a%20Mac%20by%20voice%20and%2C%20OpenAI%20says%2C%20finishes%20desktop%20test%20tasks%20in%20about%202%20minutes%20instead%20of%2011%0A%0A%E2%86%92%20Use%20draws%20on%20ChatGPT%20and%20Codex%20limits.%0A%0ASources%3A%20OpenAI%2C%20TechCrunch%3B%20via%20The%20AI%20Gazette&amp;url=https%3A%2F%2Fluongnv.com%2Fnews%2Freports%2F2026-12-15-morning.html%23story-openai-skydive" target="_blank" rel="noopener noreferrer">Post on X</a> &middot; <a class="share-copy-x" href="https://luongnv.com/news/reports/2026-12-15-morning.html#story-openai-skydive">Copy X draft</a></p></div><div class="share-field"><label for="share-li-story-openai-skydive">Draft for LinkedIn</label><textarea id="share-li-story-openai-skydive" class="share-text share-text-li" rows="12">OpenAI launches Skydive, which runs a Mac by voice and, OpenAI says, finishes desktop test tasks in about 2 minutes instead of 11
+
+→ OpenAI on Monday launched Skydive, a new mode of the ChatGPT desktop app for macOS that sees the screen and clicks, types and moves between apps while the user speaks or types instructions.
+
+https://luongnv.com/news/reports/2026-12-15-morning.html#story-openai-skydive
+Sources: OpenAI, TechCrunch; via The AI Gazette
+#AI #AINews</textarea><p class="share-actions"><a class="share-post-li" href="https://www.linkedin.com/feed/?shareActive=true&amp;text=OpenAI%20launches%20Skydive%2C%20which%20runs%20a%20Mac%20by%20voice%20and%2C%20OpenAI%20says%2C%20finishes%20desktop%20test%20tasks%20in%20about%202%20minutes%20instead%20of%2011%0A%0A%E2%86%92%20OpenAI%20on%20Monday%20launched%20Skydive%2C%20a%20new%20mode%20of%20the%20ChatGPT%20desktop%20app%20for%20macOS%20that%20sees%20the%20screen%20and%20clicks%2C%20types%20and%20moves%20between%20apps%20while%20the%20user%20speaks%20or%20types%20instructions.%0A%0Ahttps%3A%2F%2Fluongnv.com%2Fnews%2Freports%2F2026-12-15-morning.html%23story-openai-skydive%0ASources%3A%20OpenAI%2C%20TechCrunch%3B%20via%20The%20AI%20Gazette%0A%23AI%20%23AINews" target="_blank" rel="noopener noreferrer">Post on LinkedIn</a> &middot; <a class="share-copy-li" href="https://luongnv.com/news/reports/2026-12-15-morning.html#story-openai-skydive">Copy LinkedIn draft</a></p></div><p class="share-actions"><a class="share-copy-link" href="https://luongnv.com/news/reports/2026-12-15-morning.html#story-openai-skydive">Copy link</a></p><p class="share-status" aria-live="polite"></p></div></details></article></div><div class="cell"><article class="dispatch fresh-new" id="story-gemini-agent-consumer-launch" aria-labelledby="h-gemini-agent-consumer-launch"><p class="kicker"><span class="section-name">Coding &amp; agents</span> <span class="freshness">New</span></p><h3 id="h-gemini-agent-consumer-launch">Google opens a free Gemini agent tab to consumers in the US, Canada, Australia and South Korea, and lets Gemini Live finish errands after a call ends</h3><p class="dates"><span class="label">Published:</span> <time datetime="2026-12-14T18:00:00+01:00">14 Dec 2026, 18:00 CET</time></p><div class="story-body"><p>Google on Monday introduced the <mark class="hl">new Gemini agent</mark>, one continuous conversation in a new &#x27;Agent&#x27; tab of the Gemini app that can organise Google Calendar, draft Gmail replies, compare prices on the web and <mark class="hl">call businesses</mark> on the user&#x27;s behalf. It is rolling out <mark class="hl">free of charge</mark> to eligible users in the US, Canada, Australia and South Korea on Android, iOS, the web, macOS and Windows, with more countries early next year, Google&#x27;s Josh Woodward wrote. The 9 December afternoon edition covered the business version of the agent; this is the consumer launch.</p><p>Google says users can watch progress in an Activity view, take over the screen, and confirm messages or purchases with a voice or one-tap approval, and that background web work runs in hardware-isolated virtual machines on Google Cloud&#x27;s Agent Compute Engine. The agent can watch a product for deals and check out with Google Pay when a promotion appears, and a beta connector for Google Messages on Android is coming soon.</p><p>Gemini Live, the voice mode, gets agentic features on Android and iOS in <mark class="hl">70-plus languages</mark>, powered by a new <mark class="hl">Gemini 4 Live</mark> model: it can work on several tasks in parallel while the user talks, act on what the camera or shared screen shows, and keep working after the user hangs up, sending a notification when done. Google&#x27;s footnote says this excludes the UK and the EEA for now. Google says daily Gemini Live users doubled in the last six months.</p></div><aside class="analysis" aria-label="Analysis"><p><span class="label">Analysis &mdash; why it matters.</span> Analysis: with Meta&#x27;s Muse and OpenAI&#x27;s dots already pitching always-on personal agents, Google is using what it already holds, Gmail, Calendar and saved logins, to make its agent useful with no setup, and giving it away.</p></aside><p class="caveat"><span class="label">Caveat.</span> Usage growth and capability claims are <mark class="hl">Google&#x27;s own</mark>. Europe and the UK are excluded from the agentic Live features for now. TechCrunch notes Google already runs several overlapping agents (the business Gemini agent, Minis and Tasks).</p><aside class="quotes" aria-label="Community reaction"><p class="label">Community reaction (opinion, not verified fact)</p><blockquote><p>&ldquo;I would love to use Gemini given that I have a Pixel... but multi-account access for Google is why I&#x27;m sticking with Claude.&rdquo;</p><p class="attribution">&mdash; <a href="https://news.ycombinator.com/item?id=50894501" rel="noopener noreferrer">kevinsf90 on Hacker News</a></p></blockquote><blockquote><p>&ldquo;Please for the love of G-d stop re-branding your products every 6months.&rdquo;</p><p class="attribution">&mdash; <a href="https://news.ycombinator.com/item?id=50895114" rel="noopener noreferrer">bushbaba on Hacker News</a></p></blockquote></aside><section class="sources" aria-label="Sources"><p class="label">Sources</p><ol><li><a class="source-link" data-source-type="primary" href="https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-agent/" rel="noopener noreferrer">Google: Meet the new Gemini agent, built to stay steps ahead</a> <span class="source-meta">(primary source) <span class="label">Checked:</span> <time datetime="2026-12-15T05:36:27+01:00">15 Dec 2026, 05:36 CET</time></span></li><li><a class="source-link" data-source-type="primary" href="https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-live-agent/" rel="noopener noreferrer">Google: The biggest upgrade to Gemini Live yet</a> <span class="source-meta">(primary source) <span class="label">Checked:</span> <time datetime="2026-12-15T05:36:27+01:00">15 Dec 2026, 05:36 CET</time></span></li><li><a class="source-link" data-source-type="primary" href="https://x.com/GeminiApp/status/2132521556450701476" rel="noopener noreferrer">Google Gemini (@GeminiApp) on X: launch post, 18:02 Paris time</a> <span class="source-meta">(primary source) <span class="label">Checked:</span> <time datetime="2026-12-15T05:33:43+01:00">15 Dec 2026, 05:33 CET</time></span></li><li><a class="source-link" data-source-type="reporting" href="https://techcrunch.com/2026/12/14/googles-new-gemini-agent-takes-on-muse-and-instinct/" rel="noopener noreferrer">TechCrunch: Google&#x27;s new Gemini agent takes on Muse and Instinct</a> <span class="source-meta">(reporting) <span class="label">Checked:</span> <time datetime="2026-12-15T05:36:28+01:00">15 Dec 2026, 05:36 CET</time></span></li><li><a class="source-link" data-source-type="community" href="https://news.ycombinator.com/item?id=50893169" rel="noopener noreferrer">Hacker News discussion</a> <span class="source-meta">(community) <span class="label">Checked:</span> <time datetime="2026-12-15T05:36:30+01:00">15 Dec 2026, 05:36 CET</time></span></li></ol></section><details class="share share-drafts" data-permalink="https://luongnv.com/news/reports/2026-12-15-morning.html#story-gemini-agent-consumer-launch"><summary>Share</summary><div class="share-panel"><div class="share-field"><label for="share-x-story-gemini-agent-consumer-launch">Draft for X</label><textarea id="share-x-story-gemini-agent-consumer-launch" class="share-text share-text-x" rows="9" aria-describedby="share-x-story-gemini-agent-consumer-launch-count">Google opens a free Gemini agent tab to consumers in the US, Canada, Australia and South Korea, and lets Gemini Live finish errands after a call ends
+
+Sources: Google, Google Gemini (@GeminiApp) on X, TechCrunch; via The AI Gazette</textarea><p class="share-count" id="share-x-story-gemini-agent-consumer-launch-count">255 of 280 characters, link counted as 23; X adds the link after the text.</p><p class="share-actions"><a class="share-post-x" href="https://x.com/intent/post?text=Google%20opens%20a%20free%20Gemini%20agent%20tab%20to%20consumers%20in%20the%20US%2C%20Canada%2C%20Australia%20and%20South%20Korea%2C%20and%20lets%20Gemini%20Live%20finish%20errands%20after%20a%20call%20ends%0A%0ASources%3A%20Google%2C%20Google%20Gemini%20%28%40GeminiApp%29%20on%20X%2C%20TechCrunch%3B%20via%20The%20AI%20Gazette&amp;url=https%3A%2F%2Fluongnv.com%2Fnews%2Freports%2F2026-12-15-morning.html%23story-gemini-agent-consumer-launch" target="_blank" rel="noopener noreferrer">Post on X</a> &middot; <a class="share-copy-x" href="https://luongnv.com/news/reports/2026-12-15-morning.html#story-gemini-agent-consumer-launch">Copy X draft</a></p></div><div class="share-field"><label for="share-li-story-gemini-agent-consumer-launch">Draft for LinkedIn</label><textarea id="share-li-story-gemini-agent-consumer-launch" class="share-text share-text-li" rows="12">Google opens a free Gemini agent tab to consumers in the US, Canada, Australia and South Korea, and lets Gemini Live finish errands after a call ends
+
+→ Google&#x27;s footnote says this excludes the UK and the EEA for now.
+→ Google says daily Gemini Live users doubled in the last six months.
+
+https://luongnv.com/news/reports/2026-12-15-morning.html#story-gemini-agent-consumer-launch
+Sources: Google, Google Gemini (@GeminiApp) on X, TechCrunch; via The AI Gazette
+#AI #AINews</textarea><p class="share-actions"><a class="share-post-li" href="https://www.linkedin.com/feed/?shareActive=true&amp;text=Google%20opens%20a%20free%20Gemini%20agent%20tab%20to%20consumers%20in%20the%20US%2C%20Canada%2C%20Australia%20and%20South%20Korea%2C%20and%20lets%20Gemini%20Live%20finish%20errands%20after%20a%20call%20ends%0A%0A%E2%86%92%20Google%27s%20footnote%20says%20this%20excludes%20the%20UK%20and%20the%20EEA%20for%20now.%0A%E2%86%92%20Google%20says%20daily%20Gemini%20Live%20users%20doubled%20in%20the%20last%20six%20months.%0A%0Ahttps%3A%2F%2Fluongnv.com%2Fnews%2Freports%2F2026-12-15-morning.html%23story-gemini-agent-consumer-launch%0ASources%3A%20Google%2C%20Google%20Gemini%20%28%40GeminiApp%29%20on%20X%2C%20TechCrunch%3B%20via%20The%20AI%20Gazette%0A%23AI%20%23AINews" target="_blank" rel="noopener noreferrer">Post on LinkedIn</a> &middot; <a class="share-copy-li" href="https://luongnv.com/news/reports/2026-12-15-morning.html#story-gemini-agent-consumer-launch">Copy LinkedIn draft</a></p></div><p class="share-actions"><a class="share-copy-link" href="https://luongnv.com/news/reports/2026-12-15-morning.html#story-gemini-agent-consumer-launch">Copy link</a></p><p class="share-status" aria-live="polite"></p></div></details></article></div><div class="cell"><article class="dispatch fresh-new" id="story-nemesiis-artex-government-breaches" aria-labelledby="h-nemesiis-artex-government-breaches"><p class="kicker"><span class="section-name">Industry &amp; policy</span> <span class="freshness">New</span></p><h3 id="h-nemesiis-artex-government-breaches">Security firms say attackers used the ARTEX AI framework to break into dozens of US government websites through the NemesIIS flaw; the Patent Office confirms an intrusion</h3><p class="dates"><span class="label">Published:</span> <time datetime="2026-12-14T22:15:00+01:00">14 Dec 2026, 22:15 CET</time></p><div class="story-body"><p>Several security firms say a Chinese-speaking attacker used <mark class="hl">ARTEX</mark>, an agentic AI attack framework, to exploit <mark class="hl">NemesIIS</mark> (CVE-2026-142748), a critical Microsoft .NET flaw, against US government servers, planting webshells hours after working attack code appeared and a day after Microsoft&#x27;s patch, The Register reported on Monday night. The 9 December morning edition reported OpenAI&#x27;s Codex-assisted response to the flaw; the Gazette has followed ARTEX since a 22 October report that a China-aligned group used it.</p><p>Infrawatch told The Register the intruder compromised at least 80 internet-facing US government websites in under 13 hours, including seven federal agencies, three federal courts, 10 state agencies and 45 municipal bodies. SOCRadar said its logs showed 150 webshells on 92 servers across 78 organisations as of Saturday. Hudson Rock, which first described an exposed attacker server on 11 December, said its files covered 91 hostnames, 90 of them ending in .gov.</p><p>The US Patent and Trademark Office confirmed to The Register a <mark class="hl">deliberate intrusion on 11 December</mark> but said there was no evidence that sensitive data was compromised; Kentucky said it isolated an energy-management server after detecting malicious activity. Reuters reported NASA among the victims, but Hudson Rock&#x27;s CTO Alon Gal said his firm <mark class="hl">cannot independently confirm a NASA compromise</mark>. CISA said it is aware of the reporting and is pushing rapid patching.</p></div><aside class="analysis" aria-label="Analysis"><p><span class="label">Analysis &mdash; why it matters.</span> Analysis: this is the clearest public case yet of an AI attack framework turning a fresh patch gap into mass compromise within hours, which shortens the time defenders have to patch.</p></aside><p class="caveat"><span class="label">Caveat.</span> The victim counts come from <mark class="hl">security firms&#x27; readings of exposed attacker files</mark> and differ between firms; Hudson Rock says its counts are not confirmed breaches. How much of each intrusion was run by AI rather than ordinary automation is unknown. Reuters&#x27; NASA report was not read directly.</p><section class="sources" aria-label="Sources"><p class="label">Sources</p><ol><li><a class="source-link" data-source-type="reporting" href="https://www.theregister.com/cyber-crime/2026/12/14/chinese-speaking-cyberattackers-targeted-nasa-doe-other-agencies-using-artex-kit-and-nemesiis-flaw/5316528" rel="noopener noreferrer">The Register: Chinese-speaking cyberattackers targeted NASA, DOE, other agencies using ARTEX kit and NemesIIS flaw</a> <span class="source-meta">(reporting) <span class="label">Checked:</span> <time datetime="2026-12-15T05:36:41+01:00">15 Dec 2026, 05:36 CET</time></span></li><li><a class="source-link" data-source-type="primary" href="https://www.hudsonrock.com/blog/inside-an-exposed-nemesiis-workspace-targeting-government-systems" rel="noopener noreferrer">Hudson Rock: Inside an Exposed NemesIIS Workspace Targeting Government Systems (11 December)</a> <span class="source-meta">(primary source) <span class="label">Checked:</span> <time datetime="2026-12-15T05:36:41+01:00">15 Dec 2026, 05:36 CET</time></span></li></ol></section><details class="share share-drafts" data-permalink="https://luongnv.com/news/reports/2026-12-15-morning.html#story-nemesiis-artex-government-breaches"><summary>Share</summary><div class="share-panel"><div class="share-field"><label for="share-x-story-nemesiis-artex-government-breaches">Draft for X</label><textarea id="share-x-story-nemesiis-artex-government-breaches" class="share-text share-text-x" rows="9" aria-describedby="share-x-story-nemesiis-artex-government-breaches-count">Security firms say attackers used the ARTEX AI framework to break into dozens of US government websites through the NemesIIS flaw; the Patent Office confirms an intrusion
+
+Sources: The Register, Hudson Rock; via The AI Gazette</textarea><p class="share-count" id="share-x-story-nemesiis-artex-government-breaches-count">250 of 280 characters, link counted as 23; X adds the link after the text.</p><p class="share-actions"><a class="share-post-x" href="https://x.com/intent/post?text=Security%20firms%20say%20attackers%20used%20the%20ARTEX%20AI%20framework%20to%20break%20into%20dozens%20of%20US%20government%20websites%20through%20the%20NemesIIS%20flaw%3B%20the%20Patent%20Office%20confirms%20an%20intrusion%0A%0ASources%3A%20The%20Register%2C%20Hudson%20Rock%3B%20via%20The%20AI%20Gazette&amp;url=https%3A%2F%2Fluongnv.com%2Fnews%2Freports%2F2026-12-15-morning.html%23story-nemesiis-artex-government-breaches" target="_blank" rel="noopener noreferrer">Post on X</a> &middot; <a class="share-copy-x" href="https://luongnv.com/news/reports/2026-12-15-morning.html#story-nemesiis-artex-government-breaches">Copy X draft</a></p></div><div class="share-field"><label for="share-li-story-nemesiis-artex-government-breaches">Draft for LinkedIn</label><textarea id="share-li-story-nemesiis-artex-government-breaches" class="share-text share-text-li" rows="12">Security firms say attackers used the ARTEX AI framework to break into dozens of US government websites through the NemesIIS flaw; the Patent Office confirms an intrusion
+
+→ SOCRadar said its logs showed 150 webshells on 92 servers across 78 organisations as of Saturday.
+
+https://luongnv.com/news/reports/2026-12-15-morning.html#story-nemesiis-artex-government-breaches
+Sources: The Register, Hudson Rock; via The AI Gazette
+#AI #AINews</textarea><p class="share-actions"><a class="share-post-li" href="https://www.linkedin.com/feed/?shareActive=true&amp;text=Security%20firms%20say%20attackers%20used%20the%20ARTEX%20AI%20framework%20to%20break%20into%20dozens%20of%20US%20government%20websites%20through%20the%20NemesIIS%20flaw%3B%20the%20Patent%20Office%20confirms%20an%20intrusion%0A%0A%E2%86%92%20SOCRadar%20said%20its%20logs%20showed%20150%20webshells%20on%2092%20servers%20across%2078%20organisations%20as%20of%20Saturday.%0A%0Ahttps%3A%2F%2Fluongnv.com%2Fnews%2Freports%2F2026-12-15-morning.html%23story-nemesiis-artex-government-breaches%0ASources%3A%20The%20Register%2C%20Hudson%20Rock%3B%20via%20The%20AI%20Gazette%0A%23AI%20%23AINews" target="_blank" rel="noopener noreferrer">Post on LinkedIn</a> &middot; <a class="share-copy-li" href="https://luongnv.com/news/reports/2026-12-15-morning.html#story-nemesiis-artex-government-breaches">Copy LinkedIn draft</a></p></div><p class="share-actions"><a class="share-copy-link" href="https://luongnv.com/news/reports/2026-12-15-morning.html#story-nemesiis-artex-government-breaches">Copy link</a></p><p class="share-status" aria-live="polite"></p></div></details></article></div><div class="cell"><article class="dispatch fresh-updated" id="story-cma-meta-whatsapp-ai-agents" aria-labelledby="h-cma-meta-whatsapp-ai-agents"><p class="kicker"><span class="section-name">Industry &amp; policy</span> <span class="freshness">Updated</span></p><h3 id="h-cma-meta-whatsapp-ai-agents">UPDATE: Britain&#x27;s competition regulator orders Meta to keep rival AI agents on WhatsApp while it investigates</h3><p class="dates"><span class="label">Published:</span> <time datetime="2026-12-14T19:11:24+01:00">14 Dec 2026, 19:11 CET</time></p><div class="story-body"><p>The Competition and Markets Authority on Monday <mark class="hl">imposed interim measures</mark> requiring Meta to let other AI agents operate on WhatsApp on the same terms as immediately before the CMA opened its investigation on 9 December, which the 10 December morning edition reported. Then the CMA had only said it was minded to act; the order is now in force while the investigation runs.</p><p>Chief executive Sarah Cardell said the CMA acted &#x27;swiftly given Meta&#x27;s imminent threat to remove rival AI agents from WhatsApp&#x27;. Under the Competition Act, failing to comply without reasonable excuse can bring penalties of up to <mark class="hl">5% of worldwide turnover</mark>, plus daily penalties. The CMA says the measures do not prejudge whether Meta broke the law.</p></div><aside class="analysis" aria-label="Analysis"><p><span class="label">Analysis &mdash; why it matters.</span> Analysis: the order keeps WhatsApp open as a route for rival agents in the UK at the moment Meta&#x27;s own Muse is being promoted there, and a fine of up to 5% of turnover gives it teeth.</p></aside><p class="caveat"><span class="label">Caveat.</span> This is an interim order, <mark class="hl">not a finding of infringement</mark>; the investigation continues.</p><section class="sources" aria-label="Sources"><p class="label">Sources</p><ol><li><a class="source-link" data-source-type="primary" href="https://www.gov.uk/government/news/cma-orders-meta-to-allow-rival-ai-agents-access-to-whatsapp" rel="noopener noreferrer">GOV.UK (CMA): CMA orders Meta to allow rival AI agents access to WhatsApp</a> <span class="source-meta">(primary source) <span class="label">Checked:</span> <time datetime="2026-12-15T05:36:41+01:00">15 Dec 2026, 05:36 CET</time></span></li></ol></section><details class="share share-drafts" data-permalink="https://luongnv.com/news/reports/2026-12-15-morning.html#story-cma-meta-whatsapp-ai-agents"><summary>Share</summary><div class="share-panel"><div class="share-field"><label for="share-x-story-cma-meta-whatsapp-ai-agents">Draft for X</label><textarea id="share-x-story-cma-meta-whatsapp-ai-agents" class="share-text share-text-x" rows="9" aria-describedby="share-x-story-cma-meta-whatsapp-ai-agents-count">UPDATE: Britain&#x27;s competition regulator orders Meta to keep rival AI agents on WhatsApp while it investigates
+
+→ The CMA says the measures do not prejudge whether Meta broke the law.
+
+Source: GOV.UK (CMA); via The AI Gazette</textarea><p class="share-count" id="share-x-story-cma-meta-whatsapp-ai-agents-count">249 of 280 characters, link counted as 23; X adds the link after the text.</p><p class="share-actions"><a class="share-post-x" href="https://x.com/intent/post?text=UPDATE%3A%20Britain%27s%20competition%20regulator%20orders%20Meta%20to%20keep%20rival%20AI%20agents%20on%20WhatsApp%20while%20it%20investigates%0A%0A%E2%86%92%20The%20CMA%20says%20the%20measures%20do%20not%20prejudge%20whether%20Meta%20broke%20the%20law.%0A%0ASource%3A%20GOV.UK%20%28CMA%29%3B%20via%20The%20AI%20Gazette&amp;url=https%3A%2F%2Fluongnv.com%2Fnews%2Freports%2F2026-12-15-morning.html%23story-cma-meta-whatsapp-ai-agents" target="_blank" rel="noopener noreferrer">Post on X</a> &middot; <a class="share-copy-x" href="https://luongnv.com/news/reports/2026-12-15-morning.html#story-cma-meta-whatsapp-ai-agents">Copy X draft</a></p></div><div class="share-field"><label for="share-li-story-cma-meta-whatsapp-ai-agents">Draft for LinkedIn</label><textarea id="share-li-story-cma-meta-whatsapp-ai-agents" class="share-text share-text-li" rows="12">UPDATE: Britain&#x27;s competition regulator orders Meta to keep rival AI agents on WhatsApp while it investigates
+
+→ Then the CMA had only said it was minded to act; the order is now in force while the investigation runs.
+→ The CMA says the measures do not prejudge whether Meta broke the law.
+
+https://luongnv.com/news/reports/2026-12-15-morning.html#story-cma-meta-whatsapp-ai-agents
+Source: GOV.UK (CMA); via The AI Gazette
+#AI #AINews</textarea><p class="share-actions"><a class="share-post-li" href="https://www.linkedin.com/feed/?shareActive=true&amp;text=UPDATE%3A%20Britain%27s%20competition%20regulator%20orders%20Meta%20to%20keep%20rival%20AI%20agents%20on%20WhatsApp%20while%20it%20investigates%0A%0A%E2%86%92%20Then%20the%20CMA%20had%20only%20said%20it%20was%20minded%20to%20act%3B%20the%20order%20is%20now%20in%20force%20while%20the%20investigation%20runs.%0A%E2%86%92%20The%20CMA%20says%20the%20measures%20do%20not%20prejudge%20whether%20Meta%20broke%20the%20law.%0A%0Ahttps%3A%2F%2Fluongnv.com%2Fnews%2Freports%2F2026-12-15-morning.html%23story-cma-meta-whatsapp-ai-agents%0ASource%3A%20GOV.UK%20%28CMA%29%3B%20via%20The%20AI%20Gazette%0A%23AI%20%23AINews" target="_blank" rel="noopener noreferrer">Post on LinkedIn</a> &middot; <a class="share-copy-li" href="https://luongnv.com/news/reports/2026-12-15-morning.html#story-cma-meta-whatsapp-ai-agents">Copy LinkedIn draft</a></p></div><p class="share-actions"><a class="share-copy-link" href="https://luongnv.com/news/reports/2026-12-15-morning.html#story-cma-meta-whatsapp-ai-agents">Copy link</a></p><p class="share-status" aria-live="polite"></p></div></details></article></div><div class="cell"><article class="dispatch fresh-new" id="story-oracle-q2-fy27-results" aria-labelledby="h-oracle-q2-fy27-results"><p class="kicker"><span class="section-name">Industry &amp; policy</span> <span class="freshness">New</span></p><h3 id="h-oracle-q2-fy27-results">Oracle&#x27;s cloud revenue rises 80% to $14.3 billion as Google and Meta sign part of $42 billion in new infrastructure contracts</h3><p class="dates"><span class="label">Published:</span> <time datetime="2026-12-14">14 Dec 2026</time></p><div class="story-body"><p>Oracle on Monday reported second-quarter revenue up 38% to <mark class="hl">$22.1 billion</mark>, with cloud revenue up 80% to $14.3 billion and cloud infrastructure up <mark class="hl">146% to $10.0 billion</mark>. It said new cloud infrastructure contracts totalling <mark class="hl">$42 billion</mark> were signed in the quarter with Google, Meta and several other customers, and that remaining performance obligations, its contracted backlog, stood at $638 billion, up $115 billion from a year earlier.</p><p>Oracle also said it had completed its gigawatt-scale AI data-centre campus in Abilene, Texas, ahead of schedule. Free cash flow for the quarter was negative $24.4 billion because early delivery pulled capital spending forward; Oracle kept its full-year capital spending guidance of $90 billion to $95 billion and expects free cash flow of about negative $5 billion in the second half of the fiscal year.</p></div><aside class="analysis" aria-label="Analysis"><p><span class="label">Analysis &mdash; why it matters.</span> Analysis: Oracle is one of the clearest readings of AI infrastructure demand, and Google and Meta renting its capacity shows even the biggest builders are buying outside compute; the cash burn shows the cost of building it first.</p></aside><p class="caveat"><span class="label">Caveat.</span> Figures are from <mark class="hl">Oracle&#x27;s own release</mark>; the contract values are bookings, not revenue.</p><section class="sources" aria-label="Sources"><p class="label">Sources</p><ol><li><a class="source-link" data-source-type="primary" href="https://www.oracle.com/news/announcement/q2fy27-earnings-release-2026-12-14" rel="noopener noreferrer">Oracle: Oracle Announces Strong Q2 Results, Beating Revenue Guidance by Nearly $1 Billion</a> <span class="source-meta">(primary source) <span class="label">Checked:</span> <time datetime="2026-12-15T05:36:41+01:00">15 Dec 2026, 05:36 CET</time></span></li></ol></section><details class="share share-drafts" data-permalink="https://luongnv.com/news/reports/2026-12-15-morning.html#story-oracle-q2-fy27-results"><summary>Share</summary><div class="share-panel"><div class="share-field"><label for="share-x-story-oracle-q2-fy27-results">Draft for X</label><textarea id="share-x-story-oracle-q2-fy27-results" class="share-text share-text-x" rows="9" aria-describedby="share-x-story-oracle-q2-fy27-results-count">Oracle&#x27;s cloud revenue rises 80% to $14.3 billion as Google and Meta sign part of $42 billion in new infrastructure contracts
+
+Source: Oracle; via The AI Gazette</textarea><p class="share-count" id="share-x-story-oracle-q2-fy27-results-count">185 of 280 characters, link counted as 23; X adds the link after the text.</p><p class="share-actions"><a class="share-post-x" href="https://x.com/intent/post?text=Oracle%27s%20cloud%20revenue%20rises%2080%25%20to%20%2414.3%20billion%20as%20Google%20and%20Meta%20sign%20part%20of%20%2442%20billion%20in%20new%20infrastructure%20contracts%0A%0ASource%3A%20Oracle%3B%20via%20The%20AI%20Gazette&amp;url=https%3A%2F%2Fluongnv.com%2Fnews%2Freports%2F2026-12-15-morning.html%23story-oracle-q2-fy27-results" target="_blank" rel="noopener noreferrer">Post on X</a> &middot; <a class="share-copy-x" href="https://luongnv.com/news/reports/2026-12-15-morning.html#story-oracle-q2-fy27-results">Copy X draft</a></p></div><div class="share-field"><label for="share-li-story-oracle-q2-fy27-results">Draft for LinkedIn</label><textarea id="share-li-story-oracle-q2-fy27-results" class="share-text share-text-li" rows="12">Oracle&#x27;s cloud revenue rises 80% to $14.3 billion as Google and Meta sign part of $42 billion in new infrastructure contracts
+
+→ Oracle on Monday reported second-quarter revenue up 38% to $22.1 billion, with cloud revenue up 80% to $14.3 billion and cloud infrastructure up 146% to $10.0 billion.
+
+https://luongnv.com/news/reports/2026-12-15-morning.html#story-oracle-q2-fy27-results
+Source: Oracle; via The AI Gazette
+#AI #AINews</textarea><p class="share-actions"><a class="share-post-li" href="https://www.linkedin.com/feed/?shareActive=true&amp;text=Oracle%27s%20cloud%20revenue%20rises%2080%25%20to%20%2414.3%20billion%20as%20Google%20and%20Meta%20sign%20part%20of%20%2442%20billion%20in%20new%20infrastructure%20contracts%0A%0A%E2%86%92%20Oracle%20on%20Monday%20reported%20second-quarter%20revenue%20up%2038%25%20to%20%2422.1%20billion%2C%20with%20cloud%20revenue%20up%2080%25%20to%20%2414.3%20billion%20and%20cloud%20infrastructure%20up%20146%25%20to%20%2410.0%20billion.%0A%0Ahttps%3A%2F%2Fluongnv.com%2Fnews%2Freports%2F2026-12-15-morning.html%23story-oracle-q2-fy27-results%0ASource%3A%20Oracle%3B%20via%20The%20AI%20Gazette%0A%23AI%20%23AINews" target="_blank" rel="noopener noreferrer">Post on LinkedIn</a> &middot; <a class="share-copy-li" href="https://luongnv.com/news/reports/2026-12-15-morning.html#story-oracle-q2-fy27-results">Copy LinkedIn draft</a></p></div><p class="share-actions"><a class="share-copy-link" href="https://luongnv.com/news/reports/2026-12-15-morning.html#story-oracle-q2-fy27-results">Copy link</a></p><p class="share-status" aria-live="polite"></p></div></details></article></div><div class="cell"><article class="dispatch fresh-new" id="story-perplexity-35b-valuation" aria-labelledby="h-perplexity-35b-valuation"><p class="kicker"><span class="section-name">Industry &amp; policy</span> <span class="freshness">New</span></p><h3 id="h-perplexity-35b-valuation">Perplexity says its latest round closed at a $35 billion valuation with substantial Nvidia backing, and that businesses now bring 48% of revenue</h3><p class="dates"><span class="label">Published:</span> <time datetime="2026-12-14T17:08:49+01:00">14 Dec 2026, 17:08 CET</time></p><div class="story-body"><p>Perplexity chief executive Aravind Srinivas wrote in a year-end LinkedIn post on Monday that the company&#x27;s <mark class="hl">last round closed at $35 billion</mark>, &#x27;with substantial backing from NVIDIA&#x27;. He did not give the size of the round or Nvidia&#x27;s stake. TechCrunch notes Perplexity raised $200 million at a $20 billion valuation in September 2025.</p><p>Srinivas said revenue is up <mark class="hl">4.5 times year on year</mark>, cash burn is down 47%, gross margins are up 19 points and more than half of revenue is now usage-based. TechCrunch quotes him saying enterprise is 48% of revenue, including 52 of the Fortune 100, and that 74% of the more than a quadrillion tokens processed this year were agent tasks in its Computer and Teammates products.</p></div><aside class="analysis" aria-label="Analysis"><p><span class="label">Analysis &mdash; why it matters.</span> Analysis: a consumer answer engine repositioning as a seller of enterprise work agents, with Nvidia as a backer, shows where investors now see the money in AI applications.</p></aside><p class="caveat"><span class="label">Caveat.</span> All business figures are <mark class="hl">Srinivas&#x27;s own claims</mark>, given as ratios without dollar totals.</p><section class="sources" aria-label="Sources"><p class="label">Sources</p><ol><li><a class="source-link" data-source-type="primary" href="https://www.linkedin.com/feed/update/urn:li:activity:7538273805308391425" rel="noopener noreferrer">Aravind Srinivas on LinkedIn: year-end update</a> <span class="source-meta">(primary source) <span class="label">Checked:</span> <time datetime="2026-12-15T05:36:42+01:00">15 Dec 2026, 05:36 CET</time></span></li><li><a class="source-link" data-source-type="reporting" href="https://techcrunch.com/2026/12/14/perplexity-raises-at-35-billion-valuation-with-participation-from-nvidia/" rel="noopener noreferrer">TechCrunch: Perplexity raises at $35B valuation with participation from Nvidia</a> <span class="source-meta">(reporting) <span class="label">Checked:</span> <time datetime="2026-12-15T05:36:42+01:00">15 Dec 2026, 05:36 CET</time></span></li></ol></section><details class="share share-drafts" data-permalink="https://luongnv.com/news/reports/2026-12-15-morning.html#story-perplexity-35b-valuation"><summary>Share</summary><div class="share-panel"><div class="share-field"><label for="share-x-story-perplexity-35b-valuation">Draft for X</label><textarea id="share-x-story-perplexity-35b-valuation" class="share-text share-text-x" rows="9" aria-describedby="share-x-story-perplexity-35b-valuation-count">Perplexity says its latest round closed at a $35 billion valuation with substantial Nvidia backing, and that businesses now bring 48% of revenue
+
+Sources: Aravind Srinivas on LinkedIn, TechCrunch; via The AI Gazette</textarea><p class="share-count" id="share-x-story-perplexity-35b-valuation-count">239 of 280 characters, link counted as 23; X adds the link after the text.</p><p class="share-actions"><a class="share-post-x" href="https://x.com/intent/post?text=Perplexity%20says%20its%20latest%20round%20closed%20at%20a%20%2435%20billion%20valuation%20with%20substantial%20Nvidia%20backing%2C%20and%20that%20businesses%20now%20bring%2048%25%20of%20revenue%0A%0ASources%3A%20Aravind%20Srinivas%20on%20LinkedIn%2C%20TechCrunch%3B%20via%20The%20AI%20Gazette&amp;url=https%3A%2F%2Fluongnv.com%2Fnews%2Freports%2F2026-12-15-morning.html%23story-perplexity-35b-valuation" target="_blank" rel="noopener noreferrer">Post on X</a> &middot; <a class="share-copy-x" href="https://luongnv.com/news/reports/2026-12-15-morning.html#story-perplexity-35b-valuation">Copy X draft</a></p></div><div class="share-field"><label for="share-li-story-perplexity-35b-valuation">Draft for LinkedIn</label><textarea id="share-li-story-perplexity-35b-valuation" class="share-text share-text-li" rows="12">Perplexity says its latest round closed at a $35 billion valuation with substantial Nvidia backing, and that businesses now bring 48% of revenue
+
+→ TechCrunch notes Perplexity raised $200 million at a $20 billion valuation in September 2025.
+
+https://luongnv.com/news/reports/2026-12-15-morning.html#story-perplexity-35b-valuation
+Sources: Aravind Srinivas on LinkedIn, TechCrunch; via The AI Gazette
+#AI #AINews</textarea><p class="share-actions"><a class="share-post-li" href="https://www.linkedin.com/feed/?shareActive=true&amp;text=Perplexity%20says%20its%20latest%20round%20closed%20at%20a%20%2435%20billion%20valuation%20with%20substantial%20Nvidia%20backing%2C%20and%20that%20businesses%20now%20bring%2048%25%20of%20revenue%0A%0A%E2%86%92%20TechCrunch%20notes%20Perplexity%20raised%20%24200%20million%20at%20a%20%2420%20billion%20valuation%20in%20September%202025.%0A%0Ahttps%3A%2F%2Fluongnv.com%2Fnews%2Freports%2F2026-12-15-morning.html%23story-perplexity-35b-valuation%0ASources%3A%20Aravind%20Srinivas%20on%20LinkedIn%2C%20TechCrunch%3B%20via%20The%20AI%20Gazette%0A%23AI%20%23AINews" target="_blank" rel="noopener noreferrer">Post on LinkedIn</a> &middot; <a class="share-copy-li" href="https://luongnv.com/news/reports/2026-12-15-morning.html#story-perplexity-35b-valuation">Copy LinkedIn draft</a></p></div><p class="share-actions"><a class="share-copy-link" href="https://luongnv.com/news/reports/2026-12-15-morning.html#story-perplexity-35b-valuation">Copy link</a></p><p class="share-status" aria-live="polite"></p></div></details></article></div><div class="cell"><article class="dispatch fresh-new" id="story-hawley-no-ai-chips-to-china-act" aria-labelledby="h-hawley-no-ai-chips-to-china-act"><p class="kicker"><span class="section-name">Industry &amp; policy</span> <span class="freshness">New</span></p><h3 id="h-hawley-no-ai-chips-to-china-act">Senator Hawley introduces the No AI Chips to China Act, which would ban AI chip and technology exports, research and investment involving China</h3><p class="dates"><span class="label">Published:</span> <time datetime="2026-12-14">14 Dec 2026</time></p><div class="story-body"><p>Republican Senator Josh Hawley on Monday introduced the <mark class="hl">No AI Chips to China Act</mark>, which would prohibit the export or diversion of AI technology and intellectual property, including chips, to China; bar direct or indirect support to Chinese AI, including data-centre services; stop American companies doing AI research in China or with Chinese companies; and ban US investment in Chinese AI development. CBS News first reported the bill at 11:01 Paris time, before the 14 December afternoon edition, which did not carry it.</p><p>Hawley&#x27;s office ties the bill to reports that Nvidia sold AI chips to Megaspeed, a Singapore company suspected of giving China access to advanced US chips. &#x27;China is our biggest adversary,&#x27; Hawley said in the release. Last week he introduced a bill for a one-year pause on AI data centres, which the 10 December morning edition covered, and the 14 December afternoon edition reported senators asking Commerce Secretary Howard Lutnick to revoke Nvidia&#x27;s China licences before Thursday&#x27;s hearing.</p></div><aside class="analysis" aria-label="Analysis"><p><span class="label">Analysis &mdash; why it matters.</span> Analysis: the bill goes well beyond today&#x27;s export rules by reaching research ties and investment; as a single senator&#x27;s bill it signals pressure on Nvidia and Commerce more than likely law.</p></aside><p class="caveat"><span class="label">Caveat.</span> This is a <mark class="hl">bill as introduced</mark>, not law. The Senate page answers plain requests with HTTP 403 and was read through a web-reading tool.</p><section class="sources" aria-label="Sources"><p class="label">Sources</p><ol><li><a class="source-link" data-source-type="primary" href="https://www.hawley.senate.gov/hawley-introduces-legislation-to-bar-ai-exports-to-china" rel="noopener noreferrer">Office of Senator Josh Hawley: Hawley Introduces Legislation to Bar AI Exports to China</a> <span class="source-meta">(primary source) <span class="label">Checked:</span> <time datetime="2026-12-15T05:36:43+01:00">15 Dec 2026, 05:36 CET</time></span></li><li><a class="source-link" data-source-type="reporting" href="https://www.cbsnews.com/news/artificial-intelligence-china-ai-chips-technology-exports-diversion-new-bill" rel="noopener noreferrer">CBS News: Sen. Josh Hawley moves to stop American AI tech from being exported, diverted to China</a> <span class="source-meta">(reporting) <span class="label">Checked:</span> <time datetime="2026-12-15T05:36:43+01:00">15 Dec 2026, 05:36 CET</time></span></li></ol></section><details class="share share-drafts" data-permalink="https://luongnv.com/news/reports/2026-12-15-morning.html#story-hawley-no-ai-chips-to-china-act"><summary>Share</summary><div class="share-panel"><div class="share-field"><label for="share-x-story-hawley-no-ai-chips-to-china-act">Draft for X</label><textarea id="share-x-story-hawley-no-ai-chips-to-china-act" class="share-text share-text-x" rows="9" aria-describedby="share-x-story-hawley-no-ai-chips-to-china-act-count">Senator Hawley introduces the No AI Chips to China Act, which would ban AI chip and technology exports, research and investment involving China
+
+Sources: Office of Senator Josh Hawley, CBS News; via The AI Gazette</textarea><p class="share-count" id="share-x-story-hawley-no-ai-chips-to-china-act-count">237 of 280 characters, link counted as 23; X adds the link after the text.</p><p class="share-actions"><a class="share-post-x" href="https://x.com/intent/post?text=Senator%20Hawley%20introduces%20the%20No%20AI%20Chips%20to%20China%20Act%2C%20which%20would%20ban%20AI%20chip%20and%20technology%20exports%2C%20research%20and%20investment%20involving%20China%0A%0ASources%3A%20Office%20of%20Senator%20Josh%20Hawley%2C%20CBS%20News%3B%20via%20The%20AI%20Gazette&amp;url=https%3A%2F%2Fluongnv.com%2Fnews%2Freports%2F2026-12-15-morning.html%23story-hawley-no-ai-chips-to-china-act" target="_blank" rel="noopener noreferrer">Post on X</a> &middot; <a class="share-copy-x" href="https://luongnv.com/news/reports/2026-12-15-morning.html#story-hawley-no-ai-chips-to-china-act">Copy X draft</a></p></div><div class="share-field"><label for="share-li-story-hawley-no-ai-chips-to-china-act">Draft for LinkedIn</label><textarea id="share-li-story-hawley-no-ai-chips-to-china-act" class="share-text share-text-li" rows="12">Senator Hawley introduces the No AI Chips to China Act, which would ban AI chip and technology exports, research and investment involving China
+
+→ Hawley&#x27;s office ties the bill to reports that Nvidia sold AI chips to Megaspeed, a Singapore company suspected of giving China access to advanced US chips.
+
+https://luongnv.com/news/reports/2026-12-15-morning.html#story-hawley-no-ai-chips-to-china-act
+Sources: Office of Senator Josh Hawley, CBS News; via The AI Gazette
+#AI #AINews</textarea><p class="share-actions"><a class="share-post-li" href="https://www.linkedin.com/feed/?shareActive=true&amp;text=Senator%20Hawley%20introduces%20the%20No%20AI%20Chips%20to%20China%20Act%2C%20which%20would%20ban%20AI%20chip%20and%20technology%20exports%2C%20research%20and%20investment%20involving%20China%0A%0A%E2%86%92%20Hawley%27s%20office%20ties%20the%20bill%20to%20reports%20that%20Nvidia%20sold%20AI%20chips%20to%20Megaspeed%2C%20a%20Singapore%20company%20suspected%20of%20giving%20China%20access%20to%20advanced%20US%20chips.%0A%0Ahttps%3A%2F%2Fluongnv.com%2Fnews%2Freports%2F2026-12-15-morning.html%23story-hawley-no-ai-chips-to-china-act%0ASources%3A%20Office%20of%20Senator%20Josh%20Hawley%2C%20CBS%20News%3B%20via%20The%20AI%20Gazette%0A%23AI%20%23AINews" target="_blank" rel="noopener noreferrer">Post on LinkedIn</a> &middot; <a class="share-copy-li" href="https://luongnv.com/news/reports/2026-12-15-morning.html#story-hawley-no-ai-chips-to-china-act">Copy LinkedIn draft</a></p></div><p class="share-actions"><a class="share-copy-link" href="https://luongnv.com/news/reports/2026-12-15-morning.html#story-hawley-no-ai-chips-to-china-act">Copy link</a></p><p class="share-status" aria-live="polite"></p></div></details></article></div></div></section>
+<section class="paper-section" aria-labelledby="kp-title"><h2 id="kp-title">Key patterns &mdash; editorial analysis</h2><div class="box"><ul><li>The agent race moved onto the user&#x27;s own screen: OpenAI&#x27;s <mark class="hl">Skydive</mark> drives the Mac from a live video feed, while Google&#x27;s free Gemini agent leans on the Gmail, Calendar and saved logins it already holds.</li><li>The same agent technology is cutting both ways: an AI attack framework is blamed for <mark class="hl">dozens of US government break-ins</mark> within hours of a patch, as Britain&#x27;s regulator steps in to keep rival agents on WhatsApp.</li><li>The money keeps flowing to compute and agents: Oracle&#x27;s $42 billion of new cloud contracts and Perplexity&#x27;s $35 billion valuation arrive as Washington weighs a sweeping ban on AI ties with China.</li></ul></div></section>
+<section class="paper-section colophon" aria-labelledby="col-title"><h2 id="col-title">Source coverage &amp; colophon</h2><div class="grid-cols"><div class="cell"><div class="box"><h3>Collection engine</h3><dl><div><dt>Version</dt><dd>4.6.0</dd></div><div><dt>Ran this edition</dt><dd>yes</dd></div><div><dt>Engine look-back</dt><dd>2 days</dd></div></dl></div></div><div class="cell"><div class="box"><h3>Source status</h3><dl><div><dt>reddit</dt><dd>ok, partial (19 threads; Reddit blocked direct requests with HTTP 403; the Arctic Shift archive supplied posts)</dd></div><div><dt>hackernews</dt><dd>ok (37 stories)</dd></div><div><dt>github</dt><dd>ok (4 items)</dd></div><div><dt>devto</dt><dd>ok (12 articles; tags ai and llm)</dd></div><div><dt>youtube</dt><dd>not searched (yt-dlp not available on this machine)</dd></div><div><dt>polymarket</dt><dd>not used: blocked in France (ANJ)</dd></div><div><dt>x</dt><dd>2 posts read via web search + public oEmbed (partial; not a full X search)</dd></div></dl></div></div><div class="cell"><div class="box"><h3>Coverage notes</h3><ul><li>The installed last30days engine (4.6.0) finished (exit 0) with evidence from Reddit, Hacker News, dev.to and GitHub. Its clusters were mostly discussion threads (AI anxiety, AI-made content, a DeepSeek training detail) rather than the evening&#x27;s launches; the stories here came from news feeds, a Hacker News scan of the window and web reads, then checked against primary sources where they exist.</li><li>Window widened: this edition starts at 11:00 Paris time on 14 December instead of the afternoon edition&#x27;s issue time (16:15), to carry Senator Hawley&#x27;s bill, first reported by CBS News at 11:01, which the afternoon edition did not run. No story an earlier edition carried is repeated.</li><li>Polymarket not used: blocked in France (ANJ). YouTube not searched (not available on this machine). Reddit returned results only through the Arctic Shift archive, because Reddit blocked direct requests (HTTP 403), so Reddit coverage was partial.</li><li>X: 2 posts read via web search + public oEmbed (partial; not a full X search). Four site:x.com searches (Skydive, the Gemini agent, NemesIIS and ARTEX, Perplexity&#x27;s valuation) mostly returned posts from before this window or about an unrelated product also called Skydive; the two Google Gemini app posts read date Google&#x27;s launch.</li><li>Routes and limits: Senator Hawley&#x27;s release answered plain requests with HTTP 403 and was read through a web-reading tool. Reuters&#x27; report naming NASA among the NemesIIS victims and Bloomberg&#x27;s Gemini and Perplexity reports were not read. The Verge&#x27;s Meta book-scanning report is marked as not free and Politico&#x27;s original was not read, so Meta&#x27;s Project Vellum documents are left out.</li><li>Considered and not carried: Microsoft president Brad Smith&#x27;s interviews calling for AI rules, G20 leaders&#x27; statements on AI risk, Elon Musk&#x27;s claims about an unreleased xAI model, Kara&#x27;s $8.2 million seed round, and Apple&#x27;s delay of two Siri features.</li><li>Newsletter leads from the Iris mail bot (15 December file): Claude home-screen widgets and the GPT-6.3 Astra Challenge could not be dated against primary sources in time and are left out; Google&#x27;s pause of work with Mercor was covered by earlier editions.</li><li>No browser-cookie access, optional service or credential signup, paid enrichment, TLS bypass, Job Alerts edits or schedule changes were used. Research logs and full provenance remain private.</li></ul></div></div><div class="cell"><div class="box"><h3>Engine footer</h3><p class="engine-footer">---
+ All agents reported back!
+├─  Reddit: 19 threads │ 2 upvotes │ 3,586 comments
+├─  HN: 37 stories │ 2,416 points │ 2,354 comments
+├─  dev.to: 12 articles │ 181 reactions │ 90 comments
+├─  GitHub: 4 items │ 18 reactions │ 7 comments
+├─  Top voices: r/artificial, r/technology, r/LocalLLaMA
+---</p></div></div><div class="cell"><div class="box"><h3>This edition</h3><ul><li><a href="2026-12-15-morning.json" download>Exact input JSON</a></li><li><a href="2026-12-15-morning.md">Markdown text</a></li><li><a href="2026-12-15-morning.html">Permanent page</a></li></ul></div></div></div></section>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>The AI Gazette is a locally rendered digest. Each dispatch separates reported facts, labeled analysis and caveats, and cites the sources checked at the times shown. Background items are older or undated context, not new reporting.</p>
+<p>Rendered as static HTML with inline styles and one inline share-panel script; no cookies or analytics. Typefaces are requested from Google Fonts (fonts.googleapis.com, fonts.gstatic.com); if that request is blocked, Georgia, Times or another installed serif is used.</p>
+</div></footer>
+<script id="share-drafts">(function () {
+  "use strict";
+  var LIMIT = 280;
+  var LINK = 23;
+  var LIGHT = [[0x0000, 0x10FF], [0x2000, 0x200D], [0x2010, 0x201F], [0x2032, 0x2037]];
+  var URL_RE = /https?:\/\/[!-~]*[A-Za-z0-9\/\-_+=#&@]/gi;
+  function weight(text) {
+    var total = 0;
+    for (var i = 0; i < text.length; i += 1) {
+      var cp = text.codePointAt(i);
+      var light = false;
+      if (cp > 0xFFFF) { i += 1; }
+      for (var j = 0; j < LIGHT.length; j += 1) {
+        if (cp >= LIGHT[j][0] && cp <= LIGHT[j][1]) { light = true; }
+      }
+      total += light ? 1 : 2;
+    }
+    return total;
+  }
+  function xLength(text) {
+    var total = 0;
+    var pos = 0;
+    var m;
+    URL_RE.lastIndex = 0;
+    while ((m = URL_RE.exec(text)) !== null) {
+      total += weight(text.slice(pos, m.index)) + LINK;
+      pos = m.index + m[0].length;
+    }
+    return total + weight(text.slice(pos)) + 1 + LINK;
+  }
+  function countText(n) {
+    var over = n > LIMIT ? " \u2014 " + (n - LIMIT) + " over the limit" : "";
+    return n + " of " + LIMIT + " characters, link counted as " + LINK + over + "; X adds the link after the text.";
+  }
+  function enc(text) {
+    return encodeURIComponent(text).replace(/[!'()*]/g, function (c) {
+      return "%" + c.charCodeAt(0).toString(16).toUpperCase();
+    });
+  }
+  function wire(panel) {
+    var permalink = panel.getAttribute("data-permalink");
+    var xBox = panel.querySelector("textarea.share-text-x");
+    var liBox = panel.querySelector("textarea.share-text-li");
+    var xPost = panel.querySelector("a.share-post-x");
+    var liPost = panel.querySelector("a.share-post-li");
+    var count = panel.querySelector(".share-count");
+    var status = panel.querySelector(".share-status");
+    if (!permalink || !xBox || !liBox || !xPost || !liPost || !count || !status) { return; }
+    function announce(message) { status.textContent = message; }
+    function refresh() {
+      count.textContent = countText(xLength(xBox.value));
+      xPost.setAttribute("href", "https://x.com/intent/post?text=" + enc(xBox.value) + "&url=" + enc(permalink));
+      liPost.setAttribute("href", "https://www.linkedin.com/feed/?shareActive=true&text=" + enc(liBox.value));
+    }
+    function selectFallback(box, start, end) {
+      box.focus();
+      if (typeof start === "number") { box.setSelectionRange(start, end); } else { box.select(); }
+    }
+    function copy(text, done, failed) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () { announce(done); }, failed);
+      } else {
+        failed();
+      }
+    }
+    function copyDraft(text, box, done, failedMessage) {
+      copy(text, done, function () {
+        selectFallback(box);
+        announce(failedMessage || "Copy failed \u2014 the draft is selected; press Ctrl+C or Command+C.");
+      });
+    }
+    function on(selector, handler) {
+      var el = panel.querySelector(selector);
+      if (el) { el.addEventListener("click", handler); }
+    }
+    xBox.addEventListener("input", refresh);
+    liBox.addEventListener("input", refresh);
+    refresh();
+    on("a.share-post-x", refresh);
+    on("a.share-post-li", function () {
+      refresh();
+      copyDraft(liBox.value, liBox, "Copied the LinkedIn draft. If LinkedIn opens with an empty box, paste it there.",
+        "Copy failed \u2014 if LinkedIn opened empty, come back here: the draft is selected; press Ctrl+C or Command+C.");
+    });
+    on("a.share-copy-x", function (event) {
+      event.preventDefault();
+      copyDraft(xBox.value + "\n" + permalink, xBox, "Copied the X draft and the link.");
+    });
+    on("a.share-copy-li", function (event) {
+      event.preventDefault();
+      copyDraft(liBox.value, liBox, "Copied the LinkedIn draft.");
+    });
+    on("a.share-copy-link", function (event) {
+      event.preventDefault();
+      copy(permalink, "Copied the link.", function () {
+        var at = liBox.value.indexOf(permalink);
+        if (at >= 0) {
+          selectFallback(liBox, at, at + permalink.length);
+          announce("Copy failed \u2014 the link is selected in the LinkedIn draft; press Ctrl+C or Command+C.");
+        } else {
+          announce("Copy failed \u2014 copy the link by hand: " + permalink);
+        }
+      });
+    });
+  }
+  var panels = document.querySelectorAll("details.share-drafts");
+  for (var k = 0; k < panels.length; k += 1) { wire(panels[k]); }
+}());</script>
+</body>
+</html>
