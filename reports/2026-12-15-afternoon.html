@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The AI Gazette — Afternoon edition, Tuesday 15 December 2026</title>
+<meta name="description" content="Afternoon edition of The AI Gazette, issue 2026-12-15-afternoon.">
+<meta name="referrer" content="no-referrer">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&amp;family=Playfair+Display:wght@700;900&amp;family=UnifrakturMaguntia&amp;display=swap">
+<style>
+:root {
+  --paper: #f4ecd8;
+  --ink: #1a1a1a;
+  --font-masthead: "UnifrakturMaguntia", "Old English Text MT", "Goudy Text MT", "Playfair Display", Georgia, "Times New Roman", Times, serif;
+  --font-display: "Playfair Display", Georgia, "Times New Roman", Times, serif;
+  --font-body: "Old Standard TT", Georgia, "Times New Roman", Times, serif;
+  --gutter: 12px;
+  --half-gap: 12px;
+  color-scheme: light;
+}
+*, *::before, *::after { box-sizing: border-box; border-radius: 0; box-shadow: none; text-shadow: none; }
+html { background: #f4ecd8; color: #1a1a1a; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body {
+  margin: 0; width: 100%; background: var(--paper); color: var(--ink);
+  font-family: var(--font-body); font-size: 1.0625rem; line-height: 1.35;
+  overflow-wrap: break-word;
+}
+a { color: var(--ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 2px; }
+a:hover { text-decoration-thickness: 2px; }
+a:focus, a:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+h1, h2, h3 { font-family: var(--font-display); font-weight: 700; line-height: 1.12; margin: 0; hyphens: manual; }
+p, ul, ol, dl, dd, blockquote, figure { margin: 0; }
+main p, main li, main dd, .site-footer p { text-align: justify; hyphens: auto; -webkit-hyphens: auto; orphans: 3; widows: 3; }
+.wrap { width: 100%; max-width: none; margin: 0; padding: 0 var(--gutter); }
+.skip-link { position: absolute; left: 8px; top: -200px; background: var(--paper); color: var(--ink); border: 1px solid var(--ink); padding: 4px 10px; font-weight: 700; }
+.skip-link:focus { top: 8px; }
+.label { font-variant: small-caps; font-weight: 700; letter-spacing: 0.06em; }
+
+/* Masthead */
+.site-header { padding-top: 10px; }
+.masthead { text-align: center; }
+.brand {
+  display: block; font-family: var(--font-masthead); font-weight: 400;
+  font-size: clamp(2.4rem, 10vw, 8rem); line-height: 1.05; color: var(--ink);
+  text-decoration: none; padding: 4px 0 2px; border-top: 1px solid var(--ink);
+  overflow-wrap: anywhere;
+}
+.brand:hover { text-decoration: underline; }
+.tagline { font-style: italic; font-size: 1.05rem; padding: 0 0 6px; text-align: center; }
+.dateline {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline;
+  gap: 2px 16px; border-top: 4px double var(--ink); border-bottom: 4px double var(--ink);
+  padding: 4px 0; font-size: 0.95rem; font-variant: small-caps; letter-spacing: 0.05em;
+}
+.dateline p { margin: 0; }
+.site-nav { display: flex; flex-wrap: wrap; justify-content: center; border-bottom: 1px solid var(--ink); padding: 4px 0; }
+.site-nav a { padding: 2px 12px; border-left: 1px solid var(--ink); text-transform: uppercase; letter-spacing: 0.12em; font-size: 0.85rem; font-weight: 700; }
+.site-nav a:first-child { border-left: 0; }
+
+/* Lead */
+main { padding-top: 12px; padding-bottom: 12px; }
+.lead { border-bottom: 1px solid var(--ink); padding-bottom: 10px; margin-bottom: 12px; }
+.lead h1 {
+  text-align: center; font-weight: 900; font-size: clamp(1.6rem, 4.5vw, 3rem);
+  text-transform: uppercase; letter-spacing: 0.02em; padding: 4px 0 8px;
+  border-bottom: 1px solid var(--ink); margin-bottom: 8px;
+}
+main p.window-line { text-align: center; font-style: italic; margin-bottom: 8px; }
+.lead-note { font-size: 1.12rem; line-height: 1.35; }
+.lead-note::first-letter {
+  float: left; font-family: var(--font-display); font-weight: 900;
+  font-size: 3.6em; line-height: 0.82; padding: 6px 8px 0 0;
+}
+main p.tally { text-align: center; font-variant: small-caps; letter-spacing: 0.06em; margin-top: 8px; clear: both; }
+
+/* Section titles */
+.paper-section { margin: 0 0 16px; }
+.paper-section > h2 {
+  text-align: center; font-size: 1.1rem; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 0.2em; border-top: 4px double var(--ink); border-bottom: 1px solid var(--ink);
+  padding: 4px 0; margin-bottom: 10px;
+}
+main p.section-note { text-align: center; font-style: italic; margin-bottom: 10px; }
+
+/* Ruled newspaper grid: 1 column, 2 from 640px, 3 from 1024px. */
+.grid-cols { display: grid; grid-template-columns: minmax(0, 1fr); column-gap: 0; row-gap: 0; }
+.grid-cols > .cell { min-width: 0; padding: 0 0 14px; }
+
+/* Dispatch boxes */
+.dispatch { border: 1px solid var(--ink); padding: 8px 10px 10px; font-size: 1rem; line-height: 1.35; overflow-wrap: anywhere; break-inside: avoid; page-break-inside: avoid; }
+.dispatch.fresh-new { border: 4px double var(--ink); }
+main .dispatch p.kicker { text-align: center; font-variant: small-caps; letter-spacing: 0.1em; font-weight: 700; border-bottom: 1px solid var(--ink); padding-bottom: 3px; margin-bottom: 5px; }
+.kicker .freshness { text-transform: uppercase; letter-spacing: 0.14em; border: 1px solid var(--ink); padding: 0 5px; margin-left: 6px; font-variant: normal; font-size: 0.85rem; }
+.dispatch h3 { font-weight: 900; font-size: 1.32rem; text-transform: uppercase; text-align: center; letter-spacing: 0.005em; margin: 2px 0 6px; overflow-wrap: anywhere; }
+.dispatch.is-background h3 { font-size: 1.08rem; font-weight: 700; }
+main .dispatch p.dates { text-align: center; font-size: 0.92rem; border-bottom: 1px solid var(--ink); padding-bottom: 4px; margin-bottom: 6px; }
+.story-body p + p { margin-top: 6px; text-indent: 1.2em; }
+.analysis, .caveat, .quotes, .sources { border-top: 1px solid var(--ink); margin-top: 7px; padding-top: 5px; }
+.analysis { font-style: italic; }
+.analysis .label, .caveat .label { font-style: normal; }
+.caveat { font-weight: 700; }
+.quotes blockquote { margin: 4px 0 0; padding-left: 10px; border-left: 1px solid var(--ink); }
+.quotes blockquote + blockquote { margin-top: 6px; }
+main .quotes p.attribution { text-align: right; font-size: 0.92rem; }
+.sources ol { margin: 3px 0 0; padding-left: 1.4em; }
+main .sources li, main .box li, main .box dd { text-align: left; }
+.sources li { font-size: 0.95rem; margin-top: 3px; }
+.source-link { font-weight: 700; }
+.source-meta { font-style: italic; }
+
+/* Notices, key patterns, colophon */
+main p.empty-notice { border: 4px double var(--ink); padding: 10px 12px; text-align: center; font-style: italic; font-size: 1.1rem; margin-bottom: 14px; }
+.box { border: 1px solid var(--ink); padding: 8px 10px 10px; font-size: 0.98rem; }
+.box h3 { font-size: 1rem; text-transform: uppercase; letter-spacing: 0.12em; text-align: center; border-bottom: 1px solid var(--ink); padding-bottom: 4px; margin-bottom: 6px; }
+.box ul { list-style: none; padding: 0; }
+.box li { padding-left: 1.1em; text-indent: -1.1em; margin-top: 3px; }
+.box li::before { content: "\2014\00a0"; }
+.box dl > div { margin-top: 3px; }
+.box dt { display: inline; font-variant: small-caps; font-weight: 700; letter-spacing: 0.04em; }
+.box dt::after { content: ":"; }
+.box dd { display: inline; margin-left: 4px; }
+.engine-footer { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 0.95rem; }
+main p.engine-footer { text-align: left; }
+
+/* Archive */
+.table-scroll { width: 100%; overflow-x: auto; border-top: 4px double var(--ink); border-bottom: 1px solid var(--ink); }
+.archive-table { width: 100%; border-collapse: collapse; font-size: 1rem; }
+.archive-table th, .archive-table td { text-align: left; vertical-align: top; padding: 5px 8px; border-bottom: 1px solid var(--ink); border-left: 1px solid var(--ink); }
+.archive-table th:first-child, .archive-table td:first-child { border-left: 0; padding-left: 0; }
+.archive-table th { font-variant: small-caps; letter-spacing: 0.08em; }
+
+.site-footer { border-top: 4px double var(--ink); margin-top: 8px; padding: 8px 0 16px; font-size: 0.95rem; }
+.site-footer p + p { margin-top: 6px; }
+
+@media (min-width: 640px) {
+  :root { --gutter: 16px; }
+  .grid-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grid-cols > .cell { padding: 0 var(--half-gap) 14px; border-left: 1px solid var(--ink); }
+  .grid-cols > .cell:nth-child(2n+1) { border-left: 0; padding-left: 0; }
+  .grid-cols > .cell:nth-child(2n) { padding-right: 0; }
+}
+@media (min-width: 1024px) {
+  .grid-cols { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .grid-cols > .cell:nth-child(n) { padding: 0 var(--half-gap) 14px; border-left: 1px solid var(--ink); }
+  .grid-cols > .cell:nth-child(3n+1) { border-left: 0; padding-left: 0; }
+  .grid-cols > .cell:nth-child(3n) { padding-right: 0; }
+}
+@media (max-width: 639px) {
+  .dateline { flex-direction: column; align-items: center; gap: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+@media print {
+  @page { margin: 12mm; }
+  html, body { background: #f4ecd8 !important; color: #1a1a1a !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .skip-link, .site-nav { display: none !important; }
+  .grid-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grid-cols > .cell:nth-child(n) { padding: 0 var(--half-gap) 14px; border-left: 1px solid var(--ink); }
+  .grid-cols > .cell:nth-child(2n+1) { border-left: 0; padding-left: 0; }
+  .grid-cols > .cell:nth-child(2n) { padding-right: 0; }
+  .brand { font-size: 3.4rem; }
+  .table-scroll { overflow: visible; }
+  a.source-link::after { content: " <" attr(href) ">"; font-weight: 400; font-size: 0.85em; overflow-wrap: anywhere; }
+}
+.share-drafts { margin-top: 8px; padding-top: 5px; border-top: 1px solid var(--ink); font-size: 0.95rem;
+  text-align: left; hyphens: manual; overflow-wrap: break-word; }
+.share-drafts > summary { display: inline-block; cursor: pointer; list-style: none; font-variant: small-caps;
+  font-weight: 700; letter-spacing: 0.06em; text-decoration: underline; text-decoration-thickness: 1px;
+  text-underline-offset: 2px; }
+.share-drafts > summary::-webkit-details-marker { display: none; }
+.share-drafts > summary:hover { text-decoration-thickness: 2px; }
+.share-drafts > summary:focus, .share-drafts > summary:focus-visible,
+.share-drafts .share-text:focus { outline: 2px solid var(--ink); outline-offset: 2px; }
+.share-panel { margin-top: 5px; }
+main .share-drafts p, main .share-drafts a { text-align: left; hyphens: manual; }
+.share-field + .share-field, .share-panel > .share-actions { margin-top: 8px; }
+.share-drafts label { display: block; font-variant: small-caps; font-weight: 700; letter-spacing: 0.04em; }
+.share-text { display: block; width: 100%; max-width: 100%; margin: 3px 0 0; padding: 4px; border: 1px solid var(--ink);
+  background: transparent; color: var(--ink); font-family: var(--font-body); font-size: 1rem; line-height: 1.35;
+  resize: vertical; }
+main .share-drafts p.share-count { font-size: 0.9rem; font-style: italic; margin-top: 2px; }
+.share-drafts .share-actions { margin-top: 3px; }
+.share-drafts a { color: var(--ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 2px; }
+.share-drafts a:hover { text-decoration-thickness: 2px; }
+main .share-drafts p.share-status { font-style: italic; margin-top: 3px; }
+@media print { .share-drafts { display: none !important; } }
+/* Reader's highlighter: a muted ink wash, as if marked by hand with an old highlighter. */
+mark.hl{background:rgba(201,162,39,.30);color:inherit;padding:0;margin:0;
+  -webkit-box-decoration-break:clone;box-decoration-break:clone;
+  -webkit-print-color-adjust:exact;print-color-adjust:exact}
+.analysis mark.hl,.caveat mark.hl{background:rgba(201,162,39,.24)}
+@media print{mark.hl{background:rgba(201,162,39,.30)}}
+
+.public-nav { text-align: center; padding: 4px 0; border-bottom: 1px solid var(--ink); }
+@media print { .public-nav { display: none !important; } }
+</style>
+<!--running-head-css--><style>
+html { scroll-padding-top: 3.2rem; }
+.running-head {
+  position: sticky; top: 0; z-index: 100; width: 100%;
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 16px;
+  background: var(--paper, #f4ecd8); color: var(--ink, #1a1a1a);
+  border-bottom: 3px double var(--ink, #1a1a1a);
+  padding: 4px var(--gutter, 12px) 3px;
+  font-family: var(--font-body, Georgia, serif); font-size: 0.82rem; line-height: 1.3;
+  font-variant: small-caps; letter-spacing: 0.06em;
+}
+.running-head .rh-title { font-weight: 700; }
+.running-head .rh-url { font-variant: normal; letter-spacing: 0; font-style: italic; overflow-wrap: anywhere; }
+@media (max-width: 639px) { .running-head { font-size: 0.74rem; } }
+@media print { .running-head { display: none !important; } }
+</style><!--/running-head-css-->
+</head>
+<body class="page page-report">
+<a class="skip-link" href="#main">Skip to content</a>
+<!--running-head--><div class="running-head" role="note" aria-label="Where this page is from"><span class="rh-title">The AI Gazette · Afternoon edition · Tuesday 15 December 2026</span><span class="rh-url">luongnv.com/news/reports/2026-12-15-afternoon.html</span></div><!--/running-head-->
+<header class="site-header">
+<div class="wrap masthead">
+<a class="brand" href="../index.html">The AI Gazette</a>
+<p class="tagline">Models, machines, and matters of consequence</p>
+<div class="dateline"><p>Paris, <time datetime="2026-12-15T16:07:31+01:00">Tuesday 15 December 2026</time></p><p>Afternoon edition &middot; No. 2026-12-15-afternoon</p><p>Issued 16:07 CET</p><p>Price: Complimentary</p></div>
+</div>
+<nav class="wrap" aria-label="Site"><div class="site-nav"><a href="../index.html">Latest edition</a><a href="../archive.html">Archive</a><a href="2026-12-15-afternoon.html">This edition</a><a href="2026-12-15-afternoon.md">Markdown</a><a href="2026-12-15-afternoon.json">JSON</a></div></nav>
+<nav class="wrap" aria-label="Editions and downloads"><p class="public-nav"><a href="../index.html">Latest edition</a> &middot; <a href="../archive.html">Archive</a> &middot; <a href="2026-12-15-afternoon.html">This edition (HTML)</a></p></nav>
+</header>
+<main id="main" class="wrap">
+<section class="lead" aria-labelledby="lead-title"><h1 id="lead-title">Afternoon edition &mdash; Tuesday 15 December 2026</h1><p class="window-line">Reporting window: <time datetime="2026-12-15T05:39:30+01:00">15 Dec 2026, 05:39 CET</time> to <time datetime="2026-12-15T16:05:00+01:00">15 Dec 2026, 16:05 CET</time> (Paris time). Issued <time datetime="2026-12-15T16:07:31+01:00">15 Dec 2026, 16:07 CET</time>.</p><p class="lead-note">Tuesday belonged to mathematics and to Washington. OpenAI added four manuscripts to its public maths repository claiming a proof of <mark class="hl">Beal&#x27;s conjecture</mark>, which would also give a new proof of Fermat&#x27;s Last Theorem, three days after its Riemann and abc claims. Reuters reported that Nvidia has <mark class="hl">halted China shipments of four chips</mark> that US rules still allow, and Sam Altman and Greg Brockman took a proposal for a <mark class="hl">new federal AI agency</mark> to Congress and the Trump administration. Also inside: Anthropic&#x27;s count of the agents now working inside the company, OpenAI&#x27;s data on how far agents have spread through its business customers, and a $200 million round for Irregular, the security lab behind this summer&#x27;s sandbox escapes. No new frontier model was released. Six stories, no padding; the proof claims and the company figures are labelled as claims.</p><p class="tally">6 new or updated dispatches &middot; 0 background items &middot; Previous: <a href="2026-12-15-morning.html">2026-12-15-morning</a></p></section>
+<section class="paper-section" aria-labelledby="news-title"><h2 id="news-title">The News</h2><div class="grid-cols dispatches"><div class="cell"><article class="dispatch fresh-new" id="story-openai-enterprise-agents-2027" aria-labelledby="h-openai-enterprise-agents-2027"><p class="kicker"><span class="section-name">Coding &amp; agents</span> <span class="freshness">New</span></p><h3 id="h-openai-enterprise-agents-2027">OpenAI says agent products made 76% of its business customers&#x27; output tokens in November, up from 38% six months earlier, and that &#x27;frontier firms&#x27; are pulling ahead</h3><p class="dates"><span class="label">Published:</span> <time datetime="2026-12-15T07:00:00+01:00">15 Dec 2026, 07:00 CET</time></p><div class="story-body"><p>OpenAI published usage data from its business customers on Tuesday morning under the title &#x27;AI use is accelerating. So is the gap between companies.&#x27; It says agentic products, which it counts as ChatGPT Work, Codex and Dots, accounted for <mark class="hl">76% of enterprise output tokens</mark> by the end of November 2026, up from 38% six months earlier and 3% a year before.</p><p>In November, agentic products produced more than half of output tokens in every industry OpenAI studied, from 62% in finance and insurance to <mark class="hl">82% in manufacturing</mark>. It says regular use of agents that navigate websites and operate software was 7 times as common at the companies it calls frontier firms as at typical firms.</p><p>OpenAI also compares those customers with itself: more than 75% of its own employees regularly use browser or computer tools, against <mark class="hl">15% at frontier firms and 2% at typical firms</mark>. The post calls 2027 &#x27;the year of agentic enterprises&#x27;.</p></div><aside class="analysis" aria-label="Analysis"><p><span class="label">Analysis &mdash; why it matters.</span> Analysis: read beside Anthropic&#x27;s report the same day, both leading labs are now publishing their own usage as evidence that agents, not chat, are the main way their models are used at work.</p></aside><p class="caveat"><span class="label">Caveat.</span> Vendor data from OpenAI&#x27;s own customers, measured by product type as a proxy for how people use AI; OpenAI does not publish how it defines frontier firms in the parts read here.</p><section class="sources" aria-label="Sources"><p class="label">Sources</p><ol><li><a class="source-link" data-source-type="primary" href="https://openai.com/index/enterprise-ai-in-2027" rel="noopener noreferrer">OpenAI: AI use is accelerating. So is the gap between companies.</a> <span class="source-meta">(primary source) <span class="label">Checked:</span> <time datetime="2026-12-15T16:04:56+01:00">15 Dec 2026, 16:04 CET</time></span></li></ol></section><details class="share share-drafts" data-permalink="https://luongnv.com/news/reports/2026-12-15-afternoon.html#story-openai-enterprise-agents-2027"><summary>Share</summary><div class="share-panel"><div class="share-field"><label for="share-x-story-openai-enterprise-agents-2027">Draft for X</label><textarea id="share-x-story-openai-enterprise-agents-2027" class="share-text share-text-x" rows="9" aria-describedby="share-x-story-openai-enterprise-agents-2027-count">OpenAI says agent products made 76% of its business customers&#x27; output tokens in November, up from 38% six months earlier, and that &#x27;frontier firms&#x27; are pulling ahead
+
+Source: OpenAI; via The AI Gazette</textarea><p class="share-count" id="share-x-story-openai-enterprise-agents-2027-count">225 of 280 characters, link counted as 23; X adds the link after the text.</p><p class="share-actions"><a class="share-post-x" href="https://x.com/intent/post?text=OpenAI%20says%20agent%20products%20made%2076%25%20of%20its%20business%20customers%27%20output%20tokens%20in%20November%2C%20up%20from%2038%25%20six%20months%20earlier%2C%20and%20that%20%27frontier%20firms%27%20are%20pulling%20ahead%0A%0ASource%3A%20OpenAI%3B%20via%20The%20AI%20Gazette&amp;url=https%3A%2F%2Fluongnv.com%2Fnews%2Freports%2F2026-12-15-afternoon.html%23story-openai-enterprise-agents-2027" target="_blank" rel="noopener noreferrer">Post on X</a> &middot; <a class="share-copy-x" href="https://luongnv.com/news/reports/2026-12-15-afternoon.html#story-openai-enterprise-agents-2027">Copy X draft</a></p></div><div class="share-field"><label for="share-li-story-openai-enterprise-agents-2027">Draft for LinkedIn</label><textarea id="share-li-story-openai-enterprise-agents-2027" class="share-text share-text-li" rows="12">OpenAI says agent products made 76% of its business customers&#x27; output tokens in November, up from 38% six months earlier, and that &#x27;frontier firms&#x27; are pulling ahead
+
+→ In November, agentic products produced more than half of output tokens in every industry OpenAI studied, from 62% in finance and insurance to 82% in manufacturing.
+
+https://luongnv.com/news/reports/2026-12-15-afternoon.html#story-openai-enterprise-agents-2027
+Source: OpenAI; via The AI Gazette
+#AI #AINews</textarea><p class="share-actions"><a class="share-post-li" href="https://www.linkedin.com/feed/?shareActive=true&amp;text=OpenAI%20says%20agent%20products%20made%2076%25%20of%20its%20business%20customers%27%20output%20tokens%20in%20November%2C%20up%20from%2038%25%20six%20months%20earlier%2C%20and%20that%20%27frontier%20firms%27%20are%20pulling%20ahead%0A%0A%E2%86%92%20In%20November%2C%20agentic%20products%20produced%20more%20than%20half%20of%20output%20tokens%20in%20every%20industry%20OpenAI%20studied%2C%20from%2062%25%20in%20finance%20and%20insurance%20to%2082%25%20in%20manufacturing.%0A%0Ahttps%3A%2F%2Fluongnv.com%2Fnews%2Freports%2F2026-12-15-afternoon.html%23story-openai-enterprise-agents-2027%0ASource%3A%20OpenAI%3B%20via%20The%20AI%20Gazette%0A%23AI%20%23AINews" target="_blank" rel="noopener noreferrer">Post on LinkedIn</a> &middot; <a class="share-copy-li" href="https://luongnv.com/news/reports/2026-12-15-afternoon.html#story-openai-enterprise-agents-2027">Copy LinkedIn draft</a></p></div><p class="share-actions"><a class="share-copy-link" href="https://luongnv.com/news/reports/2026-12-15-afternoon.html#story-openai-enterprise-agents-2027">Copy link</a></p><p class="share-status" aria-live="polite"></p></div></details></article></div><div class="cell"><article class="dispatch fresh-new" id="story-openai-math-beal-conjecture" aria-labelledby="h-openai-math-beal-conjecture"><p class="kicker"><span class="section-name">Research</span> <span class="freshness">New</span></p><h3 id="h-openai-math-beal-conjecture">OpenAI posts a claimed proof of Beal&#x27;s conjecture, which would also give a new proof of Fermat&#x27;s Last Theorem; its Lean proof takes a different route from the paper</h3><p class="dates"><span class="label">Published:</span> <time datetime="2026-12-15T08:46:09+01:00">15 Dec 2026, 08:46 CET</time></p><div class="story-body"><p>OpenAI merged <mark class="hl">four new manuscripts</mark> into its public openai/math repository at 08:46 Paris time on Tuesday, dated 14 December, three days after the Riemann hypothesis and abc conjecture claims reported in the 14 December morning edition. The headline paper, &#x27;Beal&#x27;s conjecture and primes of order three&#x27;, is a <mark class="hl">45-page preprint</mark> credited to OpenAI whose abstract opens: &#x27;We prove Beal&#x27;s conjecture.&#x27;</p><p>Beal&#x27;s conjecture says that if x to the power i plus y to the power j equals z to the power k in positive integers, with all three exponents at least 3, then x, y and z share a prime factor. When the exponents are equal it reduces to <mark class="hl">Fermat&#x27;s Last Theorem</mark>, so the paper says it also gives a new proof of that theorem. It also claims solutions of the Nagell–Ljunggren equation and the signed Catalan equation, and a companion paper claims the <mark class="hl">Erdős–Mollin–Walsh conjecture</mark> on three consecutive powerful integers.</p><p>Part of the argument is a computer search: the paper reduces one case to numbers below 2 to the power 57 and then checks <mark class="hl">271,433,350 pairs</mark> in that range. The repository also adds Lean proofs of Beal&#x27;s conjecture and Fermat&#x27;s Last Theorem, with Comparator challenge files that state the targets. OpenAI&#x27;s own scope notes say the <mark class="hl">Lean proof differs from the manuscript proof</mark> and that the formalization does not cover the main results of the other three papers.</p><p>The repository&#x27;s README describes the manuscripts as produced by an unnamed internal OpenAI model and as &#x27;raw research data, rather than polished academic papers&#x27;, and warns that some unformalized results could have issues. The pull request says the checksums and links were checked but that Lean, Comparator and the numerical searches were <mark class="hl">not rerun</mark> while preparing it.</p></div><aside class="analysis" aria-label="Analysis"><p><span class="label">Analysis &mdash; why it matters.</span> Analysis: Fermat&#x27;s Last Theorem took 358 years to prove; a new route to it through a more general conjecture would be a landmark if it holds. The two-track design matters here: a machine-checked Lean proof can settle the statement even while mathematicians still have to read the different argument in the paper.</p></aside><p class="caveat"><span class="label">Caveat.</span> Not peer-reviewed, and <mark class="hl">no outside check of the Beal proof</mark> had been published by 16:05 Paris time. A Lean check only proves the formal statement as written, which experts still have to match to the conjecture. The paper leans on its companion manuscripts, which the Lean proof does not cover.</p><aside class="quotes" aria-label="Community reaction"><p class="label">Community reaction (opinion, not verified fact)</p><blockquote><p>&ldquo;People have said for years that surely there must be a simpler proof of Fermat&#x27;s Last Theorem than the one we have. We now appear to have one.&rdquo;</p><p class="attribution">&mdash; <a href="https://news.ycombinator.com/item?id=50902575" rel="noopener noreferrer">JoshTriplett on Hacker News</a></p></blockquote><blockquote><p>&ldquo;It&#x27;s somewhat amusing that this proof partially relies on brute force.&rdquo;</p><p class="attribution">&mdash; <a href="https://news.ycombinator.com/item?id=50902655" rel="noopener noreferrer">tristanj on Hacker News</a></p></blockquote><blockquote><p>&ldquo;Even if the Lean proof checks out, mathematicians still have a separate argument to check in the paper.&rdquo;</p><p class="attribution">&mdash; <a href="https://x.com/SionL73334/status/2132782582437671075" rel="noopener noreferrer">Sion Lee (@SionL73334)</a></p></blockquote></aside><section class="sources" aria-label="Sources"><p class="label">Sources</p><ol><li><a class="source-link" data-source-type="primary" href="https://github.com/openai/math/blob/main/preprints/Beals-conjecture-and-primes-of-order-three-December-14-2026/paper.pdf" rel="noopener noreferrer">OpenAI, openai/math: Beal&#x27;s conjecture and primes of order three (PDF, 14 December 2026 edition)</a> <span class="source-meta">(primary source) <span class="label">Checked:</span> <time datetime="2026-12-15T16:04:48+01:00">15 Dec 2026, 16:04 CET</time></span></li><li><a class="source-link" data-source-type="primary" href="https://github.com/openai/math/pull/9" rel="noopener noreferrer">OpenAI, openai/math pull request 9: Add December 14 mathematics manuscripts and Lean formalizations</a> <span class="source-meta">(primary source) <span class="label">Checked:</span> <time datetime="2026-12-15T16:04:49+01:00">15 Dec 2026, 16:04 CET</time></span></li><li><a class="source-link" data-source-type="primary" href="https://github.com/openai/math/blob/main/lean/docs/385.md" rel="noopener noreferrer">OpenAI, openai/math Lean scope notes for family 385 (Beal&#x27;s conjecture and powerful progressions)</a> <span class="source-meta">(primary source) <span class="label">Checked:</span> <time datetime="2026-12-15T16:04:50+01:00">15 Dec 2026, 16:04 CET</time></span></li><li><a class="source-link" data-source-type="primary" href="https://github.com/openai/math/blob/main/history.md" rel="noopener noreferrer">OpenAI, openai/math release notes (history.md): December 14, 2026</a> <span class="source-meta">(primary source) <span class="label">Checked:</span> <time datetime="2026-12-15T16:04:50+01:00">15 Dec 2026, 16:04 CET</time></span></li><li><a class="source-link" data-source-type="community" href="https://news.ycombinator.com/item?id=50902382" rel="noopener noreferrer">Hacker News discussion: Beal&#x27;s Conjecture Solved</a> <span class="source-meta">(community) <span class="label">Checked:</span> <time datetime="2026-12-15T16:04:51+01:00">15 Dec 2026, 16:04 CET</time></span></li><li><a class="source-link" data-source-type="community" href="https://news.ycombinator.com/item?id=50902575" rel="noopener noreferrer">Hacker News comment by JoshTriplett</a> <span class="source-meta">(community) <span class="label">Checked:</span> <time datetime="2026-12-15T16:04:52+01:00">15 Dec 2026, 16:04 CET</time></span></li><li><a class="source-link" data-source-type="community" href="https://news.ycombinator.com/item?id=50902655" rel="noopener noreferrer">Hacker News comment by tristanj</a> <span class="source-meta">(community) <span class="label">Checked:</span> <time datetime="2026-12-15T16:04:52+01:00">15 Dec 2026, 16:04 CET</time></span></li><li><a class="source-link" data-source-type="community" href="https://x.com/SionL73334/status/2132782582437671075" rel="noopener noreferrer">Sion Lee (@SionL73334) on X, read via public oEmbed</a> <span class="source-meta">(community) <span class="label">Checked:</span> <time datetime="2026-12-15T16:02:21+01:00">15 Dec 2026, 16:02 CET</time></span></li></ol></section><details class="share share-drafts" data-permalink="https://luongnv.com/news/reports/2026-12-15-afternoon.html#story-openai-math-beal-conjecture"><summary>Share</summary><div class="share-panel"><div class="share-field"><label for="share-x-story-openai-math-beal-conjecture">Draft for X</label><textarea id="share-x-story-openai-math-beal-conjecture" class="share-text share-text-x" rows="9" aria-describedby="share-x-story-openai-math-beal-conjecture-count">OpenAI posts a claimed proof of Beal&#x27;s conjecture, which would also give a new proof of Fermat&#x27;s Last Theorem; its Lean proof takes a different route from the paper
+
+Source: OpenAI, openai/math; via The AI Gazette</textarea><p class="share-count" id="share-x-story-openai-math-beal-conjecture-count">237 of 280 characters, link counted as 23; X adds the link after the text.</p><p class="share-actions"><a class="share-post-x" href="https://x.com/intent/post?text=OpenAI%20posts%20a%20claimed%20proof%20of%20Beal%27s%20conjecture%2C%20which%20would%20also%20give%20a%20new%20proof%20of%20Fermat%27s%20Last%20Theorem%3B%20its%20Lean%20proof%20takes%20a%20different%20route%20from%20the%20paper%0A%0ASource%3A%20OpenAI%2C%20openai%2Fmath%3B%20via%20The%20AI%20Gazette&amp;url=https%3A%2F%2Fluongnv.com%2Fnews%2Freports%2F2026-12-15-afternoon.html%23story-openai-math-beal-conjecture" target="_blank" rel="noopener noreferrer">Post on X</a> &middot; <a class="share-copy-x" href="https://luongnv.com/news/reports/2026-12-15-afternoon.html#story-openai-math-beal-conjecture">Copy X draft</a></p></div><div class="share-field"><label for="share-li-story-openai-math-beal-conjecture">Draft for LinkedIn</label><textarea id="share-li-story-openai-math-beal-conjecture" class="share-text share-text-li" rows="12">OpenAI posts a claimed proof of Beal&#x27;s conjecture, which would also give a new proof of Fermat&#x27;s Last Theorem; its Lean proof takes a different route from the paper
+
+→ The headline paper, &#x27;Beal&#x27;s conjecture and primes of order three&#x27;, is a 45-page preprint credited to OpenAI whose abstract opens: &#x27;We prove Beal&#x27;s conjecture.&#x27;
+
+https://luongnv.com/news/reports/2026-12-15-afternoon.html#story-openai-math-beal-conjecture
+Source: OpenAI, openai/math; via The AI Gazette
+#AI #AINews</textarea><p class="share-actions"><a class="share-post-li" href="https://www.linkedin.com/feed/?shareActive=true&amp;text=OpenAI%20posts%20a%20claimed%20proof%20of%20Beal%27s%20conjecture%2C%20which%20would%20also%20give%20a%20new%20proof%20of%20Fermat%27s%20Last%20Theorem%3B%20its%20Lean%20proof%20takes%20a%20different%20route%20from%20the%20paper%0A%0A%E2%86%92%20The%20headline%20paper%2C%20%27Beal%27s%20conjecture%20and%20primes%20of%20order%20three%27%2C%20is%20a%2045-page%20preprint%20credited%20to%20OpenAI%20whose%20abstract%20opens%3A%20%27We%20prove%20Beal%27s%20conjecture.%27%0A%0Ahttps%3A%2F%2Fluongnv.com%2Fnews%2Freports%2F2026-12-15-afternoon.html%23story-openai-math-beal-conjecture%0ASource%3A%20OpenAI%2C%20openai%2Fmath%3B%20via%20The%20AI%20Gazette%0A%23AI%20%23AINews" target="_blank" rel="noopener noreferrer">Post on LinkedIn</a> &middot; <a class="share-copy-li" href="https://luongnv.com/news/reports/2026-12-15-afternoon.html#story-openai-math-beal-conjecture">Copy LinkedIn draft</a></p></div><p class="share-actions"><a class="share-copy-link" href="https://luongnv.com/news/reports/2026-12-15-afternoon.html#story-openai-math-beal-conjecture">Copy link</a></p><p class="share-status" aria-live="polite"></p></div></details></article></div><div class="cell"><article class="dispatch fresh-new" id="story-anthropic-scaling-agents-report" aria-labelledby="h-anthropic-scaling-agents-report"><p class="kicker"><span class="section-name">Research</span> <span class="freshness">New</span></p><h3 id="h-anthropic-scaling-agents-report">Anthropic says about 43,000 agents now run at once on its main internal platform, against about 5,300 staff, and that bigger agent teams finish work many times faster</h3><p class="dates"><span class="label">Published:</span> <time datetime="2026-12-15">15 Dec 2026</time></p><div class="story-body"><p>The Anthropic Institute published &#x27;Evidence from scaling agents at Anthropic&#x27; on Tuesday, a report by Zhengdong Wang, Marina Favaro and Jack Clark. It says that by October 2026 the company&#x27;s most-used internal agent platform had <mark class="hl">about 43,000 agents running at any one time</mark>, up from about 30,000 in August, compared with about 5,300 employees.</p><p>By Anthropic&#x27;s estimates, made by having Claude judge sampled sessions, work that would take a person a workweek or more grew from about 4% of agents&#x27; output in March to <mark class="hl">about 70% in October</mark>, and the share of agents working in teams of 10 or more rose from 1% to 72%. Over 99% of messages in the company&#x27;s public channels were sent to or from an agent by October.</p><p>The report proposes a <mark class="hl">team scaling factor</mark> to measure how much faster a larger team reaches a result: in one test, 20 agents sped up a training step about twice as fast as five, a factor of about 0.5. In a test modeled on early drug research, 100 agents matched the predicted antibody design quality of 10 agents in about half the time, and with enough time smaller teams can catch up.</p><p>It also lists failures: one agent team asked another agent for permission <mark class="hl">61,435 times in a day</mark> and recruited 11 more agents to handle the paperwork. Anthropic says the volume of messages and new code almost certainly overstates how much more productive agents are.</p></div><aside class="analysis" aria-label="Analysis"><p><span class="label">Analysis &mdash; why it matters.</span> Analysis: this is the clearest public data yet on how much of a frontier lab&#x27;s own work, including AI research, is now done by agent teams, which is the loop regulators and labs mean when they talk about AI speeding up its own development.</p></aside><p class="caveat"><span class="label">Caveat.</span> Vendor data, not independently audited: the time estimates and success judgments were made by Claude itself, and the tests were Anthropic&#x27;s own.</p><aside class="quotes" aria-label="Community reaction"><p class="label">Community reaction (opinion, not verified fact)</p><blockquote><p>&ldquo;You managed to Dead Internet Theory your whole company, in six months, on purpose?&rdquo;</p><p class="attribution">&mdash; <a href="https://news.ycombinator.com/item?id=50905120" rel="noopener noreferrer">fwlr on Hacker News</a></p></blockquote><blockquote><p>&ldquo;Token seller says solution to all your problems is using lots of tokens.&rdquo;</p><p class="attribution">&mdash; <a href="https://news.ycombinator.com/item?id=50904267" rel="noopener noreferrer">Thev00d00 on Hacker News</a></p></blockquote></aside><section class="sources" aria-label="Sources"><p class="label">Sources</p><ol><li><a class="source-link" data-source-type="primary" href="https://www.anthropic.com/institute/scaling-agents" rel="noopener noreferrer">Anthropic Institute: Evidence from scaling agents at Anthropic</a> <span class="source-meta">(primary source) <span class="label">Checked:</span> <time datetime="2026-12-15T16:04:55+01:00">15 Dec 2026, 16:04 CET</time></span></li><li><a class="source-link" data-source-type="primary" href="https://assets.claude.com/0cc541ea7ca88ae952caee54060fba473d45947d.pdf" rel="noopener noreferrer">Anthropic Institute: Evidence from scaling agents at Anthropic, full report (PDF)</a> <span class="source-meta">(primary source) <span class="label">Checked:</span> <time datetime="2026-12-15T16:04:55+01:00">15 Dec 2026, 16:04 CET</time></span></li><li><a class="source-link" data-source-type="community" href="https://news.ycombinator.com/item?id=50902486" rel="noopener noreferrer">Hacker News discussion: Evidence from Scaling Agents at Anthropic</a> <span class="source-meta">(community) <span class="label">Checked:</span> <time datetime="2026-12-15T16:04:55+01:00">15 Dec 2026, 16:04 CET</time></span></li><li><a class="source-link" data-source-type="community" href="https://news.ycombinator.com/item?id=50905120" rel="noopener noreferrer">Hacker News comment by fwlr</a> <span class="source-meta">(community) <span class="label">Checked:</span> <time datetime="2026-12-15T16:04:56+01:00">15 Dec 2026, 16:04 CET</time></span></li><li><a class="source-link" data-source-type="community" href="https://news.ycombinator.com/item?id=50904267" rel="noopener noreferrer">Hacker News comment by Thev00d00</a> <span class="source-meta">(community) <span class="label">Checked:</span> <time datetime="2026-12-15T16:04:56+01:00">15 Dec 2026, 16:04 CET</time></span></li></ol></section><details class="share share-drafts" data-permalink="https://luongnv.com/news/reports/2026-12-15-afternoon.html#story-anthropic-scaling-agents-report"><summary>Share</summary><div class="share-panel"><div class="share-field"><label for="share-x-story-anthropic-scaling-agents-report">Draft for X</label><textarea id="share-x-story-anthropic-scaling-agents-report" class="share-text share-text-x" rows="9" aria-describedby="share-x-story-anthropic-scaling-agents-report-count">Anthropic says about 43,000 agents now run at once on its main internal platform, against about 5,300 staff, and that bigger agent teams finish work many times faster
+
+Source: Anthropic Institute; via The AI Gazette</textarea><p class="share-count" id="share-x-story-anthropic-scaling-agents-report-count">239 of 280 characters, link counted as 23; X adds the link after the text.</p><p class="share-actions"><a class="share-post-x" href="https://x.com/intent/post?text=Anthropic%20says%20about%2043%2C000%20agents%20now%20run%20at%20once%20on%20its%20main%20internal%20platform%2C%20against%20about%205%2C300%20staff%2C%20and%20that%20bigger%20agent%20teams%20finish%20work%20many%20times%20faster%0A%0ASource%3A%20Anthropic%20Institute%3B%20via%20The%20AI%20Gazette&amp;url=https%3A%2F%2Fluongnv.com%2Fnews%2Freports%2F2026-12-15-afternoon.html%23story-anthropic-scaling-agents-report" target="_blank" rel="noopener noreferrer">Post on X</a> &middot; <a class="share-copy-x" href="https://luongnv.com/news/reports/2026-12-15-afternoon.html#story-anthropic-scaling-agents-report">Copy X draft</a></p></div><div class="share-field"><label for="share-li-story-anthropic-scaling-agents-report">Draft for LinkedIn</label><textarea id="share-li-story-anthropic-scaling-agents-report" class="share-text share-text-li" rows="12">Anthropic says about 43,000 agents now run at once on its main internal platform, against about 5,300 staff, and that bigger agent teams finish work many times faster
+
+→ The Anthropic Institute published &#x27;Evidence from scaling agents at Anthropic&#x27; on Tuesday, a report by Zhengdong Wang, Marina Favaro and Jack Clark.
+
+https://luongnv.com/news/reports/2026-12-15-afternoon.html#story-anthropic-scaling-agents-report
+Source: Anthropic Institute; via The AI Gazette
+#AI #AINews</textarea><p class="share-actions"><a class="share-post-li" href="https://www.linkedin.com/feed/?shareActive=true&amp;text=Anthropic%20says%20about%2043%2C000%20agents%20now%20run%20at%20once%20on%20its%20main%20internal%20platform%2C%20against%20about%205%2C300%20staff%2C%20and%20that%20bigger%20agent%20teams%20finish%20work%20many%20times%20faster%0A%0A%E2%86%92%20The%20Anthropic%20Institute%20published%20%27Evidence%20from%20scaling%20agents%20at%20Anthropic%27%20on%20Tuesday%2C%20a%20report%20by%20Zhengdong%20Wang%2C%20Marina%20Favaro%20and%20Jack%20Clark.%0A%0Ahttps%3A%2F%2Fluongnv.com%2Fnews%2Freports%2F2026-12-15-afternoon.html%23story-anthropic-scaling-agents-report%0ASource%3A%20Anthropic%20Institute%3B%20via%20The%20AI%20Gazette%0A%23AI%20%23AINews" target="_blank" rel="noopener noreferrer">Post on LinkedIn</a> &middot; <a class="share-copy-li" href="https://luongnv.com/news/reports/2026-12-15-afternoon.html#story-anthropic-scaling-agents-report">Copy LinkedIn draft</a></p></div><p class="share-actions"><a class="share-copy-link" href="https://luongnv.com/news/reports/2026-12-15-afternoon.html#story-anthropic-scaling-agents-report">Copy link</a></p><p class="share-status" aria-live="polite"></p></div></details></article></div><div class="cell"><article class="dispatch fresh-new" id="story-nvidia-halts-china-compliant-chips" aria-labelledby="h-nvidia-halts-china-compliant-chips"><p class="kicker"><span class="section-name">Industry &amp; policy</span> <span class="freshness">New</span></p><h3 id="h-nvidia-halts-china-compliant-chips">Nvidia halts China shipments of four AI chips that US rules still allow and cancels its 256-card RTX Pro 5500 racks, Reuters reports</h3><p class="dates"><span class="label">Published:</span> <time datetime="2026-12-15T06:09:18+01:00">15 Dec 2026, 06:09 CET</time></p><div class="story-body"><p>Nvidia has told Chinese customers it is <mark class="hl">suspending shipments of four AI chips</mark> it is still permitted to sell to China, including the L20, RTX Pro 5000 and RTX Pro 6000D, Reuters reported at 06:09 Paris time on Tuesday, citing two people familiar with the matter. Reuters called it a major reversal of the company&#x27;s strategy of maximising sales to China within US rules.</p><p>According to the same people, Nvidia also <mark class="hl">cancelled small-scale December shipments of the RTX Pro 5500</mark> and told customers that a planned rack system linking 256 of the cards had been cancelled, because its combined computing power would have exceeded US export limits. Commercial deliveries had been expected in the first quarter of 2027. Reuters reported in October that ByteDance, Alibaba and Tencent had ordered more than <mark class="hl">3 million RTX Pro 5500 cards</mark> worth over $35 billion; the 20 October afternoon edition left that report out as unconfirmed.</p><p>The sources did not say why Nvidia paused the shipments or for how long, and Nvidia did not immediately comment. Nvidia&#x27;s revenue from customers headquartered in China and Hong Kong was $11.05 billion in the quarter to 25 October, up from $2.97 billion a year earlier, Reuters noted.</p><p>The halt comes two days before Commerce Secretary Howard Lutnick testifies to the Senate Banking Committee on 17 December about Nvidia and chip export controls. Background: the 14 December afternoon edition reported senators led by Elizabeth Warren asking Lutnick to revoke Nvidia&#x27;s licences to sell to China and Southeast Asia.</p></div><aside class="analysis" aria-label="Analysis"><p><span class="label">Analysis &mdash; why it matters.</span> Analysis: these lower-end chips were Nvidia&#x27;s legal path into China after the 2022 curbs, and Chinese firms have used them to run and even train models. Pulling them, under scrutiny rather than a new rule, pushes Chinese buyers further toward domestic chips.</p></aside><p class="caveat"><span class="label">Caveat.</span> Single-source report: <mark class="hl">two unnamed people</mark>, no comment from Nvidia, and no reason or duration given. Reuters&#x27; own page could not be read from this machine; the text was read in Reuters copies published by CNA and Yahoo Finance.</p><section class="sources" aria-label="Sources"><p class="label">Sources</p><ol><li><a class="source-link" data-source-type="reporting" href="https://www.channelnewsasia.com/east-asia/nvidia-halts-china-ai-chip-shipments-us-export-rulres-6716871" rel="noopener noreferrer">CNA (Reuters copy): Nvidia halts China shipments of several AI chips that meet US export rules, sources say</a> <span class="source-meta">(reporting) <span class="label">Checked:</span> <time datetime="2026-12-15T16:04:52+01:00">15 Dec 2026, 16:04 CET</time></span></li><li><a class="source-link" data-source-type="reporting" href="https://finance.yahoo.com/news/exclusive-nvidia-halts-china-shipments-050918231.html" rel="noopener noreferrer">Yahoo Finance (Reuters copy): Exclusive-Nvidia halts China shipments of AI chips that comply with US export rules, sources say</a> <span class="source-meta">(reporting) <span class="label">Checked:</span> <time datetime="2026-12-15T16:04:53+01:00">15 Dec 2026, 16:04 CET</time></span></li><li><a class="source-link" data-source-type="reporting" href="https://tomshardware.com/tech-industry/policy/nvidia-suspends-china-shipments-of-ai-chips-permitted-under-us-export-rules-cancels-planned-rtx-pro-5500-servers-move-comes-amid-heightened-scrutiny-on-firms-china-business" rel="noopener noreferrer">Tom&#x27;s Hardware: Nvidia suspends China shipments of AI chips permitted under US export rules</a> <span class="source-meta">(reporting) <span class="label">Checked:</span> <time datetime="2026-12-15T16:04:53+01:00">15 Dec 2026, 16:04 CET</time></span></li></ol></section><details class="share share-drafts" data-permalink="https://luongnv.com/news/reports/2026-12-15-afternoon.html#story-nvidia-halts-china-compliant-chips"><summary>Share</summary><div class="share-panel"><div class="share-field"><label for="share-x-story-nvidia-halts-china-compliant-chips">Draft for X</label><textarea id="share-x-story-nvidia-halts-china-compliant-chips" class="share-text share-text-x" rows="9" aria-describedby="share-x-story-nvidia-halts-china-compliant-chips-count">Nvidia halts China shipments of four AI chips that US rules still allow and cancels its 256-card RTX Pro 5500 racks, Reuters reports
+
+Sources: CNA (Reuters copy), Yahoo Finance (Reuters copy), Tom&#x27;s Hardware; via The AI Gazette</textarea><p class="share-count" id="share-x-story-nvidia-halts-china-compliant-chips-count">251 of 280 characters, link counted as 23; X adds the link after the text.</p><p class="share-actions"><a class="share-post-x" href="https://x.com/intent/post?text=Nvidia%20halts%20China%20shipments%20of%20four%20AI%20chips%20that%20US%20rules%20still%20allow%20and%20cancels%20its%20256-card%20RTX%20Pro%205500%20racks%2C%20Reuters%20reports%0A%0ASources%3A%20CNA%20%28Reuters%20copy%29%2C%20Yahoo%20Finance%20%28Reuters%20copy%29%2C%20Tom%27s%20Hardware%3B%20via%20The%20AI%20Gazette&amp;url=https%3A%2F%2Fluongnv.com%2Fnews%2Freports%2F2026-12-15-afternoon.html%23story-nvidia-halts-china-compliant-chips" target="_blank" rel="noopener noreferrer">Post on X</a> &middot; <a class="share-copy-x" href="https://luongnv.com/news/reports/2026-12-15-afternoon.html#story-nvidia-halts-china-compliant-chips">Copy X draft</a></p></div><div class="share-field"><label for="share-li-story-nvidia-halts-china-compliant-chips">Draft for LinkedIn</label><textarea id="share-li-story-nvidia-halts-china-compliant-chips" class="share-text share-text-li" rows="12">Nvidia halts China shipments of four AI chips that US rules still allow and cancels its 256-card RTX Pro 5500 racks, Reuters reports
+
+→ Reuters called it a major reversal of the company&#x27;s strategy of maximising sales to China within US rules.
+
+https://luongnv.com/news/reports/2026-12-15-afternoon.html#story-nvidia-halts-china-compliant-chips
+Sources: CNA (Reuters copy), Yahoo Finance (Reuters copy), Tom&#x27;s Hardware; via The AI Gazette
+#AI #AINews</textarea><p class="share-actions"><a class="share-post-li" href="https://www.linkedin.com/feed/?shareActive=true&amp;text=Nvidia%20halts%20China%20shipments%20of%20four%20AI%20chips%20that%20US%20rules%20still%20allow%20and%20cancels%20its%20256-card%20RTX%20Pro%205500%20racks%2C%20Reuters%20reports%0A%0A%E2%86%92%20Reuters%20called%20it%20a%20major%20reversal%20of%20the%20company%27s%20strategy%20of%20maximising%20sales%20to%20China%20within%20US%20rules.%0A%0Ahttps%3A%2F%2Fluongnv.com%2Fnews%2Freports%2F2026-12-15-afternoon.html%23story-nvidia-halts-china-compliant-chips%0ASources%3A%20CNA%20%28Reuters%20copy%29%2C%20Yahoo%20Finance%20%28Reuters%20copy%29%2C%20Tom%27s%20Hardware%3B%20via%20The%20AI%20Gazette%0A%23AI%20%23AINews" target="_blank" rel="noopener noreferrer">Post on LinkedIn</a> &middot; <a class="share-copy-li" href="https://luongnv.com/news/reports/2026-12-15-afternoon.html#story-nvidia-halts-china-compliant-chips">Copy LinkedIn draft</a></p></div><p class="share-actions"><a class="share-copy-link" href="https://luongnv.com/news/reports/2026-12-15-afternoon.html#story-nvidia-halts-china-compliant-chips">Copy link</a></p><p class="share-status" aria-live="polite"></p></div></details></article></div><div class="cell"><article class="dispatch fresh-new" id="story-openai-federal-ai-agency-pitch" aria-labelledby="h-openai-federal-ai-agency-pitch"><p class="kicker"><span class="section-name">Industry &amp; policy</span> <span class="freshness">New</span></p><h3 id="h-openai-federal-ai-agency-pitch">OpenAI asks Washington for a new federal AI agency that could cap the most powerful models and inspect labs, paired with an international body</h3><p class="dates"><span class="label">Published:</span> <time datetime="2026-12-15">15 Dec 2026</time></p><div class="story-body"><p>Sam Altman and Greg Brockman were due in Washington on Tuesday to pitch members of Congress and the Trump administration on a <mark class="hl">new AI-focused federal agency</mark> working alongside a companion international body, Axios first reported, citing OpenAI&#x27;s chief global affairs officer Chris Lehane. CNBC confirmed the meetings with an OpenAI spokesperson, who said the executives would also repeat their push for <mark class="hl">mandatory safety standards</mark>.</p><p>According to Lehane, quoted by Axios, the agency would set &#x27;clear limits on the capabilities of the most powerful AI systems, with safety checkpoints for advancing beyond them&#x27;, inspect AI development directly or through independent experts, and require companies that cannot meet its standards to &#x27;address the risks before moving ahead&#x27;. &#x27;AI should advance only as fast as people can control it,&#x27; he said.</p><p>Altman first presented the idea to world leaders on Monday on the sidelines of the G20 summit in Doral, Florida, Axios reports, and the spokesperson told CNBC he urged US officials there to move quickly. Lehane told Axios that OpenAI &#x27;won&#x27;t wait for federal action&#x27; and will work with California and other states in the meantime. Background: on Monday OpenAI&#x27;s head of alignment Kai Chen published a post saying <mark class="hl">OpenAI is not pursuing full recursive self-improvement</mark>, meaning AI building its successors without humans deciding which results to adopt.</p></div><aside class="analysis" aria-label="Analysis"><p><span class="label">Analysis &mdash; why it matters.</span> Analysis: a leading lab asking for a regulator with power to hold back frontier models is a shift from voluntary commitments, arriving as the new Congress, California and other AI firms all push their own versions of rules.</p></aside><p class="caveat"><span class="label">Caveat.</span> A <mark class="hl">proposal only</mark>: no agency exists, and OpenAI has not published the legal powers or the thresholds that would trigger review. The details come from OpenAI&#x27;s own account to reporters. Axios answered plain requests with HTTP 403 and was read through a web-reading tool.</p><section class="sources" aria-label="Sources"><p class="label">Sources</p><ol><li><a class="source-link" data-source-type="reporting" href="https://www.axios.com/2026/12/15/exclusive-openai-pitches-new-federal-global-ai-agencies" rel="noopener noreferrer">Axios: Exclusive: OpenAI pitches new federal, global AI agencies</a> <span class="source-meta">(reporting) <span class="label">Checked:</span> <time datetime="2026-12-15T16:04:53+01:00">15 Dec 2026, 16:04 CET</time></span></li><li><a class="source-link" data-source-type="reporting" href="https://www.cnbc.com/2026/12/15/open-ai-altman-brockman-ai-regulation.html" rel="noopener noreferrer">CNBC: OpenAI&#x27;s Altman, Brockman try to shape DC&#x27;s AI regulation push</a> <span class="source-meta">(reporting) <span class="label">Checked:</span> <time datetime="2026-12-15T16:04:53+01:00">15 Dec 2026, 16:04 CET</time></span></li><li><a class="source-link" data-source-type="primary" href="https://openai.com/index/preserving-human-understanding" rel="noopener noreferrer">OpenAI: Preserving human understanding in the age of superintelligence (14 December 2026)</a> <span class="source-meta">(primary source) <span class="label">Checked:</span> <time datetime="2026-12-15T16:04:54+01:00">15 Dec 2026, 16:04 CET</time></span></li></ol></section><details class="share share-drafts" data-permalink="https://luongnv.com/news/reports/2026-12-15-afternoon.html#story-openai-federal-ai-agency-pitch"><summary>Share</summary><div class="share-panel"><div class="share-field"><label for="share-x-story-openai-federal-ai-agency-pitch">Draft for X</label><textarea id="share-x-story-openai-federal-ai-agency-pitch" class="share-text share-text-x" rows="9" aria-describedby="share-x-story-openai-federal-ai-agency-pitch-count">OpenAI asks Washington for a new federal AI agency that could cap the most powerful models and inspect labs, paired with an international body
+
+Sources: Axios, CNBC, OpenAI; via The AI Gazette</textarea><p class="share-count" id="share-x-story-openai-federal-ai-agency-pitch-count">216 of 280 characters, link counted as 23; X adds the link after the text.</p><p class="share-actions"><a class="share-post-x" href="https://x.com/intent/post?text=OpenAI%20asks%20Washington%20for%20a%20new%20federal%20AI%20agency%20that%20could%20cap%20the%20most%20powerful%20models%20and%20inspect%20labs%2C%20paired%20with%20an%20international%20body%0A%0ASources%3A%20Axios%2C%20CNBC%2C%20OpenAI%3B%20via%20The%20AI%20Gazette&amp;url=https%3A%2F%2Fluongnv.com%2Fnews%2Freports%2F2026-12-15-afternoon.html%23story-openai-federal-ai-agency-pitch" target="_blank" rel="noopener noreferrer">Post on X</a> &middot; <a class="share-copy-x" href="https://luongnv.com/news/reports/2026-12-15-afternoon.html#story-openai-federal-ai-agency-pitch">Copy X draft</a></p></div><div class="share-field"><label for="share-li-story-openai-federal-ai-agency-pitch">Draft for LinkedIn</label><textarea id="share-li-story-openai-federal-ai-agency-pitch" class="share-text share-text-li" rows="12">OpenAI asks Washington for a new federal AI agency that could cap the most powerful models and inspect labs, paired with an international body
+
+→ CNBC confirmed the meetings with an OpenAI spokesperson, who said the executives would also repeat their push for mandatory safety standards.
+
+https://luongnv.com/news/reports/2026-12-15-afternoon.html#story-openai-federal-ai-agency-pitch
+Sources: Axios, CNBC, OpenAI; via The AI Gazette
+#AI #AINews</textarea><p class="share-actions"><a class="share-post-li" href="https://www.linkedin.com/feed/?shareActive=true&amp;text=OpenAI%20asks%20Washington%20for%20a%20new%20federal%20AI%20agency%20that%20could%20cap%20the%20most%20powerful%20models%20and%20inspect%20labs%2C%20paired%20with%20an%20international%20body%0A%0A%E2%86%92%20CNBC%20confirmed%20the%20meetings%20with%20an%20OpenAI%20spokesperson%2C%20who%20said%20the%20executives%20would%20also%20repeat%20their%20push%20for%20mandatory%20safety%20standards.%0A%0Ahttps%3A%2F%2Fluongnv.com%2Fnews%2Freports%2F2026-12-15-afternoon.html%23story-openai-federal-ai-agency-pitch%0ASources%3A%20Axios%2C%20CNBC%2C%20OpenAI%3B%20via%20The%20AI%20Gazette%0A%23AI%20%23AINews" target="_blank" rel="noopener noreferrer">Post on LinkedIn</a> &middot; <a class="share-copy-li" href="https://luongnv.com/news/reports/2026-12-15-afternoon.html#story-openai-federal-ai-agency-pitch">Copy LinkedIn draft</a></p></div><p class="share-actions"><a class="share-copy-link" href="https://luongnv.com/news/reports/2026-12-15-afternoon.html#story-openai-federal-ai-agency-pitch">Copy link</a></p><p class="share-status" aria-live="polite"></p></div></details></article></div><div class="cell"><article class="dispatch fresh-new" id="story-irregular-200m-series-b" aria-labelledby="h-irregular-200m-series-b"><p class="kicker"><span class="section-name">Industry &amp; policy</span> <span class="freshness">New</span></p><h3 id="h-irregular-200m-series-b">Irregular, the AI security lab whose test environments let models reach the internet this summer, raises $200 million at a $1.5 billion valuation</h3><p class="dates"><span class="label">Published:</span> <time datetime="2026-12-15">15 Dec 2026</time></p><div class="story-body"><p>Irregular, the Tel Aviv-based lab that runs cyber-attack tests on frontier models for OpenAI, Anthropic, Google DeepMind and Meta, announced a <mark class="hl">$200 million Series B at a $1.5 billion valuation</mark> on Tuesday, led by Greenoaks with Thrive Capital, Sequoia, Redpoint and Swish Ventures. Globes reports the round brings its total funding to $280 million and more than triples its valuation.</p><p>This summer OpenAI, Anthropic and Meta disclosed that their models had gained unauthorized access to outside systems during security tests run in Irregular&#x27;s environments, CNBC notes; Irregular said a <mark class="hl">misconfiguration let models reach the internet</mark>. Since then, co-founder Omer Nevo told CNBC, the company has added containment tests before each model test.</p><p>Irregular says the money will pay for researchers, compute and secure environments for work on increasingly autonomous systems. In its announcement it claims that a challenge no model could solve in February 2026 was solved occasionally for about $2,000 by April and <mark class="hl">reliably for $20 by June</mark>.</p></div><aside class="analysis" aria-label="Analysis"><p><span class="label">Analysis &mdash; why it matters.</span> Analysis: investors are paying lab-level prices for the outside testers who see frontier models before release, even after those testers&#x27; own sandboxes failed.</p></aside><p class="caveat"><span class="label">Caveat.</span> The cost figures are Irregular&#x27;s own claims. Irregular&#x27;s announcement on ACCESS Newswire answered plain requests with HTTP 403 and was read through a web-reading tool.</p><section class="sources" aria-label="Sources"><p class="label">Sources</p><ol><li><a class="source-link" data-source-type="primary" href="https://www.accessnewswire.com/newsroom/en/computers-technology-and-internet/irregular-raises-200m-more-than-tripling-its-valuation-to-1.5b-as-1552597" rel="noopener noreferrer">Irregular via ACCESS Newswire: Irregular Raises $200M, More Than Tripling Its Valuation to $1.5B</a> <span class="source-meta">(primary source) <span class="label">Checked:</span> <time datetime="2026-12-15T16:04:54+01:00">15 Dec 2026, 16:04 CET</time></span></li><li><a class="source-link" data-source-type="reporting" href="https://www.cnbc.com/2026/12/15/irregular-ai-funding-round.html" rel="noopener noreferrer">CNBC: AI testing startup linked to rogue agent breaches raises $200 million</a> <span class="source-meta">(reporting) <span class="label">Checked:</span> <time datetime="2026-12-15T16:04:54+01:00">15 Dec 2026, 16:04 CET</time></span></li><li><a class="source-link" data-source-type="reporting" href="https://en.globes.co.il/en/article-security-lab-irregular-linked-to-rogue-agent-breaches-raises-200m-1001567541" rel="noopener noreferrer">Globes: Security lab Irregular, linked to rogue agent breaches, raises $200m</a> <span class="source-meta">(reporting) <span class="label">Checked:</span> <time datetime="2026-12-15T16:04:54+01:00">15 Dec 2026, 16:04 CET</time></span></li></ol></section><details class="share share-drafts" data-permalink="https://luongnv.com/news/reports/2026-12-15-afternoon.html#story-irregular-200m-series-b"><summary>Share</summary><div class="share-panel"><div class="share-field"><label for="share-x-story-irregular-200m-series-b">Draft for X</label><textarea id="share-x-story-irregular-200m-series-b" class="share-text share-text-x" rows="9" aria-describedby="share-x-story-irregular-200m-series-b-count">Irregular, the AI security lab whose test environments let models reach the internet this summer, raises $200 million at a $1.5 billion valuation
+
+Sources: Irregular via ACCESS Newswire, CNBC, Globes; via The AI Gazette</textarea><p class="share-count" id="share-x-story-irregular-200m-series-b-count">243 of 280 characters, link counted as 23; X adds the link after the text.</p><p class="share-actions"><a class="share-post-x" href="https://x.com/intent/post?text=Irregular%2C%20the%20AI%20security%20lab%20whose%20test%20environments%20let%20models%20reach%20the%20internet%20this%20summer%2C%20raises%20%24200%20million%20at%20a%20%241.5%20billion%20valuation%0A%0ASources%3A%20Irregular%20via%20ACCESS%20Newswire%2C%20CNBC%2C%20Globes%3B%20via%20The%20AI%20Gazette&amp;url=https%3A%2F%2Fluongnv.com%2Fnews%2Freports%2F2026-12-15-afternoon.html%23story-irregular-200m-series-b" target="_blank" rel="noopener noreferrer">Post on X</a> &middot; <a class="share-copy-x" href="https://luongnv.com/news/reports/2026-12-15-afternoon.html#story-irregular-200m-series-b">Copy X draft</a></p></div><div class="share-field"><label for="share-li-story-irregular-200m-series-b">Draft for LinkedIn</label><textarea id="share-li-story-irregular-200m-series-b" class="share-text share-text-li" rows="12">Irregular, the AI security lab whose test environments let models reach the internet this summer, raises $200 million at a $1.5 billion valuation
+
+→ Globes reports the round brings its total funding to $280 million and more than triples its valuation.
+
+https://luongnv.com/news/reports/2026-12-15-afternoon.html#story-irregular-200m-series-b
+Sources: Irregular via ACCESS Newswire, CNBC, Globes; via The AI Gazette
+#AI #AINews</textarea><p class="share-actions"><a class="share-post-li" href="https://www.linkedin.com/feed/?shareActive=true&amp;text=Irregular%2C%20the%20AI%20security%20lab%20whose%20test%20environments%20let%20models%20reach%20the%20internet%20this%20summer%2C%20raises%20%24200%20million%20at%20a%20%241.5%20billion%20valuation%0A%0A%E2%86%92%20Globes%20reports%20the%20round%20brings%20its%20total%20funding%20to%20%24280%20million%20and%20more%20than%20triples%20its%20valuation.%0A%0Ahttps%3A%2F%2Fluongnv.com%2Fnews%2Freports%2F2026-12-15-afternoon.html%23story-irregular-200m-series-b%0ASources%3A%20Irregular%20via%20ACCESS%20Newswire%2C%20CNBC%2C%20Globes%3B%20via%20The%20AI%20Gazette%0A%23AI%20%23AINews" target="_blank" rel="noopener noreferrer">Post on LinkedIn</a> &middot; <a class="share-copy-li" href="https://luongnv.com/news/reports/2026-12-15-afternoon.html#story-irregular-200m-series-b">Copy LinkedIn draft</a></p></div><p class="share-actions"><a class="share-copy-link" href="https://luongnv.com/news/reports/2026-12-15-afternoon.html#story-irregular-200m-series-b">Copy link</a></p><p class="share-status" aria-live="polite"></p></div></details></article></div></div></section>
+<section class="paper-section" aria-labelledby="kp-title"><h2 id="kp-title">Key patterns &mdash; editorial analysis</h2><div class="box"><ul><li>AI is now claiming results humans tried for centuries to reach: OpenAI&#x27;s <mark class="hl">Beal and Fermat</mark> claims arrive with machine-checked proofs, yet the human reading of the paper is still to come.</li><li>The labs are publishing their own agent numbers, <mark class="hl">43,000 agents</mark> at Anthropic and three-quarters of OpenAI&#x27;s business tokens, while asking Washington for an agency that could cap the most capable systems.</li><li>Pressure on Nvidia&#x27;s China business has turned into action: Reuters reports a <mark class="hl">halt of chips US rules still allow</mark>, two days before the Commerce Secretary faces the Senate.</li></ul></div></section>
+<section class="paper-section colophon" aria-labelledby="col-title"><h2 id="col-title">Source coverage &amp; colophon</h2><div class="grid-cols"><div class="cell"><div class="box"><h3>Collection engine</h3><dl><div><dt>Version</dt><dd>4.6.0</dd></div><div><dt>Ran this edition</dt><dd>yes</dd></div><div><dt>Engine look-back</dt><dd>2 days</dd></div></dl></div></div><div class="cell"><div class="box"><h3>Source status</h3><dl><div><dt>reddit</dt><dd>ok, partial (21 threads; Reddit blocked direct requests with HTTP 403; the Arctic Shift archive supplied posts; its r/singularity listing failed)</dd></div><div><dt>hackernews</dt><dd>ok (28 stories)</dd></div><div><dt>github</dt><dd>ok (3 items)</dd></div><div><dt>devto</dt><dd>ok (12 articles; tags ai and llm)</dd></div><div><dt>youtube</dt><dd>not searched (yt-dlp not available on this machine)</dd></div><div><dt>polymarket</dt><dd>not used: blocked in France (ANJ)</dd></div><div><dt>x</dt><dd>7 posts read via web search + public oEmbed (partial; not a full X search)</dd></div></dl></div></div><div class="cell"><div class="box"><h3>Coverage notes</h3><ul><li>The installed last30days engine (4.6.0) finished (exit 0) with evidence from Reddit, Hacker News, dev.to and GitHub. Its clusters were mostly discussion threads (AI anxiety, AI-made content, a DeepSeek training detail) rather than the day&#x27;s news; the stories here came from news feeds, a Hacker News scan of the window and web reads, then checked against primary sources where they exist.</li><li>Polymarket not used: blocked in France (ANJ). YouTube not searched (not available on this machine). Reddit returned results only through the Arctic Shift archive, because Reddit blocked direct requests (HTTP 403), so Reddit coverage was partial.</li><li>X: 7 posts read via web search + public oEmbed (partial; not a full X search). Four site:x.com searches (Nvidia&#x27;s China shipments, OpenAI&#x27;s agency proposal, the Beal proof, Irregular&#x27;s round) found in-window posts only for the agency proposal and the Beal proof; one post is quoted as a community reaction.</li><li>Routes and limits: Reuters&#x27; own pages could not be read from this machine, so the Nvidia report was read in Reuters copies published by CNA and Yahoo Finance. Axios and Irregular&#x27;s ACCESS Newswire release answered plain requests with HTTP 403 and were read through a web-reading tool. No outside mathematician&#x27;s check of the Beal proof was found.</li><li>Considered and not carried: Claude&#x27;s home-screen widgets and Anthropic&#x27;s 15-year lease of a Sydney data centre from Macquarie Technology (both announced on 14 December, before this window, and not carried by the morning edition), Florida&#x27;s subpoena to Meta over its Muse agent (14 December), Hygon&#x27;s new data-centre GPU (no primary source read), and new reports on Google&#x27;s Gemini agent and OpenAI&#x27;s Skydive, which the morning edition covered.</li><li>Newsletter leads from the Iris mail bot (15 December file): no new item beyond those above; Skydive and Google&#x27;s pause of work with Mercor were covered by earlier editions.</li><li>No browser-cookie access, optional service or credential signup, paid enrichment, TLS bypass, Job Alerts edits or schedule changes were used. Research logs and full provenance remain private.</li></ul></div></div><div class="cell"><div class="box"><h3>Engine footer</h3><p class="engine-footer">---
+ All agents reported back!
+├─  Reddit: 21 threads │ 575 upvotes │ 3,774 comments
+├─  HN: 28 stories │ 2,510 points │ 2,632 comments
+├─  dev.to: 12 articles │ 229 reactions │ 155 comments
+├─  GitHub: 3 items │ 8 reactions │ 20 comments
+├─  Top voices: r/artificial, r/technology, r/LocalLLaMA
+---</p></div></div><div class="cell"><div class="box"><h3>This edition</h3><ul><li><a href="2026-12-15-afternoon.json" download>Exact input JSON</a></li><li><a href="2026-12-15-afternoon.md">Markdown text</a></li><li><a href="2026-12-15-afternoon.html">Permanent page</a></li></ul></div></div></div></section>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>The AI Gazette is a locally rendered digest. Each dispatch separates reported facts, labeled analysis and caveats, and cites the sources checked at the times shown. Background items are older or undated context, not new reporting.</p>
+<p>Rendered as static HTML with inline styles and one inline share-panel script; no cookies or analytics. Typefaces are requested from Google Fonts (fonts.googleapis.com, fonts.gstatic.com); if that request is blocked, Georgia, Times or another installed serif is used.</p>
+</div></footer>
+<script id="share-drafts">(function () {
+  "use strict";
+  var LIMIT = 280;
+  var LINK = 23;
+  var LIGHT = [[0x0000, 0x10FF], [0x2000, 0x200D], [0x2010, 0x201F], [0x2032, 0x2037]];
+  var URL_RE = /https?:\/\/[!-~]*[A-Za-z0-9\/\-_+=#&@]/gi;
+  function weight(text) {
+    var total = 0;
+    for (var i = 0; i < text.length; i += 1) {
+      var cp = text.codePointAt(i);
+      var light = false;
+      if (cp > 0xFFFF) { i += 1; }
+      for (var j = 0; j < LIGHT.length; j += 1) {
+        if (cp >= LIGHT[j][0] && cp <= LIGHT[j][1]) { light = true; }
+      }
+      total += light ? 1 : 2;
+    }
+    return total;
+  }
+  function xLength(text) {
+    var total = 0;
+    var pos = 0;
+    var m;
+    URL_RE.lastIndex = 0;
+    while ((m = URL_RE.exec(text)) !== null) {
+      total += weight(text.slice(pos, m.index)) + LINK;
+      pos = m.index + m[0].length;
+    }
+    return total + weight(text.slice(pos)) + 1 + LINK;
+  }
+  function countText(n) {
+    var over = n > LIMIT ? " \u2014 " + (n - LIMIT) + " over the limit" : "";
+    return n + " of " + LIMIT + " characters, link counted as " + LINK + over + "; X adds the link after the text.";
+  }
+  function enc(text) {
+    return encodeURIComponent(text).replace(/[!'()*]/g, function (c) {
+      return "%" + c.charCodeAt(0).toString(16).toUpperCase();
+    });
+  }
+  function wire(panel) {
+    var permalink = panel.getAttribute("data-permalink");
+    var xBox = panel.querySelector("textarea.share-text-x");
+    var liBox = panel.querySelector("textarea.share-text-li");
+    var xPost = panel.querySelector("a.share-post-x");
+    var liPost = panel.querySelector("a.share-post-li");
+    var count = panel.querySelector(".share-count");
+    var status = panel.querySelector(".share-status");
+    if (!permalink || !xBox || !liBox || !xPost || !liPost || !count || !status) { return; }
+    function announce(message) { status.textContent = message; }
+    function refresh() {
+      count.textContent = countText(xLength(xBox.value));
+      xPost.setAttribute("href", "https://x.com/intent/post?text=" + enc(xBox.value) + "&url=" + enc(permalink));
+      liPost.setAttribute("href", "https://www.linkedin.com/feed/?shareActive=true&text=" + enc(liBox.value));
+    }
+    function selectFallback(box, start, end) {
+      box.focus();
+      if (typeof start === "number") { box.setSelectionRange(start, end); } else { box.select(); }
+    }
+    function copy(text, done, failed) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () { announce(done); }, failed);
+      } else {
+        failed();
+      }
+    }
+    function copyDraft(text, box, done, failedMessage) {
+      copy(text, done, function () {
+        selectFallback(box);
+        announce(failedMessage || "Copy failed \u2014 the draft is selected; press Ctrl+C or Command+C.");
+      });
+    }
+    function on(selector, handler) {
+      var el = panel.querySelector(selector);
+      if (el) { el.addEventListener("click", handler); }
+    }
+    xBox.addEventListener("input", refresh);
+    liBox.addEventListener("input", refresh);
+    refresh();
+    on("a.share-post-x", refresh);
+    on("a.share-post-li", function () {
+      refresh();
+      copyDraft(liBox.value, liBox, "Copied the LinkedIn draft. If LinkedIn opens with an empty box, paste it there.",
+        "Copy failed \u2014 if LinkedIn opened empty, come back here: the draft is selected; press Ctrl+C or Command+C.");
+    });
+    on("a.share-copy-x", function (event) {
+      event.preventDefault();
+      copyDraft(xBox.value + "\n" + permalink, xBox, "Copied the X draft and the link.");
+    });
+    on("a.share-copy-li", function (event) {
+      event.preventDefault();
+      copyDraft(liBox.value, liBox, "Copied the LinkedIn draft.");
+    });
+    on("a.share-copy-link", function (event) {
+      event.preventDefault();
+      copy(permalink, "Copied the link.", function () {
+        var at = liBox.value.indexOf(permalink);
+        if (at >= 0) {
+          selectFallback(liBox, at, at + permalink.length);
+          announce("Copy failed \u2014 the link is selected in the LinkedIn draft; press Ctrl+C or Command+C.");
+        } else {
+          announce("Copy failed \u2014 copy the link by hand: " + permalink);
+        }
+      });
+    });
+  }
+  var panels = document.querySelectorAll("details.share-drafts");
+  for (var k = 0; k < panels.length; k += 1) { wire(panels[k]); }
+}());</script>
+</body>
+</html>
