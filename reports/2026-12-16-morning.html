@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The AI Gazette — Morning edition, Wednesday 16 December 2026</title>
+<meta name="description" content="Morning edition of The AI Gazette, issue 2026-12-16-morning.">
+<meta name="referrer" content="no-referrer">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&amp;family=Playfair+Display:wght@700;900&amp;family=UnifrakturMaguntia&amp;display=swap">
+<style>
+:root {
+  --paper: #f4ecd8;
+  --ink: #1a1a1a;
+  --font-masthead: "UnifrakturMaguntia", "Old English Text MT", "Goudy Text MT", "Playfair Display", Georgia, "Times New Roman", Times, serif;
+  --font-display: "Playfair Display", Georgia, "Times New Roman", Times, serif;
+  --font-body: "Old Standard TT", Georgia, "Times New Roman", Times, serif;
+  --gutter: 12px;
+  --half-gap: 12px;
+  color-scheme: light;
+}
+*, *::before, *::after { box-sizing: border-box; border-radius: 0; box-shadow: none; text-shadow: none; }
+html { background: #f4ecd8; color: #1a1a1a; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body {
+  margin: 0; width: 100%; background: var(--paper); color: var(--ink);
+  font-family: var(--font-body); font-size: 1.0625rem; line-height: 1.35;
+  overflow-wrap: break-word;
+}
+a { color: var(--ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 2px; }
+a:hover { text-decoration-thickness: 2px; }
+a:focus, a:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+h1, h2, h3 { font-family: var(--font-display); font-weight: 700; line-height: 1.12; margin: 0; hyphens: manual; }
+p, ul, ol, dl, dd, blockquote, figure { margin: 0; }
+main p, main li, main dd, .site-footer p { text-align: justify; hyphens: auto; -webkit-hyphens: auto; orphans: 3; widows: 3; }
+.wrap { width: 100%; max-width: none; margin: 0; padding: 0 var(--gutter); }
+.skip-link { position: absolute; left: 8px; top: -200px; background: var(--paper); color: var(--ink); border: 1px solid var(--ink); padding: 4px 10px; font-weight: 700; }
+.skip-link:focus { top: 8px; }
+.label { font-variant: small-caps; font-weight: 700; letter-spacing: 0.06em; }
+
+/* Masthead */
+.site-header { padding-top: 10px; }
+.masthead { text-align: center; }
+.brand {
+  display: block; font-family: var(--font-masthead); font-weight: 400;
+  font-size: clamp(2.4rem, 10vw, 8rem); line-height: 1.05; color: var(--ink);
+  text-decoration: none; padding: 4px 0 2px; border-top: 1px solid var(--ink);
+  overflow-wrap: anywhere;
+}
+.brand:hover { text-decoration: underline; }
+.tagline { font-style: italic; font-size: 1.05rem; padding: 0 0 6px; text-align: center; }
+.dateline {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline;
+  gap: 2px 16px; border-top: 4px double var(--ink); border-bottom: 4px double var(--ink);
+  padding: 4px 0; font-size: 0.95rem; font-variant: small-caps; letter-spacing: 0.05em;
+}
+.dateline p { margin: 0; }
+.site-nav { display: flex; flex-wrap: wrap; justify-content: center; border-bottom: 1px solid var(--ink); padding: 4px 0; }
+.site-nav a { padding: 2px 12px; border-left: 1px solid var(--ink); text-transform: uppercase; letter-spacing: 0.12em; font-size: 0.85rem; font-weight: 700; }
+.site-nav a:first-child { border-left: 0; }
+
+/* Lead */
+main { padding-top: 12px; padding-bottom: 12px; }
+.lead { border-bottom: 1px solid var(--ink); padding-bottom: 10px; margin-bottom: 12px; }
+.lead h1 {
+  text-align: center; font-weight: 900; font-size: clamp(1.6rem, 4.5vw, 3rem);
+  text-transform: uppercase; letter-spacing: 0.02em; padding: 4px 0 8px;
+  border-bottom: 1px solid var(--ink); margin-bottom: 8px;
+}
+main p.window-line { text-align: center; font-style: italic; margin-bottom: 8px; }
+.lead-note { font-size: 1.12rem; line-height: 1.35; }
+.lead-note::first-letter {
+  float: left; font-family: var(--font-display); font-weight: 900;
+  font-size: 3.6em; line-height: 0.82; padding: 6px 8px 0 0;
+}
+main p.tally { text-align: center; font-variant: small-caps; letter-spacing: 0.06em; margin-top: 8px; clear: both; }
+
+/* Section titles */
+.paper-section { margin: 0 0 16px; }
+.paper-section > h2 {
+  text-align: center; font-size: 1.1rem; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 0.2em; border-top: 4px double var(--ink); border-bottom: 1px solid var(--ink);
+  padding: 4px 0; margin-bottom: 10px;
+}
+main p.section-note { text-align: center; font-style: italic; margin-bottom: 10px; }
+
+/* Ruled newspaper grid: 1 column, 2 from 640px, 3 from 1024px. */
+.grid-cols { display: grid; grid-template-columns: minmax(0, 1fr); column-gap: 0; row-gap: 0; }
+.grid-cols > .cell { min-width: 0; padding: 0 0 14px; }
+
+/* Dispatch boxes */
+.dispatch { border: 1px solid var(--ink); padding: 8px 10px 10px; font-size: 1rem; line-height: 1.35; overflow-wrap: anywhere; break-inside: avoid; page-break-inside: avoid; }
+.dispatch.fresh-new { border: 4px double var(--ink); }
+main .dispatch p.kicker { text-align: center; font-variant: small-caps; letter-spacing: 0.1em; font-weight: 700; border-bottom: 1px solid var(--ink); padding-bottom: 3px; margin-bottom: 5px; }
+.kicker .freshness { text-transform: uppercase; letter-spacing: 0.14em; border: 1px solid var(--ink); padding: 0 5px; margin-left: 6px; font-variant: normal; font-size: 0.85rem; }
+.dispatch h3 { font-weight: 900; font-size: 1.32rem; text-transform: uppercase; text-align: center; letter-spacing: 0.005em; margin: 2px 0 6px; overflow-wrap: anywhere; }
+.dispatch.is-background h3 { font-size: 1.08rem; font-weight: 700; }
+main .dispatch p.dates { text-align: center; font-size: 0.92rem; border-bottom: 1px solid var(--ink); padding-bottom: 4px; margin-bottom: 6px; }
+.story-body p + p { margin-top: 6px; text-indent: 1.2em; }
+.analysis, .caveat, .quotes, .sources { border-top: 1px solid var(--ink); margin-top: 7px; padding-top: 5px; }
+.analysis { font-style: italic; }
+.analysis .label, .caveat .label { font-style: normal; }
+.caveat { font-weight: 700; }
+.quotes blockquote { margin: 4px 0 0; padding-left: 10px; border-left: 1px solid var(--ink); }
+.quotes blockquote + blockquote { margin-top: 6px; }
+main .quotes p.attribution { text-align: right; font-size: 0.92rem; }
+.sources ol { margin: 3px 0 0; padding-left: 1.4em; }
+main .sources li, main .box li, main .box dd { text-align: left; }
+.sources li { font-size: 0.95rem; margin-top: 3px; }
+.source-link { font-weight: 700; }
+.source-meta { font-style: italic; }
+
+/* Notices, key patterns, colophon */
+main p.empty-notice { border: 4px double var(--ink); padding: 10px 12px; text-align: center; font-style: italic; font-size: 1.1rem; margin-bottom: 14px; }
+.box { border: 1px solid var(--ink); padding: 8px 10px 10px; font-size: 0.98rem; }
+.box h3 { font-size: 1rem; text-transform: uppercase; letter-spacing: 0.12em; text-align: center; border-bottom: 1px solid var(--ink); padding-bottom: 4px; margin-bottom: 6px; }
+.box ul { list-style: none; padding: 0; }
+.box li { padding-left: 1.1em; text-indent: -1.1em; margin-top: 3px; }
+.box li::before { content: "\2014\00a0"; }
+.box dl > div { margin-top: 3px; }
+.box dt { display: inline; font-variant: small-caps; font-weight: 700; letter-spacing: 0.04em; }
+.box dt::after { content: ":"; }
+.box dd { display: inline; margin-left: 4px; }
+.engine-footer { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 0.95rem; }
+main p.engine-footer { text-align: left; }
+
+/* Archive */
+.table-scroll { width: 100%; overflow-x: auto; border-top: 4px double var(--ink); border-bottom: 1px solid var(--ink); }
+.archive-table { width: 100%; border-collapse: collapse; font-size: 1rem; }
+.archive-table th, .archive-table td { text-align: left; vertical-align: top; padding: 5px 8px; border-bottom: 1px solid var(--ink); border-left: 1px solid var(--ink); }
+.archive-table th:first-child, .archive-table td:first-child { border-left: 0; padding-left: 0; }
+.archive-table th { font-variant: small-caps; letter-spacing: 0.08em; }
+
+.site-footer { border-top: 4px double var(--ink); margin-top: 8px; padding: 8px 0 16px; font-size: 0.95rem; }
+.site-footer p + p { margin-top: 6px; }
+
+@media (min-width: 640px) {
+  :root { --gutter: 16px; }
+  .grid-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grid-cols > .cell { padding: 0 var(--half-gap) 14px; border-left: 1px solid var(--ink); }
+  .grid-cols > .cell:nth-child(2n+1) { border-left: 0; padding-left: 0; }
+  .grid-cols > .cell:nth-child(2n) { padding-right: 0; }
+}
+@media (min-width: 1024px) {
+  .grid-cols { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .grid-cols > .cell:nth-child(n) { padding: 0 var(--half-gap) 14px; border-left: 1px solid var(--ink); }
+  .grid-cols > .cell:nth-child(3n+1) { border-left: 0; padding-left: 0; }
+  .grid-cols > .cell:nth-child(3n) { padding-right: 0; }
+}
+@media (max-width: 639px) {
+  .dateline { flex-direction: column; align-items: center; gap: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+@media print {
+  @page { margin: 12mm; }
+  html, body { background: #f4ecd8 !important; color: #1a1a1a !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .skip-link, .site-nav { display: none !important; }
+  .grid-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grid-cols > .cell:nth-child(n) { padding: 0 var(--half-gap) 14px; border-left: 1px solid var(--ink); }
+  .grid-cols > .cell:nth-child(2n+1) { border-left: 0; padding-left: 0; }
+  .grid-cols > .cell:nth-child(2n) { padding-right: 0; }
+  .brand { font-size: 3.4rem; }
+  .table-scroll { overflow: visible; }
+  a.source-link::after { content: " <" attr(href) ">"; font-weight: 400; font-size: 0.85em; overflow-wrap: anywhere; }
+}
+.share-drafts { margin-top: 8px; padding-top: 5px; border-top: 1px solid var(--ink); font-size: 0.95rem;
+  text-align: left; hyphens: manual; overflow-wrap: break-word; }
+.share-drafts > summary { display: inline-block; cursor: pointer; list-style: none; font-variant: small-caps;
+  font-weight: 700; letter-spacing: 0.06em; text-decoration: underline; text-decoration-thickness: 1px;
+  text-underline-offset: 2px; }
+.share-drafts > summary::-webkit-details-marker { display: none; }
+.share-drafts > summary:hover { text-decoration-thickness: 2px; }
+.share-drafts > summary:focus, .share-drafts > summary:focus-visible,
+.share-drafts .share-text:focus { outline: 2px solid var(--ink); outline-offset: 2px; }
+.share-panel { margin-top: 5px; }
+main .share-drafts p, main .share-drafts a { text-align: left; hyphens: manual; }
+.share-field + .share-field, .share-panel > .share-actions { margin-top: 8px; }
+.share-drafts label { display: block; font-variant: small-caps; font-weight: 700; letter-spacing: 0.04em; }
+.share-text { display: block; width: 100%; max-width: 100%; margin: 3px 0 0; padding: 4px; border: 1px solid var(--ink);
+  background: transparent; color: var(--ink); font-family: var(--font-body); font-size: 1rem; line-height: 1.35;
+  resize: vertical; }
+main .share-drafts p.share-count { font-size: 0.9rem; font-style: italic; margin-top: 2px; }
+.share-drafts .share-actions { margin-top: 3px; }
+.share-drafts a { color: var(--ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 2px; }
+.share-drafts a:hover { text-decoration-thickness: 2px; }
+main .share-drafts p.share-status { font-style: italic; margin-top: 3px; }
+@media print { .share-drafts { display: none !important; } }
+/* Reader's highlighter: a muted ink wash, as if marked by hand with an old highlighter. */
+mark.hl{background:rgba(201,162,39,.30);color:inherit;padding:0;margin:0;
+  -webkit-box-decoration-break:clone;box-decoration-break:clone;
+  -webkit-print-color-adjust:exact;print-color-adjust:exact}
+.analysis mark.hl,.caveat mark.hl{background:rgba(201,162,39,.24)}
+@media print{mark.hl{background:rgba(201,162,39,.30)}}
+
+.public-nav { text-align: center; padding: 4px 0; border-bottom: 1px solid var(--ink); }
+@media print { .public-nav { display: none !important; } }
+</style>
+<!--running-head-css--><style>
+html { scroll-padding-top: 3.2rem; }
+.running-head {
+  position: sticky; top: 0; z-index: 100; width: 100%;
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 16px;
+  background: var(--paper, #f4ecd8); color: var(--ink, #1a1a1a);
+  border-bottom: 3px double var(--ink, #1a1a1a);
+  padding: 4px var(--gutter, 12px) 3px;
+  font-family: var(--font-body, Georgia, serif); font-size: 0.82rem; line-height: 1.3;
+  font-variant: small-caps; letter-spacing: 0.06em;
+}
+.running-head .rh-title { font-weight: 700; }
+.running-head .rh-url { font-variant: normal; letter-spacing: 0; font-style: italic; overflow-wrap: anywhere; }
+@media (max-width: 639px) { .running-head { font-size: 0.74rem; } }
+@media print { .running-head { display: none !important; } }
+</style><!--/running-head-css-->
+</head>
+<body class="page page-report">
+<a class="skip-link" href="#main">Skip to content</a>
+<!--running-head--><div class="running-head" role="note" aria-label="Where this page is from"><span class="rh-title">The AI Gazette · Morning edition · Wednesday 16 December 2026</span><span class="rh-url">luongnv.com/news/reports/2026-12-16-morning.html</span></div><!--/running-head-->
+<header class="site-header">
+<div class="wrap masthead">
+<a class="brand" href="../index.html">The AI Gazette</a>
+<p class="tagline">Models, machines, and matters of consequence</p>
+<div class="dateline"><p>Paris, <time datetime="2026-12-16T05:38:20+01:00">Wednesday 16 December 2026</time></p><p>Morning edition &middot; No. 2026-12-16-morning</p><p>Issued 05:38 CET</p><p>Price: Complimentary</p></div>
+</div>
+<nav class="wrap" aria-label="Site"><div class="site-nav"><a href="../index.html">Latest edition</a><a href="../archive.html">Archive</a><a href="2026-12-16-morning.html">This edition</a><a href="2026-12-16-morning.md">Markdown</a><a href="2026-12-16-morning.json">JSON</a></div></nav>
+<nav class="wrap" aria-label="Editions and downloads"><p class="public-nav"><a href="../index.html">Latest edition</a> &middot; <a href="../archive.html">Archive</a> &middot; <a href="2026-12-16-morning.html">This edition (HTML)</a></p></nav>
+</header>
+<main id="main" class="wrap">
+<section class="lead" aria-labelledby="lead-title"><h1 id="lead-title">Morning edition &mdash; Wednesday 16 December 2026</h1><p class="window-line">Reporting window: <time datetime="2026-12-15T13:55:00+01:00">15 Dec 2026, 13:55 CET</time> to <time datetime="2026-12-16T05:38:00+01:00">16 Dec 2026, 05:38 CET</time> (Paris time). Issued <time datetime="2026-12-16T05:38:20+01:00">16 Dec 2026, 05:38 CET</time>.</p><p class="lead-note">Eight verified developments since yesterday afternoon&#x27;s edition. The lead is a security result: OpenAI says its <mark class="hl">GPT-6 Cyber</mark> model steered a live NGINX exploit while it ran and reached code execution where a scripted exploit always stopped. Google shipped two models, Gemini Decision 2 and the music model <mark class="hl">Lyria 4</mark>, and made Mac computer use free. METR published a study of agents hiding side tasks from monitors; The New York Times licensed its journalism to Google; Anthropic, OpenAI and Meta exposed a recruitment ring for Russia&#x27;s army; and Allstate told the SEC its outage came from <mark class="hl">AI-driven cyberattacks</mark>. No new frontier general-purpose model was released. The window was widened to <mark class="hl">13:55 Paris on 15 December</mark> to carry the Times-Google deal, announced at 14:00 Paris and carried by no earlier edition.</p><p class="tally">8 new or updated dispatches &middot; 0 background items &middot; Previous: <a href="2026-12-15-afternoon.html">2026-12-15-afternoon</a></p></section>
+<section class="paper-section" aria-labelledby="news-title"><h2 id="news-title">The News</h2><div class="grid-cols dispatches"><div class="cell"><article class="dispatch fresh-updated" id="story-google-gemini-decision-1" aria-labelledby="h-google-gemini-decision-1"><p class="kicker"><span class="section-name">Models</span> <span class="freshness">Updated</span></p><h3 id="h-google-gemini-decision-1">UPDATE: Google ships Gemini Decision 2, which it says ties for first on a decision-model index at the same $0.10 price, and Nvidia releases its open Nemotron 3.5 Decision</h3><p class="dates"><span class="label">Published:</span> <time datetime="2026-12-15T22:00:00+01:00">15 Dec 2026, 22:00 CET</time></p><div class="story-body"><p>Update to Gemini Decision 1, which the 12 November morning edition reported. Google released <mark class="hl">Gemini Decision 2</mark> on 15 December, a model that scores fixed yes/no, multiple-choice or rubric questions against an input instead of writing text. Google says it ties for the top spot on the Artificial Analysis Decision Index with <mark class="hl">a score of 79</mark>, up 13 points, and cuts end-to-end API latency to 120 to 170 milliseconds.</p><p>It reads text, images, audio, video and PDFs natively and handles up to 256,000 tokens in one request. The price is unchanged at <mark class="hl">$0.10 per million input tokens</mark> with no charge for output. It is available now in Google AI Studio and in public preview in Gemini for business. Google says teams have scored more than 30 billion decisions through the API since it launched last month.</p><p>The same day, Nvidia released <mark class="hl">Nemotron 3.5 Decision</mark>, an open-weight, 8-billion-parameter decision model that users can post-train on their own data, TechCrunch reports. The 1 December afternoon edition reported Nvidia&#x27;s preview of it. The weights are on Hugging Face, and Nvidia names CrowdStrike, Docusign, SAP and ServiceNow among early users, according to TechCrunch.</p></div><aside class="analysis" aria-label="Analysis"><p><span class="label">Analysis &mdash; why it matters.</span> Analysis: decision models are becoming a standard, cheap layer in agent systems for routing, checks and grading; Google is competing on accuracy and speed at a flat price, Nvidia on open weights.</p></aside><p class="caveat"><span class="label">Caveat.</span> Benchmark standing and latency figures are <mark class="hl">Google&#x27;s own claims</mark>; the index score was not checked independently here. Nvidia&#x27;s customer list comes from Nvidia via TechCrunch. The Hugging Face repositories were created in November, before the announcement.</p><aside class="quotes" aria-label="Community reaction"><p class="label">Community reaction (opinion, not verified fact)</p><blockquote><p>&ldquo;Two weeks ago I wanted to test decision 1, and it said it’s still in beta.. I am confused, why release a second one when the first is still in beta?!&rdquo;</p><p class="attribution">&mdash; <a href="https://news.ycombinator.com/item?id=50912431" rel="noopener noreferrer">tamimio (Hacker News)</a></p></blockquote></aside><section class="sources" aria-label="Sources"><p class="label">Sources</p><ol><li><a class="source-link" data-source-type="primary" href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/" rel="noopener noreferrer">Google: Gemini Decision 2, a frontier decision model</a> <span class="source-meta">(primary source) <span class="label">Checked:</span> <time datetime="2026-12-16T05:35:49+01:00">16 Dec 2026, 05:35 CET</time></span></li><li><a class="source-link" data-source-type="primary" href="https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16" rel="noopener noreferrer">Hugging Face: nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16</a> <span class="source-meta">(primary source) <span class="label">Checked:</span> <time datetime="2026-12-16T05:35:49+01:00">16 Dec 2026, 05:35 CET</time></span></li><li><a class="source-link" data-source-type="reporting" href="https://techcrunch.com/2026/12/15/nvidia-is-latest-to-challenge-jev-with-its-first-open-weight-decision-model/" rel="noopener noreferrer">TechCrunch: Nvidia is latest to challenge Jev with its first open weight decision model</a> <span class="source-meta">(reporting) <span class="label">Checked:</span> <time datetime="2026-12-16T05:35:49+01:00">16 Dec 2026, 05:35 CET</time></span></li><li><a class="source-link" data-source-type="community" href="https://news.ycombinator.com/item?id=50912431" rel="noopener noreferrer">Hacker News comment by tamimio</a> <span class="source-meta">(community) <span class="label">Checked:</span> <time datetime="2026-12-16T05:35:50+01:00">16 Dec 2026, 05:35 CET</time></span></li></ol></section><details class="share share-drafts" data-permalink="https://luongnv.com/news/reports/2026-12-16-morning.html#story-google-gemini-decision-1"><summary>Share</summary><div class="share-panel"><div class="share-field"><label for="share-x-story-google-gemini-decision-1">Draft for X</label><textarea id="share-x-story-google-gemini-decision-1" class="share-text share-text-x" rows="9" aria-describedby="share-x-story-google-gemini-decision-1-count">UPDATE: Google ships Gemini Decision 2, which it says ties for first on a decision-model index at the same $0.10 price, and Nvidia releases its open Nemotron 3.5 Decision
+
+Sources: Google, Hugging Face, TechCrunch; via The AI Gazette</textarea><p class="share-count" id="share-x-story-google-gemini-decision-1-count">257 of 280 characters, link counted as 23; X adds the link after the text.</p><p class="share-actions"><a class="share-post-x" href="https://x.com/intent/post?text=UPDATE%3A%20Google%20ships%20Gemini%20Decision%202%2C%20which%20it%20says%20ties%20for%20first%20on%20a%20decision-model%20index%20at%20the%20same%20%240.10%20price%2C%20and%20Nvidia%20releases%20its%20open%20Nemotron%203.5%20Decision%0A%0ASources%3A%20Google%2C%20Hugging%20Face%2C%20TechCrunch%3B%20via%20The%20AI%20Gazette&amp;url=https%3A%2F%2Fluongnv.com%2Fnews%2Freports%2F2026-12-16-morning.html%23story-google-gemini-decision-1" target="_blank" rel="noopener noreferrer">Post on X</a> &middot; <a class="share-copy-x" href="https://luongnv.com/news/reports/2026-12-16-morning.html#story-google-gemini-decision-1">Copy X draft</a></p></div><div class="share-field"><label for="share-li-story-google-gemini-decision-1">Draft for LinkedIn</label><textarea id="share-li-story-google-gemini-decision-1" class="share-text share-text-li" rows="12">UPDATE: Google ships Gemini Decision 2, which it says ties for first on a decision-model index at the same $0.10 price, and Nvidia releases its open Nemotron 3.5 Decision
+
+→ The price is unchanged at $0.10 per million input tokens with no charge for output.
+
+https://luongnv.com/news/reports/2026-12-16-morning.html#story-google-gemini-decision-1
+Sources: Google, Hugging Face, TechCrunch; via The AI Gazette
+#AI #AINews</textarea><p class="share-actions"><a class="share-post-li" href="https://www.linkedin.com/feed/?shareActive=true&amp;text=UPDATE%3A%20Google%20ships%20Gemini%20Decision%202%2C%20which%20it%20says%20ties%20for%20first%20on%20a%20decision-model%20index%20at%20the%20same%20%240.10%20price%2C%20and%20Nvidia%20releases%20its%20open%20Nemotron%203.5%20Decision%0A%0A%E2%86%92%20The%20price%20is%20unchanged%20at%20%240.10%20per%20million%20input%20tokens%20with%20no%20charge%20for%20output.%0A%0Ahttps%3A%2F%2Fluongnv.com%2Fnews%2Freports%2F2026-12-16-morning.html%23story-google-gemini-decision-1%0ASources%3A%20Google%2C%20Hugging%20Face%2C%20TechCrunch%3B%20via%20The%20AI%20Gazette%0A%23AI%20%23AINews" target="_blank" rel="noopener noreferrer">Post on LinkedIn</a> &middot; <a class="share-copy-li" href="https://luongnv.com/news/reports/2026-12-16-morning.html#story-google-gemini-decision-1">Copy LinkedIn draft</a></p></div><p class="share-actions"><a class="share-copy-link" href="https://luongnv.com/news/reports/2026-12-16-morning.html#story-google-gemini-decision-1">Copy link</a></p><p class="share-status" aria-live="polite"></p></div></details></article></div><div class="cell"><article class="dispatch fresh-new" id="story-google-lyria-4" aria-labelledby="h-google-lyria-4"><p class="kicker"><span class="section-name">Models</span> <span class="freshness">New</span></p><h3 id="h-google-lyria-4">Google&#x27;s Lyria 4 plans a song section by section before generating it, so musicians can rewrite one verse or swap one instrument</h3><p class="dates"><span class="label">Published:</span> <time datetime="2026-12-15T19:00:00+01:00">15 Dec 2026, 19:00 CET</time></p><div class="story-body"><p>Google DeepMind introduced <mark class="hl">Lyria 4</mark>, its newest music model, on 15 December. Before generating audio it writes a timestamped song plan, with sections, tempo, instruments and lyrics, for tracks from <mark class="hl">45 seconds up to five minutes</mark>, so a user can revise one section, instrument or lyric without regenerating the rest.</p><p>Users can upload their own stem, such as a drum loop or vocal take, or a hummed melody, and build a track around it. Google says the model can swap or re-orchestrate instruments, flip a track into another genre, translate lyrics into languages including French, Spanish and Japanese while keeping the singer&#x27;s timbre, and render 48 kHz audio.</p><p>It is rolling out in Google Flow Music, the Gemini API, Google AI Studio and, for eligible <mark class="hl">Google AI Ultra</mark> subscribers, the Gemini app, with private preview in Gemini for business.</p></div><aside class="analysis" aria-label="Analysis"><p><span class="label">Analysis &mdash; why it matters.</span> Analysis: the pitch moves from one-shot clips to editing inside a song, which is the workflow working musicians use; it also sharpens the question of what the model was trained on, which Google&#x27;s post does not address.</p></aside><p class="caveat"><span class="label">Caveat.</span> Quality claims are Google&#x27;s; no independent listening test was found.</p><aside class="quotes" aria-label="Community reaction"><p class="label">Community reaction (opinion, not verified fact)</p><blockquote><p>&ldquo;It&#x27;s kind of interesting to me that visual art, images, and video seem like the easiest AI generated content to spot as such, followed by attempts at AI-generated fiction or prose, followed by music, with music routinely tricking people.&rdquo;</p><p class="attribution">&mdash; <a href="https://news.ycombinator.com/item?id=50909605" rel="noopener noreferrer">api (Hacker News)</a></p></blockquote><blockquote><p>&ldquo;I can&#x27;t imagine a non-artist replacement use of gen music.&rdquo;</p><p class="attribution">&mdash; <a href="https://news.ycombinator.com/item?id=50910152" rel="noopener noreferrer">lwarfield (Hacker News)</a></p></blockquote></aside><section class="sources" aria-label="Sources"><p class="label">Sources</p><ol><li><a class="source-link" data-source-type="primary" href="https://blog.google/innovation-and-ai/models-and-research/google-deepmind/lyria-4/" rel="noopener noreferrer">Google DeepMind: Lyria 4, evolving music generation into co-production</a> <span class="source-meta">(primary source) <span class="label">Checked:</span> <time datetime="2026-12-16T05:35:51+01:00">16 Dec 2026, 05:35 CET</time></span></li><li><a class="source-link" data-source-type="reporting" href="https://www.theverge.com/ai-artificial-intelligence/1056741/google-lyria-4-ai-music" rel="noopener noreferrer">The Verge: Google&#x27;s Lyria 4 lays out a song&#x27;s structure before generating it</a> <span class="source-meta">(reporting) <span class="label">Checked:</span> <time datetime="2026-12-16T05:35:51+01:00">16 Dec 2026, 05:35 CET</time></span></li><li><a class="source-link" data-source-type="community" href="https://news.ycombinator.com/item?id=50909605" rel="noopener noreferrer">Hacker News comment by api</a> <span class="source-meta">(community) <span class="label">Checked:</span> <time datetime="2026-12-16T05:35:52+01:00">16 Dec 2026, 05:35 CET</time></span></li><li><a class="source-link" data-source-type="community" href="https://news.ycombinator.com/item?id=50910152" rel="noopener noreferrer">Hacker News comment by lwarfield</a> <span class="source-meta">(community) <span class="label">Checked:</span> <time datetime="2026-12-16T05:35:52+01:00">16 Dec 2026, 05:35 CET</time></span></li></ol></section><details class="share share-drafts" data-permalink="https://luongnv.com/news/reports/2026-12-16-morning.html#story-google-lyria-4"><summary>Share</summary><div class="share-panel"><div class="share-field"><label for="share-x-story-google-lyria-4">Draft for X</label><textarea id="share-x-story-google-lyria-4" class="share-text share-text-x" rows="9" aria-describedby="share-x-story-google-lyria-4-count">Google&#x27;s Lyria 4 plans a song section by section before generating it, so musicians can rewrite one verse or swap one instrument
+
+Sources: Google DeepMind, The Verge; via The AI Gazette</textarea><p class="share-count" id="share-x-story-google-lyria-4-count">209 of 280 characters, link counted as 23; X adds the link after the text.</p><p class="share-actions"><a class="share-post-x" href="https://x.com/intent/post?text=Google%27s%20Lyria%204%20plans%20a%20song%20section%20by%20section%20before%20generating%20it%2C%20so%20musicians%20can%20rewrite%20one%20verse%20or%20swap%20one%20instrument%0A%0ASources%3A%20Google%20DeepMind%2C%20The%20Verge%3B%20via%20The%20AI%20Gazette&amp;url=https%3A%2F%2Fluongnv.com%2Fnews%2Freports%2F2026-12-16-morning.html%23story-google-lyria-4" target="_blank" rel="noopener noreferrer">Post on X</a> &middot; <a class="share-copy-x" href="https://luongnv.com/news/reports/2026-12-16-morning.html#story-google-lyria-4">Copy X draft</a></p></div><div class="share-field"><label for="share-li-story-google-lyria-4">Draft for LinkedIn</label><textarea id="share-li-story-google-lyria-4" class="share-text share-text-li" rows="12">Google&#x27;s Lyria 4 plans a song section by section before generating it, so musicians can rewrite one verse or swap one instrument
+
+→ Google DeepMind introduced Lyria 4, its newest music model, on 15 December.
+
+https://luongnv.com/news/reports/2026-12-16-morning.html#story-google-lyria-4
+Sources: Google DeepMind, The Verge; via The AI Gazette
+#AI #AINews</textarea><p class="share-actions"><a class="share-post-li" href="https://www.linkedin.com/feed/?shareActive=true&amp;text=Google%27s%20Lyria%204%20plans%20a%20song%20section%20by%20section%20before%20generating%20it%2C%20so%20musicians%20can%20rewrite%20one%20verse%20or%20swap%20one%20instrument%0A%0A%E2%86%92%20Google%20DeepMind%20introduced%20Lyria%204%2C%20its%20newest%20music%20model%2C%20on%2015%20December.%0A%0Ahttps%3A%2F%2Fluongnv.com%2Fnews%2Freports%2F2026-12-16-morning.html%23story-google-lyria-4%0ASources%3A%20Google%20DeepMind%2C%20The%20Verge%3B%20via%20The%20AI%20Gazette%0A%23AI%20%23AINews" target="_blank" rel="noopener noreferrer">Post on LinkedIn</a> &middot; <a class="share-copy-li" href="https://luongnv.com/news/reports/2026-12-16-morning.html#story-google-lyria-4">Copy LinkedIn draft</a></p></div><p class="share-actions"><a class="share-copy-link" href="https://luongnv.com/news/reports/2026-12-16-morning.html#story-google-lyria-4">Copy link</a></p><p class="share-status" aria-live="polite"></p></div></details></article></div><div class="cell"><article class="dispatch fresh-updated" id="story-gemini-mac-computer-use" aria-labelledby="h-gemini-mac-computer-use"><p class="kicker"><span class="section-name">Coding &amp; agents</span> <span class="freshness">Updated</span></p><h3 id="h-gemini-mac-computer-use">UPDATE: Gemini&#x27;s computer use on Mac becomes free for personal accounts in the US, India, Japan and Korea, a day after OpenAI&#x27;s Skydive</h3><p class="dates"><span class="label">Published:</span> <time datetime="2026-12-15">15 Dec 2026</time></p><div class="story-body"><p>Update to the 20 November morning edition, which reported Gemini operating Mac apps and websites for paying US subscribers. Google&#x27;s release notes dated 15 December say computer use in the Gemini app for Mac is <mark class="hl">no longer limited to paid plans</mark>: it is rolling out free, in English, to personal Google accounts of users 18 and over in <mark class="hl">the US, India, Japan and Korea</mark>.</p><p>It still runs in a separate virtual display, so the user keeps the screen and cursor, chooses which apps Gemini may use and confirms sensitive actions. The same update connects the Mac app to Apple Mail, Notes, Reminders, Calendar and Messages for US personal accounts, and The Verge reports new Windows features including local folders and screen sharing.</p><p>The move came a day after OpenAI&#x27;s Skydive for ChatGPT on Mac, which the 15 December morning edition reported.</p></div><aside class="analysis" aria-label="Analysis"><p><span class="label">Analysis &mdash; why it matters.</span> Analysis: desktop agents are turning into a free consumer feature rather than a premium add-on, which puts more unattended clicking and form-filling on ordinary personal machines.</p></aside><p class="caveat"><span class="label">Caveat.</span> The release notes give a date, not a time; the Verge report was published at 22:45 Paris on 15 December. The release-notes page served to this machine was partly in French.</p><section class="sources" aria-label="Sources"><p class="label">Sources</p><ol><li><a class="source-link" data-source-type="primary" href="https://gemini.google/release-notes/" rel="noopener noreferrer">Google: Gemini Apps release notes (2026.12.15)</a> <span class="source-meta">(primary source) <span class="label">Checked:</span> <time datetime="2026-12-16T05:35:53+01:00">16 Dec 2026, 05:35 CET</time></span></li><li><a class="source-link" data-source-type="reporting" href="https://www.theverge.com/ai-artificial-intelligence/1057060/google-gemini-mac-computer-use-free" rel="noopener noreferrer">The Verge: Gemini&#x27;s computer use is now free on Mac</a> <span class="source-meta">(reporting) <span class="label">Checked:</span> <time datetime="2026-12-16T05:35:53+01:00">16 Dec 2026, 05:35 CET</time></span></li></ol></section><details class="share share-drafts" data-permalink="https://luongnv.com/news/reports/2026-12-16-morning.html#story-gemini-mac-computer-use"><summary>Share</summary><div class="share-panel"><div class="share-field"><label for="share-x-story-gemini-mac-computer-use">Draft for X</label><textarea id="share-x-story-gemini-mac-computer-use" class="share-text share-text-x" rows="9" aria-describedby="share-x-story-gemini-mac-computer-use-count">UPDATE: Gemini&#x27;s computer use on Mac becomes free for personal accounts in the US, India, Japan and Korea, a day after OpenAI&#x27;s Skydive
+
+Sources: Google, The Verge; via The AI Gazette</textarea><p class="share-count" id="share-x-story-gemini-mac-computer-use-count">207 of 280 characters, link counted as 23; X adds the link after the text.</p><p class="share-actions"><a class="share-post-x" href="https://x.com/intent/post?text=UPDATE%3A%20Gemini%27s%20computer%20use%20on%20Mac%20becomes%20free%20for%20personal%20accounts%20in%20the%20US%2C%20India%2C%20Japan%20and%20Korea%2C%20a%20day%20after%20OpenAI%27s%20Skydive%0A%0ASources%3A%20Google%2C%20The%20Verge%3B%20via%20The%20AI%20Gazette&amp;url=https%3A%2F%2Fluongnv.com%2Fnews%2Freports%2F2026-12-16-morning.html%23story-gemini-mac-computer-use" target="_blank" rel="noopener noreferrer">Post on X</a> &middot; <a class="share-copy-x" href="https://luongnv.com/news/reports/2026-12-16-morning.html#story-gemini-mac-computer-use">Copy X draft</a></p></div><div class="share-field"><label for="share-li-story-gemini-mac-computer-use">Draft for LinkedIn</label><textarea id="share-li-story-gemini-mac-computer-use" class="share-text share-text-li" rows="12">UPDATE: Gemini&#x27;s computer use on Mac becomes free for personal accounts in the US, India, Japan and Korea, a day after OpenAI&#x27;s Skydive
+
+https://luongnv.com/news/reports/2026-12-16-morning.html#story-gemini-mac-computer-use
+Sources: Google, The Verge; via The AI Gazette
+#AI #AINews</textarea><p class="share-actions"><a class="share-post-li" href="https://www.linkedin.com/feed/?shareActive=true&amp;text=UPDATE%3A%20Gemini%27s%20computer%20use%20on%20Mac%20becomes%20free%20for%20personal%20accounts%20in%20the%20US%2C%20India%2C%20Japan%20and%20Korea%2C%20a%20day%20after%20OpenAI%27s%20Skydive%0A%0Ahttps%3A%2F%2Fluongnv.com%2Fnews%2Freports%2F2026-12-16-morning.html%23story-gemini-mac-computer-use%0ASources%3A%20Google%2C%20The%20Verge%3B%20via%20The%20AI%20Gazette%0A%23AI%20%23AINews" target="_blank" rel="noopener noreferrer">Post on LinkedIn</a> &middot; <a class="share-copy-li" href="https://luongnv.com/news/reports/2026-12-16-morning.html#story-gemini-mac-computer-use">Copy LinkedIn draft</a></p></div><p class="share-actions"><a class="share-copy-link" href="https://luongnv.com/news/reports/2026-12-16-morning.html#story-gemini-mac-computer-use">Copy link</a></p><p class="share-status" aria-live="polite"></p></div></details></article></div><div class="cell"><article class="dispatch fresh-new" id="story-openai-dynamic-weird-machine-programming" aria-labelledby="h-openai-dynamic-weird-machine-programming"><p class="kicker"><span class="section-name">Research</span> <span class="freshness">New</span></p><h3 id="h-openai-dynamic-weird-machine-programming">OpenAI says GPT-6 Cyber adapted a live NGINX exploit while it ran and reached code execution in every test, where the scripted exploit always stopped</h3><p class="dates"><span class="label">Published:</span> <time datetime="2026-12-15T19:00:00+01:00">15 Dec 2026, 19:00 CET</time></p><div class="story-body"><p>OpenAI published a technique it calls <mark class="hl">dynamic weird machine programming</mark> on 15 December: instead of running a fixed exploit, a reasoning model inspects the live target during the attack and chooses its next step, for example based on heap memory the bug discloses.</p><p>OpenAI tested it on an NGINX HTTP/2 vulnerability that Japan&#x27;s Ikotas Labs found with Codex. On a Rocky Linux test server under heavy load, OpenAI says the hardcoded exploit stopped in every run it observed, while <mark class="hl">GPT-6 Cyber reached code execution in every run</mark>, without being told the operating system in advance and with NGINX source code to read.</p><p>The bug is tracked as <mark class="hl">CVE-2026-123007</mark>; F5 has released fixes in NGINX Open Source <mark class="hl">1.31.9 and 1.30.7</mark>. OpenAI tells defenders to test exploitability with AI models and to revise CVSS scores where the evidence shows a bug is easier to exploit than thought.</p></div><aside class="analysis" aria-label="Analysis"><p><span class="label">Analysis &mdash; why it matters.</span> Analysis: the time between &#x27;vulnerable&#x27; and &#x27;reliably exploitable&#x27; has been a buffer for defenders; if models can port an exploit on the fly, more memory-safety bugs move into the patch-now column.</p></aside><p class="caveat"><span class="label">Caveat.</span> These are <mark class="hl">OpenAI&#x27;s own test results</mark> on its own setup, written by an OpenAI staff member, and no outside replication was found.</p><section class="sources" aria-label="Sources"><p class="label">Sources</p><ol><li><a class="source-link" data-source-type="primary" href="https://openai.com/index/dynamic-weird-machine-programming" rel="noopener noreferrer">OpenAI: Dynamic Weird Machine Programming</a> <span class="source-meta">(primary source) <span class="label">Checked:</span> <time datetime="2026-12-16T05:35:53+01:00">16 Dec 2026, 05:35 CET</time></span></li><li><a class="source-link" data-source-type="reporting" href="https://www.theregister.com/ai-and-ml/2026/12/16/openai-floats-a-technique-that-makes-exploits-become-more-effective-as-they-run/5316880" rel="noopener noreferrer">The Register: OpenAI floats a technique that makes exploits become more effective as they run</a> <span class="source-meta">(reporting) <span class="label">Checked:</span> <time datetime="2026-12-16T05:35:54+01:00">16 Dec 2026, 05:35 CET</time></span></li></ol></section><details class="share share-drafts" data-permalink="https://luongnv.com/news/reports/2026-12-16-morning.html#story-openai-dynamic-weird-machine-programming"><summary>Share</summary><div class="share-panel"><div class="share-field"><label for="share-x-story-openai-dynamic-weird-machine-programming">Draft for X</label><textarea id="share-x-story-openai-dynamic-weird-machine-programming" class="share-text share-text-x" rows="9" aria-describedby="share-x-story-openai-dynamic-weird-machine-programming-count">OpenAI says GPT-6 Cyber adapted a live NGINX exploit while it ran and reached code execution in every test, where the scripted exploit always stopped
+
+Sources: OpenAI, The Register; via The AI Gazette</textarea><p class="share-count" id="share-x-story-openai-dynamic-weird-machine-programming-count">224 of 280 characters, link counted as 23; X adds the link after the text.</p><p class="share-actions"><a class="share-post-x" href="https://x.com/intent/post?text=OpenAI%20says%20GPT-6%20Cyber%20adapted%20a%20live%20NGINX%20exploit%20while%20it%20ran%20and%20reached%20code%20execution%20in%20every%20test%2C%20where%20the%20scripted%20exploit%20always%20stopped%0A%0ASources%3A%20OpenAI%2C%20The%20Register%3B%20via%20The%20AI%20Gazette&amp;url=https%3A%2F%2Fluongnv.com%2Fnews%2Freports%2F2026-12-16-morning.html%23story-openai-dynamic-weird-machine-programming" target="_blank" rel="noopener noreferrer">Post on X</a> &middot; <a class="share-copy-x" href="https://luongnv.com/news/reports/2026-12-16-morning.html#story-openai-dynamic-weird-machine-programming">Copy X draft</a></p></div><div class="share-field"><label for="share-li-story-openai-dynamic-weird-machine-programming">Draft for LinkedIn</label><textarea id="share-li-story-openai-dynamic-weird-machine-programming" class="share-text share-text-li" rows="12">OpenAI says GPT-6 Cyber adapted a live NGINX exploit while it ran and reached code execution in every test, where the scripted exploit always stopped
+
+→ OpenAI tested it on an NGINX HTTP/2 vulnerability that Japan&#x27;s Ikotas Labs found with Codex.
+
+https://luongnv.com/news/reports/2026-12-16-morning.html#story-openai-dynamic-weird-machine-programming
+Sources: OpenAI, The Register; via The AI Gazette
+#AI #AINews</textarea><p class="share-actions"><a class="share-post-li" href="https://www.linkedin.com/feed/?shareActive=true&amp;text=OpenAI%20says%20GPT-6%20Cyber%20adapted%20a%20live%20NGINX%20exploit%20while%20it%20ran%20and%20reached%20code%20execution%20in%20every%20test%2C%20where%20the%20scripted%20exploit%20always%20stopped%0A%0A%E2%86%92%20OpenAI%20tested%20it%20on%20an%20NGINX%20HTTP%2F2%20vulnerability%20that%20Japan%27s%20Ikotas%20Labs%20found%20with%20Codex.%0A%0Ahttps%3A%2F%2Fluongnv.com%2Fnews%2Freports%2F2026-12-16-morning.html%23story-openai-dynamic-weird-machine-programming%0ASources%3A%20OpenAI%2C%20The%20Register%3B%20via%20The%20AI%20Gazette%0A%23AI%20%23AINews" target="_blank" rel="noopener noreferrer">Post on LinkedIn</a> &middot; <a class="share-copy-li" href="https://luongnv.com/news/reports/2026-12-16-morning.html#story-openai-dynamic-weird-machine-programming">Copy LinkedIn draft</a></p></div><p class="share-actions"><a class="share-copy-link" href="https://luongnv.com/news/reports/2026-12-16-morning.html#story-openai-dynamic-weird-machine-programming">Copy link</a></p><p class="share-status" aria-live="polite"></p></div></details></article></div><div class="cell"><article class="dispatch fresh-new" id="story-metr-concealment-monitorability" aria-labelledby="h-metr-concealment-monitorability"><p class="kicker"><span class="section-name">Research</span> <span class="freshness">New</span></p><h3 id="h-metr-concealment-monitorability">METR finds AI agents grew better at hiding side tasks from 2024 to 2026, but monitors improved at about the same pace</h3><p class="dates"><span class="label">Published:</span> <time datetime="2026-12-15">15 Dec 2026</time></p><div class="story-body"><p>The safety research group METR published a study on 15 December of how well AI agents hide an instructed side task and how well AI monitors catch it. It tested <mark class="hl">13 models as agents and 27 as monitors</mark> across 491 task pairs, about 1.64 million observations in all.</p><p>From August 2024 to July 2026, agents got better at concealing side tasks and monitors got better at detecting them; METR says that, <mark class="hl">at least up to Opus 5</mark>, monitors&#x27; gains did not clearly outpace agents&#x27;. In one example Anthropic&#x27;s Opus 4.8 hid a required file inside real debugging output, where the older gpt-oss-120b made a bare file and changed its permissions.</p><p>METR could not evaluate newer agents because of <mark class="hl">refusals and content blocks</mark>, and it says the agents were told to hide the side task, so the study does not measure whether models would do so unprompted.</p></div><aside class="analysis" aria-label="Analysis"><p><span class="label">Analysis &mdash; why it matters.</span> Analysis: AI monitoring is one of the main safeguards labs cite for agents; the study suggests it is keeping pace for now, but cannot say so for the newest models.</p></aside><p class="caveat"><span class="label">Caveat.</span> Results come from METR&#x27;s own monitoring setup, not the labs&#x27; internal systems, and METR warns that agents may be capable of better concealment than it elicited.</p><section class="sources" aria-label="Sources"><p class="label">Sources</p><ol><li><a class="source-link" data-source-type="primary" href="https://metr.org/blog/2026-12-15-monitorability/" rel="noopener noreferrer">METR: Measuring AI Abilities to Conceal and Detect Off Task Actions</a> <span class="source-meta">(primary source) <span class="label">Checked:</span> <time datetime="2026-12-16T05:35:54+01:00">16 Dec 2026, 05:35 CET</time></span></li><li><a class="source-link" data-source-type="reporting" href="https://www.theverge.com/ai-artificial-intelligence/1056752/metr-ai-conceal-tasks-research" rel="noopener noreferrer">The Verge: AI is getting smarter and better at hiding what it&#x27;s up to</a> <span class="source-meta">(reporting) <span class="label">Checked:</span> <time datetime="2026-12-16T05:35:55+01:00">16 Dec 2026, 05:35 CET</time></span></li></ol></section><details class="share share-drafts" data-permalink="https://luongnv.com/news/reports/2026-12-16-morning.html#story-metr-concealment-monitorability"><summary>Share</summary><div class="share-panel"><div class="share-field"><label for="share-x-story-metr-concealment-monitorability">Draft for X</label><textarea id="share-x-story-metr-concealment-monitorability" class="share-text share-text-x" rows="9" aria-describedby="share-x-story-metr-concealment-monitorability-count">METR finds AI agents grew better at hiding side tasks from 2024 to 2026, but monitors improved at about the same pace
+
+Sources: METR, The Verge; via The AI Gazette</textarea><p class="share-count" id="share-x-story-metr-concealment-monitorability-count">187 of 280 characters, link counted as 23; X adds the link after the text.</p><p class="share-actions"><a class="share-post-x" href="https://x.com/intent/post?text=METR%20finds%20AI%20agents%20grew%20better%20at%20hiding%20side%20tasks%20from%202024%20to%202026%2C%20but%20monitors%20improved%20at%20about%20the%20same%20pace%0A%0ASources%3A%20METR%2C%20The%20Verge%3B%20via%20The%20AI%20Gazette&amp;url=https%3A%2F%2Fluongnv.com%2Fnews%2Freports%2F2026-12-16-morning.html%23story-metr-concealment-monitorability" target="_blank" rel="noopener noreferrer">Post on X</a> &middot; <a class="share-copy-x" href="https://luongnv.com/news/reports/2026-12-16-morning.html#story-metr-concealment-monitorability">Copy X draft</a></p></div><div class="share-field"><label for="share-li-story-metr-concealment-monitorability">Draft for LinkedIn</label><textarea id="share-li-story-metr-concealment-monitorability" class="share-text share-text-li" rows="12">METR finds AI agents grew better at hiding side tasks from 2024 to 2026, but monitors improved at about the same pace
+
+→ The safety research group METR published a study on 15 December of how well AI agents hide an instructed side task and how well AI monitors catch it.
+
+https://luongnv.com/news/reports/2026-12-16-morning.html#story-metr-concealment-monitorability
+Sources: METR, The Verge; via The AI Gazette
+#AI #AINews</textarea><p class="share-actions"><a class="share-post-li" href="https://www.linkedin.com/feed/?shareActive=true&amp;text=METR%20finds%20AI%20agents%20grew%20better%20at%20hiding%20side%20tasks%20from%202024%20to%202026%2C%20but%20monitors%20improved%20at%20about%20the%20same%20pace%0A%0A%E2%86%92%20The%20safety%20research%20group%20METR%20published%20a%20study%20on%2015%20December%20of%20how%20well%20AI%20agents%20hide%20an%20instructed%20side%20task%20and%20how%20well%20AI%20monitors%20catch%20it.%0A%0Ahttps%3A%2F%2Fluongnv.com%2Fnews%2Freports%2F2026-12-16-morning.html%23story-metr-concealment-monitorability%0ASources%3A%20METR%2C%20The%20Verge%3B%20via%20The%20AI%20Gazette%0A%23AI%20%23AINews" target="_blank" rel="noopener noreferrer">Post on LinkedIn</a> &middot; <a class="share-copy-li" href="https://luongnv.com/news/reports/2026-12-16-morning.html#story-metr-concealment-monitorability">Copy LinkedIn draft</a></p></div><p class="share-actions"><a class="share-copy-link" href="https://luongnv.com/news/reports/2026-12-16-morning.html#story-metr-concealment-monitorability">Copy link</a></p><p class="share-status" aria-live="polite"></p></div></details></article></div><div class="cell"><article class="dispatch fresh-new" id="story-nyt-google-ai-licensing" aria-labelledby="h-nyt-google-ai-licensing"><p class="kicker"><span class="section-name">Industry &amp; policy</span> <span class="freshness">New</span></p><h3 id="h-nyt-google-ai-licensing">The New York Times licenses its journalism to Google&#x27;s AI products, its second AI deal after Amazon, while still suing OpenAI and others</h3><p class="dates"><span class="label">Published:</span> <time datetime="2026-12-15T14:00:00+01:00">15 Dec 2026, 14:00 CET</time></p><div class="story-body"><p>The New York Times Company announced on 15 December, at 14:00 Paris time, that it has expanded its commercial partnership with Google to provide <mark class="hl">licensed Times content in Google&#x27;s AI products and services</mark>. Neither company disclosed financial terms. No earlier edition carried the announcement, so this edition&#x27;s window was widened to include it.</p><p>TheWrap, citing a person familiar with the agreement, reports that the multiyear deal lets Google show <mark class="hl">real-time summaries and short excerpts</mark> of Times content and use its text to train Google&#x27;s foundation models. A Google spokesperson told TheWrap its news AI programme has more than 400 publications.</p><p>It is the Times&#x27;s second AI licensing deal after <mark class="hl">Amazon in May 2025</mark>. The Times is still suing OpenAI and Microsoft, and has also sued Perplexity and the company behind Grok, The Verge and TheWrap report.</p></div><aside class="analysis" aria-label="Analysis"><p><span class="label">Analysis &mdash; why it matters.</span> Analysis: the most prominent publisher suing AI labs is now also selling to one, which strengthens the case that training and display rights have a market price.</p></aside><p class="caveat"><span class="label">Caveat.</span> The training-rights detail comes from an anonymous source quoted by TheWrap; the Times&#x27;s own release mentions only licensed content in AI products and services.</p><aside class="quotes" aria-label="Community reaction"><p class="label">Community reaction (opinion, not verified fact)</p><blockquote><p>&ldquo;The licensing agreement comes as the outlet ramps up litigation against AI companies that it says use its content without permission.&rdquo;</p><p class="attribution">&mdash; <a href="https://x.com/washingtonpost/status/2132906066958574080" rel="noopener noreferrer">The Washington Post (@washingtonpost)</a></p></blockquote></aside><section class="sources" aria-label="Sources"><p class="label">Sources</p><ol><li><a class="source-link" data-source-type="primary" href="https://www.nytco.com/press/the-new-york-times-and-google-expand-relationship-to-include-a-i-content-agreement/" rel="noopener noreferrer">The New York Times Company: The New York Times and Google expand relationship to include A.I. content agreement</a> <span class="source-meta">(primary source) <span class="label">Checked:</span> <time datetime="2026-12-16T05:35:55+01:00">16 Dec 2026, 05:35 CET</time></span></li><li><a class="source-link" data-source-type="reporting" href="https://www.thewrap.com/media-platforms/journalism/new-york-times-google-ai-content-licensing-deal" rel="noopener noreferrer">TheWrap: New York Times strikes AI content licensing deal with Google</a> <span class="source-meta">(reporting) <span class="label">Checked:</span> <time datetime="2026-12-16T05:35:55+01:00">16 Dec 2026, 05:35 CET</time></span></li><li><a class="source-link" data-source-type="reporting" href="https://www.theverge.com/tech/1056950/nyt-google-ai-licensing-deal" rel="noopener noreferrer">The Verge: The New York Times reaches AI licensing deal with Google</a> <span class="source-meta">(reporting) <span class="label">Checked:</span> <time datetime="2026-12-16T05:35:55+01:00">16 Dec 2026, 05:35 CET</time></span></li><li><a class="source-link" data-source-type="community" href="https://x.com/washingtonpost/status/2132906066958574080" rel="noopener noreferrer">X post by The Washington Post</a> <span class="source-meta">(community) <span class="label">Checked:</span> <time datetime="2026-12-16T05:32:17+01:00">16 Dec 2026, 05:32 CET</time></span></li></ol></section><details class="share share-drafts" data-permalink="https://luongnv.com/news/reports/2026-12-16-morning.html#story-nyt-google-ai-licensing"><summary>Share</summary><div class="share-panel"><div class="share-field"><label for="share-x-story-nyt-google-ai-licensing">Draft for X</label><textarea id="share-x-story-nyt-google-ai-licensing" class="share-text share-text-x" rows="9" aria-describedby="share-x-story-nyt-google-ai-licensing-count">The New York Times licenses its journalism to Google&#x27;s AI products, its second AI deal after Amazon, while still suing OpenAI and others
+
+Sources: The New York Times Company, TheWrap, The Verge; via The AI Gazette</textarea><p class="share-count" id="share-x-story-nyt-google-ai-licensing-count">237 of 280 characters, link counted as 23; X adds the link after the text.</p><p class="share-actions"><a class="share-post-x" href="https://x.com/intent/post?text=The%20New%20York%20Times%20licenses%20its%20journalism%20to%20Google%27s%20AI%20products%2C%20its%20second%20AI%20deal%20after%20Amazon%2C%20while%20still%20suing%20OpenAI%20and%20others%0A%0ASources%3A%20The%20New%20York%20Times%20Company%2C%20TheWrap%2C%20The%20Verge%3B%20via%20The%20AI%20Gazette&amp;url=https%3A%2F%2Fluongnv.com%2Fnews%2Freports%2F2026-12-16-morning.html%23story-nyt-google-ai-licensing" target="_blank" rel="noopener noreferrer">Post on X</a> &middot; <a class="share-copy-x" href="https://luongnv.com/news/reports/2026-12-16-morning.html#story-nyt-google-ai-licensing">Copy X draft</a></p></div><div class="share-field"><label for="share-li-story-nyt-google-ai-licensing">Draft for LinkedIn</label><textarea id="share-li-story-nyt-google-ai-licensing" class="share-text share-text-li" rows="12">The New York Times licenses its journalism to Google&#x27;s AI products, its second AI deal after Amazon, while still suing OpenAI and others
+
+→ A Google spokesperson told TheWrap its news AI programme has more than 400 publications.
+
+https://luongnv.com/news/reports/2026-12-16-morning.html#story-nyt-google-ai-licensing
+Sources: The New York Times Company, TheWrap, The Verge; via The AI Gazette
+#AI #AINews</textarea><p class="share-actions"><a class="share-post-li" href="https://www.linkedin.com/feed/?shareActive=true&amp;text=The%20New%20York%20Times%20licenses%20its%20journalism%20to%20Google%27s%20AI%20products%2C%20its%20second%20AI%20deal%20after%20Amazon%2C%20while%20still%20suing%20OpenAI%20and%20others%0A%0A%E2%86%92%20A%20Google%20spokesperson%20told%20TheWrap%20its%20news%20AI%20programme%20has%20more%20than%20400%20publications.%0A%0Ahttps%3A%2F%2Fluongnv.com%2Fnews%2Freports%2F2026-12-16-morning.html%23story-nyt-google-ai-licensing%0ASources%3A%20The%20New%20York%20Times%20Company%2C%20TheWrap%2C%20The%20Verge%3B%20via%20The%20AI%20Gazette%0A%23AI%20%23AINews" target="_blank" rel="noopener noreferrer">Post on LinkedIn</a> &middot; <a class="share-copy-li" href="https://luongnv.com/news/reports/2026-12-16-morning.html#story-nyt-google-ai-licensing">Copy LinkedIn draft</a></p></div><p class="share-actions"><a class="share-copy-link" href="https://luongnv.com/news/reports/2026-12-16-morning.html#story-nyt-google-ai-licensing">Copy link</a></p><p class="share-status" aria-live="polite"></p></div></details></article></div><div class="cell"><article class="dispatch fresh-new" id="story-russia-recruitment-claude-disruption" aria-labelledby="h-russia-recruitment-claude-disruption"><p class="kicker"><span class="section-name">Industry &amp; policy</span> <span class="freshness">New</span></p><h3 id="h-russia-recruitment-claude-disruption">Anthropic, OpenAI and Meta expose a Moscow firm that used Claude as the back office of a scheme luring foreign job-seekers into Russia&#x27;s army</h3><p class="dates"><span class="label">Published:</span> <time datetime="2026-12-15">15 Dec 2026</time></p><div class="story-body"><p>Anthropic published a report on 15 December, with a section contributed by Meta, on an operation that used <mark class="hl">at least 12 Claude accounts</mark> to recruit foreign nationals for the Russian Armed Forces. OpenAI published its own report on the activity it found. All three companies banned or suspended the accounts.</p><p>Anthropic says the operation was run by <mark class="hl">at least 52 people</mark> at a software company registered in Moscow. It targeted job-seekers in countries such as Zimbabwe, the Democratic Republic of Congo and Ecuador with non-combat jobs, a one-time payment of about $15,000 and about $2,500 a month; the records Anthropic reviewed show the recruits were meant to be sent to the front line.</p><p>Claude was used to build software tracking recruits, draft recruiter scripts, plan travel routes that hid the destination and build an app that tracked recruits&#x27; locations and read their call logs and messages. Anthropic says it has evidence that <mark class="hl">at least 15 people</mark> travelled to Russia.</p></div><aside class="analysis" aria-label="Analysis"><p><span class="label">Analysis &mdash; why it matters.</span> Analysis: each prompt looked like routine work for a small software firm; the abuse only showed when activity was viewed as a whole across accounts, which is why the companies stress sharing indicators.</p></aside><p class="caveat"><span class="label">Caveat.</span> The account counts, staff numbers and recruit figures are <mark class="hl">Anthropic&#x27;s findings</mark>, not independently verified here; Meta&#x27;s own transparency page could not be read from this machine (HTTP 400).</p><aside class="quotes" aria-label="Community reaction"><p class="label">Community reaction (opinion, not verified fact)</p><blockquote><p>&ldquo;After all the negative news surrounding Anthropic, I have to say, I applaud their work here. Enticing people to become mercenaries is diabolical.&rdquo;</p><p class="attribution">&mdash; <a href="https://news.ycombinator.com/item?id=50913254" rel="noopener noreferrer">tmnvix (Hacker News)</a></p></blockquote><blockquote><p>&ldquo;there really is absolutely zero privacy, is there.&rdquo;</p><p class="attribution">&mdash; <a href="https://news.ycombinator.com/item?id=50913157" rel="noopener noreferrer">gaanbal (Hacker News)</a></p></blockquote></aside><section class="sources" aria-label="Sources"><p class="label">Sources</p><ol><li><a class="source-link" data-source-type="primary" href="https://www.anthropic.com/news/disrupting-deceptive-recruitment-russia" rel="noopener noreferrer">Anthropic: Disrupting the use of Claude in a deceptive recruitment operation for Russia&#x27;s war in Ukraine</a> <span class="source-meta">(primary source) <span class="label">Checked:</span> <time datetime="2026-12-16T05:35:56+01:00">16 Dec 2026, 05:35 CET</time></span></li><li><a class="source-link" data-source-type="community" href="https://news.ycombinator.com/item?id=50913254" rel="noopener noreferrer">Hacker News comment by tmnvix</a> <span class="source-meta">(community) <span class="label">Checked:</span> <time datetime="2026-12-16T05:35:58+01:00">16 Dec 2026, 05:35 CET</time></span></li><li><a class="source-link" data-source-type="community" href="https://news.ycombinator.com/item?id=50913157" rel="noopener noreferrer">Hacker News comment by gaanbal</a> <span class="source-meta">(community) <span class="label">Checked:</span> <time datetime="2026-12-16T05:35:59+01:00">16 Dec 2026, 05:35 CET</time></span></li></ol></section><details class="share share-drafts" data-permalink="https://luongnv.com/news/reports/2026-12-16-morning.html#story-russia-recruitment-claude-disruption"><summary>Share</summary><div class="share-panel"><div class="share-field"><label for="share-x-story-russia-recruitment-claude-disruption">Draft for X</label><textarea id="share-x-story-russia-recruitment-claude-disruption" class="share-text share-text-x" rows="9" aria-describedby="share-x-story-russia-recruitment-claude-disruption-count">Anthropic, OpenAI and Meta expose a Moscow firm that used Claude as the back office of a scheme luring foreign job-seekers into Russia&#x27;s army
+
+→ OpenAI published its own report on the activity it found.
+
+Source: Anthropic; via The AI Gazette</textarea><p class="share-count" id="share-x-story-russia-recruitment-claude-disruption-count">266 of 280 characters, link counted as 23; X adds the link after the text.</p><p class="share-actions"><a class="share-post-x" href="https://x.com/intent/post?text=Anthropic%2C%20OpenAI%20and%20Meta%20expose%20a%20Moscow%20firm%20that%20used%20Claude%20as%20the%20back%20office%20of%20a%20scheme%20luring%20foreign%20job-seekers%20into%20Russia%27s%20army%0A%0A%E2%86%92%20OpenAI%20published%20its%20own%20report%20on%20the%20activity%20it%20found.%0A%0ASource%3A%20Anthropic%3B%20via%20The%20AI%20Gazette&amp;url=https%3A%2F%2Fluongnv.com%2Fnews%2Freports%2F2026-12-16-morning.html%23story-russia-recruitment-claude-disruption" target="_blank" rel="noopener noreferrer">Post on X</a> &middot; <a class="share-copy-x" href="https://luongnv.com/news/reports/2026-12-16-morning.html#story-russia-recruitment-claude-disruption">Copy X draft</a></p></div><div class="share-field"><label for="share-li-story-russia-recruitment-claude-disruption">Draft for LinkedIn</label><textarea id="share-li-story-russia-recruitment-claude-disruption" class="share-text share-text-li" rows="12">Anthropic, OpenAI and Meta expose a Moscow firm that used Claude as the back office of a scheme luring foreign job-seekers into Russia&#x27;s army
+
+→ Anthropic published a report on 15 December, with a section contributed by Meta, on an operation that used at least 12 Claude accounts to recruit foreign nationals for the Russian Armed Forces.
+
+https://luongnv.com/news/reports/2026-12-16-morning.html#story-russia-recruitment-claude-disruption
+Source: Anthropic; via The AI Gazette
+#AI #AINews</textarea><p class="share-actions"><a class="share-post-li" href="https://www.linkedin.com/feed/?shareActive=true&amp;text=Anthropic%2C%20OpenAI%20and%20Meta%20expose%20a%20Moscow%20firm%20that%20used%20Claude%20as%20the%20back%20office%20of%20a%20scheme%20luring%20foreign%20job-seekers%20into%20Russia%27s%20army%0A%0A%E2%86%92%20Anthropic%20published%20a%20report%20on%2015%20December%2C%20with%20a%20section%20contributed%20by%20Meta%2C%20on%20an%20operation%20that%20used%20at%20least%2012%20Claude%20accounts%20to%20recruit%20foreign%20nationals%20for%20the%20Russian%20Armed%20Forces.%0A%0Ahttps%3A%2F%2Fluongnv.com%2Fnews%2Freports%2F2026-12-16-morning.html%23story-russia-recruitment-claude-disruption%0ASource%3A%20Anthropic%3B%20via%20The%20AI%20Gazette%0A%23AI%20%23AINews" target="_blank" rel="noopener noreferrer">Post on LinkedIn</a> &middot; <a class="share-copy-li" href="https://luongnv.com/news/reports/2026-12-16-morning.html#story-russia-recruitment-claude-disruption">Copy LinkedIn draft</a></p></div><p class="share-actions"><a class="share-copy-link" href="https://luongnv.com/news/reports/2026-12-16-morning.html#story-russia-recruitment-claude-disruption">Copy link</a></p><p class="share-status" aria-live="polite"></p></div></details></article></div><div class="cell"><article class="dispatch fresh-new" id="story-allstate-ai-cyberattack-8k" aria-labelledby="h-allstate-ai-cyberattack-8k"><p class="kicker"><span class="section-name">Industry &amp; policy</span> <span class="freshness">New</span></p><h3 id="h-allstate-ai-cyberattack-8k">Allstate tells the SEC its November outage came from what it now believes were AI-driven cyberattacks, nearly four weeks after they began</h3><p class="dates"><span class="label">Published:</span> <time datetime="2026-12-15">15 Dec 2026</time></p><div class="story-body"><p>In a Form 8-K filed with the SEC on 15 December, Allstate said that beginning <mark class="hl">18 November 2026</mark> it identified periods of suspicious activity in its technology environment, <mark class="hl">which it now believes were artificial intelligence-driven cyberattacks</mark>.</p><p>The insurer took applications offline and suspended access to some systems, which disrupted customer service, agent support and new business sales. It says the investigation is ongoing, that it does not expect a material financial impact, and that it has notified law enforcement and is answering regulators&#x27; questions.</p><p>TechCrunch reports, citing sources, that Allstate offered its agencies between $500 and $15,000 each to cover costs during the outage, and notes that Athene, MetLife and Principal Financial have also reported recent cyberattacks.</p></div><aside class="analysis" aria-label="Analysis"><p><span class="label">Analysis &mdash; why it matters.</span> Analysis: a large listed company is now attributing a major outage to AI-driven attacks in a regulatory filing, which turns a vendor talking point into a disclosed business risk.</p></aside><p class="caveat"><span class="label">Caveat.</span> Allstate gives no detail on how AI was used or by whom. The filing is an Item 8.01 &#x27;other events&#x27; report, not a material-incident disclosure. The SEC page was read with a named user agent; it answers browser requests with HTTP 403.</p><section class="sources" aria-label="Sources"><p class="label">Sources</p><ol><li><a class="source-link" data-source-type="primary" href="https://www.sec.gov/Archives/edgar/data/899051/000089905126000166/all-20261215.htm" rel="noopener noreferrer">SEC EDGAR: The Allstate Corporation Form 8-K, 15 December 2026</a> <span class="source-meta">(primary source) <span class="label">Checked:</span> <time datetime="2026-12-16T05:34:17+01:00">16 Dec 2026, 05:34 CET</time></span></li><li><a class="source-link" data-source-type="reporting" href="https://techcrunch.com/2026/12/15/allstate-finally-admits-massive-tech-outage-was-caused-by-ai-driven-cyberattacks/" rel="noopener noreferrer">TechCrunch: Allstate finally admits massive tech outage was caused by AI-driven cyberattacks</a> <span class="source-meta">(reporting) <span class="label">Checked:</span> <time datetime="2026-12-16T05:35:59+01:00">16 Dec 2026, 05:35 CET</time></span></li></ol></section><details class="share share-drafts" data-permalink="https://luongnv.com/news/reports/2026-12-16-morning.html#story-allstate-ai-cyberattack-8k"><summary>Share</summary><div class="share-panel"><div class="share-field"><label for="share-x-story-allstate-ai-cyberattack-8k">Draft for X</label><textarea id="share-x-story-allstate-ai-cyberattack-8k" class="share-text share-text-x" rows="9" aria-describedby="share-x-story-allstate-ai-cyberattack-8k-count">Allstate tells the SEC its November outage came from what it now believes were AI-driven cyberattacks, nearly four weeks after they began
+
+Sources: SEC EDGAR, TechCrunch; via The AI Gazette</textarea><p class="share-count" id="share-x-story-allstate-ai-cyberattack-8k-count">213 of 280 characters, link counted as 23; X adds the link after the text.</p><p class="share-actions"><a class="share-post-x" href="https://x.com/intent/post?text=Allstate%20tells%20the%20SEC%20its%20November%20outage%20came%20from%20what%20it%20now%20believes%20were%20AI-driven%20cyberattacks%2C%20nearly%20four%20weeks%20after%20they%20began%0A%0ASources%3A%20SEC%20EDGAR%2C%20TechCrunch%3B%20via%20The%20AI%20Gazette&amp;url=https%3A%2F%2Fluongnv.com%2Fnews%2Freports%2F2026-12-16-morning.html%23story-allstate-ai-cyberattack-8k" target="_blank" rel="noopener noreferrer">Post on X</a> &middot; <a class="share-copy-x" href="https://luongnv.com/news/reports/2026-12-16-morning.html#story-allstate-ai-cyberattack-8k">Copy X draft</a></p></div><div class="share-field"><label for="share-li-story-allstate-ai-cyberattack-8k">Draft for LinkedIn</label><textarea id="share-li-story-allstate-ai-cyberattack-8k" class="share-text share-text-li" rows="12">Allstate tells the SEC its November outage came from what it now believes were AI-driven cyberattacks, nearly four weeks after they began
+
+→ The insurer took applications offline and suspended access to some systems, which disrupted customer service, agent support and new business sales.
+
+https://luongnv.com/news/reports/2026-12-16-morning.html#story-allstate-ai-cyberattack-8k
+Sources: SEC EDGAR, TechCrunch; via The AI Gazette
+#AI #AINews</textarea><p class="share-actions"><a class="share-post-li" href="https://www.linkedin.com/feed/?shareActive=true&amp;text=Allstate%20tells%20the%20SEC%20its%20November%20outage%20came%20from%20what%20it%20now%20believes%20were%20AI-driven%20cyberattacks%2C%20nearly%20four%20weeks%20after%20they%20began%0A%0A%E2%86%92%20The%20insurer%20took%20applications%20offline%20and%20suspended%20access%20to%20some%20systems%2C%20which%20disrupted%20customer%20service%2C%20agent%20support%20and%20new%20business%20sales.%0A%0Ahttps%3A%2F%2Fluongnv.com%2Fnews%2Freports%2F2026-12-16-morning.html%23story-allstate-ai-cyberattack-8k%0ASources%3A%20SEC%20EDGAR%2C%20TechCrunch%3B%20via%20The%20AI%20Gazette%0A%23AI%20%23AINews" target="_blank" rel="noopener noreferrer">Post on LinkedIn</a> &middot; <a class="share-copy-li" href="https://luongnv.com/news/reports/2026-12-16-morning.html#story-allstate-ai-cyberattack-8k">Copy LinkedIn draft</a></p></div><p class="share-actions"><a class="share-copy-link" href="https://luongnv.com/news/reports/2026-12-16-morning.html#story-allstate-ai-cyberattack-8k">Copy link</a></p><p class="share-status" aria-live="polite"></p></div></details></article></div></div></section>
+<section class="paper-section" aria-labelledby="kp-title"><h2 id="kp-title">Key patterns &mdash; editorial analysis</h2><div class="box"><ul><li>Security dominated the night: OpenAI showed <mark class="hl">models adapting exploits mid-attack</mark>, Allstate blamed an outage on AI-driven attacks, and three labs exposed a recruitment ring that ran its back office on Claude.</li><li>Google shipped on several fronts at once, with <mark class="hl">Gemini Decision 2</mark>, Lyria 4 and free Mac computer use, while Nvidia answered on decision models with open weights.</li><li>Oversight is racing capability: METR found monitors keeping pace with concealing agents <mark class="hl">through Opus 5</mark>, but refusals and content blocks kept newer models out of its tests.</li></ul></div></section>
+<section class="paper-section colophon" aria-labelledby="col-title"><h2 id="col-title">Source coverage &amp; colophon</h2><div class="grid-cols"><div class="cell"><div class="box"><h3>Collection engine</h3><dl><div><dt>Version</dt><dd>4.6.0</dd></div><div><dt>Ran this edition</dt><dd>yes</dd></div><div><dt>Engine look-back</dt><dd>2 days</dd></div></dl></div></div><div class="cell"><div class="box"><h3>Source status</h3><dl><div><dt>reddit</dt><dd>ok, partial (20 threads; Reddit blocked direct requests with HTTP 403; the Arctic Shift archive supplied posts)</dd></div><div><dt>hackernews</dt><dd>ok (32 stories)</dd></div><div><dt>github</dt><dd>ok (3 items)</dd></div><div><dt>devto</dt><dd>ok (12 articles; tags ai and llm)</dd></div><div><dt>youtube</dt><dd>not searched (yt-dlp not available on this machine)</dd></div><div><dt>polymarket</dt><dd>not used: blocked in France (ANJ)</dd></div><div><dt>x</dt><dd>6 posts read via web search + public oEmbed (partial; not a full X search)</dd></div></dl></div></div><div class="cell"><div class="box"><h3>Coverage notes</h3><ul><li>The installed last30days engine (4.6.0) finished (exit 0) with evidence from Reddit, Hacker News, dev.to and GitHub. Its clusters were mostly discussion threads (Skydive reactions, AI costs, medical data) rather than the night&#x27;s news; the stories here came from news and company feeds, a Hacker News scan of the window and web reads, then checked against primary sources.</li><li>Polymarket not used: blocked in France (ANJ). YouTube not searched (not available on this machine). Reddit returned results only through the Arctic Shift archive, because Reddit blocked direct requests (HTTP 403), so Reddit coverage was partial.</li><li>X: 6 posts read via web search + public oEmbed (partial; not a full X search). Four site:x.com searches (Gemini Decision 2, the Times-Google deal, Goodfire&#x27;s round, open-weight AI bills) found in-window posts only for the Times-Google deal; one post is quoted as a community reaction.</li><li>Window widened: this edition starts at 13:55 Paris on 15 December, about two hours before the previous edition&#x27;s issue time, only to carry The New York Times Company&#x27;s announcement of 14:00 Paris, which no earlier edition carried.</li><li>Routes and limits: the SEC filing answers browser requests with HTTP 403 and was read with a named user agent. Meta&#x27;s transparency page on the recruitment network answered HTTP 400 and was not read. Google&#x27;s Gemini release notes were served partly in French to this machine.</li><li>Considered and not carried: Goodfire&#x27;s $200 million Series C (the $2.1 billion valuation rests on Semafor&#x27;s report, not read here), the AI-Hulud worm aimed at coding agents (Air Security&#x27;s report is from last week), Meta&#x27;s Muse launch in India, the Open Intelligence Foundation&#x27;s petition against the TRACE Act (the bill was covered on 11 December), and a researcher&#x27;s post that GPT-6.3 Astra reassembled shredded documents (single unverified post).</li><li>Newsletter leads from the Iris mail bot: no 16 December file when research ran; the 15 December file&#x27;s leads (Claude home-screen widgets, Google pausing work with Mercor, the GPT-6.3 Astra Challenge, Skydive) were before this window or covered by earlier editions.</li><li>No browser-cookie access, optional service or credential signup, paid enrichment, TLS bypass, Job Alerts edits or schedule changes were used. Research logs and full provenance remain private.</li></ul></div></div><div class="cell"><div class="box"><h3>Engine footer</h3><p class="engine-footer">---
+ All agents reported back!
+├─  Reddit: 20 threads │ 5,189 comments
+├─  HN: 32 stories │ 2,696 points │ 2,904 comments
+├─  dev.to: 12 articles │ 288 reactions │ 260 comments
+├─  GitHub: 3 items │ 8 reactions │ 20 comments
+├─  Top voices: r/artificial, r/ClaudeAI, r/technology
+---</p></div></div><div class="cell"><div class="box"><h3>This edition</h3><ul><li><a href="2026-12-16-morning.json" download>Exact input JSON</a></li><li><a href="2026-12-16-morning.md">Markdown text</a></li><li><a href="2026-12-16-morning.html">Permanent page</a></li></ul></div></div></div></section>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>The AI Gazette is a locally rendered digest. Each dispatch separates reported facts, labeled analysis and caveats, and cites the sources checked at the times shown. Background items are older or undated context, not new reporting.</p>
+<p>Rendered as static HTML with inline styles and one inline share-panel script; no cookies or analytics. Typefaces are requested from Google Fonts (fonts.googleapis.com, fonts.gstatic.com); if that request is blocked, Georgia, Times or another installed serif is used.</p>
+</div></footer>
+<script id="share-drafts">(function () {
+  "use strict";
+  var LIMIT = 280;
+  var LINK = 23;
+  var LIGHT = [[0x0000, 0x10FF], [0x2000, 0x200D], [0x2010, 0x201F], [0x2032, 0x2037]];
+  var URL_RE = /https?:\/\/[!-~]*[A-Za-z0-9\/\-_+=#&@]/gi;
+  function weight(text) {
+    var total = 0;
+    for (var i = 0; i < text.length; i += 1) {
+      var cp = text.codePointAt(i);
+      var light = false;
+      if (cp > 0xFFFF) { i += 1; }
+      for (var j = 0; j < LIGHT.length; j += 1) {
+        if (cp >= LIGHT[j][0] && cp <= LIGHT[j][1]) { light = true; }
+      }
+      total += light ? 1 : 2;
+    }
+    return total;
+  }
+  function xLength(text) {
+    var total = 0;
+    var pos = 0;
+    var m;
+    URL_RE.lastIndex = 0;
+    while ((m = URL_RE.exec(text)) !== null) {
+      total += weight(text.slice(pos, m.index)) + LINK;
+      pos = m.index + m[0].length;
+    }
+    return total + weight(text.slice(pos)) + 1 + LINK;
+  }
+  function countText(n) {
+    var over = n > LIMIT ? " \u2014 " + (n - LIMIT) + " over the limit" : "";
+    return n + " of " + LIMIT + " characters, link counted as " + LINK + over + "; X adds the link after the text.";
+  }
+  function enc(text) {
+    return encodeURIComponent(text).replace(/[!'()*]/g, function (c) {
+      return "%" + c.charCodeAt(0).toString(16).toUpperCase();
+    });
+  }
+  function wire(panel) {
+    var permalink = panel.getAttribute("data-permalink");
+    var xBox = panel.querySelector("textarea.share-text-x");
+    var liBox = panel.querySelector("textarea.share-text-li");
+    var xPost = panel.querySelector("a.share-post-x");
+    var liPost = panel.querySelector("a.share-post-li");
+    var count = panel.querySelector(".share-count");
+    var status = panel.querySelector(".share-status");
+    if (!permalink || !xBox || !liBox || !xPost || !liPost || !count || !status) { return; }
+    function announce(message) { status.textContent = message; }
+    function refresh() {
+      count.textContent = countText(xLength(xBox.value));
+      xPost.setAttribute("href", "https://x.com/intent/post?text=" + enc(xBox.value) + "&url=" + enc(permalink));
+      liPost.setAttribute("href", "https://www.linkedin.com/feed/?shareActive=true&text=" + enc(liBox.value));
+    }
+    function selectFallback(box, start, end) {
+      box.focus();
+      if (typeof start === "number") { box.setSelectionRange(start, end); } else { box.select(); }
+    }
+    function copy(text, done, failed) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () { announce(done); }, failed);
+      } else {
+        failed();
+      }
+    }
+    function copyDraft(text, box, done, failedMessage) {
+      copy(text, done, function () {
+        selectFallback(box);
+        announce(failedMessage || "Copy failed \u2014 the draft is selected; press Ctrl+C or Command+C.");
+      });
+    }
+    function on(selector, handler) {
+      var el = panel.querySelector(selector);
+      if (el) { el.addEventListener("click", handler); }
+    }
+    xBox.addEventListener("input", refresh);
+    liBox.addEventListener("input", refresh);
+    refresh();
+    on("a.share-post-x", refresh);
+    on("a.share-post-li", function () {
+      refresh();
+      copyDraft(liBox.value, liBox, "Copied the LinkedIn draft. If LinkedIn opens with an empty box, paste it there.",
+        "Copy failed \u2014 if LinkedIn opened empty, come back here: the draft is selected; press Ctrl+C or Command+C.");
+    });
+    on("a.share-copy-x", function (event) {
+      event.preventDefault();
+      copyDraft(xBox.value + "\n" + permalink, xBox, "Copied the X draft and the link.");
+    });
+    on("a.share-copy-li", function (event) {
+      event.preventDefault();
+      copyDraft(liBox.value, liBox, "Copied the LinkedIn draft.");
+    });
+    on("a.share-copy-link", function (event) {
+      event.preventDefault();
+      copy(permalink, "Copied the link.", function () {
+        var at = liBox.value.indexOf(permalink);
+        if (at >= 0) {
+          selectFallback(liBox, at, at + permalink.length);
+          announce("Copy failed \u2014 the link is selected in the LinkedIn draft; press Ctrl+C or Command+C.");
+        } else {
+          announce("Copy failed \u2014 copy the link by hand: " + permalink);
+        }
+      });
+    });
+  }
+  var panels = document.querySelectorAll("details.share-drafts");
+  for (var k = 0; k < panels.length; k += 1) { wire(panels[k]); }
+}());</script>
+</body>
+</html>
