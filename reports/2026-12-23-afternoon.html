@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The AI Gazette — Afternoon edition, Wednesday 23 December 2026</title>
+<meta name="description" content="Afternoon edition of The AI Gazette, issue 2026-12-23-afternoon.">
+<meta name="referrer" content="no-referrer">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&amp;family=Playfair+Display:wght@700;900&amp;family=UnifrakturMaguntia&amp;display=swap">
+<style>
+:root {
+  --paper: #f4ecd8;
+  --ink: #1a1a1a;
+  --font-masthead: "UnifrakturMaguntia", "Old English Text MT", "Goudy Text MT", "Playfair Display", Georgia, "Times New Roman", Times, serif;
+  --font-display: "Playfair Display", Georgia, "Times New Roman", Times, serif;
+  --font-body: "Old Standard TT", Georgia, "Times New Roman", Times, serif;
+  --gutter: 12px;
+  --half-gap: 12px;
+  color-scheme: light;
+}
+*, *::before, *::after { box-sizing: border-box; border-radius: 0; box-shadow: none; text-shadow: none; }
+html { background: #f4ecd8; color: #1a1a1a; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body {
+  margin: 0; width: 100%; background: var(--paper); color: var(--ink);
+  font-family: var(--font-body); font-size: 1.0625rem; line-height: 1.35;
+  overflow-wrap: break-word;
+}
+a { color: var(--ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 2px; }
+a:hover { text-decoration-thickness: 2px; }
+a:focus, a:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+h1, h2, h3 { font-family: var(--font-display); font-weight: 700; line-height: 1.12; margin: 0; hyphens: manual; }
+p, ul, ol, dl, dd, blockquote, figure { margin: 0; }
+main p, main li, main dd, .site-footer p { text-align: justify; hyphens: auto; -webkit-hyphens: auto; orphans: 3; widows: 3; }
+.wrap { width: 100%; max-width: none; margin: 0; padding: 0 var(--gutter); }
+.skip-link { position: absolute; left: 8px; top: -200px; background: var(--paper); color: var(--ink); border: 1px solid var(--ink); padding: 4px 10px; font-weight: 700; }
+.skip-link:focus { top: 8px; }
+.label { font-variant: small-caps; font-weight: 700; letter-spacing: 0.06em; }
+
+/* Masthead */
+.site-header { padding-top: 10px; }
+.masthead { text-align: center; }
+.brand {
+  display: block; font-family: var(--font-masthead); font-weight: 400;
+  font-size: clamp(2.4rem, 10vw, 8rem); line-height: 1.05; color: var(--ink);
+  text-decoration: none; padding: 4px 0 2px; border-top: 1px solid var(--ink);
+  overflow-wrap: anywhere;
+}
+.brand:hover { text-decoration: underline; }
+.tagline { font-style: italic; font-size: 1.05rem; padding: 0 0 6px; text-align: center; }
+.dateline {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline;
+  gap: 2px 16px; border-top: 4px double var(--ink); border-bottom: 4px double var(--ink);
+  padding: 4px 0; font-size: 0.95rem; font-variant: small-caps; letter-spacing: 0.05em;
+}
+.dateline p { margin: 0; }
+.site-nav { display: flex; flex-wrap: wrap; justify-content: center; border-bottom: 1px solid var(--ink); padding: 4px 0; }
+.site-nav a { padding: 2px 12px; border-left: 1px solid var(--ink); text-transform: uppercase; letter-spacing: 0.12em; font-size: 0.85rem; font-weight: 700; }
+.site-nav a:first-child { border-left: 0; }
+
+/* Lead */
+main { padding-top: 12px; padding-bottom: 12px; }
+.lead { border-bottom: 1px solid var(--ink); padding-bottom: 10px; margin-bottom: 12px; }
+.lead h1 {
+  text-align: center; font-weight: 900; font-size: clamp(1.6rem, 4.5vw, 3rem);
+  text-transform: uppercase; letter-spacing: 0.02em; padding: 4px 0 8px;
+  border-bottom: 1px solid var(--ink); margin-bottom: 8px;
+}
+main p.window-line { text-align: center; font-style: italic; margin-bottom: 8px; }
+.lead-note { font-size: 1.12rem; line-height: 1.35; }
+.lead-note::first-letter {
+  float: left; font-family: var(--font-display); font-weight: 900;
+  font-size: 3.6em; line-height: 0.82; padding: 6px 8px 0 0;
+}
+main p.tally { text-align: center; font-variant: small-caps; letter-spacing: 0.06em; margin-top: 8px; clear: both; }
+
+/* Section titles */
+.paper-section { margin: 0 0 16px; }
+.paper-section > h2 {
+  text-align: center; font-size: 1.1rem; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 0.2em; border-top: 4px double var(--ink); border-bottom: 1px solid var(--ink);
+  padding: 4px 0; margin-bottom: 10px;
+}
+main p.section-note { text-align: center; font-style: italic; margin-bottom: 10px; }
+
+/* Ruled newspaper grid: 1 column, 2 from 640px, 3 from 1024px. */
+.grid-cols { display: grid; grid-template-columns: minmax(0, 1fr); column-gap: 0; row-gap: 0; }
+.grid-cols > .cell { min-width: 0; padding: 0 0 14px; }
+
+/* Dispatch boxes */
+.dispatch { border: 1px solid var(--ink); padding: 8px 10px 10px; font-size: 1rem; line-height: 1.35; overflow-wrap: anywhere; break-inside: avoid; page-break-inside: avoid; }
+.dispatch.fresh-new { border: 4px double var(--ink); }
+main .dispatch p.kicker { text-align: center; font-variant: small-caps; letter-spacing: 0.1em; font-weight: 700; border-bottom: 1px solid var(--ink); padding-bottom: 3px; margin-bottom: 5px; }
+.kicker .freshness { text-transform: uppercase; letter-spacing: 0.14em; border: 1px solid var(--ink); padding: 0 5px; margin-left: 6px; font-variant: normal; font-size: 0.85rem; }
+.dispatch h3 { font-weight: 900; font-size: 1.32rem; text-transform: uppercase; text-align: center; letter-spacing: 0.005em; margin: 2px 0 6px; overflow-wrap: anywhere; }
+.dispatch.is-background h3 { font-size: 1.08rem; font-weight: 700; }
+main .dispatch p.dates { text-align: center; font-size: 0.92rem; border-bottom: 1px solid var(--ink); padding-bottom: 4px; margin-bottom: 6px; }
+.story-body p + p { margin-top: 6px; text-indent: 1.2em; }
+.analysis, .caveat, .quotes, .sources { border-top: 1px solid var(--ink); margin-top: 7px; padding-top: 5px; }
+.analysis { font-style: italic; }
+.analysis .label, .caveat .label { font-style: normal; }
+.caveat { font-weight: 700; }
+.quotes blockquote { margin: 4px 0 0; padding-left: 10px; border-left: 1px solid var(--ink); }
+.quotes blockquote + blockquote { margin-top: 6px; }
+main .quotes p.attribution { text-align: right; font-size: 0.92rem; }
+.sources ol { margin: 3px 0 0; padding-left: 1.4em; }
+main .sources li, main .box li, main .box dd { text-align: left; }
+.sources li { font-size: 0.95rem; margin-top: 3px; }
+.source-link { font-weight: 700; }
+.source-meta { font-style: italic; }
+
+/* Notices, key patterns, colophon */
+main p.empty-notice { border: 4px double var(--ink); padding: 10px 12px; text-align: center; font-style: italic; font-size: 1.1rem; margin-bottom: 14px; }
+.box { border: 1px solid var(--ink); padding: 8px 10px 10px; font-size: 0.98rem; }
+.box h3 { font-size: 1rem; text-transform: uppercase; letter-spacing: 0.12em; text-align: center; border-bottom: 1px solid var(--ink); padding-bottom: 4px; margin-bottom: 6px; }
+.box ul { list-style: none; padding: 0; }
+.box li { padding-left: 1.1em; text-indent: -1.1em; margin-top: 3px; }
+.box li::before { content: "\2014\00a0"; }
+.box dl > div { margin-top: 3px; }
+.box dt { display: inline; font-variant: small-caps; font-weight: 700; letter-spacing: 0.04em; }
+.box dt::after { content: ":"; }
+.box dd { display: inline; margin-left: 4px; }
+.engine-footer { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 0.95rem; }
+main p.engine-footer { text-align: left; }
+
+/* Archive */
+.table-scroll { width: 100%; overflow-x: auto; border-top: 4px double var(--ink); border-bottom: 1px solid var(--ink); }
+.archive-table { width: 100%; border-collapse: collapse; font-size: 1rem; }
+.archive-table th, .archive-table td { text-align: left; vertical-align: top; padding: 5px 8px; border-bottom: 1px solid var(--ink); border-left: 1px solid var(--ink); }
+.archive-table th:first-child, .archive-table td:first-child { border-left: 0; padding-left: 0; }
+.archive-table th { font-variant: small-caps; letter-spacing: 0.08em; }
+
+.site-footer { border-top: 4px double var(--ink); margin-top: 8px; padding: 8px 0 16px; font-size: 0.95rem; }
+.site-footer p + p { margin-top: 6px; }
+
+@media (min-width: 640px) {
+  :root { --gutter: 16px; }
+  .grid-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grid-cols > .cell { padding: 0 var(--half-gap) 14px; border-left: 1px solid var(--ink); }
+  .grid-cols > .cell:nth-child(2n+1) { border-left: 0; padding-left: 0; }
+  .grid-cols > .cell:nth-child(2n) { padding-right: 0; }
+}
+@media (min-width: 1024px) {
+  .grid-cols { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .grid-cols > .cell:nth-child(n) { padding: 0 var(--half-gap) 14px; border-left: 1px solid var(--ink); }
+  .grid-cols > .cell:nth-child(3n+1) { border-left: 0; padding-left: 0; }
+  .grid-cols > .cell:nth-child(3n) { padding-right: 0; }
+}
+@media (max-width: 639px) {
+  .dateline { flex-direction: column; align-items: center; gap: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+@media print {
+  @page { margin: 12mm; }
+  html, body { background: #f4ecd8 !important; color: #1a1a1a !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .skip-link, .site-nav { display: none !important; }
+  .grid-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grid-cols > .cell:nth-child(n) { padding: 0 var(--half-gap) 14px; border-left: 1px solid var(--ink); }
+  .grid-cols > .cell:nth-child(2n+1) { border-left: 0; padding-left: 0; }
+  .grid-cols > .cell:nth-child(2n) { padding-right: 0; }
+  .brand { font-size: 3.4rem; }
+  .table-scroll { overflow: visible; }
+  a.source-link::after { content: " <" attr(href) ">"; font-weight: 400; font-size: 0.85em; overflow-wrap: anywhere; }
+}
+.share-drafts { margin-top: 8px; padding-top: 5px; border-top: 1px solid var(--ink); font-size: 0.95rem;
+  text-align: left; hyphens: manual; overflow-wrap: break-word; }
+.share-drafts > summary { display: inline-block; cursor: pointer; list-style: none; font-variant: small-caps;
+  font-weight: 700; letter-spacing: 0.06em; text-decoration: underline; text-decoration-thickness: 1px;
+  text-underline-offset: 2px; }
+.share-drafts > summary::-webkit-details-marker { display: none; }
+.share-drafts > summary:hover { text-decoration-thickness: 2px; }
+.share-drafts > summary:focus, .share-drafts > summary:focus-visible,
+.share-drafts .share-text:focus { outline: 2px solid var(--ink); outline-offset: 2px; }
+.share-panel { margin-top: 5px; }
+main .share-drafts p, main .share-drafts a { text-align: left; hyphens: manual; }
+.share-field + .share-field, .share-panel > .share-actions { margin-top: 8px; }
+.share-drafts label { display: block; font-variant: small-caps; font-weight: 700; letter-spacing: 0.04em; }
+.share-text { display: block; width: 100%; max-width: 100%; margin: 3px 0 0; padding: 4px; border: 1px solid var(--ink);
+  background: transparent; color: var(--ink); font-family: var(--font-body); font-size: 1rem; line-height: 1.35;
+  resize: vertical; }
+main .share-drafts p.share-count { font-size: 0.9rem; font-style: italic; margin-top: 2px; }
+.share-drafts .share-actions { margin-top: 3px; }
+.share-drafts a { color: var(--ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 2px; }
+.share-drafts a:hover { text-decoration-thickness: 2px; }
+main .share-drafts p.share-status { font-style: italic; margin-top: 3px; }
+@media print { .share-drafts { display: none !important; } }
+/* Reader's highlighter: a muted ink wash, as if marked by hand with an old highlighter. */
+mark.hl{background:rgba(201,162,39,.30);color:inherit;padding:0;margin:0;
+  -webkit-box-decoration-break:clone;box-decoration-break:clone;
+  -webkit-print-color-adjust:exact;print-color-adjust:exact}
+.analysis mark.hl,.caveat mark.hl{background:rgba(201,162,39,.24)}
+@media print{mark.hl{background:rgba(201,162,39,.30)}}
+
+.public-nav { text-align: center; padding: 4px 0; border-bottom: 1px solid var(--ink); }
+@media print { .public-nav { display: none !important; } }
+</style>
+<!--running-head-css--><style>
+html { scroll-padding-top: 3.2rem; }
+.running-head {
+  position: sticky; top: 0; z-index: 100; width: 100%;
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 16px;
+  background: var(--paper, #f4ecd8); color: var(--ink, #1a1a1a);
+  border-bottom: 3px double var(--ink, #1a1a1a);
+  padding: 4px var(--gutter, 12px) 3px;
+  font-family: var(--font-body, Georgia, serif); font-size: 0.82rem; line-height: 1.3;
+  font-variant: small-caps; letter-spacing: 0.06em;
+}
+.running-head .rh-title { font-weight: 700; }
+.running-head .rh-url { font-variant: normal; letter-spacing: 0; font-style: italic; overflow-wrap: anywhere; }
+@media (max-width: 639px) { .running-head { font-size: 0.74rem; } }
+@media print { .running-head { display: none !important; } }
+</style><!--/running-head-css-->
+</head>
+<body class="page page-report">
+<a class="skip-link" href="#main">Skip to content</a>
+<!--running-head--><div class="running-head" role="note" aria-label="Where this page is from"><span class="rh-title">The AI Gazette · Afternoon edition · Wednesday 23 December 2026</span><span class="rh-url">luongnv.com/news/reports/2026-12-23-afternoon.html</span></div><!--/running-head-->
+<header class="site-header">
+<div class="wrap masthead">
+<a class="brand" href="../index.html">The AI Gazette</a>
+<p class="tagline">Models, machines, and matters of consequence</p>
+<div class="dateline"><p>Paris, <time datetime="2026-12-23T16:08:03+01:00">Wednesday 23 December 2026</time></p><p>Afternoon edition &middot; No. 2026-12-23-afternoon</p><p>Issued 16:08 CET</p><p>Price: Complimentary</p></div>
+</div>
+<nav class="wrap" aria-label="Site"><div class="site-nav"><a href="../index.html">Latest edition</a><a href="../archive.html">Archive</a><a href="2026-12-23-afternoon.html">This edition</a><a href="2026-12-23-afternoon.md">Markdown</a><a href="2026-12-23-afternoon.json">JSON</a></div></nav>
+<nav class="wrap" aria-label="Editions and downloads"><p class="public-nav"><a href="../index.html">Latest edition</a> &middot; <a href="../archive.html">Archive</a> &middot; <a href="2026-12-23-afternoon.html">This edition (HTML)</a></p></nav>
+</header>
+<main id="main" class="wrap">
+<section class="lead" aria-labelledby="lead-title"><h1 id="lead-title">Afternoon edition &mdash; Wednesday 23 December 2026</h1><p class="window-line">Reporting window: <time datetime="2026-12-21T20:35:00+01:00">21 Dec 2026, 20:35 CET</time> to <time datetime="2026-12-23T16:07:43+01:00">23 Dec 2026, 16:07 CET</time> (Paris time). Issued <time datetime="2026-12-23T16:08:03+01:00">23 Dec 2026, 16:08 CET</time>.</p><p class="lead-note">No new frontier model this afternoon. The chip-export fight sharpened: President Trump told the Wall Street Journal the bill Congress passed would <mark class="hl">likely cause a large-scale trade war</mark>, and Reuters reported that China is weighing a possible outright ban on rare-earth exports in response. A CBS News review of stock-exchange filings found <mark class="hl">$512.1 million</mark> of deals for restricted Nvidia chips by Chinese companies, and the New York Times reported that SpaceX is on track to buy about $250 billion of Nvidia chips next year. Two items from Monday evening that no edition carried also run here: Anthropic&#x27;s developer notes for Claude 5.6, which end the guarantee that structured outputs match a schema, and CoreWeave&#x27;s $6.1 billion data centre plan in Mississippi. To carry them, the window opens at <mark class="hl">20:35 Paris time on Monday 21 December</mark>, the minute Mississippi&#x27;s governor posted the CoreWeave release, rather than at this morning&#x27;s 05:37; nothing else from that stretch that an earlier edition carried is repeated.</p><p class="tally">6 new or updated dispatches &middot; 0 background items &middot; Previous: <a href="2026-12-23-morning.html">2026-12-23-morning</a></p></section>
+<section class="paper-section" aria-labelledby="news-title"><h2 id="news-title">The News</h2><div class="grid-cols dispatches"><div class="cell"><article class="dispatch fresh-updated" id="story-claude-opus-sonnet-5-6" aria-labelledby="h-claude-opus-sonnet-5-6"><p class="kicker"><span class="section-name">Models</span> <span class="freshness">Updated</span></p><h3 id="h-claude-opus-sonnet-5-6">UPDATE: Anthropic&#x27;s notes for Claude 5.6 end the guarantee that structured outputs match a schema, and keep self-serve business data for 30 days</h3><p class="dates"><span class="label">Published:</span> <time datetime="2026-12-21">21 Dec 2026</time></p><div class="story-body"><p>Update to this paper&#x27;s 22 December editions, which reported the release of Claude Opus 5.6 and Sonnet 5.6 and the developer backlash against their cyber safeguards. Two changelog entries Anthropic posted on launch day, Monday 21 December, were not covered then. The first says both models use <mark class="hl">Structured Outputs v2</mark>, which Anthropic calls &#x27;a breaking change: the API no longer guarantees that a response matches your schema&#x27;, for JSON outputs and strict tool use.</p><p>When a response cannot match, Anthropic&#x27;s troubleshooting page says it ends with a new stop reason, <mark class="hl">schema_enforcement_failed</mark>, with a 200 status code; the content can be empty or cut short, and <mark class="hl">the customer is billed for the response</mark>. Amazon Bedrock returns a 400 error instead, batch results are marked as succeeded, and the SDKs do not retry. Notebookcheck&#x27;s write-up of the change drew a Hacker News thread on Wednesday afternoon.</p><p>The second entry covers data retention. For self-serve Claude Platform customers, Anthropic says, Opus 5.6 is available with data retention: data is <mark class="hl">stored for 30 days</mark> by Anthropic or the cloud provider and then deleted, except in limited cases. Enterprise customers can use Zero Data Retention, and companies without an account team can apply for it. Anthropic says consumer plans, including Claude Code on them, do not change, and that it <mark class="hl">updated the page on 22 December</mark> to clarify who is affected.</p><p>Criticism of the new models kept growing on Wednesday: a &#x27;Tell HN&#x27; post titled &#x27;Claude Is Stopping My Everything&#x27;, submitted at 09:07 Paris time, passed <mark class="hl">950 points</mark> by the afternoon, with its author saying Claude will no longer let them fuzz their own protocol.</p></div><aside class="analysis" aria-label="Analysis"><p><span class="label">Analysis &mdash; why it matters.</span> Analysis: developers who switch to 5.6 now have to check every structured reply and pay for the ones that fail, and businesses with strict data rules may have to stay on older models or apply for zero retention.</p></aside><p class="caveat"><span class="label">Caveat.</span> The changelog entries carry dates only; their exact posting time is not shown, and this edition dates them to the launch evening of 21 December. Anthropic says a schema mismatch happens &#x27;in rare cases&#x27;; it gives no rate. Hacker News points are a measure of attention, not of how many users are affected.</p><aside class="quotes" aria-label="Community reaction"><p class="label">Community reaction (opinion, not verified fact)</p><blockquote><p>&ldquo;I cancelled my Claude today. At work I will also recommend to not use Claude any longer.&rdquo;</p><p class="attribution">&mdash; <a href="https://news.ycombinator.com/item?id=51020848" rel="noopener noreferrer">jamesholden on Hacker News</a></p></blockquote><blockquote><p>&ldquo;Is this perhaps Anthropic just acknowledging a reality that was always the case? LLMs never do anything with 100% certainty.&rdquo;</p><p class="attribution">&mdash; <a href="https://news.ycombinator.com/item?id=51023216" rel="noopener noreferrer">TazeTSchnitzel on Hacker News</a></p></blockquote></aside><section class="sources" aria-label="Sources"><p class="label">Sources</p><ol><li><a class="source-link" data-source-type="primary" href="https://claude.com/changelog/structured-outputs-v2" rel="noopener noreferrer">Anthropic changelog: Structured outputs change on Claude Opus 5.6 and Claude Sonnet 5.6</a> <span class="source-meta">(primary source) <span class="label">Checked:</span> <time datetime="2026-12-23T16:05:02+01:00">23 Dec 2026, 16:05 CET</time></span></li><li><a class="source-link" data-source-type="primary" href="https://platform.claude.com/docs/en/build-with-claude/structured-outputs/troubleshooting" rel="noopener noreferrer">Claude Platform docs: Troubleshooting structured outputs</a> <span class="source-meta">(primary source) <span class="label">Checked:</span> <time datetime="2026-12-23T16:05:03+01:00">23 Dec 2026, 16:05 CET</time></span></li><li><a class="source-link" data-source-type="primary" href="https://claude.com/changelog/claude-opus-5-6-data-retention" rel="noopener noreferrer">Anthropic changelog: Claude Opus 5.6 and data retention</a> <span class="source-meta">(primary source) <span class="label">Checked:</span> <time datetime="2026-12-23T16:05:03+01:00">23 Dec 2026, 16:05 CET</time></span></li><li><a class="source-link" data-source-type="reporting" href="https://www.notebookcheck.net/Anthropic-announces-Claude-5-6-kills-guaranteed-JSON-outputs-and-bills-you-when-it-fails.1485918.0.html" rel="noopener noreferrer">Notebookcheck: Anthropic announces Claude 5.6 kills guaranteed JSON outputs and bills you when it fails</a> <span class="source-meta">(reporting) <span class="label">Checked:</span> <time datetime="2026-12-23T16:05:03+01:00">23 Dec 2026, 16:05 CET</time></span></li><li><a class="source-link" data-source-type="community" href="https://news.ycombinator.com/item?id=51019938" rel="noopener noreferrer">Hacker News: Tell HN: Claude Is Stopping My Everything</a> <span class="source-meta">(community) <span class="label">Checked:</span> <time datetime="2026-12-23T16:05:04+01:00">23 Dec 2026, 16:05 CET</time></span></li><li><a class="source-link" data-source-type="community" href="https://news.ycombinator.com/item?id=51020848" rel="noopener noreferrer">Hacker News comment by jamesholden</a> <span class="source-meta">(community) <span class="label">Checked:</span> <time datetime="2026-12-23T16:05:05+01:00">23 Dec 2026, 16:05 CET</time></span></li><li><a class="source-link" data-source-type="community" href="https://news.ycombinator.com/item?id=51023216" rel="noopener noreferrer">Hacker News comment by TazeTSchnitzel</a> <span class="source-meta">(community) <span class="label">Checked:</span> <time datetime="2026-12-23T16:05:05+01:00">23 Dec 2026, 16:05 CET</time></span></li></ol></section><details class="share share-drafts" data-permalink="https://luongnv.com/news/reports/2026-12-23-afternoon.html#story-claude-opus-sonnet-5-6"><summary>Share</summary><div class="share-panel"><div class="share-field"><label for="share-x-story-claude-opus-sonnet-5-6">Draft for X</label><textarea id="share-x-story-claude-opus-sonnet-5-6" class="share-text share-text-x" rows="9" aria-describedby="share-x-story-claude-opus-sonnet-5-6-count">UPDATE: Anthropic&#x27;s notes for Claude 5.6 end the guarantee that structured outputs match a schema, and keep self-serve business data for 30 days
+
+→ The second entry covers data retention.
+
+Sources: Anthropic changelog, Notebookcheck; via The AI Gazette</textarea><p class="share-count" id="share-x-story-claude-opus-sonnet-5-6-count">277 of 280 characters, link counted as 23; X adds the link after the text.</p><p class="share-actions"><a class="share-post-x" href="https://x.com/intent/post?text=UPDATE%3A%20Anthropic%27s%20notes%20for%20Claude%205.6%20end%20the%20guarantee%20that%20structured%20outputs%20match%20a%20schema%2C%20and%20keep%20self-serve%20business%20data%20for%2030%20days%0A%0A%E2%86%92%20The%20second%20entry%20covers%20data%20retention.%0A%0ASources%3A%20Anthropic%20changelog%2C%20Notebookcheck%3B%20via%20The%20AI%20Gazette&amp;url=https%3A%2F%2Fluongnv.com%2Fnews%2Freports%2F2026-12-23-afternoon.html%23story-claude-opus-sonnet-5-6" target="_blank" rel="noopener noreferrer">Post on X</a> &middot; <a class="share-copy-x" href="https://luongnv.com/news/reports/2026-12-23-afternoon.html#story-claude-opus-sonnet-5-6">Copy X draft</a></p></div><div class="share-field"><label for="share-li-story-claude-opus-sonnet-5-6">Draft for LinkedIn</label><textarea id="share-li-story-claude-opus-sonnet-5-6" class="share-text share-text-li" rows="12">UPDATE: Anthropic&#x27;s notes for Claude 5.6 end the guarantee that structured outputs match a schema, and keep self-serve business data for 30 days
+
+→ Two changelog entries Anthropic posted on launch day, Monday 21 December, were not covered then.
+→ The second entry covers data retention.
+
+https://luongnv.com/news/reports/2026-12-23-afternoon.html#story-claude-opus-sonnet-5-6
+Sources: Anthropic changelog, Notebookcheck; via The AI Gazette
+#AI #AINews</textarea><p class="share-actions"><a class="share-post-li" href="https://www.linkedin.com/feed/?shareActive=true&amp;text=UPDATE%3A%20Anthropic%27s%20notes%20for%20Claude%205.6%20end%20the%20guarantee%20that%20structured%20outputs%20match%20a%20schema%2C%20and%20keep%20self-serve%20business%20data%20for%2030%20days%0A%0A%E2%86%92%20Two%20changelog%20entries%20Anthropic%20posted%20on%20launch%20day%2C%20Monday%2021%20December%2C%20were%20not%20covered%20then.%0A%E2%86%92%20The%20second%20entry%20covers%20data%20retention.%0A%0Ahttps%3A%2F%2Fluongnv.com%2Fnews%2Freports%2F2026-12-23-afternoon.html%23story-claude-opus-sonnet-5-6%0ASources%3A%20Anthropic%20changelog%2C%20Notebookcheck%3B%20via%20The%20AI%20Gazette%0A%23AI%20%23AINews" target="_blank" rel="noopener noreferrer">Post on LinkedIn</a> &middot; <a class="share-copy-li" href="https://luongnv.com/news/reports/2026-12-23-afternoon.html#story-claude-opus-sonnet-5-6">Copy LinkedIn draft</a></p></div><p class="share-actions"><a class="share-copy-link" href="https://luongnv.com/news/reports/2026-12-23-afternoon.html#story-claude-opus-sonnet-5-6">Copy link</a></p><p class="share-status" aria-live="polite"></p></div></details></article></div><div class="cell"><article class="dispatch fresh-new" id="story-mistral-vibe-max-plan" aria-labelledby="h-mistral-vibe-max-plan"><p class="kicker"><span class="section-name">Coding &amp; agents</span> <span class="freshness">New</span></p><h3 id="h-mistral-vibe-max-plan">Mistral adds a $74.99-a-month Max plan for its Vibe coding agent, with five times the Pro plan&#x27;s usage</h3><p class="dates"><span class="label">Published:</span> <time datetime="2026-12-23T09:01:10+01:00">23 Dec 2026, 09:01 CET</time></p><div class="story-body"><p>Mistral launched a <mark class="hl">Max plan for Mistral Vibe</mark>, its assistant and coding agent, announced by its @MistralAI account at 09:01 Paris time on Wednesday. Its pricing page lists Max at <mark class="hl">$74.99 a month</mark> before taxes, against $14.99 for Pro.</p><p>Max offers <mark class="hl">five times Pro&#x27;s usage</mark> in Vibe, in the command line, the IDE or on the web, plus faster responses and priority access at peak times, according to the page. Both plans include Mistral 5 Flash and Nano, the company&#x27;s newest models.</p></div><aside class="analysis" aria-label="Analysis"><p><span class="label">Analysis &mdash; why it matters.</span> Analysis: a heavy-use tier puts Mistral&#x27;s coding agent on the same pricing ladder as rival agent plans, a sign that all-day agent use is now priced as its own product.</p></aside><p class="caveat"><span class="label">Caveat.</span> The page gives usage only relative to Pro, not in messages or tokens, so what five times Pro means in practice is not stated.</p><section class="sources" aria-label="Sources"><p class="label">Sources</p><ol><li><a class="source-link" data-source-type="primary" href="https://x.com/MistralAI/status/2135646884492714155" rel="noopener noreferrer">Mistral AI on X: the Max plan is here</a> <span class="source-meta">(primary source) <span class="label">Checked:</span> <time datetime="2026-12-23T16:02:26+01:00">23 Dec 2026, 16:02 CET</time></span></li><li><a class="source-link" data-source-type="primary" href="https://mistral.ai/pricing/" rel="noopener noreferrer">Mistral: Pricing</a> <span class="source-meta">(primary source) <span class="label">Checked:</span> <time datetime="2026-12-23T16:05:07+01:00">23 Dec 2026, 16:05 CET</time></span></li></ol></section><details class="share share-drafts" data-permalink="https://luongnv.com/news/reports/2026-12-23-afternoon.html#story-mistral-vibe-max-plan"><summary>Share</summary><div class="share-panel"><div class="share-field"><label for="share-x-story-mistral-vibe-max-plan">Draft for X</label><textarea id="share-x-story-mistral-vibe-max-plan" class="share-text share-text-x" rows="9" aria-describedby="share-x-story-mistral-vibe-max-plan-count">Mistral adds a $74.99-a-month Max plan for its Vibe coding agent, with five times the Pro plan&#x27;s usage
+
+→ Both plans include Mistral 5 Flash and Nano, the company&#x27;s newest models.
+
+Sources: Mistral AI on X, Mistral; via The AI Gazette</textarea><p class="share-count" id="share-x-story-mistral-vibe-max-plan-count">259 of 280 characters, link counted as 23; X adds the link after the text.</p><p class="share-actions"><a class="share-post-x" href="https://x.com/intent/post?text=Mistral%20adds%20a%20%2474.99-a-month%20Max%20plan%20for%20its%20Vibe%20coding%20agent%2C%20with%20five%20times%20the%20Pro%20plan%27s%20usage%0A%0A%E2%86%92%20Both%20plans%20include%20Mistral%205%20Flash%20and%20Nano%2C%20the%20company%27s%20newest%20models.%0A%0ASources%3A%20Mistral%20AI%20on%20X%2C%20Mistral%3B%20via%20The%20AI%20Gazette&amp;url=https%3A%2F%2Fluongnv.com%2Fnews%2Freports%2F2026-12-23-afternoon.html%23story-mistral-vibe-max-plan" target="_blank" rel="noopener noreferrer">Post on X</a> &middot; <a class="share-copy-x" href="https://luongnv.com/news/reports/2026-12-23-afternoon.html#story-mistral-vibe-max-plan">Copy X draft</a></p></div><div class="share-field"><label for="share-li-story-mistral-vibe-max-plan">Draft for LinkedIn</label><textarea id="share-li-story-mistral-vibe-max-plan" class="share-text share-text-li" rows="12">Mistral adds a $74.99-a-month Max plan for its Vibe coding agent, with five times the Pro plan&#x27;s usage
+
+→ Mistral launched a Max plan for Mistral Vibe, its assistant and coding agent, announced by its @MistralAI account at 09:01 Paris time on Wednesday.
+→ Both plans include Mistral 5 Flash and Nano, the company&#x27;s newest models.
+
+https://luongnv.com/news/reports/2026-12-23-afternoon.html#story-mistral-vibe-max-plan
+Sources: Mistral AI on X, Mistral; via The AI Gazette
+#AI #AINews</textarea><p class="share-actions"><a class="share-post-li" href="https://www.linkedin.com/feed/?shareActive=true&amp;text=Mistral%20adds%20a%20%2474.99-a-month%20Max%20plan%20for%20its%20Vibe%20coding%20agent%2C%20with%20five%20times%20the%20Pro%20plan%27s%20usage%0A%0A%E2%86%92%20Mistral%20launched%20a%20Max%20plan%20for%20Mistral%20Vibe%2C%20its%20assistant%20and%20coding%20agent%2C%20announced%20by%20its%20%40MistralAI%20account%20at%2009%3A01%20Paris%20time%20on%20Wednesday.%0A%E2%86%92%20Both%20plans%20include%20Mistral%205%20Flash%20and%20Nano%2C%20the%20company%27s%20newest%20models.%0A%0Ahttps%3A%2F%2Fluongnv.com%2Fnews%2Freports%2F2026-12-23-afternoon.html%23story-mistral-vibe-max-plan%0ASources%3A%20Mistral%20AI%20on%20X%2C%20Mistral%3B%20via%20The%20AI%20Gazette%0A%23AI%20%23AINews" target="_blank" rel="noopener noreferrer">Post on LinkedIn</a> &middot; <a class="share-copy-li" href="https://luongnv.com/news/reports/2026-12-23-afternoon.html#story-mistral-vibe-max-plan">Copy LinkedIn draft</a></p></div><p class="share-actions"><a class="share-copy-link" href="https://luongnv.com/news/reports/2026-12-23-afternoon.html#story-mistral-vibe-max-plan">Copy link</a></p><p class="share-status" aria-live="polite"></p></div></details></article></div><div class="cell"><article class="dispatch fresh-updated" id="story-china-ndaa-chip-countermeasures" aria-labelledby="h-china-ndaa-chip-countermeasures"><p class="kicker"><span class="section-name">Industry &amp; policy</span> <span class="freshness">Updated</span></p><h3 id="h-china-ndaa-chip-countermeasures">UPDATE: Trump says the chip-export bill would &#x27;likely cause a large-scale trade war&#x27;, as Reuters reports China is weighing a rare-earth export ban in response</h3><p class="dates"><span class="label">Published:</span> <time datetime="2026-12-23T11:49:51+01:00">23 Dec 2026, 11:49 CET</time></p><div class="story-body"><p>Update to this morning&#x27;s edition, which reported President Trump saying &#x27;We&#x27;ll see&#x27; when asked whether he would sign the chip-export package Congress passed 331 to 0. In a follow-up text to his Wall Street Journal interview, Trump wrote that the legislation would <mark class="hl">likely cause a large-scale trade war, and worse</mark>, and that &#x27;The chip market is crashing!&#x27;, CNBC reported, citing the Journal.</p><p>On Wednesday Reuters reported, citing two people familiar with the matter, that China is considering broad new rare-earth export restrictions, <mark class="hl">including a possible outright ban</mark>, in retaliation for the bill. One of the people said Beijing is also weighing whether to extend its controls to <mark class="hl">foreign-made chipmaking equipment containing Chinese rare earths</mark>.</p><p>Reuters notes that China suspended earlier rare-earth measures under a trade truce with Washington, and that the suspension <mark class="hl">expires on 10 January</mark>, with talks under way to extend it. The Netherlands and Japan have also objected to the bill, which would press them to tighten their own controls on chipmaking equipment.</p></div><aside class="analysis" aria-label="Analysis"><p><span class="label">Analysis &mdash; why it matters.</span> Analysis: the president now voices the same fear as China&#x27;s reported threat, which makes a veto or a delayed signature a live possibility for a bill that passed without a single vote against.</p></aside><p class="caveat"><span class="label">Caveat.</span> The rare-earth plan rests on unnamed sources and is under consideration, not decided. The Journal&#x27;s and Reuters&#x27; own pages were not read; their reports are cited through CNBC and BNN Bloomberg&#x27;s copy of the Reuters story. Trump has not said whether he will sign or veto.</p><aside class="quotes" aria-label="Community reaction"><p class="label">Community reaction (opinion, not verified fact)</p><blockquote><p>&ldquo;Trump Says Bill Restricting Chip Exports to China Will Likely Cause Trade War—The president expressed skepticism about the legislation and supported selling all but elite chips to Beijing&rdquo;</p><p class="attribution">&mdash; <a href="https://x.com/JChengWSJ/status/2135684591029551352" rel="noopener noreferrer">Jonathan Cheng (@JChengWSJ)</a></p></blockquote></aside><section class="sources" aria-label="Sources"><p class="label">Sources</p><ol><li><a class="source-link" data-source-type="reporting" href="https://www.cnbc.com/2026/12/23/trump-ai-chip-exports-china-trade-war.html" rel="noopener noreferrer">CNBC: Trump reportedly warns AI chip export curbs risk &#x27;large scale trade war&#x27;</a> <span class="source-meta">(reporting) <span class="label">Checked:</span> <time datetime="2026-12-23T16:05:00+01:00">23 Dec 2026, 16:05 CET</time></span></li><li><a class="source-link" data-source-type="reporting" href="https://www.bnnbloomberg.ca/business/international/2026/12/23/china-weighs-broader-rare-earth-export-curbs-in-showdown-over-us-chip-bill-sources-say-reuters-exclusive" rel="noopener noreferrer">Reuters, via BNN Bloomberg: China weighs broader rare earth export curbs in showdown over U.S. chip bill, sources say</a> <span class="source-meta">(reporting) <span class="label">Checked:</span> <time datetime="2026-12-23T16:05:00+01:00">23 Dec 2026, 16:05 CET</time></span></li><li><a class="source-link" data-source-type="community" href="https://x.com/JChengWSJ/status/2135684591029551352" rel="noopener noreferrer">Jonathan Cheng (Wall Street Journal) on X</a> <span class="source-meta">(community) <span class="label">Checked:</span> <time datetime="2026-12-23T16:02:26+01:00">23 Dec 2026, 16:02 CET</time></span></li></ol></section><details class="share share-drafts" data-permalink="https://luongnv.com/news/reports/2026-12-23-afternoon.html#story-china-ndaa-chip-countermeasures"><summary>Share</summary><div class="share-panel"><div class="share-field"><label for="share-x-story-china-ndaa-chip-countermeasures">Draft for X</label><textarea id="share-x-story-china-ndaa-chip-countermeasures" class="share-text share-text-x" rows="9" aria-describedby="share-x-story-china-ndaa-chip-countermeasures-count">UPDATE: Trump says the chip-export bill would &#x27;likely cause a large-scale trade war&#x27;, as Reuters reports China is weighing a rare-earth export ban in response
+
+Sources: CNBC, Reuters, via BNN Bloomberg; via The AI Gazette</textarea><p class="share-count" id="share-x-story-china-ndaa-chip-countermeasures-count">245 of 280 characters, link counted as 23; X adds the link after the text.</p><p class="share-actions"><a class="share-post-x" href="https://x.com/intent/post?text=UPDATE%3A%20Trump%20says%20the%20chip-export%20bill%20would%20%27likely%20cause%20a%20large-scale%20trade%20war%27%2C%20as%20Reuters%20reports%20China%20is%20weighing%20a%20rare-earth%20export%20ban%20in%20response%0A%0ASources%3A%20CNBC%2C%20Reuters%2C%20via%20BNN%20Bloomberg%3B%20via%20The%20AI%20Gazette&amp;url=https%3A%2F%2Fluongnv.com%2Fnews%2Freports%2F2026-12-23-afternoon.html%23story-china-ndaa-chip-countermeasures" target="_blank" rel="noopener noreferrer">Post on X</a> &middot; <a class="share-copy-x" href="https://luongnv.com/news/reports/2026-12-23-afternoon.html#story-china-ndaa-chip-countermeasures">Copy X draft</a></p></div><div class="share-field"><label for="share-li-story-china-ndaa-chip-countermeasures">Draft for LinkedIn</label><textarea id="share-li-story-china-ndaa-chip-countermeasures" class="share-text share-text-li" rows="12">UPDATE: Trump says the chip-export bill would &#x27;likely cause a large-scale trade war&#x27;, as Reuters reports China is weighing a rare-earth export ban in response
+
+→ One of the people said Beijing is also weighing whether to extend its controls to foreign-made chipmaking equipment containing Chinese rare earths.
+
+https://luongnv.com/news/reports/2026-12-23-afternoon.html#story-china-ndaa-chip-countermeasures
+Sources: CNBC, Reuters, via BNN Bloomberg; via The AI Gazette
+#AI #AINews</textarea><p class="share-actions"><a class="share-post-li" href="https://www.linkedin.com/feed/?shareActive=true&amp;text=UPDATE%3A%20Trump%20says%20the%20chip-export%20bill%20would%20%27likely%20cause%20a%20large-scale%20trade%20war%27%2C%20as%20Reuters%20reports%20China%20is%20weighing%20a%20rare-earth%20export%20ban%20in%20response%0A%0A%E2%86%92%20One%20of%20the%20people%20said%20Beijing%20is%20also%20weighing%20whether%20to%20extend%20its%20controls%20to%20foreign-made%20chipmaking%20equipment%20containing%20Chinese%20rare%20earths.%0A%0Ahttps%3A%2F%2Fluongnv.com%2Fnews%2Freports%2F2026-12-23-afternoon.html%23story-china-ndaa-chip-countermeasures%0ASources%3A%20CNBC%2C%20Reuters%2C%20via%20BNN%20Bloomberg%3B%20via%20The%20AI%20Gazette%0A%23AI%20%23AINews" target="_blank" rel="noopener noreferrer">Post on LinkedIn</a> &middot; <a class="share-copy-li" href="https://luongnv.com/news/reports/2026-12-23-afternoon.html#story-china-ndaa-chip-countermeasures">Copy LinkedIn draft</a></p></div><p class="share-actions"><a class="share-copy-link" href="https://luongnv.com/news/reports/2026-12-23-afternoon.html#story-china-ndaa-chip-countermeasures">Copy link</a></p><p class="share-status" aria-live="polite"></p></div></details></article></div><div class="cell"><article class="dispatch fresh-new" id="story-cbs-nvidia-chip-filings" aria-labelledby="h-cbs-nvidia-chip-filings"><p class="kicker"><span class="section-name">Industry &amp; policy</span> <span class="freshness">New</span></p><h3 id="h-cbs-nvidia-chip-filings">CBS News finds Chinese companies disclosed $512 million of deals for restricted Nvidia chips in their own stock-exchange filings</h3><p class="dates"><span class="label">Published:</span> <time datetime="2026-12-23T12:00:10+01:00">23 Dec 2026, 12:00 CET</time></p><div class="story-body"><p>A CBS News investigation published on Wednesday found <mark class="hl">23 deals worth $512.1 million</mark>, signed between 2023 and August 2026, in which companies listed on the Shanghai, Shenzhen, Hong Kong and Taiwan exchanges agreed to buy Nvidia chips that need a US licence for sale to China. Their filings show at least <mark class="hl">$177.5 million</mark> of the hardware reached Chinese customers. CBS says it reviewed <mark class="hl">9 million pages of filings</mark> with the help of AI.</p><p>The chips range from the older A100 to the Blackwell Ultra B300, which the US has never authorised for export to China. In one case a Hong Kong-listed former washing-machine retailer&#x27;s subsidiary sold eight servers with 64 Blackwell Ultra chips for $5.3 million. CBS says some purchases may have been licensed: the largest, a $193.1 million order of servers matching the H200, went to a buyer Commerce had approved for 4,250 H200 chips.</p><p>A Commerce spokesperson told CBS that smuggling had been a persistent problem since the Biden administration and that the department had charged 18 people in six investigations. An Nvidia spokesman said the company opposes use of its products by any adverse military and supports efforts to combat diversion.</p></div><aside class="analysis" aria-label="Analysis"><p><span class="label">Analysis &mdash; why it matters.</span> Analysis: the findings land as Trump weighs the bill that would make Nvidia track where its chips end up, and they show that much of the trade was visible in public records.</p></aside><p class="caveat"><span class="label">Caveat.</span> CBS says some purchases may have been authorised by the US government, and in at least one case the filings do not say who supplied the servers. The figures are CBS&#x27;s own analysis of company filings.</p><section class="sources" aria-label="Sources"><p class="label">Sources</p><ol><li><a class="source-link" data-source-type="reporting" href="https://www.cbsnews.com/news/china-pursuit-nvidia-chips-corporate-filings-reveal" rel="noopener noreferrer">CBS News: China&#x27;s pursuit of $500 million in Nvidia chips hid in plain sight, corporate filings reveal</a> <span class="source-meta">(reporting) <span class="label">Checked:</span> <time datetime="2026-12-23T16:05:01+01:00">23 Dec 2026, 16:05 CET</time></span></li></ol></section><details class="share share-drafts" data-permalink="https://luongnv.com/news/reports/2026-12-23-afternoon.html#story-cbs-nvidia-chip-filings"><summary>Share</summary><div class="share-panel"><div class="share-field"><label for="share-x-story-cbs-nvidia-chip-filings">Draft for X</label><textarea id="share-x-story-cbs-nvidia-chip-filings" class="share-text share-text-x" rows="9" aria-describedby="share-x-story-cbs-nvidia-chip-filings-count">CBS News finds Chinese companies disclosed $512 million of deals for restricted Nvidia chips in their own stock-exchange filings
+
+→ CBS says it reviewed 9 million pages of filings with the help of AI.
+
+Source: CBS News; via The AI Gazette</textarea><p class="share-count" id="share-x-story-cbs-nvidia-chip-filings-count">263 of 280 characters, link counted as 23; X adds the link after the text.</p><p class="share-actions"><a class="share-post-x" href="https://x.com/intent/post?text=CBS%20News%20finds%20Chinese%20companies%20disclosed%20%24512%20million%20of%20deals%20for%20restricted%20Nvidia%20chips%20in%20their%20own%20stock-exchange%20filings%0A%0A%E2%86%92%20CBS%20says%20it%20reviewed%209%20million%20pages%20of%20filings%20with%20the%20help%20of%20AI.%0A%0ASource%3A%20CBS%20News%3B%20via%20The%20AI%20Gazette&amp;url=https%3A%2F%2Fluongnv.com%2Fnews%2Freports%2F2026-12-23-afternoon.html%23story-cbs-nvidia-chip-filings" target="_blank" rel="noopener noreferrer">Post on X</a> &middot; <a class="share-copy-x" href="https://luongnv.com/news/reports/2026-12-23-afternoon.html#story-cbs-nvidia-chip-filings">Copy X draft</a></p></div><div class="share-field"><label for="share-li-story-cbs-nvidia-chip-filings">Draft for LinkedIn</label><textarea id="share-li-story-cbs-nvidia-chip-filings" class="share-text share-text-li" rows="12">CBS News finds Chinese companies disclosed $512 million of deals for restricted Nvidia chips in their own stock-exchange filings
+
+→ CBS says it reviewed 9 million pages of filings with the help of AI.
+→ The chips range from the older A100 to the Blackwell Ultra B300, which the US has never authorised for export to China.
+
+https://luongnv.com/news/reports/2026-12-23-afternoon.html#story-cbs-nvidia-chip-filings
+Source: CBS News; via The AI Gazette
+#AI #AINews</textarea><p class="share-actions"><a class="share-post-li" href="https://www.linkedin.com/feed/?shareActive=true&amp;text=CBS%20News%20finds%20Chinese%20companies%20disclosed%20%24512%20million%20of%20deals%20for%20restricted%20Nvidia%20chips%20in%20their%20own%20stock-exchange%20filings%0A%0A%E2%86%92%20CBS%20says%20it%20reviewed%209%20million%20pages%20of%20filings%20with%20the%20help%20of%20AI.%0A%E2%86%92%20The%20chips%20range%20from%20the%20older%20A100%20to%20the%20Blackwell%20Ultra%20B300%2C%20which%20the%20US%20has%20never%20authorised%20for%20export%20to%20China.%0A%0Ahttps%3A%2F%2Fluongnv.com%2Fnews%2Freports%2F2026-12-23-afternoon.html%23story-cbs-nvidia-chip-filings%0ASource%3A%20CBS%20News%3B%20via%20The%20AI%20Gazette%0A%23AI%20%23AINews" target="_blank" rel="noopener noreferrer">Post on LinkedIn</a> &middot; <a class="share-copy-li" href="https://luongnv.com/news/reports/2026-12-23-afternoon.html#story-cbs-nvidia-chip-filings">Copy LinkedIn draft</a></p></div><p class="share-actions"><a class="share-copy-link" href="https://luongnv.com/news/reports/2026-12-23-afternoon.html#story-cbs-nvidia-chip-filings">Copy link</a></p><p class="share-status" aria-live="polite"></p></div></details></article></div><div class="cell"><article class="dispatch fresh-new" id="story-spacex-nvidia-250b" aria-labelledby="h-spacex-nvidia-250b"><p class="kicker"><span class="section-name">Industry &amp; policy</span> <span class="freshness">New</span></p><h3 id="h-spacex-nvidia-250b">SpaceX is on track to buy about $250 billion of Nvidia chips in 2027, a third of Nvidia&#x27;s projected sales, the New York Times reports</h3><p class="dates"><span class="label">Published:</span> <time datetime="2026-12-23">23 Dec 2026</time></p><div class="story-body"><p>The New York Times reported on Wednesday that SpaceX is on track to buy <mark class="hl">about $250 billion of Nvidia chips</mark> in 2027, according to MarketWatch and other accounts of the report. That would be roughly a third of Nvidia&#x27;s projected sales for the year; MarketWatch put FactSet&#x27;s analyst estimate at <mark class="hl">$727 billion</mark>.</p><p>The Times cites one unnamed source for the figure and four for the discounts Nvidia has given SpaceX, according to OnInvest&#x27;s account. The Times also reports that SpaceX&#x27;s AI unit uses about 2 million advanced Nvidia chips. MarketWatch said Nvidia and SpaceX had not immediately replied to requests for comment.</p></div><aside class="analysis" aria-label="Analysis"><p><span class="label">Analysis &mdash; why it matters.</span> Analysis: one customer on that scale would cushion Nvidia against lost China sales, but it would also tie a third of its revenue to a single buyer.</p></aside><p class="caveat"><span class="label">Caveat.</span> The New York Times article is paywalled and was not read; the figures come from MarketWatch&#x27;s and OnInvest&#x27;s accounts of it. The $250 billion is an unnamed source&#x27;s projection, not a disclosed order; neither company has confirmed it.</p><section class="sources" aria-label="Sources"><p class="label">Sources</p><ol><li><a class="source-link" data-source-type="reporting" href="https://www.morningstar.com/news/marketwatch/20261223100/elon-musks-spacex-is-reportedly-buying-250-billion-of-nvidia-chips-wall-street-isnt-celebrating-yet" rel="noopener noreferrer">MarketWatch, via Morningstar: Elon Musk&#x27;s SpaceX is reportedly buying $250 billion of Nvidia chips</a> <span class="source-meta">(reporting) <span class="label">Checked:</span> <time datetime="2026-12-23T16:05:02+01:00">23 Dec 2026, 16:05 CET</time></span></li><li><a class="source-link" data-source-type="reporting" href="https://en.oninvest.com/article/spacex-plans-to-purchase-250-billion-worth-of-nvidia-chips-in-2027-nyt" rel="noopener noreferrer">OnInvest: SpaceX plans to purchase $250 billion worth of Nvidia chips in 2027, NYT</a> <span class="source-meta">(reporting) <span class="label">Checked:</span> <time datetime="2026-12-23T16:05:02+01:00">23 Dec 2026, 16:05 CET</time></span></li></ol></section><details class="share share-drafts" data-permalink="https://luongnv.com/news/reports/2026-12-23-afternoon.html#story-spacex-nvidia-250b"><summary>Share</summary><div class="share-panel"><div class="share-field"><label for="share-x-story-spacex-nvidia-250b">Draft for X</label><textarea id="share-x-story-spacex-nvidia-250b" class="share-text share-text-x" rows="9" aria-describedby="share-x-story-spacex-nvidia-250b-count">SpaceX is on track to buy about $250 billion of Nvidia chips in 2027, a third of Nvidia&#x27;s projected sales, the New York Times reports
+
+Sources: MarketWatch, via Morningstar, OnInvest; via The AI Gazette</textarea><p class="share-count" id="share-x-story-spacex-nvidia-250b-count">226 of 280 characters, link counted as 23; X adds the link after the text.</p><p class="share-actions"><a class="share-post-x" href="https://x.com/intent/post?text=SpaceX%20is%20on%20track%20to%20buy%20about%20%24250%20billion%20of%20Nvidia%20chips%20in%202027%2C%20a%20third%20of%20Nvidia%27s%20projected%20sales%2C%20the%20New%20York%20Times%20reports%0A%0ASources%3A%20MarketWatch%2C%20via%20Morningstar%2C%20OnInvest%3B%20via%20The%20AI%20Gazette&amp;url=https%3A%2F%2Fluongnv.com%2Fnews%2Freports%2F2026-12-23-afternoon.html%23story-spacex-nvidia-250b" target="_blank" rel="noopener noreferrer">Post on X</a> &middot; <a class="share-copy-x" href="https://luongnv.com/news/reports/2026-12-23-afternoon.html#story-spacex-nvidia-250b">Copy X draft</a></p></div><div class="share-field"><label for="share-li-story-spacex-nvidia-250b">Draft for LinkedIn</label><textarea id="share-li-story-spacex-nvidia-250b" class="share-text share-text-li" rows="12">SpaceX is on track to buy about $250 billion of Nvidia chips in 2027, a third of Nvidia&#x27;s projected sales, the New York Times reports
+
+→ That would be roughly a third of Nvidia&#x27;s projected sales for the year; MarketWatch put FactSet&#x27;s analyst estimate at $727 billion.
+
+https://luongnv.com/news/reports/2026-12-23-afternoon.html#story-spacex-nvidia-250b
+Sources: MarketWatch, via Morningstar, OnInvest; via The AI Gazette
+#AI #AINews</textarea><p class="share-actions"><a class="share-post-li" href="https://www.linkedin.com/feed/?shareActive=true&amp;text=SpaceX%20is%20on%20track%20to%20buy%20about%20%24250%20billion%20of%20Nvidia%20chips%20in%202027%2C%20a%20third%20of%20Nvidia%27s%20projected%20sales%2C%20the%20New%20York%20Times%20reports%0A%0A%E2%86%92%20That%20would%20be%20roughly%20a%20third%20of%20Nvidia%27s%20projected%20sales%20for%20the%20year%3B%20MarketWatch%20put%20FactSet%27s%20analyst%20estimate%20at%20%24727%20billion.%0A%0Ahttps%3A%2F%2Fluongnv.com%2Fnews%2Freports%2F2026-12-23-afternoon.html%23story-spacex-nvidia-250b%0ASources%3A%20MarketWatch%2C%20via%20Morningstar%2C%20OnInvest%3B%20via%20The%20AI%20Gazette%0A%23AI%20%23AINews" target="_blank" rel="noopener noreferrer">Post on LinkedIn</a> &middot; <a class="share-copy-li" href="https://luongnv.com/news/reports/2026-12-23-afternoon.html#story-spacex-nvidia-250b">Copy LinkedIn draft</a></p></div><p class="share-actions"><a class="share-copy-link" href="https://luongnv.com/news/reports/2026-12-23-afternoon.html#story-spacex-nvidia-250b">Copy link</a></p><p class="share-status" aria-live="polite"></p></div></details></article></div><div class="cell"><article class="dispatch fresh-new" id="story-coreweave-ellisville" aria-labelledby="h-coreweave-ellisville"><p class="kicker"><span class="section-name">Industry &amp; policy</span> <span class="freshness">New</span></p><h3 id="h-coreweave-ellisville">CoreWeave plans more than $6.1 billion for a 140 MW AI data centre in Ellisville, Mississippi</h3><p class="dates"><span class="label">Published:</span> <time datetime="2026-12-21T20:35:27+01:00">21 Dec 2026, 20:35 CET</time></p><div class="story-body"><p>CoreWeave plans to build a <mark class="hl">140-megawatt AI data centre</mark> in Ellisville, Mississippi, and invest <mark class="hl">more than $6.1 billion</mark> in phases tied to project milestones, Governor Tate Reeves&#x27;s office announced on Monday evening, Paris time. No earlier edition carried it.</p><p>The release says the project should create 40 full-time jobs and about 1,100 construction jobs at its peak, and <mark class="hl">more than $300 million</mark> in local tax revenue over its first ten years. CoreWeave will pay $20 million over ten years under a community benefits agreement, and the state is providing a data-centre sales and use tax exemption.</p><p>CoreWeave&#x27;s project page says the site will use closed-loop cooling filled once, and that the company pays for the power infrastructure the project needs; Mississippi Power would serve it.</p></div><aside class="analysis" aria-label="Analysis"><p><span class="label">Analysis &mdash; why it matters.</span> Analysis: it adds another large AI site in a state already courting data centres, with the company promising up front to pay for its own power connection, a growing condition for local approval.</p></aside><p class="caveat"><span class="label">Caveat.</span> These are plans and projections from the governor&#x27;s office and CoreWeave; no construction start date was given, and the community payments begin only once required approvals are in place.</p><section class="sources" aria-label="Sources"><p class="label">Sources</p><ol><li><a class="source-link" data-source-type="primary" href="https://governorreeves.ms.gov/coreweave-plans-more-than-6-1-billion-multiyear-investment-in-ellisville/" rel="noopener noreferrer">Office of Governor Tate Reeves: CoreWeave Plans More Than $6.1 Billion Multiyear Investment in Ellisville</a> <span class="source-meta">(primary source) <span class="label">Checked:</span> <time datetime="2026-12-23T16:05:06+01:00">23 Dec 2026, 16:05 CET</time></span></li><li><a class="source-link" data-source-type="primary" href="https://www.coreweave.com/ai-data-center-development/ellisville-mississippi" rel="noopener noreferrer">CoreWeave: Ellisville, Mississippi AI Data Center</a> <span class="source-meta">(primary source) <span class="label">Checked:</span> <time datetime="2026-12-23T16:05:07+01:00">23 Dec 2026, 16:05 CET</time></span></li><li><a class="source-link" data-source-type="primary" href="https://x.com/tatereeves/status/2135116671832453170" rel="noopener noreferrer">Governor Tate Reeves on X</a> <span class="source-meta">(primary source) <span class="label">Checked:</span> <time datetime="2026-12-23T16:02:26+01:00">23 Dec 2026, 16:02 CET</time></span></li></ol></section><details class="share share-drafts" data-permalink="https://luongnv.com/news/reports/2026-12-23-afternoon.html#story-coreweave-ellisville"><summary>Share</summary><div class="share-panel"><div class="share-field"><label for="share-x-story-coreweave-ellisville">Draft for X</label><textarea id="share-x-story-coreweave-ellisville" class="share-text share-text-x" rows="9" aria-describedby="share-x-story-coreweave-ellisville-count">CoreWeave plans more than $6.1 billion for a 140 MW AI data centre in Ellisville, Mississippi
+
+Sources: Office of Governor Tate Reeves, CoreWeave, Governor Tate Reeves on X; via The AI Gazette</textarea><p class="share-count" id="share-x-story-coreweave-ellisville-count">216 of 280 characters, link counted as 23; X adds the link after the text.</p><p class="share-actions"><a class="share-post-x" href="https://x.com/intent/post?text=CoreWeave%20plans%20more%20than%20%246.1%20billion%20for%20a%20140%20MW%20AI%20data%20centre%20in%20Ellisville%2C%20Mississippi%0A%0ASources%3A%20Office%20of%20Governor%20Tate%20Reeves%2C%20CoreWeave%2C%20Governor%20Tate%20Reeves%20on%20X%3B%20via%20The%20AI%20Gazette&amp;url=https%3A%2F%2Fluongnv.com%2Fnews%2Freports%2F2026-12-23-afternoon.html%23story-coreweave-ellisville" target="_blank" rel="noopener noreferrer">Post on X</a> &middot; <a class="share-copy-x" href="https://luongnv.com/news/reports/2026-12-23-afternoon.html#story-coreweave-ellisville">Copy X draft</a></p></div><div class="share-field"><label for="share-li-story-coreweave-ellisville">Draft for LinkedIn</label><textarea id="share-li-story-coreweave-ellisville" class="share-text share-text-li" rows="12">CoreWeave plans more than $6.1 billion for a 140 MW AI data centre in Ellisville, Mississippi
+
+→ CoreWeave will pay $20 million over ten years under a community benefits agreement, and the state is providing a data-centre sales and use tax exemption.
+
+https://luongnv.com/news/reports/2026-12-23-afternoon.html#story-coreweave-ellisville
+Sources: Office of Governor Tate Reeves, CoreWeave, Governor Tate Reeves on X; via The AI Gazette
+#AI #AINews</textarea><p class="share-actions"><a class="share-post-li" href="https://www.linkedin.com/feed/?shareActive=true&amp;text=CoreWeave%20plans%20more%20than%20%246.1%20billion%20for%20a%20140%20MW%20AI%20data%20centre%20in%20Ellisville%2C%20Mississippi%0A%0A%E2%86%92%20CoreWeave%20will%20pay%20%2420%20million%20over%20ten%20years%20under%20a%20community%20benefits%20agreement%2C%20and%20the%20state%20is%20providing%20a%20data-centre%20sales%20and%20use%20tax%20exemption.%0A%0Ahttps%3A%2F%2Fluongnv.com%2Fnews%2Freports%2F2026-12-23-afternoon.html%23story-coreweave-ellisville%0ASources%3A%20Office%20of%20Governor%20Tate%20Reeves%2C%20CoreWeave%2C%20Governor%20Tate%20Reeves%20on%20X%3B%20via%20The%20AI%20Gazette%0A%23AI%20%23AINews" target="_blank" rel="noopener noreferrer">Post on LinkedIn</a> &middot; <a class="share-copy-li" href="https://luongnv.com/news/reports/2026-12-23-afternoon.html#story-coreweave-ellisville">Copy LinkedIn draft</a></p></div><p class="share-actions"><a class="share-copy-link" href="https://luongnv.com/news/reports/2026-12-23-afternoon.html#story-coreweave-ellisville">Copy link</a></p><p class="share-status" aria-live="polite"></p></div></details></article></div></div></section>
+<section class="paper-section" aria-labelledby="kp-title"><h2 id="kp-title">Key patterns &mdash; editorial analysis</h2><div class="box"><ul><li>Washington&#x27;s chip bill now faces doubt from the president who must sign it, with <mark class="hl">China&#x27;s rare-earth threat</mark> reported the same day.</li><li>Nvidia&#x27;s demand picture splits in two: CBS found restricted deals in Chinese filings, while SpaceX is reported to be buying about a third of its projected 2027 sales.</li><li>Anthropic&#x27;s 5.6 trade-offs reach developers&#x27; bills: <mark class="hl">failed structured replies are charged</mark>, and self-serve business data is kept for 30 days.</li></ul></div></section>
+<section class="paper-section colophon" aria-labelledby="col-title"><h2 id="col-title">Source coverage &amp; colophon</h2><div class="grid-cols"><div class="cell"><div class="box"><h3>Collection engine</h3><dl><div><dt>Version</dt><dd>4.6.0</dd></div><div><dt>Ran this edition</dt><dd>yes</dd></div><div><dt>Engine look-back</dt><dd>2 days</dd></div></dl></div></div><div class="cell"><div class="box"><h3>Source status</h3><dl><div><dt>reddit</dt><dd>not reached (blocked): Reddit refused direct requests with HTTP 403 and Arctic Shift answered HTTP 500, 0 threads</dd></div><div><dt>hackernews</dt><dd>ok (40 stories)</dd></div><div><dt>github</dt><dd>ok (5 items)</dd></div><div><dt>devto</dt><dd>ok (12 articles; tags ai and llm)</dd></div><div><dt>youtube</dt><dd>not searched (yt-dlp not available on this machine)</dd></div><div><dt>polymarket</dt><dd>not used: blocked in France (ANJ)</dd></div><div><dt>x</dt><dd>5 posts read via web search + public oEmbed (partial; not a full X search)</dd></div></dl></div></div><div class="cell"><div class="box"><h3>Coverage notes</h3><ul><li>The installed last30days engine (4.6.0) finished (exit 0) with evidence from Hacker News, dev.to and GitHub; its top cluster was a Hacker News thread on Cloudflare&#x27;s Responsible AI page. The stories came from a Hacker News scan of the window, news and company feeds and web reads, each checked against primary pages where they exist.</li><li>Polymarket not used: blocked in France (ANJ). YouTube not searched (not available on this machine). Reddit not reached: Reddit blocked direct requests (HTTP 403) and the Arctic Shift archive answered HTTP 500, so this is not evidence of no Reddit discussion.</li><li>X: 5 posts read via web search + public oEmbed (partial; not a full X search). Four site:x.com searches (the chip bill, Claude 5.6&#x27;s structured outputs, CoreWeave in Mississippi, Mistral&#x27;s Max plan); the posts read give the announcement times of Mistral&#x27;s and Governor Reeves&#x27;s posts and a Wall Street Journal reporter&#x27;s summary. The Claude search returned only posts from before the window.</li><li>Window widened to Monday 21 December 20:35 Paris time, before this morning&#x27;s 05:37, to carry Anthropic&#x27;s Claude 5.6 developer notes (dated 21 December, launch evening) and CoreWeave&#x27;s Mississippi plan (released 20:35 Paris time), which no earlier edition carried. The widening stays within 48 hours of window end.</li><li>Routes and limits: the Wall Street Journal and New York Times reports were not read (paywalled) and are cited through CNBC, MarketWatch&#x27;s Morningstar copy and OnInvest; Reuters&#x27; own page was not read, and its report is cited through BNN Bloomberg&#x27;s copy. Data Center Dynamics answered HTTP 403 and is not cited. Hacker News answered HTTP 419, so its threads were read through the Algolia API.</li><li>Considered and not carried: the Cloudflare Responsible AI page change (the edit dates from 8 to 15 December by archive snapshots, outside the window, and Cloudflare had not commented), Jensen Huang&#x27;s remarks on renting rather than selling chips to less-trusted customers and a ServiceNow AI Platform flaw added to CISA&#x27;s exploited list (not verified in time).</li><li>Newsletter leads from the Iris mail bot (23 December file, seven leads, none with a source link): Anthropic&#x27;s cryptography notes ran this morning and GPT-6.2 Cyber on 22 December; Meta&#x27;s Muse Network, Amazon&#x27;s Instinct agent deal, OpenAI retiring GPT-5.6 models, OWASP&#x27;s AIVSS and Grok Build were not verified in time and are not carried.</li><li>No browser-cookie access, optional service or credential signup, paid enrichment, TLS bypass, Job Alerts edits or schedule changes were used. Research logs and full provenance remain private.</li></ul></div></div><div class="cell"><div class="box"><h3>Engine footer</h3><p class="engine-footer">---
+ All agents reported back!
+├─  HN: 40 stories │ 6,982 points │ 2,394 comments
+├─  dev.to: 12 articles │ 169 reactions │ 156 comments
+├─  GitHub: 5 items │ 137 reactions │ 85 comments
+---</p></div></div><div class="cell"><div class="box"><h3>This edition</h3><ul><li><a href="2026-12-23-afternoon.json" download>Exact input JSON</a></li><li><a href="2026-12-23-afternoon.md">Markdown text</a></li><li><a href="2026-12-23-afternoon.html">Permanent page</a></li></ul></div></div></div></section>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>The AI Gazette is a locally rendered digest. Each dispatch separates reported facts, labeled analysis and caveats, and cites the sources checked at the times shown. Background items are older or undated context, not new reporting.</p>
+<p>Rendered as static HTML with inline styles and one inline share-panel script; no cookies or analytics. Typefaces are requested from Google Fonts (fonts.googleapis.com, fonts.gstatic.com); if that request is blocked, Georgia, Times or another installed serif is used.</p>
+</div></footer>
+<script id="share-drafts">(function () {
+  "use strict";
+  var LIMIT = 280;
+  var LINK = 23;
+  var LIGHT = [[0x0000, 0x10FF], [0x2000, 0x200D], [0x2010, 0x201F], [0x2032, 0x2037]];
+  var URL_RE = /https?:\/\/[!-~]*[A-Za-z0-9\/\-_+=#&@]/gi;
+  function weight(text) {
+    var total = 0;
+    for (var i = 0; i < text.length; i += 1) {
+      var cp = text.codePointAt(i);
+      var light = false;
+      if (cp > 0xFFFF) { i += 1; }
+      for (var j = 0; j < LIGHT.length; j += 1) {
+        if (cp >= LIGHT[j][0] && cp <= LIGHT[j][1]) { light = true; }
+      }
+      total += light ? 1 : 2;
+    }
+    return total;
+  }
+  function xLength(text) {
+    var total = 0;
+    var pos = 0;
+    var m;
+    URL_RE.lastIndex = 0;
+    while ((m = URL_RE.exec(text)) !== null) {
+      total += weight(text.slice(pos, m.index)) + LINK;
+      pos = m.index + m[0].length;
+    }
+    return total + weight(text.slice(pos)) + 1 + LINK;
+  }
+  function countText(n) {
+    var over = n > LIMIT ? " \u2014 " + (n - LIMIT) + " over the limit" : "";
+    return n + " of " + LIMIT + " characters, link counted as " + LINK + over + "; X adds the link after the text.";
+  }
+  function enc(text) {
+    return encodeURIComponent(text).replace(/[!'()*]/g, function (c) {
+      return "%" + c.charCodeAt(0).toString(16).toUpperCase();
+    });
+  }
+  function wire(panel) {
+    var permalink = panel.getAttribute("data-permalink");
+    var xBox = panel.querySelector("textarea.share-text-x");
+    var liBox = panel.querySelector("textarea.share-text-li");
+    var xPost = panel.querySelector("a.share-post-x");
+    var liPost = panel.querySelector("a.share-post-li");
+    var count = panel.querySelector(".share-count");
+    var status = panel.querySelector(".share-status");
+    if (!permalink || !xBox || !liBox || !xPost || !liPost || !count || !status) { return; }
+    function announce(message) { status.textContent = message; }
+    function refresh() {
+      count.textContent = countText(xLength(xBox.value));
+      xPost.setAttribute("href", "https://x.com/intent/post?text=" + enc(xBox.value) + "&url=" + enc(permalink));
+      liPost.setAttribute("href", "https://www.linkedin.com/feed/?shareActive=true&text=" + enc(liBox.value));
+    }
+    function selectFallback(box, start, end) {
+      box.focus();
+      if (typeof start === "number") { box.setSelectionRange(start, end); } else { box.select(); }
+    }
+    function copy(text, done, failed) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () { announce(done); }, failed);
+      } else {
+        failed();
+      }
+    }
+    function copyDraft(text, box, done, failedMessage) {
+      copy(text, done, function () {
+        selectFallback(box);
+        announce(failedMessage || "Copy failed \u2014 the draft is selected; press Ctrl+C or Command+C.");
+      });
+    }
+    function on(selector, handler) {
+      var el = panel.querySelector(selector);
+      if (el) { el.addEventListener("click", handler); }
+    }
+    xBox.addEventListener("input", refresh);
+    liBox.addEventListener("input", refresh);
+    refresh();
+    on("a.share-post-x", refresh);
+    on("a.share-post-li", function () {
+      refresh();
+      copyDraft(liBox.value, liBox, "Copied the LinkedIn draft. If LinkedIn opens with an empty box, paste it there.",
+        "Copy failed \u2014 if LinkedIn opened empty, come back here: the draft is selected; press Ctrl+C or Command+C.");
+    });
+    on("a.share-copy-x", function (event) {
+      event.preventDefault();
+      copyDraft(xBox.value + "\n" + permalink, xBox, "Copied the X draft and the link.");
+    });
+    on("a.share-copy-li", function (event) {
+      event.preventDefault();
+      copyDraft(liBox.value, liBox, "Copied the LinkedIn draft.");
+    });
+    on("a.share-copy-link", function (event) {
+      event.preventDefault();
+      copy(permalink, "Copied the link.", function () {
+        var at = liBox.value.indexOf(permalink);
+        if (at >= 0) {
+          selectFallback(liBox, at, at + permalink.length);
+          announce("Copy failed \u2014 the link is selected in the LinkedIn draft; press Ctrl+C or Command+C.");
+        } else {
+          announce("Copy failed \u2014 copy the link by hand: " + permalink);
+        }
+      });
+    });
+  }
+  var panels = document.querySelectorAll("details.share-drafts");
+  for (var k = 0; k < panels.length; k += 1) { wire(panels[k]); }
+}());</script>
+</body>
+</html>
