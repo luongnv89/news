@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The AI Gazette — Morning edition, Monday 28 December 2026</title>
+<meta name="description" content="Morning edition of The AI Gazette, issue 2026-12-28-morning.">
+<meta name="referrer" content="no-referrer">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&amp;family=Playfair+Display:wght@700;900&amp;family=UnifrakturMaguntia&amp;display=swap">
+<style>
+:root {
+  --paper: #f4ecd8;
+  --ink: #1a1a1a;
+  --font-masthead: "UnifrakturMaguntia", "Old English Text MT", "Goudy Text MT", "Playfair Display", Georgia, "Times New Roman", Times, serif;
+  --font-display: "Playfair Display", Georgia, "Times New Roman", Times, serif;
+  --font-body: "Old Standard TT", Georgia, "Times New Roman", Times, serif;
+  --gutter: 12px;
+  --half-gap: 12px;
+  color-scheme: light;
+}
+*, *::before, *::after { box-sizing: border-box; border-radius: 0; box-shadow: none; text-shadow: none; }
+html { background: #f4ecd8; color: #1a1a1a; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body {
+  margin: 0; width: 100%; background: var(--paper); color: var(--ink);
+  font-family: var(--font-body); font-size: 1.0625rem; line-height: 1.35;
+  overflow-wrap: break-word;
+}
+a { color: var(--ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 2px; }
+a:hover { text-decoration-thickness: 2px; }
+a:focus, a:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+h1, h2, h3 { font-family: var(--font-display); font-weight: 700; line-height: 1.12; margin: 0; hyphens: manual; }
+p, ul, ol, dl, dd, blockquote, figure { margin: 0; }
+main p, main li, main dd, .site-footer p { text-align: justify; hyphens: auto; -webkit-hyphens: auto; orphans: 3; widows: 3; }
+.wrap { width: 100%; max-width: none; margin: 0; padding: 0 var(--gutter); }
+.skip-link { position: absolute; left: 8px; top: -200px; background: var(--paper); color: var(--ink); border: 1px solid var(--ink); padding: 4px 10px; font-weight: 700; }
+.skip-link:focus { top: 8px; }
+.label { font-variant: small-caps; font-weight: 700; letter-spacing: 0.06em; }
+
+/* Masthead */
+.site-header { padding-top: 10px; }
+.masthead { text-align: center; }
+.brand {
+  display: block; font-family: var(--font-masthead); font-weight: 400;
+  font-size: clamp(2.4rem, 10vw, 8rem); line-height: 1.05; color: var(--ink);
+  text-decoration: none; padding: 4px 0 2px; border-top: 1px solid var(--ink);
+  overflow-wrap: anywhere;
+}
+.brand:hover { text-decoration: underline; }
+.tagline { font-style: italic; font-size: 1.05rem; padding: 0 0 6px; text-align: center; }
+.dateline {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline;
+  gap: 2px 16px; border-top: 4px double var(--ink); border-bottom: 4px double var(--ink);
+  padding: 4px 0; font-size: 0.95rem; font-variant: small-caps; letter-spacing: 0.05em;
+}
+.dateline p { margin: 0; }
+.site-nav { display: flex; flex-wrap: wrap; justify-content: center; border-bottom: 1px solid var(--ink); padding: 4px 0; }
+.site-nav a { padding: 2px 12px; border-left: 1px solid var(--ink); text-transform: uppercase; letter-spacing: 0.12em; font-size: 0.85rem; font-weight: 700; }
+.site-nav a:first-child { border-left: 0; }
+
+/* Lead */
+main { padding-top: 12px; padding-bottom: 12px; }
+.lead { border-bottom: 1px solid var(--ink); padding-bottom: 10px; margin-bottom: 12px; }
+.lead h1 {
+  text-align: center; font-weight: 900; font-size: clamp(1.6rem, 4.5vw, 3rem);
+  text-transform: uppercase; letter-spacing: 0.02em; padding: 4px 0 8px;
+  border-bottom: 1px solid var(--ink); margin-bottom: 8px;
+}
+main p.window-line { text-align: center; font-style: italic; margin-bottom: 8px; }
+.lead-note { font-size: 1.12rem; line-height: 1.35; }
+.lead-note::first-letter {
+  float: left; font-family: var(--font-display); font-weight: 900;
+  font-size: 3.6em; line-height: 0.82; padding: 6px 8px 0 0;
+}
+main p.tally { text-align: center; font-variant: small-caps; letter-spacing: 0.06em; margin-top: 8px; clear: both; }
+
+/* Section titles */
+.paper-section { margin: 0 0 16px; }
+.paper-section > h2 {
+  text-align: center; font-size: 1.1rem; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 0.2em; border-top: 4px double var(--ink); border-bottom: 1px solid var(--ink);
+  padding: 4px 0; margin-bottom: 10px;
+}
+main p.section-note { text-align: center; font-style: italic; margin-bottom: 10px; }
+
+/* Ruled newspaper grid: 1 column, 2 from 640px, 3 from 1024px. */
+.grid-cols { display: grid; grid-template-columns: minmax(0, 1fr); column-gap: 0; row-gap: 0; }
+.grid-cols > .cell { min-width: 0; padding: 0 0 14px; }
+
+/* Dispatch boxes */
+.dispatch { border: 1px solid var(--ink); padding: 8px 10px 10px; font-size: 1rem; line-height: 1.35; overflow-wrap: anywhere; break-inside: avoid; page-break-inside: avoid; }
+.dispatch.fresh-new { border: 4px double var(--ink); }
+main .dispatch p.kicker { text-align: center; font-variant: small-caps; letter-spacing: 0.1em; font-weight: 700; border-bottom: 1px solid var(--ink); padding-bottom: 3px; margin-bottom: 5px; }
+.kicker .freshness { text-transform: uppercase; letter-spacing: 0.14em; border: 1px solid var(--ink); padding: 0 5px; margin-left: 6px; font-variant: normal; font-size: 0.85rem; }
+.dispatch h3 { font-weight: 900; font-size: 1.32rem; text-transform: uppercase; text-align: center; letter-spacing: 0.005em; margin: 2px 0 6px; overflow-wrap: anywhere; }
+.dispatch.is-background h3 { font-size: 1.08rem; font-weight: 700; }
+main .dispatch p.dates { text-align: center; font-size: 0.92rem; border-bottom: 1px solid var(--ink); padding-bottom: 4px; margin-bottom: 6px; }
+.story-body p + p { margin-top: 6px; text-indent: 1.2em; }
+.analysis, .caveat, .quotes, .sources { border-top: 1px solid var(--ink); margin-top: 7px; padding-top: 5px; }
+.analysis { font-style: italic; }
+.analysis .label, .caveat .label { font-style: normal; }
+.caveat { font-weight: 700; }
+.quotes blockquote { margin: 4px 0 0; padding-left: 10px; border-left: 1px solid var(--ink); }
+.quotes blockquote + blockquote { margin-top: 6px; }
+main .quotes p.attribution { text-align: right; font-size: 0.92rem; }
+.sources ol { margin: 3px 0 0; padding-left: 1.4em; }
+main .sources li, main .box li, main .box dd { text-align: left; }
+.sources li { font-size: 0.95rem; margin-top: 3px; }
+.source-link { font-weight: 700; }
+.source-meta { font-style: italic; }
+
+/* Notices, key patterns, colophon */
+main p.empty-notice { border: 4px double var(--ink); padding: 10px 12px; text-align: center; font-style: italic; font-size: 1.1rem; margin-bottom: 14px; }
+.box { border: 1px solid var(--ink); padding: 8px 10px 10px; font-size: 0.98rem; }
+.box h3 { font-size: 1rem; text-transform: uppercase; letter-spacing: 0.12em; text-align: center; border-bottom: 1px solid var(--ink); padding-bottom: 4px; margin-bottom: 6px; }
+.box ul { list-style: none; padding: 0; }
+.box li { padding-left: 1.1em; text-indent: -1.1em; margin-top: 3px; }
+.box li::before { content: "\2014\00a0"; }
+.box dl > div { margin-top: 3px; }
+.box dt { display: inline; font-variant: small-caps; font-weight: 700; letter-spacing: 0.04em; }
+.box dt::after { content: ":"; }
+.box dd { display: inline; margin-left: 4px; }
+.engine-footer { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 0.95rem; }
+main p.engine-footer { text-align: left; }
+
+/* Archive */
+.table-scroll { width: 100%; overflow-x: auto; border-top: 4px double var(--ink); border-bottom: 1px solid var(--ink); }
+.archive-table { width: 100%; border-collapse: collapse; font-size: 1rem; }
+.archive-table th, .archive-table td { text-align: left; vertical-align: top; padding: 5px 8px; border-bottom: 1px solid var(--ink); border-left: 1px solid var(--ink); }
+.archive-table th:first-child, .archive-table td:first-child { border-left: 0; padding-left: 0; }
+.archive-table th { font-variant: small-caps; letter-spacing: 0.08em; }
+
+.site-footer { border-top: 4px double var(--ink); margin-top: 8px; padding: 8px 0 16px; font-size: 0.95rem; }
+.site-footer p + p { margin-top: 6px; }
+
+@media (min-width: 640px) {
+  :root { --gutter: 16px; }
+  .grid-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grid-cols > .cell { padding: 0 var(--half-gap) 14px; border-left: 1px solid var(--ink); }
+  .grid-cols > .cell:nth-child(2n+1) { border-left: 0; padding-left: 0; }
+  .grid-cols > .cell:nth-child(2n) { padding-right: 0; }
+}
+@media (min-width: 1024px) {
+  .grid-cols { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .grid-cols > .cell:nth-child(n) { padding: 0 var(--half-gap) 14px; border-left: 1px solid var(--ink); }
+  .grid-cols > .cell:nth-child(3n+1) { border-left: 0; padding-left: 0; }
+  .grid-cols > .cell:nth-child(3n) { padding-right: 0; }
+}
+@media (max-width: 639px) {
+  .dateline { flex-direction: column; align-items: center; gap: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+@media print {
+  @page { margin: 12mm; }
+  html, body { background: #f4ecd8 !important; color: #1a1a1a !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .skip-link, .site-nav { display: none !important; }
+  .grid-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grid-cols > .cell:nth-child(n) { padding: 0 var(--half-gap) 14px; border-left: 1px solid var(--ink); }
+  .grid-cols > .cell:nth-child(2n+1) { border-left: 0; padding-left: 0; }
+  .grid-cols > .cell:nth-child(2n) { padding-right: 0; }
+  .brand { font-size: 3.4rem; }
+  .table-scroll { overflow: visible; }
+  a.source-link::after { content: " <" attr(href) ">"; font-weight: 400; font-size: 0.85em; overflow-wrap: anywhere; }
+}
+.share-drafts { margin-top: 8px; padding-top: 5px; border-top: 1px solid var(--ink); font-size: 0.95rem;
+  text-align: left; hyphens: manual; overflow-wrap: break-word; }
+.share-drafts > summary { display: inline-block; cursor: pointer; list-style: none; font-variant: small-caps;
+  font-weight: 700; letter-spacing: 0.06em; text-decoration: underline; text-decoration-thickness: 1px;
+  text-underline-offset: 2px; }
+.share-drafts > summary::-webkit-details-marker { display: none; }
+.share-drafts > summary:hover { text-decoration-thickness: 2px; }
+.share-drafts > summary:focus, .share-drafts > summary:focus-visible,
+.share-drafts .share-text:focus { outline: 2px solid var(--ink); outline-offset: 2px; }
+.share-panel { margin-top: 5px; }
+main .share-drafts p, main .share-drafts a { text-align: left; hyphens: manual; }
+.share-field + .share-field, .share-panel > .share-actions { margin-top: 8px; }
+.share-drafts label { display: block; font-variant: small-caps; font-weight: 700; letter-spacing: 0.04em; }
+.share-text { display: block; width: 100%; max-width: 100%; margin: 3px 0 0; padding: 4px; border: 1px solid var(--ink);
+  background: transparent; color: var(--ink); font-family: var(--font-body); font-size: 1rem; line-height: 1.35;
+  resize: vertical; }
+main .share-drafts p.share-count { font-size: 0.9rem; font-style: italic; margin-top: 2px; }
+.share-drafts .share-actions { margin-top: 3px; }
+.share-drafts a { color: var(--ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 2px; }
+.share-drafts a:hover { text-decoration-thickness: 2px; }
+main .share-drafts p.share-status { font-style: italic; margin-top: 3px; }
+@media print { .share-drafts { display: none !important; } }
+/* Reader's highlighter: a muted ink wash, as if marked by hand with an old highlighter. */
+mark.hl{background:rgba(201,162,39,.30);color:inherit;padding:0;margin:0;
+  -webkit-box-decoration-break:clone;box-decoration-break:clone;
+  -webkit-print-color-adjust:exact;print-color-adjust:exact}
+.analysis mark.hl,.caveat mark.hl{background:rgba(201,162,39,.24)}
+@media print{mark.hl{background:rgba(201,162,39,.30)}}
+
+.public-nav { text-align: center; padding: 4px 0; border-bottom: 1px solid var(--ink); }
+@media print { .public-nav { display: none !important; } }
+</style>
+<!--running-head-css--><style>
+html { scroll-padding-top: 3.2rem; }
+.running-head {
+  position: sticky; top: 0; z-index: 100; width: 100%;
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 16px;
+  background: var(--paper, #f4ecd8); color: var(--ink, #1a1a1a);
+  border-bottom: 3px double var(--ink, #1a1a1a);
+  padding: 4px var(--gutter, 12px) 3px;
+  font-family: var(--font-body, Georgia, serif); font-size: 0.82rem; line-height: 1.3;
+  font-variant: small-caps; letter-spacing: 0.06em;
+}
+.running-head .rh-title { font-weight: 700; }
+.running-head .rh-url { font-variant: normal; letter-spacing: 0; font-style: italic; overflow-wrap: anywhere; }
+@media (max-width: 639px) { .running-head { font-size: 0.74rem; } }
+@media print { .running-head { display: none !important; } }
+</style><!--/running-head-css-->
+</head>
+<body class="page page-report">
+<a class="skip-link" href="#main">Skip to content</a>
+<!--running-head--><div class="running-head" role="note" aria-label="Where this page is from"><span class="rh-title">The AI Gazette · Morning edition · Monday 28 December 2026</span><span class="rh-url">luongnv.com/news/reports/2026-12-28-morning.html</span></div><!--/running-head-->
+<header class="site-header">
+<div class="wrap masthead">
+<a class="brand" href="../index.html">The AI Gazette</a>
+<p class="tagline">Models, machines, and matters of consequence</p>
+<div class="dateline"><p>Paris, <time datetime="2026-12-28T05:37:01+01:00">Monday 28 December 2026</time></p><p>Morning edition &middot; No. 2026-12-28-morning</p><p>Issued 05:37 CET</p><p>Price: Complimentary</p></div>
+</div>
+<nav class="wrap" aria-label="Site"><div class="site-nav"><a href="../index.html">Latest edition</a><a href="../archive.html">Archive</a><a href="2026-12-28-morning.html">This edition</a><a href="2026-12-28-morning.md">Markdown</a><a href="2026-12-28-morning.json">JSON</a></div></nav>
+<nav class="wrap" aria-label="Editions and downloads"><p class="public-nav"><a href="../index.html">Latest edition</a> &middot; <a href="../archive.html">Archive</a> &middot; <a href="2026-12-28-morning.html">This edition (HTML)</a></p></nav>
+</header>
+<main id="main" class="wrap">
+<section class="lead" aria-labelledby="lead-title"><h1 id="lead-title">Morning edition &mdash; Monday 28 December 2026</h1><p class="window-line">Reporting window: <time datetime="2026-12-26T16:08:34+01:00">26 Dec 2026, 16:08 CET</time> to <time datetime="2026-12-28T05:36:41+01:00">28 Dec 2026, 05:36 CET</time> (Paris time). Issued <time datetime="2026-12-28T05:37:01+01:00">28 Dec 2026, 05:37 CET</time>.</p><p class="lead-note">This edition covers the time since Saturday afternoon&#x27;s paper, about 37 hours, with <mark class="hl">no new frontier model</mark>. The lead is Donald Trump&#x27;s reversal on the AI chip-export bill: three days after promising to sign it, he says he <mark class="hl">won&#x27;t sign it but will let it become law</mark> on 1 January. Google joins OpenAI and Anthropic in stopping its newest models from helping to break encryption. Mistral confirms that an intruder reached some of its Vibe agent workspaces in November, and an Anthropic engineer says a hidden device check in Claude Desktop has been switched off. OpenAI now claims the full Birch and Swinnerton-Dyer formula, Singapore&#x27;s police blame AI attack frameworks for a run of data breaches, and SK hynix starts mass production of its next AI memory. Four of the seven stories are updates; each says what changed.</p><p class="tally">7 new or updated dispatches &middot; 0 background items &middot; Previous: <a href="2026-12-26-afternoon.html">2026-12-26-afternoon</a></p></section>
+<section class="paper-section" aria-labelledby="news-title"><h2 id="news-title">The News</h2><div class="grid-cols dispatches"><div class="cell"><article class="dispatch fresh-updated" id="story-cirg-cryptanalysis-review-group" aria-labelledby="h-cirg-cryptanalysis-review-group"><p class="kicker"><span class="section-name">Models</span> <span class="freshness">Updated</span></p><h3 id="h-cirg-cryptanalysis-review-group">UPDATE: Google starts blocking its newest Gemini models from helping to break encryption, three weeks after OpenAI and Anthropic disclosed AI-found weaknesses</h3><p class="dates"><span class="label">Published:</span> <time datetime="2026-12-27T15:50:00+01:00">27 Dec 2026, 15:50 CET</time></p><div class="story-body"><p>Update to this paper&#x27;s 7 and 9 December stories, in which OpenAI and Anthropic said unreleased models had found weaknesses in some of the internet&#x27;s cryptography, and Anthropic then barred Claude from code-breaking work. On Sunday Google DeepMind said it has started rolling out <mark class="hl">cryptanalysis safeguards on Gemini Carbon and Neon</mark>, its latest models.</p><p>The safeguards are meant to stop Gemini being used to break widely used encryption schemes, to weaken the mathematical assumptions behind them, or to narrow gaps between computational complexity classes in ways that affect cryptography. Google will also update its <mark class="hl">Generative AI Prohibited Use Policy</mark> to say so more explicitly. It says it acted after talks with defenders and engagement with the US government.</p><p>Moving code to post-quantum encryption, security reviews, textbook study of cryptography and checking mathematical proofs should <mark class="hl">still work</mark>, Google says. It expects the limits to touch &#x27;a limited number of very specific requests&#x27; and concedes they will sometimes refuse legitimate ones.</p></div><aside class="analysis" aria-label="Analysis"><p><span class="label">Analysis &mdash; why it matters.</span> Analysis: with Google in, <mark class="hl">three of the largest US labs now restrict the same kind of research</mark> on their public models. That slows casual misuse, but it also leaves outside cryptographers depending on the labs to learn what the models can already do.</p></aside><p class="caveat"><span class="label">Caveat.</span> Google gives <mark class="hl">no refusal rate, test results or date</mark> for the policy change in its post, and does not say whether its own models have found new weaknesses. The effect on researchers is Google&#x27;s expectation, not a measured result.</p><aside class="quotes" aria-label="Community reaction"><p class="label">Community reaction (opinion, not verified fact)</p><blockquote><p>&ldquo;No encryption stays more secure by preventing cryptanalysis.&rdquo;</p><p class="attribution">&mdash; <a href="https://news.ycombinator.com/item?id=51074727" rel="noopener noreferrer">13415 on Hacker News</a></p></blockquote><blockquote><p>&ldquo;It all comes down to the false positive rate.&rdquo;</p><p class="attribution">&mdash; <a href="https://news.ycombinator.com/item?id=51074801" rel="noopener noreferrer">bagacrap on Hacker News</a></p></blockquote></aside><section class="sources" aria-label="Sources"><p class="label">Sources</p><ol><li><a class="source-link" data-source-type="primary" href="https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/" rel="noopener noreferrer">Google DeepMind: Dedicated cryptanalysis safeguards for Gemini</a> <span class="source-meta">(primary source) <span class="label">Checked:</span> <time datetime="2026-12-28T05:33:39+01:00">28 Dec 2026, 05:33 CET</time></span></li><li><a class="source-link" data-source-type="reporting" href="https://techcrunch.com/2026/12/27/google-says-its-adding-guardrails-to-prevent-gemini-from-weakening-cryptography/" rel="noopener noreferrer">TechCrunch: Google says it&#x27;s adding guardrails to prevent Gemini from weakening cryptography</a> <span class="source-meta">(reporting) <span class="label">Checked:</span> <time datetime="2026-12-28T05:33:39+01:00">28 Dec 2026, 05:33 CET</time></span></li><li><a class="source-link" data-source-type="community" href="https://news.ycombinator.com/item?id=51074534" rel="noopener noreferrer">Hacker News discussion</a> <span class="source-meta">(community) <span class="label">Checked:</span> <time datetime="2026-12-28T05:33:39+01:00">28 Dec 2026, 05:33 CET</time></span></li></ol></section><details class="share share-drafts" data-permalink="https://luongnv.com/news/reports/2026-12-28-morning.html#story-cirg-cryptanalysis-review-group"><summary>Share</summary><div class="share-panel"><div class="share-field"><label for="share-x-story-cirg-cryptanalysis-review-group">Draft for X</label><textarea id="share-x-story-cirg-cryptanalysis-review-group" class="share-text share-text-x" rows="9" aria-describedby="share-x-story-cirg-cryptanalysis-review-group-count">UPDATE: Google starts blocking its newest Gemini models from helping to break encryption, three weeks after OpenAI and Anthropic disclosed AI-found weaknesses
+
+Sources: Google DeepMind, TechCrunch; via The AI Gazette</textarea><p class="share-count" id="share-x-story-cirg-cryptanalysis-review-group-count">240 of 280 characters, link counted as 23; X adds the link after the text.</p><p class="share-actions"><a class="share-post-x" href="https://x.com/intent/post?text=UPDATE%3A%20Google%20starts%20blocking%20its%20newest%20Gemini%20models%20from%20helping%20to%20break%20encryption%2C%20three%20weeks%20after%20OpenAI%20and%20Anthropic%20disclosed%20AI-found%20weaknesses%0A%0ASources%3A%20Google%20DeepMind%2C%20TechCrunch%3B%20via%20The%20AI%20Gazette&amp;url=https%3A%2F%2Fluongnv.com%2Fnews%2Freports%2F2026-12-28-morning.html%23story-cirg-cryptanalysis-review-group" target="_blank" rel="noopener noreferrer">Post on X</a> &middot; <a class="share-copy-x" href="https://luongnv.com/news/reports/2026-12-28-morning.html#story-cirg-cryptanalysis-review-group">Copy X draft</a></p></div><div class="share-field"><label for="share-li-story-cirg-cryptanalysis-review-group">Draft for LinkedIn</label><textarea id="share-li-story-cirg-cryptanalysis-review-group" class="share-text share-text-li" rows="12">UPDATE: Google starts blocking its newest Gemini models from helping to break encryption, three weeks after OpenAI and Anthropic disclosed AI-found weaknesses
+
+→ Google will also update its Generative AI Prohibited Use Policy to say so more explicitly.
+
+https://luongnv.com/news/reports/2026-12-28-morning.html#story-cirg-cryptanalysis-review-group
+Sources: Google DeepMind, TechCrunch; via The AI Gazette
+#AI #AINews</textarea><p class="share-actions"><a class="share-post-li" href="https://www.linkedin.com/feed/?shareActive=true&amp;text=UPDATE%3A%20Google%20starts%20blocking%20its%20newest%20Gemini%20models%20from%20helping%20to%20break%20encryption%2C%20three%20weeks%20after%20OpenAI%20and%20Anthropic%20disclosed%20AI-found%20weaknesses%0A%0A%E2%86%92%20Google%20will%20also%20update%20its%20Generative%20AI%20Prohibited%20Use%20Policy%20to%20say%20so%20more%20explicitly.%0A%0Ahttps%3A%2F%2Fluongnv.com%2Fnews%2Freports%2F2026-12-28-morning.html%23story-cirg-cryptanalysis-review-group%0ASources%3A%20Google%20DeepMind%2C%20TechCrunch%3B%20via%20The%20AI%20Gazette%0A%23AI%20%23AINews" target="_blank" rel="noopener noreferrer">Post on LinkedIn</a> &middot; <a class="share-copy-li" href="https://luongnv.com/news/reports/2026-12-28-morning.html#story-cirg-cryptanalysis-review-group">Copy LinkedIn draft</a></p></div><p class="share-actions"><a class="share-copy-link" href="https://luongnv.com/news/reports/2026-12-28-morning.html#story-cirg-cryptanalysis-review-group">Copy link</a></p><p class="share-status" aria-live="polite"></p></div></details></article></div><div class="cell"><article class="dispatch fresh-new" id="story-mistral-vibe-sandbox-intrusion" aria-labelledby="h-mistral-vibe-sandbox-intrusion"><p class="kicker"><span class="section-name">Coding &amp; agents</span> <span class="freshness">New</span></p><h3 id="h-mistral-vibe-sandbox-intrusion">Mistral confirms an intruder got into some Vibe agent workspaces in November, and tells users it cannot say what was copied</h3><p class="dates"><span class="label">Published:</span> <time datetime="2026-12-27">27 Dec 2026</time></p><div class="story-body"><p>Mistral confirmed on Sunday that a third party gained unauthorised access in November to a limited number of <mark class="hl">Vibe sandboxes</mark>, the temporary cloud workspaces where its AI agents write code and handle documents. Cyberattaque.org had reported it earlier in the day, after obtaining an email Mistral sent to affected users on 24 December.</p><p>According to that email, the intrusion touched sandboxes <mark class="hl">created on 3 and 4 November</mark> that were active during the attack. They may have held GitHub source code, uploaded files, session histories, and any passwords, API keys or access credentials stored there. Mistral cannot establish exactly what was in each one or what was copied, the site reports.</p><p>Mistral told AFP the access was contained within hours, that <mark class="hl">stolen system credentials were revoked</mark>, that every affected sandbox was shut down and that the customers concerned were told directly. The notice went out about 50 days after the sandboxes were created, and does not say when Mistral detected the break-in.</p></div><aside class="analysis" aria-label="Analysis"><p><span class="label">Analysis &mdash; why it matters.</span> Analysis: a coding agent needs access to private code and live credentials to be useful, so its workspace is worth attacking. Anyone who used Vibe on those two days should <mark class="hl">replace any secret the agent could see</mark>, as Mistral itself advises.</p></aside><p class="caveat"><span class="label">Caveat.</span> <mark class="hl">The number of users affected, the attacker and the way in are not known</mark>. Cyberattaque.org says nothing technical links this case to other recent attacks on AI firms. The Reuters item describes sandboxes as places to stress-test models; the description here follows the notice to users.</p><section class="sources" aria-label="Sources"><p class="label">Sources</p><ol><li><a class="source-link" data-source-type="reporting" href="https://www.cyberattaque.org/cyberattaque-mistral-ai-confirme-une-intrusion-dans-vibe/" rel="noopener noreferrer">Cyberattaque.org: Mistral AI confirme une intrusion dans Vibe (in French)</a> <span class="source-meta">(reporting) <span class="label">Checked:</span> <time datetime="2026-12-28T05:33:40+01:00">28 Dec 2026, 05:33 CET</time></span></li><li><a class="source-link" data-source-type="reporting" href="https://www.france24.com/fr/info-en-continu/20261227-incident-de-s%C3%A9curit%C3%A9-en-novembre-chez-mistral-qui-a-depuis-renforc%C3%A9-sa-plateforme" rel="noopener noreferrer">AFP on France 24: &#x27;Incident de sécurité&#x27; en novembre chez Mistral (in French)</a> <span class="source-meta">(reporting) <span class="label">Checked:</span> <time datetime="2026-12-28T05:35:24+01:00">28 Dec 2026, 05:35 CET</time></span></li><li><a class="source-link" data-source-type="reporting" href="https://live.euronext.com/en/financial-news/frances-mistral-says-security-incident-hit-sandboxes" rel="noopener noreferrer">Reuters on Euronext: France&#x27;s Mistral says security incident hit sandboxes</a> <span class="source-meta">(reporting) <span class="label">Checked:</span> <time datetime="2026-12-28T05:33:39+01:00">28 Dec 2026, 05:33 CET</time></span></li></ol></section><details class="share share-drafts" data-permalink="https://luongnv.com/news/reports/2026-12-28-morning.html#story-mistral-vibe-sandbox-intrusion"><summary>Share</summary><div class="share-panel"><div class="share-field"><label for="share-x-story-mistral-vibe-sandbox-intrusion">Draft for X</label><textarea id="share-x-story-mistral-vibe-sandbox-intrusion" class="share-text share-text-x" rows="9" aria-describedby="share-x-story-mistral-vibe-sandbox-intrusion-count">Mistral confirms an intruder got into some Vibe agent workspaces in November, and tells users it cannot say what was copied
+
+Sources: Cyberattaque.org, AFP on France 24, Reuters on Euronext; via The AI Gazette</textarea><p class="share-count" id="share-x-story-mistral-vibe-sandbox-intrusion-count">233 of 280 characters, link counted as 23; X adds the link after the text.</p><p class="share-actions"><a class="share-post-x" href="https://x.com/intent/post?text=Mistral%20confirms%20an%20intruder%20got%20into%20some%20Vibe%20agent%20workspaces%20in%20November%2C%20and%20tells%20users%20it%20cannot%20say%20what%20was%20copied%0A%0ASources%3A%20Cyberattaque.org%2C%20AFP%20on%20France%2024%2C%20Reuters%20on%20Euronext%3B%20via%20The%20AI%20Gazette&amp;url=https%3A%2F%2Fluongnv.com%2Fnews%2Freports%2F2026-12-28-morning.html%23story-mistral-vibe-sandbox-intrusion" target="_blank" rel="noopener noreferrer">Post on X</a> &middot; <a class="share-copy-x" href="https://luongnv.com/news/reports/2026-12-28-morning.html#story-mistral-vibe-sandbox-intrusion">Copy X draft</a></p></div><div class="share-field"><label for="share-li-story-mistral-vibe-sandbox-intrusion">Draft for LinkedIn</label><textarea id="share-li-story-mistral-vibe-sandbox-intrusion" class="share-text share-text-li" rows="12">Mistral confirms an intruder got into some Vibe agent workspaces in November, and tells users it cannot say what was copied
+
+→ Cyberattaque.org had reported it earlier in the day, after obtaining an email Mistral sent to affected users on 24 December.
+
+https://luongnv.com/news/reports/2026-12-28-morning.html#story-mistral-vibe-sandbox-intrusion
+Sources: Cyberattaque.org, AFP on France 24, Reuters on Euronext; via The AI Gazette
+#AI #AINews</textarea><p class="share-actions"><a class="share-post-li" href="https://www.linkedin.com/feed/?shareActive=true&amp;text=Mistral%20confirms%20an%20intruder%20got%20into%20some%20Vibe%20agent%20workspaces%20in%20November%2C%20and%20tells%20users%20it%20cannot%20say%20what%20was%20copied%0A%0A%E2%86%92%20Cyberattaque.org%20had%20reported%20it%20earlier%20in%20the%20day%2C%20after%20obtaining%20an%20email%20Mistral%20sent%20to%20affected%20users%20on%2024%20December.%0A%0Ahttps%3A%2F%2Fluongnv.com%2Fnews%2Freports%2F2026-12-28-morning.html%23story-mistral-vibe-sandbox-intrusion%0ASources%3A%20Cyberattaque.org%2C%20AFP%20on%20France%2024%2C%20Reuters%20on%20Euronext%3B%20via%20The%20AI%20Gazette%0A%23AI%20%23AINews" target="_blank" rel="noopener noreferrer">Post on LinkedIn</a> &middot; <a class="share-copy-li" href="https://luongnv.com/news/reports/2026-12-28-morning.html#story-mistral-vibe-sandbox-intrusion">Copy LinkedIn draft</a></p></div><p class="share-actions"><a class="share-copy-link" href="https://luongnv.com/news/reports/2026-12-28-morning.html#story-mistral-vibe-sandbox-intrusion">Copy link</a></p><p class="share-status" aria-live="polite"></p></div></details></article></div><div class="cell"><article class="dispatch fresh-new" id="story-claude-desktop-umber-finch-check" aria-labelledby="h-claude-desktop-umber-finch-check"><p class="kicker"><span class="section-name">Coding &amp; agents</span> <span class="freshness">New</span></p><h3 id="h-claude-desktop-umber-finch-check">Developers find an encrypted check inside Claude Desktop that can report 136 details about a PC; an Anthropic engineer says the test is now off</h3><p class="dates"><span class="label">Published:</span> <time datetime="2026-12-27T20:55:57+01:00">27 Dec 2026, 20:55 CET</time></p><div class="story-body"><p>Claude Desktop shipped with an encrypted file, <mark class="hl">umber-finch.bin</mark>, that examines the user&#x27;s computer, according to a teardown by the LiteLoaderCC project, which makes tools for modifying the app. Anthropic&#x27;s server supplies the key that unlocks it. Run offline on Windows, it made 153 system queries and built a <mark class="hl">report with 136 fields</mark>, covering hardware and machine identifiers, security settings, open ports, proxy hints and user names.</p><p>The number actually requested was smaller in the one server reply the developers captured: <mark class="hl">26 checks</mark>. Their offline run used placeholder inputs, so it shows what the component can ask, not what Anthropic received. Sulat, a tech news site that opened the official downloads itself, found the file in the Mac, Windows and Linux apps and says it first appeared in the 15 December Linux release.</p><p>Sulat found a note in the surrounding code calling it &#x27;anti-fraud code&#x27; that helps tell fake and stolen Claude accounts from real ones. The app also counts key presses and mouse movements in its own window for five seconds, without recording which keys, Sulat reports, citing a separate audit.</p><p>Addy Osmani, who works on Claude Code at Anthropic, replied on X on Sunday evening that it was <mark class="hl">a test on some accounts</mark> to catch account farms and people who resell access to Claude, and that it has been turned off.</p></div><aside class="analysis" aria-label="Analysis"><p><span class="label">Analysis &mdash; why it matters.</span> Analysis: device checks against fraud are common, but users were not told about this one in detail. Sulat searched Anthropic&#x27;s privacy policy for <mark class="hl">keyboard, mouse, hardware and fingerprinting and found none of the words</mark>.</p></aside><p class="caveat"><span class="label">Caveat.</span> Osmani posted on his personal account; <mark class="hl">we found no formal Anthropic statement</mark>. How many accounts were tested, what was sent and how long it is kept are not public, and nothing published links the check to any account ban. Sulat did not watch it run on a signed-in account.</p><aside class="quotes" aria-label="Community reaction"><p class="label">Community reaction (opinion, not verified fact)</p><blockquote><p>&ldquo;It didn’t read your chats and we’ve turned off the test.&rdquo;</p><p class="attribution">&mdash; <a href="https://x.com/addyosmani/status/2137276318526148657" rel="noopener noreferrer">Addy Osmani (@addyosmani)</a></p></blockquote><blockquote><p>&ldquo;What is the line between a trojan and telemetry?&rdquo;</p><p class="attribution">&mdash; <a href="https://news.ycombinator.com/item?id=51081133" rel="noopener noreferrer">drusepth on Hacker News</a></p></blockquote><blockquote><p>&ldquo;This is barely more than what standard ecom websites will collect and process for anti-fraud purposes&rdquo;</p><p class="attribution">&mdash; <a href="https://news.ycombinator.com/item?id=51081072" rel="noopener noreferrer">0xy on Hacker News</a></p></blockquote></aside><section class="sources" aria-label="Sources"><p class="label">Sources</p><ol><li><a class="source-link" data-source-type="primary" href="https://github.com/LiteLoaderCC/claude-risk-control-report/blob/main/README.en.md" rel="noopener noreferrer">LiteLoaderCC: What Does Claude Actually See? (teardown report)</a> <span class="source-meta">(primary source) <span class="label">Checked:</span> <time datetime="2026-12-28T05:33:40+01:00">28 Dec 2026, 05:33 CET</time></span></li><li><a class="source-link" data-source-type="reporting" href="https://news.sulat.com/2026/12/28/claude-desktop-device-check/" rel="noopener noreferrer">Sulat: The device check inside Claude Desktop</a> <span class="source-meta">(reporting) <span class="label">Checked:</span> <time datetime="2026-12-28T05:33:40+01:00">28 Dec 2026, 05:33 CET</time></span></li><li><a class="source-link" data-source-type="reporting" href="https://insight.tmcnet.com/insight/claude-desktop-device-check-disabled-anthropic-staffer-says-39c7c9" rel="noopener noreferrer">TMC Insight: Claude Desktop device check disabled, Anthropic staffer says</a> <span class="source-meta">(reporting) <span class="label">Checked:</span> <time datetime="2026-12-28T05:33:41+01:00">28 Dec 2026, 05:33 CET</time></span></li><li><a class="source-link" data-source-type="community" href="https://x.com/addyosmani/status/2137276318526148657" rel="noopener noreferrer">Addy Osmani on X (read via public oEmbed)</a> <span class="source-meta">(community) <span class="label">Checked:</span> <time datetime="2026-12-28T05:32:06+01:00">28 Dec 2026, 05:32 CET</time></span></li><li><a class="source-link" data-source-type="community" href="https://news.ycombinator.com/item?id=51080837" rel="noopener noreferrer">Hacker News discussion</a> <span class="source-meta">(community) <span class="label">Checked:</span> <time datetime="2026-12-28T05:33:41+01:00">28 Dec 2026, 05:33 CET</time></span></li></ol></section><details class="share share-drafts" data-permalink="https://luongnv.com/news/reports/2026-12-28-morning.html#story-claude-desktop-umber-finch-check"><summary>Share</summary><div class="share-panel"><div class="share-field"><label for="share-x-story-claude-desktop-umber-finch-check">Draft for X</label><textarea id="share-x-story-claude-desktop-umber-finch-check" class="share-text share-text-x" rows="9" aria-describedby="share-x-story-claude-desktop-umber-finch-check-count">Developers find an encrypted check inside Claude Desktop that can report 136 details about a PC; an Anthropic engineer says the test is now off
+
+Sources: LiteLoaderCC, Sulat, TMC Insight; via The AI Gazette</textarea><p class="share-count" id="share-x-story-claude-desktop-umber-finch-check-count">230 of 280 characters, link counted as 23; X adds the link after the text.</p><p class="share-actions"><a class="share-post-x" href="https://x.com/intent/post?text=Developers%20find%20an%20encrypted%20check%20inside%20Claude%20Desktop%20that%20can%20report%20136%20details%20about%20a%20PC%3B%20an%20Anthropic%20engineer%20says%20the%20test%20is%20now%20off%0A%0ASources%3A%20LiteLoaderCC%2C%20Sulat%2C%20TMC%20Insight%3B%20via%20The%20AI%20Gazette&amp;url=https%3A%2F%2Fluongnv.com%2Fnews%2Freports%2F2026-12-28-morning.html%23story-claude-desktop-umber-finch-check" target="_blank" rel="noopener noreferrer">Post on X</a> &middot; <a class="share-copy-x" href="https://luongnv.com/news/reports/2026-12-28-morning.html#story-claude-desktop-umber-finch-check">Copy X draft</a></p></div><div class="share-field"><label for="share-li-story-claude-desktop-umber-finch-check">Draft for LinkedIn</label><textarea id="share-li-story-claude-desktop-umber-finch-check" class="share-text share-text-li" rows="12">Developers find an encrypted check inside Claude Desktop that can report 136 details about a PC; an Anthropic engineer says the test is now off
+
+→ Anthropic&#x27;s server supplies the key that unlocks it.
+→ The number actually requested was smaller in the one server reply the developers captured: 26 checks.
+
+https://luongnv.com/news/reports/2026-12-28-morning.html#story-claude-desktop-umber-finch-check
+Sources: LiteLoaderCC, Sulat, TMC Insight; via The AI Gazette
+#AI #AINews</textarea><p class="share-actions"><a class="share-post-li" href="https://www.linkedin.com/feed/?shareActive=true&amp;text=Developers%20find%20an%20encrypted%20check%20inside%20Claude%20Desktop%20that%20can%20report%20136%20details%20about%20a%20PC%3B%20an%20Anthropic%20engineer%20says%20the%20test%20is%20now%20off%0A%0A%E2%86%92%20Anthropic%27s%20server%20supplies%20the%20key%20that%20unlocks%20it.%0A%E2%86%92%20The%20number%20actually%20requested%20was%20smaller%20in%20the%20one%20server%20reply%20the%20developers%20captured%3A%2026%20checks.%0A%0Ahttps%3A%2F%2Fluongnv.com%2Fnews%2Freports%2F2026-12-28-morning.html%23story-claude-desktop-umber-finch-check%0ASources%3A%20LiteLoaderCC%2C%20Sulat%2C%20TMC%20Insight%3B%20via%20The%20AI%20Gazette%0A%23AI%20%23AINews" target="_blank" rel="noopener noreferrer">Post on LinkedIn</a> &middot; <a class="share-copy-li" href="https://luongnv.com/news/reports/2026-12-28-morning.html#story-claude-desktop-umber-finch-check">Copy LinkedIn draft</a></p></div><p class="share-actions"><a class="share-copy-link" href="https://luongnv.com/news/reports/2026-12-28-morning.html#story-claude-desktop-umber-finch-check">Copy link</a></p><p class="share-status" aria-live="polite"></p></div></details></article></div><div class="cell"><article class="dispatch fresh-updated" id="story-openai-bsd-rank-conjecture" aria-labelledby="h-openai-bsd-rank-conjecture"><p class="kicker"><span class="section-name">Research</span> <span class="freshness">Updated</span></p><h3 id="h-openai-bsd-rank-conjecture">UPDATE: OpenAI now claims the full Birch and Swinnerton-Dyer formula, eight days after the prize-problem part, and outside checks of the computer proof are still running</h3><p class="dates"><span class="label">Published:</span> <time datetime="2026-12-27T08:10:01+01:00">27 Dec 2026, 08:10 CET</time></p><div class="story-body"><p>Update to this paper&#x27;s 21 December morning story, when OpenAI claimed the rank part of the Birch and Swinnerton-Dyer conjecture and said the exact leading coefficient was still undetermined in general. On Sunday it added <mark class="hl">eight manuscripts dated 25 December</mark> to its public mathematics repository, with matching proofs in Lean, a language that lets a computer check each step.</p><p>The main paper claims the <mark class="hl">full formula, including the leading coefficient</mark>, for abelian varieties over number fields, a much wider family than the elliptic curves over the rationals covered last week. OpenAI also corrected one bound in a 19 December paper and says that paper&#x27;s theorem is unchanged.</p><p>Two mathematicians are checking the Lean files independently. Andrew Sutherland of MIT listed <mark class="hl">70 of 88 checks passed</mark> at 18:27 Paris time on Sunday. Michael Rubinstein of the University of Waterloo reported at 05:32 this morning that all 18,108 modules compiled without errors, with later checks unfinished. Neither page reports a flaw in the proof.</p></div><aside class="analysis" aria-label="Analysis"><p><span class="label">Analysis &mdash; why it matters.</span> Analysis: if it holds, the wider result goes beyond what the <mark class="hl">$1 million Millennium Prize problem</mark> asks. It also shows the bottleneck moving: the files arrive faster than people can confirm what they say.</p></aside><p class="caveat"><span class="label">Caveat.</span> <mark class="hl">No expert review of the papers has been published</mark>. Sutherland&#x27;s page says the checks do not settle whether the formal statements say what the papers claim. OpenAI describes the repository&#x27;s manuscripts as raw research data rather than polished papers.</p><section class="sources" aria-label="Sources"><p class="label">Sources</p><ol><li><a class="source-link" data-source-type="primary" href="https://github.com/openai/math/pull/11" rel="noopener noreferrer">OpenAI on GitHub: Add December 25 mathematics manuscripts and Lean formalizations</a> <span class="source-meta">(primary source) <span class="label">Checked:</span> <time datetime="2026-12-28T05:33:42+01:00">28 Dec 2026, 05:33 CET</time></span></li><li><a class="source-link" data-source-type="primary" href="https://math.mit.edu/~drew/full-bsd/" rel="noopener noreferrer">Andrew Sutherland, MIT: verification files for the Lean proofs</a> <span class="source-meta">(primary source) <span class="label">Checked:</span> <time datetime="2026-12-28T05:33:43+01:00">28 Dec 2026, 05:33 CET</time></span></li><li><a class="source-link" data-source-type="primary" href="https://mrubinst.github.io/openai-bsd-lean-check/" rel="noopener noreferrer">Michael Rubinstein, University of Waterloo: OpenAI Strong BSD Lean Check</a> <span class="source-meta">(primary source) <span class="label">Checked:</span> <time datetime="2026-12-28T05:33:43+01:00">28 Dec 2026, 05:33 CET</time></span></li></ol></section><details class="share share-drafts" data-permalink="https://luongnv.com/news/reports/2026-12-28-morning.html#story-openai-bsd-rank-conjecture"><summary>Share</summary><div class="share-panel"><div class="share-field"><label for="share-x-story-openai-bsd-rank-conjecture">Draft for X</label><textarea id="share-x-story-openai-bsd-rank-conjecture" class="share-text share-text-x" rows="9" aria-describedby="share-x-story-openai-bsd-rank-conjecture-count">UPDATE: OpenAI now claims the full Birch and Swinnerton-Dyer formula, eight days after the prize-problem part, and outside checks of the computer proof are still running
+
+Sources: OpenAI on GitHub, Andrew Sutherland, MIT; via The AI Gazette</textarea><p class="share-count" id="share-x-story-openai-bsd-rank-conjecture-count">264 of 280 characters, link counted as 23; X adds the link after the text.</p><p class="share-actions"><a class="share-post-x" href="https://x.com/intent/post?text=UPDATE%3A%20OpenAI%20now%20claims%20the%20full%20Birch%20and%20Swinnerton-Dyer%20formula%2C%20eight%20days%20after%20the%20prize-problem%20part%2C%20and%20outside%20checks%20of%20the%20computer%20proof%20are%20still%20running%0A%0ASources%3A%20OpenAI%20on%20GitHub%2C%20Andrew%20Sutherland%2C%20MIT%3B%20via%20The%20AI%20Gazette&amp;url=https%3A%2F%2Fluongnv.com%2Fnews%2Freports%2F2026-12-28-morning.html%23story-openai-bsd-rank-conjecture" target="_blank" rel="noopener noreferrer">Post on X</a> &middot; <a class="share-copy-x" href="https://luongnv.com/news/reports/2026-12-28-morning.html#story-openai-bsd-rank-conjecture">Copy X draft</a></p></div><div class="share-field"><label for="share-li-story-openai-bsd-rank-conjecture">Draft for LinkedIn</label><textarea id="share-li-story-openai-bsd-rank-conjecture" class="share-text share-text-li" rows="12">UPDATE: OpenAI now claims the full Birch and Swinnerton-Dyer formula, eight days after the prize-problem part, and outside checks of the computer proof are still running
+
+→ OpenAI also corrected one bound in a 19 December paper and says that paper&#x27;s theorem is unchanged.
+→ Neither page reports a flaw in the proof.
+
+https://luongnv.com/news/reports/2026-12-28-morning.html#story-openai-bsd-rank-conjecture
+Sources: OpenAI on GitHub, Andrew Sutherland, MIT; via The AI Gazette
+#AI #AINews</textarea><p class="share-actions"><a class="share-post-li" href="https://www.linkedin.com/feed/?shareActive=true&amp;text=UPDATE%3A%20OpenAI%20now%20claims%20the%20full%20Birch%20and%20Swinnerton-Dyer%20formula%2C%20eight%20days%20after%20the%20prize-problem%20part%2C%20and%20outside%20checks%20of%20the%20computer%20proof%20are%20still%20running%0A%0A%E2%86%92%20OpenAI%20also%20corrected%20one%20bound%20in%20a%2019%20December%20paper%20and%20says%20that%20paper%27s%20theorem%20is%20unchanged.%0A%E2%86%92%20Neither%20page%20reports%20a%20flaw%20in%20the%20proof.%0A%0Ahttps%3A%2F%2Fluongnv.com%2Fnews%2Freports%2F2026-12-28-morning.html%23story-openai-bsd-rank-conjecture%0ASources%3A%20OpenAI%20on%20GitHub%2C%20Andrew%20Sutherland%2C%20MIT%3B%20via%20The%20AI%20Gazette%0A%23AI%20%23AINews" target="_blank" rel="noopener noreferrer">Post on LinkedIn</a> &middot; <a class="share-copy-li" href="https://luongnv.com/news/reports/2026-12-28-morning.html#story-openai-bsd-rank-conjecture">Copy LinkedIn draft</a></p></div><p class="share-actions"><a class="share-copy-link" href="https://luongnv.com/news/reports/2026-12-28-morning.html#story-openai-bsd-rank-conjecture">Copy link</a></p><p class="share-status" aria-live="polite"></p></div></details></article></div><div class="cell"><article class="dispatch fresh-updated" id="story-china-ndaa-chip-countermeasures" aria-labelledby="h-china-ndaa-chip-countermeasures"><p class="kicker"><span class="section-name">Industry &amp; policy</span> <span class="freshness">Updated</span></p><h3 id="h-china-ndaa-chip-countermeasures">UPDATE: Trump now says he won&#x27;t sign the AI chip-export bill but will let it become law on 1 January, calling it &#x27;bad and dangerous&#x27;</h3><p class="dates"><span class="label">Published:</span> <time datetime="2026-12-27">27 Dec 2026</time></p><div class="story-body"><p>Update to this paper&#x27;s 25 and 26 December stories, which reported Trump&#x27;s promise to sign the bill and China&#x27;s threat of countermeasures. On Sunday Trump wrote on Truth Social that he is &#x27;<mark class="hl">not going to sign</mark> the Export Controls Modernization Act of 2026 because it is not necessary, and does serious damage to our relationship with China&#x27;. He will not veto it either, so it <mark class="hl">becomes law on 1 January</mark>, the Associated Press reports.</p><p>The bill <mark class="hl">bans sales of Nvidia&#x27;s Blackwell chips to China</mark>, requires exported chips to carry location verification or another safeguard against diversion, and makes the administration tell Congress when certain chips are approved for sale there, AP says. It also restricts chipmaking equipment. The House passed it 331-0 on 21 December, a day after the Senate passed it unanimously, the BBC reports.</p><p>Trump blamed the bill for China ending a pledge to buy more American farm goods, but has given few details of those purchases, AP says. TechCrunch, citing Axios, reports that a message sent to Republican lawmakers on his behalf warned that the controls &#x27;could end up, literally, in World War III&#x27; and called a Chinese attack on Taiwan <mark class="hl">now &#x27;inevitable&#x27;</mark>.</p><p>Objections are not only Chinese. European Council President António Costa said the law would intrude on &#x27;autonomous decisions regarding export controls and national security&#x27;, and ASML, the Dutch maker of the most advanced chipmaking machines, said it could &#x27;further disrupt&#x27; chip supply chains, according to the BBC.</p></div><aside class="analysis" aria-label="Analysis"><p><span class="label">Analysis &mdash; why it matters.</span> Analysis: the outcome is the same as if he had signed, but the president who must enforce the law now calls it harmful. How strictly his administration <mark class="hl">applies the licensing and tracking rules</mark> is the thing to watch in January.</p></aside><p class="caveat"><span class="label">Caveat.</span> Trump could still change his mind and veto the bill before the deadline, SiliconANGLE notes. The claim about cancelled Chinese farm purchases is <mark class="hl">Trump&#x27;s own and unconfirmed</mark>. His post was read as AP and the BBC quote it, and the message to lawmakers only through TechCrunch&#x27;s account of Axios.</p><section class="sources" aria-label="Sources"><p class="label">Sources</p><ol><li><a class="source-link" data-source-type="reporting" href="https://www.pbs.org/newshour/politics/trump-says-he-wont-sign-ai-chips-export-control-bill-but-it-can-become-law-without-him" rel="noopener noreferrer">Associated Press on PBS News: Trump says he won&#x27;t sign AI chips export control bill but it can become law without him</a> <span class="source-meta">(reporting) <span class="label">Checked:</span> <time datetime="2026-12-28T05:33:37+01:00">28 Dec 2026, 05:33 CET</time></span></li><li><a class="source-link" data-source-type="reporting" href="https://www.bbc.com/news/articles/cr4ggw79p2qvo" rel="noopener noreferrer">BBC News: Trump says he will not sign bill that puts tight limits on AI chip exports</a> <span class="source-meta">(reporting) <span class="label">Checked:</span> <time datetime="2026-12-28T05:33:37+01:00">28 Dec 2026, 05:33 CET</time></span></li><li><a class="source-link" data-source-type="reporting" href="https://techcrunch.com/2026/12/27/trump-warns-republicans-that-chip-export-bill-would-make-attack-on-taiwan-inevitable/" rel="noopener noreferrer">TechCrunch: Trump warns Republicans that chip export bill would make attack on Taiwan &#x27;inevitable&#x27;</a> <span class="source-meta">(reporting) <span class="label">Checked:</span> <time datetime="2026-12-28T05:33:38+01:00">28 Dec 2026, 05:33 CET</time></span></li><li><a class="source-link" data-source-type="reporting" href="https://siliconangle.com/2026/12/27/trump-flip-flops-on-chip-export-bill-says-he-wont-sign-it-after-all-but-will-allow-it-to-become-law/" rel="noopener noreferrer">SiliconANGLE: Trump flip-flops on chip export bill</a> <span class="source-meta">(reporting) <span class="label">Checked:</span> <time datetime="2026-12-28T05:33:38+01:00">28 Dec 2026, 05:33 CET</time></span></li></ol></section><details class="share share-drafts" data-permalink="https://luongnv.com/news/reports/2026-12-28-morning.html#story-china-ndaa-chip-countermeasures"><summary>Share</summary><div class="share-panel"><div class="share-field"><label for="share-x-story-china-ndaa-chip-countermeasures">Draft for X</label><textarea id="share-x-story-china-ndaa-chip-countermeasures" class="share-text share-text-x" rows="9" aria-describedby="share-x-story-china-ndaa-chip-countermeasures-count">UPDATE: Trump now says he won&#x27;t sign the AI chip-export bill but will let it become law on 1 January, calling it &#x27;bad and dangerous&#x27;
+
+Sources: Associated Press on PBS News, BBC News, TechCrunch; via The AI Gazette</textarea><p class="share-count" id="share-x-story-china-ndaa-chip-countermeasures-count">237 of 280 characters, link counted as 23; X adds the link after the text.</p><p class="share-actions"><a class="share-post-x" href="https://x.com/intent/post?text=UPDATE%3A%20Trump%20now%20says%20he%20won%27t%20sign%20the%20AI%20chip-export%20bill%20but%20will%20let%20it%20become%20law%20on%201%20January%2C%20calling%20it%20%27bad%20and%20dangerous%27%0A%0ASources%3A%20Associated%20Press%20on%20PBS%20News%2C%20BBC%20News%2C%20TechCrunch%3B%20via%20The%20AI%20Gazette&amp;url=https%3A%2F%2Fluongnv.com%2Fnews%2Freports%2F2026-12-28-morning.html%23story-china-ndaa-chip-countermeasures" target="_blank" rel="noopener noreferrer">Post on X</a> &middot; <a class="share-copy-x" href="https://luongnv.com/news/reports/2026-12-28-morning.html#story-china-ndaa-chip-countermeasures">Copy X draft</a></p></div><div class="share-field"><label for="share-li-story-china-ndaa-chip-countermeasures">Draft for LinkedIn</label><textarea id="share-li-story-china-ndaa-chip-countermeasures" class="share-text share-text-li" rows="12">UPDATE: Trump now says he won&#x27;t sign the AI chip-export bill but will let it become law on 1 January, calling it &#x27;bad and dangerous&#x27;
+
+→ The House passed it 331-0 on 21 December, a day after the Senate passed it unanimously, the BBC reports.
+
+https://luongnv.com/news/reports/2026-12-28-morning.html#story-china-ndaa-chip-countermeasures
+Sources: Associated Press on PBS News, BBC News, TechCrunch; via The AI Gazette
+#AI #AINews</textarea><p class="share-actions"><a class="share-post-li" href="https://www.linkedin.com/feed/?shareActive=true&amp;text=UPDATE%3A%20Trump%20now%20says%20he%20won%27t%20sign%20the%20AI%20chip-export%20bill%20but%20will%20let%20it%20become%20law%20on%201%20January%2C%20calling%20it%20%27bad%20and%20dangerous%27%0A%0A%E2%86%92%20The%20House%20passed%20it%20331-0%20on%2021%20December%2C%20a%20day%20after%20the%20Senate%20passed%20it%20unanimously%2C%20the%20BBC%20reports.%0A%0Ahttps%3A%2F%2Fluongnv.com%2Fnews%2Freports%2F2026-12-28-morning.html%23story-china-ndaa-chip-countermeasures%0ASources%3A%20Associated%20Press%20on%20PBS%20News%2C%20BBC%20News%2C%20TechCrunch%3B%20via%20The%20AI%20Gazette%0A%23AI%20%23AINews" target="_blank" rel="noopener noreferrer">Post on LinkedIn</a> &middot; <a class="share-copy-li" href="https://luongnv.com/news/reports/2026-12-28-morning.html#story-china-ndaa-chip-countermeasures">Copy LinkedIn draft</a></p></div><p class="share-actions"><a class="share-copy-link" href="https://luongnv.com/news/reports/2026-12-28-morning.html#story-china-ndaa-chip-countermeasures">Copy link</a></p><p class="share-status" aria-live="polite"></p></div></details></article></div><div class="cell"><article class="dispatch fresh-updated" id="story-hospitals-ai-attacks-orlando-nhg" aria-labelledby="h-hospitals-ai-attacks-orlando-nhg"><p class="kicker"><span class="section-name">Industry &amp; policy</span> <span class="freshness">Updated</span></p><h3 id="h-hospitals-ai-attacks-orlando-nhg">UPDATE: Singapore&#x27;s police and cyber agency say AI attack frameworks, &#x27;particularly ARTEX&#x27;, were used in its recent data breaches, and some suspects are identified</h3><p class="dates"><span class="label">Published:</span> <time datetime="2026-12-27T12:48:00+08:00">27 Dec 2026, 05:48 CET</time></p><div class="story-body"><p>Update to this paper&#x27;s 25 December morning story, when Singapore&#x27;s health minister suspected AI tools in the breach at NHG Health but no tool had been named. On Sunday the Singapore Police Force and the Cyber Security Agency said their investigations found that criminals used <mark class="hl">agentic offensive frameworks, particularly ARTEX</mark>, in the recent run of incidents, CNA reports.</p><p>Such frameworks connect AI models and agents to hacking tools, so that scanning, breaking in and extracting data can be automated against many targets at once. The attackers exploited basic weaknesses, the agencies said: <mark class="hl">exposed credentials, misconfigured systems</mark> and poorly secured internet-facing apps.</p><p>The attackers are believed to be overseas. Police have <mark class="hl">established the identities of individuals</mark> who may be linked to some of the attacks and have asked foreign counterparts for help. The cyber agency earlier said monthly reported incidents from September to mid-November were <mark class="hl">triple the January to August average</mark>.</p></div><aside class="analysis" aria-label="Analysis"><p><span class="label">Analysis &mdash; why it matters.</span> Analysis: this moves Singapore&#x27;s account <mark class="hl">from suspicion to an official finding</mark>. The advice is still ordinary: multi-factor login, fast patching, and replacing any credential that has been exposed.</p></aside><p class="caveat"><span class="label">Caveat.</span> The agencies <mark class="hl">did not say which breaches involved ARTEX</mark>, name any suspect or publish technical evidence, citing the ongoing investigation. The joint statement was read through CNA and The Straits Times, not on the agencies&#x27; own sites.</p><section class="sources" aria-label="Sources"><p class="label">Sources</p><ol><li><a class="source-link" data-source-type="reporting" href="https://www.channelnewsasia.com/singapore/data-breaches-singapore-involved-ai-enabled-tools-including-aofs-spf-csa-6738081" rel="noopener noreferrer">CNA: Recent data breaches in Singapore involved use of AI-enabled tools including agentic offensive frameworks</a> <span class="source-meta">(reporting) <span class="label">Checked:</span> <time datetime="2026-12-28T05:33:43+01:00">28 Dec 2026, 05:33 CET</time></span></li><li><a class="source-link" data-source-type="reporting" href="https://sg.news.yahoo.com/recent-data-breaches-involved-ai-025405821.html" rel="noopener noreferrer">The Straits Times on Yahoo News: Recent data breaches involved use of AI tools such as Artex</a> <span class="source-meta">(reporting) <span class="label">Checked:</span> <time datetime="2026-12-28T05:33:44+01:00">28 Dec 2026, 05:33 CET</time></span></li></ol></section><details class="share share-drafts" data-permalink="https://luongnv.com/news/reports/2026-12-28-morning.html#story-hospitals-ai-attacks-orlando-nhg"><summary>Share</summary><div class="share-panel"><div class="share-field"><label for="share-x-story-hospitals-ai-attacks-orlando-nhg">Draft for X</label><textarea id="share-x-story-hospitals-ai-attacks-orlando-nhg" class="share-text share-text-x" rows="9" aria-describedby="share-x-story-hospitals-ai-attacks-orlando-nhg-count">UPDATE: Singapore&#x27;s police and cyber agency say AI attack frameworks, &#x27;particularly ARTEX&#x27;, were used in its recent data breaches, and some suspects are identified
+
+Sources: CNA, The Straits Times on Yahoo News; via The AI Gazette</textarea><p class="share-count" id="share-x-story-hospitals-ai-attacks-orlando-nhg-count">254 of 280 characters, link counted as 23; X adds the link after the text.</p><p class="share-actions"><a class="share-post-x" href="https://x.com/intent/post?text=UPDATE%3A%20Singapore%27s%20police%20and%20cyber%20agency%20say%20AI%20attack%20frameworks%2C%20%27particularly%20ARTEX%27%2C%20were%20used%20in%20its%20recent%20data%20breaches%2C%20and%20some%20suspects%20are%20identified%0A%0ASources%3A%20CNA%2C%20The%20Straits%20Times%20on%20Yahoo%20News%3B%20via%20The%20AI%20Gazette&amp;url=https%3A%2F%2Fluongnv.com%2Fnews%2Freports%2F2026-12-28-morning.html%23story-hospitals-ai-attacks-orlando-nhg" target="_blank" rel="noopener noreferrer">Post on X</a> &middot; <a class="share-copy-x" href="https://luongnv.com/news/reports/2026-12-28-morning.html#story-hospitals-ai-attacks-orlando-nhg">Copy X draft</a></p></div><div class="share-field"><label for="share-li-story-hospitals-ai-attacks-orlando-nhg">Draft for LinkedIn</label><textarea id="share-li-story-hospitals-ai-attacks-orlando-nhg" class="share-text share-text-li" rows="12">UPDATE: Singapore&#x27;s police and cyber agency say AI attack frameworks, &#x27;particularly ARTEX&#x27;, were used in its recent data breaches, and some suspects are identified
+
+→ The attackers exploited basic weaknesses, the agencies said: exposed credentials, misconfigured systems and poorly secured internet-facing apps.
+
+https://luongnv.com/news/reports/2026-12-28-morning.html#story-hospitals-ai-attacks-orlando-nhg
+Sources: CNA, The Straits Times on Yahoo News; via The AI Gazette
+#AI #AINews</textarea><p class="share-actions"><a class="share-post-li" href="https://www.linkedin.com/feed/?shareActive=true&amp;text=UPDATE%3A%20Singapore%27s%20police%20and%20cyber%20agency%20say%20AI%20attack%20frameworks%2C%20%27particularly%20ARTEX%27%2C%20were%20used%20in%20its%20recent%20data%20breaches%2C%20and%20some%20suspects%20are%20identified%0A%0A%E2%86%92%20The%20attackers%20exploited%20basic%20weaknesses%2C%20the%20agencies%20said%3A%20exposed%20credentials%2C%20misconfigured%20systems%20and%20poorly%20secured%20internet-facing%20apps.%0A%0Ahttps%3A%2F%2Fluongnv.com%2Fnews%2Freports%2F2026-12-28-morning.html%23story-hospitals-ai-attacks-orlando-nhg%0ASources%3A%20CNA%2C%20The%20Straits%20Times%20on%20Yahoo%20News%3B%20via%20The%20AI%20Gazette%0A%23AI%20%23AINews" target="_blank" rel="noopener noreferrer">Post on LinkedIn</a> &middot; <a class="share-copy-li" href="https://luongnv.com/news/reports/2026-12-28-morning.html#story-hospitals-ai-attacks-orlando-nhg">Copy LinkedIn draft</a></p></div><p class="share-actions"><a class="share-copy-link" href="https://luongnv.com/news/reports/2026-12-28-morning.html#story-hospitals-ai-attacks-orlando-nhg">Copy link</a></p><p class="share-status" aria-live="polite"></p></div></details></article></div><div class="cell"><article class="dispatch fresh-new" id="story-hynix-hbm4e-mass-production" aria-labelledby="h-hynix-hbm4e-mass-production"><p class="kicker"><span class="section-name">Industry &amp; policy</span> <span class="freshness">New</span></p><h3 id="h-hynix-hbm4e-mass-production">SK hynix starts mass production of HBM4E, its next memory for AI chips, claiming speeds above 16 gigabits per second per pin</h3><p class="dates"><span class="label">Published:</span> <time datetime="2026-12-27">27 Dec 2026</time></p><div class="story-body"><p>SK hynix said on Sunday that it has finished developing <mark class="hl">HBM4E</mark> and begun mass production. High-bandwidth memory is the stacked memory that sits beside the processor in AI accelerators. This paper last covered the market on 18 December, when Micron said its 2027 supply was sold out.</p><p>The first version stacks eight chips for <mark class="hl">32 gigabytes</mark>. SK hynix claims <mark class="hl">over 16 gigabits per second per pin</mark> and more than 20% better power efficiency than the previous generation, HBM4.</p><p>The company says customers are moving towards this shorter stack, so it brought production forward. It has been sending samples of a taller 12-chip, 48-gigabyte version since June. The early start lets it supply production-grade units <mark class="hl">for several customers to qualify</mark>, said Justin Kim, its head of AI infrastructure.</p></div><aside class="analysis" aria-label="Analysis"><p><span class="label">Analysis &mdash; why it matters.</span> Analysis: memory supply is one of the limits on how many AI accelerators can be built. An early start matters only if <mark class="hl">customers finish approving the parts</mark> and volumes follow.</p></aside><p class="caveat"><span class="label">Caveat.</span> All performance and efficiency figures are <mark class="hl">the company&#x27;s own claims</mark>. SK hynix named no customer, price or production volume, and its wording shows customer qualification is still under way.</p><section class="sources" aria-label="Sources"><p class="label">Sources</p><ol><li><a class="source-link" data-source-type="primary" href="https://news.skhynix.com/en/mass-production-hbm4e" rel="noopener noreferrer">SK hynix: Completes development and begins mass production of HBM4E</a> <span class="source-meta">(primary source) <span class="label">Checked:</span> <time datetime="2026-12-28T05:33:44+01:00">28 Dec 2026, 05:33 CET</time></span></li></ol></section><details class="share share-drafts" data-permalink="https://luongnv.com/news/reports/2026-12-28-morning.html#story-hynix-hbm4e-mass-production"><summary>Share</summary><div class="share-panel"><div class="share-field"><label for="share-x-story-hynix-hbm4e-mass-production">Draft for X</label><textarea id="share-x-story-hynix-hbm4e-mass-production" class="share-text share-text-x" rows="9" aria-describedby="share-x-story-hynix-hbm4e-mass-production-count">SK hynix starts mass production of HBM4E, its next memory for AI chips, claiming speeds above 16 gigabits per second per pin
+
+→ The first version stacks eight chips for 32 gigabytes.
+
+Source: SK hynix; via The AI Gazette</textarea><p class="share-count" id="share-x-story-hynix-hbm4e-mass-production-count">245 of 280 characters, link counted as 23; X adds the link after the text.</p><p class="share-actions"><a class="share-post-x" href="https://x.com/intent/post?text=SK%20hynix%20starts%20mass%20production%20of%20HBM4E%2C%20its%20next%20memory%20for%20AI%20chips%2C%20claiming%20speeds%20above%2016%20gigabits%20per%20second%20per%20pin%0A%0A%E2%86%92%20The%20first%20version%20stacks%20eight%20chips%20for%2032%20gigabytes.%0A%0ASource%3A%20SK%20hynix%3B%20via%20The%20AI%20Gazette&amp;url=https%3A%2F%2Fluongnv.com%2Fnews%2Freports%2F2026-12-28-morning.html%23story-hynix-hbm4e-mass-production" target="_blank" rel="noopener noreferrer">Post on X</a> &middot; <a class="share-copy-x" href="https://luongnv.com/news/reports/2026-12-28-morning.html#story-hynix-hbm4e-mass-production">Copy X draft</a></p></div><div class="share-field"><label for="share-li-story-hynix-hbm4e-mass-production">Draft for LinkedIn</label><textarea id="share-li-story-hynix-hbm4e-mass-production" class="share-text share-text-li" rows="12">SK hynix starts mass production of HBM4E, its next memory for AI chips, claiming speeds above 16 gigabits per second per pin
+
+→ High-bandwidth memory is the stacked memory that sits beside the processor in AI accelerators.
+→ The first version stacks eight chips for 32 gigabytes.
+
+https://luongnv.com/news/reports/2026-12-28-morning.html#story-hynix-hbm4e-mass-production
+Source: SK hynix; via The AI Gazette
+#AI #AINews</textarea><p class="share-actions"><a class="share-post-li" href="https://www.linkedin.com/feed/?shareActive=true&amp;text=SK%20hynix%20starts%20mass%20production%20of%20HBM4E%2C%20its%20next%20memory%20for%20AI%20chips%2C%20claiming%20speeds%20above%2016%20gigabits%20per%20second%20per%20pin%0A%0A%E2%86%92%20High-bandwidth%20memory%20is%20the%20stacked%20memory%20that%20sits%20beside%20the%20processor%20in%20AI%20accelerators.%0A%E2%86%92%20The%20first%20version%20stacks%20eight%20chips%20for%2032%20gigabytes.%0A%0Ahttps%3A%2F%2Fluongnv.com%2Fnews%2Freports%2F2026-12-28-morning.html%23story-hynix-hbm4e-mass-production%0ASource%3A%20SK%20hynix%3B%20via%20The%20AI%20Gazette%0A%23AI%20%23AINews" target="_blank" rel="noopener noreferrer">Post on LinkedIn</a> &middot; <a class="share-copy-li" href="https://luongnv.com/news/reports/2026-12-28-morning.html#story-hynix-hbm4e-mass-production">Copy LinkedIn draft</a></p></div><p class="share-actions"><a class="share-copy-link" href="https://luongnv.com/news/reports/2026-12-28-morning.html#story-hynix-hbm4e-mass-production">Copy link</a></p><p class="share-status" aria-live="polite"></p></div></details></article></div></div></section>
+<section class="paper-section" aria-labelledby="kp-title"><h2 id="kp-title">Key patterns &mdash; editorial analysis</h2><div class="box"><ul><li>The big US labs are converging on the same limits: Google&#x27;s code-breaking block follows <mark class="hl">OpenAI&#x27;s and Anthropic&#x27;s</mark> within the month.</li><li>AI agents are now part of the attack surface on both sides: Mistral&#x27;s agent workspaces were <mark class="hl">broken into</mark>, and Singapore says criminals used agent frameworks to do the breaking in.</li><li>Outsiders are doing the checking: independent developers exposed the <mark class="hl">Claude Desktop device check</mark>, and two mathematicians are testing OpenAI&#x27;s latest proof.</li></ul></div></section>
+<section class="paper-section colophon" aria-labelledby="col-title"><h2 id="col-title">Source coverage &amp; colophon</h2><div class="grid-cols"><div class="cell"><div class="box"><h3>Collection engine</h3><dl><div><dt>Version</dt><dd>5.1.2</dd></div><div><dt>Ran this edition</dt><dd>yes</dd></div><div><dt>Engine look-back</dt><dd>2 days</dd></div></dl></div></div><div class="cell"><div class="box"><h3>Source status</h3><dl><div><dt>hackernews</dt><dd>ok (31 stories)</dd></div><div><dt>github</dt><dd>ok (7 items)</dd></div><div><dt>dev.to</dt><dd>ok (12 articles)</dd></div><div><dt>reddit</dt><dd>not reached (blocked): HTTP 403 on Reddit requests, 0 items</dd></div><div><dt>youtube</dt><dd>not searched (yt-dlp not installed on this machine)</dd></div><div><dt>polymarket</dt><dd>not used: blocked in France (ANJ)</dd></div><div><dt>x</dt><dd>9 posts read via web search + public oEmbed (partial; not a full X search)</dd></div></dl></div></div><div class="cell"><div class="box"><h3>Coverage notes</h3><ul><li>Polymarket not used: blocked in France (ANJ).</li><li>X: 9 posts read via web search + public oEmbed (partial; not a full X search). One, Addy Osmani&#x27;s, is quoted as an Anthropic employee&#x27;s own words; it is not an official company account.</li><li>Reddit not reached (blocked): the engine returned no Reddit items. This is not a quiet Reddit.</li><li>YouTube not searched.</li><li>Window: from Saturday afternoon&#x27;s edition (26 December, 16:08 Paris), so Sunday is covered. It was not widened. Sunday&#x27;s weekly edition re-used earlier dailies and does not start a daily window.</li><li>France 24 answered plain requests with HTTP 403 and was read through scripts/fetch_source.py. AP&#x27;s own page and Truth Social also answered 403; AP&#x27;s report was read in full on PBS News. Hacker News threads were read through its public search API.</li><li>This was the first daily run on last30days 5.1.2 (pure-Python engine). It finished (exit 0) with evidence from Hacker News, dev.to and GitHub; the stories came from a scan of Hacker News, news and company feeds and web reads, each checked against the primary page where one was readable. Four of the 16 news-feed searches and the VentureBeat feed were rate-limited (HTTP 429).</li><li>Considered but not carried: Chinese payment firms confirming attacks on their bank links (National Business Daily, 27 December; AI&#x27;s role not established), Epoch AI on laptop-sized open models (dated 22 December), Chinese &#x27;No Claude&#x27; licence adoptions (22 to 24 December; the licence ran on 21 December), an Anthropic engineer&#x27;s deleted post on when Claude might be allowed to kill (one person&#x27;s view), Elon Musk&#x27;s scores for the unreleased Grok 4.8, and the TRACE Act on model downloads (introduced 9 December).</li><li>Newsletter leads: Iris&#x27;s files for 27 and 28 December held fourteen leads, none with a source link. The FaceStealer report, the Science study on medical advice and JFrog&#x27;s fake agent skills had already run. GLM-5.4&#x27;s public model pages date from 1 December. The others were not verified and are not carried.</li></ul></div></div><div class="cell"><div class="box"><h3>Engine footer</h3><p class="engine-footer">---
+ All agents reported back!
+├─  HN: 31 stories │ 2,171 points │ 1,538 comments
+├─  dev.to: 12 articles │ 207 reactions │ 180 comments
+├─  GitHub: 7 items │ 4 reactions │ 19 comments
+---</p></div></div><div class="cell"><div class="box"><h3>This edition</h3><ul><li><a href="2026-12-28-morning.json" download>Exact input JSON</a></li><li><a href="2026-12-28-morning.md">Markdown text</a></li><li><a href="2026-12-28-morning.html">Permanent page</a></li></ul></div></div></div></section>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>The AI Gazette is a locally rendered digest. Each dispatch separates reported facts, labeled analysis and caveats, and cites the sources checked at the times shown. Background items are older or undated context, not new reporting.</p>
+<p>Rendered as static HTML with inline styles and one inline share-panel script; no cookies or analytics. Typefaces are requested from Google Fonts (fonts.googleapis.com, fonts.gstatic.com); if that request is blocked, Georgia, Times or another installed serif is used.</p>
+</div></footer>
+<script id="share-drafts">(function () {
+  "use strict";
+  var LIMIT = 280;
+  var LINK = 23;
+  var LIGHT = [[0x0000, 0x10FF], [0x2000, 0x200D], [0x2010, 0x201F], [0x2032, 0x2037]];
+  var URL_RE = /https?:\/\/[!-~]*[A-Za-z0-9\/\-_+=#&@]/gi;
+  function weight(text) {
+    var total = 0;
+    for (var i = 0; i < text.length; i += 1) {
+      var cp = text.codePointAt(i);
+      var light = false;
+      if (cp > 0xFFFF) { i += 1; }
+      for (var j = 0; j < LIGHT.length; j += 1) {
+        if (cp >= LIGHT[j][0] && cp <= LIGHT[j][1]) { light = true; }
+      }
+      total += light ? 1 : 2;
+    }
+    return total;
+  }
+  function xLength(text) {
+    var total = 0;
+    var pos = 0;
+    var m;
+    URL_RE.lastIndex = 0;
+    while ((m = URL_RE.exec(text)) !== null) {
+      total += weight(text.slice(pos, m.index)) + LINK;
+      pos = m.index + m[0].length;
+    }
+    return total + weight(text.slice(pos)) + 1 + LINK;
+  }
+  function countText(n) {
+    var over = n > LIMIT ? " \u2014 " + (n - LIMIT) + " over the limit" : "";
+    return n + " of " + LIMIT + " characters, link counted as " + LINK + over + "; X adds the link after the text.";
+  }
+  function enc(text) {
+    return encodeURIComponent(text).replace(/[!'()*]/g, function (c) {
+      return "%" + c.charCodeAt(0).toString(16).toUpperCase();
+    });
+  }
+  function wire(panel) {
+    var permalink = panel.getAttribute("data-permalink");
+    var xBox = panel.querySelector("textarea.share-text-x");
+    var liBox = panel.querySelector("textarea.share-text-li");
+    var xPost = panel.querySelector("a.share-post-x");
+    var liPost = panel.querySelector("a.share-post-li");
+    var count = panel.querySelector(".share-count");
+    var status = panel.querySelector(".share-status");
+    if (!permalink || !xBox || !liBox || !xPost || !liPost || !count || !status) { return; }
+    function announce(message) { status.textContent = message; }
+    function refresh() {
+      count.textContent = countText(xLength(xBox.value));
+      xPost.setAttribute("href", "https://x.com/intent/post?text=" + enc(xBox.value) + "&url=" + enc(permalink));
+      liPost.setAttribute("href", "https://www.linkedin.com/feed/?shareActive=true&text=" + enc(liBox.value));
+    }
+    function selectFallback(box, start, end) {
+      box.focus();
+      if (typeof start === "number") { box.setSelectionRange(start, end); } else { box.select(); }
+    }
+    function copy(text, done, failed) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () { announce(done); }, failed);
+      } else {
+        failed();
+      }
+    }
+    function copyDraft(text, box, done, failedMessage) {
+      copy(text, done, function () {
+        selectFallback(box);
+        announce(failedMessage || "Copy failed \u2014 the draft is selected; press Ctrl+C or Command+C.");
+      });
+    }
+    function on(selector, handler) {
+      var el = panel.querySelector(selector);
+      if (el) { el.addEventListener("click", handler); }
+    }
+    xBox.addEventListener("input", refresh);
+    liBox.addEventListener("input", refresh);
+    refresh();
+    on("a.share-post-x", refresh);
+    on("a.share-post-li", function () {
+      refresh();
+      copyDraft(liBox.value, liBox, "Copied the LinkedIn draft. If LinkedIn opens with an empty box, paste it there.",
+        "Copy failed \u2014 if LinkedIn opened empty, come back here: the draft is selected; press Ctrl+C or Command+C.");
+    });
+    on("a.share-copy-x", function (event) {
+      event.preventDefault();
+      copyDraft(xBox.value + "\n" + permalink, xBox, "Copied the X draft and the link.");
+    });
+    on("a.share-copy-li", function (event) {
+      event.preventDefault();
+      copyDraft(liBox.value, liBox, "Copied the LinkedIn draft.");
+    });
+    on("a.share-copy-link", function (event) {
+      event.preventDefault();
+      copy(permalink, "Copied the link.", function () {
+        var at = liBox.value.indexOf(permalink);
+        if (at >= 0) {
+          selectFallback(liBox, at, at + permalink.length);
+          announce("Copy failed \u2014 the link is selected in the LinkedIn draft; press Ctrl+C or Command+C.");
+        } else {
+          announce("Copy failed \u2014 copy the link by hand: " + permalink);
+        }
+      });
+    });
+  }
+  var panels = document.querySelectorAll("details.share-drafts");
+  for (var k = 0; k < panels.length; k += 1) { wire(panels[k]); }
+}());</script>
+</body>
+</html>
