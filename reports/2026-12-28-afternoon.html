@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The AI Gazette — Afternoon edition, Monday 28 December 2026</title>
+<meta name="description" content="Afternoon edition of The AI Gazette, issue 2026-12-28-afternoon.">
+<meta name="referrer" content="no-referrer">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&amp;family=Playfair+Display:wght@700;900&amp;family=UnifrakturMaguntia&amp;display=swap">
+<style>
+:root {
+  --paper: #f4ecd8;
+  --ink: #1a1a1a;
+  --font-masthead: "UnifrakturMaguntia", "Old English Text MT", "Goudy Text MT", "Playfair Display", Georgia, "Times New Roman", Times, serif;
+  --font-display: "Playfair Display", Georgia, "Times New Roman", Times, serif;
+  --font-body: "Old Standard TT", Georgia, "Times New Roman", Times, serif;
+  --gutter: 12px;
+  --half-gap: 12px;
+  color-scheme: light;
+}
+*, *::before, *::after { box-sizing: border-box; border-radius: 0; box-shadow: none; text-shadow: none; }
+html { background: #f4ecd8; color: #1a1a1a; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body {
+  margin: 0; width: 100%; background: var(--paper); color: var(--ink);
+  font-family: var(--font-body); font-size: 1.0625rem; line-height: 1.35;
+  overflow-wrap: break-word;
+}
+a { color: var(--ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 2px; }
+a:hover { text-decoration-thickness: 2px; }
+a:focus, a:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+h1, h2, h3 { font-family: var(--font-display); font-weight: 700; line-height: 1.12; margin: 0; hyphens: manual; }
+p, ul, ol, dl, dd, blockquote, figure { margin: 0; }
+main p, main li, main dd, .site-footer p { text-align: justify; hyphens: auto; -webkit-hyphens: auto; orphans: 3; widows: 3; }
+.wrap { width: 100%; max-width: none; margin: 0; padding: 0 var(--gutter); }
+.skip-link { position: absolute; left: 8px; top: -200px; background: var(--paper); color: var(--ink); border: 1px solid var(--ink); padding: 4px 10px; font-weight: 700; }
+.skip-link:focus { top: 8px; }
+.label { font-variant: small-caps; font-weight: 700; letter-spacing: 0.06em; }
+
+/* Masthead */
+.site-header { padding-top: 10px; }
+.masthead { text-align: center; }
+.brand {
+  display: block; font-family: var(--font-masthead); font-weight: 400;
+  font-size: clamp(2.4rem, 10vw, 8rem); line-height: 1.05; color: var(--ink);
+  text-decoration: none; padding: 4px 0 2px; border-top: 1px solid var(--ink);
+  overflow-wrap: anywhere;
+}
+.brand:hover { text-decoration: underline; }
+.tagline { font-style: italic; font-size: 1.05rem; padding: 0 0 6px; text-align: center; }
+.dateline {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline;
+  gap: 2px 16px; border-top: 4px double var(--ink); border-bottom: 4px double var(--ink);
+  padding: 4px 0; font-size: 0.95rem; font-variant: small-caps; letter-spacing: 0.05em;
+}
+.dateline p { margin: 0; }
+.site-nav { display: flex; flex-wrap: wrap; justify-content: center; border-bottom: 1px solid var(--ink); padding: 4px 0; }
+.site-nav a { padding: 2px 12px; border-left: 1px solid var(--ink); text-transform: uppercase; letter-spacing: 0.12em; font-size: 0.85rem; font-weight: 700; }
+.site-nav a:first-child { border-left: 0; }
+
+/* Lead */
+main { padding-top: 12px; padding-bottom: 12px; }
+.lead { border-bottom: 1px solid var(--ink); padding-bottom: 10px; margin-bottom: 12px; }
+.lead h1 {
+  text-align: center; font-weight: 900; font-size: clamp(1.6rem, 4.5vw, 3rem);
+  text-transform: uppercase; letter-spacing: 0.02em; padding: 4px 0 8px;
+  border-bottom: 1px solid var(--ink); margin-bottom: 8px;
+}
+main p.window-line { text-align: center; font-style: italic; margin-bottom: 8px; }
+.lead-note { font-size: 1.12rem; line-height: 1.35; }
+.lead-note::first-letter {
+  float: left; font-family: var(--font-display); font-weight: 900;
+  font-size: 3.6em; line-height: 0.82; padding: 6px 8px 0 0;
+}
+main p.tally { text-align: center; font-variant: small-caps; letter-spacing: 0.06em; margin-top: 8px; clear: both; }
+
+/* Section titles */
+.paper-section { margin: 0 0 16px; }
+.paper-section > h2 {
+  text-align: center; font-size: 1.1rem; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 0.2em; border-top: 4px double var(--ink); border-bottom: 1px solid var(--ink);
+  padding: 4px 0; margin-bottom: 10px;
+}
+main p.section-note { text-align: center; font-style: italic; margin-bottom: 10px; }
+
+/* Ruled newspaper grid: 1 column, 2 from 640px, 3 from 1024px. */
+.grid-cols { display: grid; grid-template-columns: minmax(0, 1fr); column-gap: 0; row-gap: 0; }
+.grid-cols > .cell { min-width: 0; padding: 0 0 14px; }
+
+/* Dispatch boxes */
+.dispatch { border: 1px solid var(--ink); padding: 8px 10px 10px; font-size: 1rem; line-height: 1.35; overflow-wrap: anywhere; break-inside: avoid; page-break-inside: avoid; }
+.dispatch.fresh-new { border: 4px double var(--ink); }
+main .dispatch p.kicker { text-align: center; font-variant: small-caps; letter-spacing: 0.1em; font-weight: 700; border-bottom: 1px solid var(--ink); padding-bottom: 3px; margin-bottom: 5px; }
+.kicker .freshness { text-transform: uppercase; letter-spacing: 0.14em; border: 1px solid var(--ink); padding: 0 5px; margin-left: 6px; font-variant: normal; font-size: 0.85rem; }
+.dispatch h3 { font-weight: 900; font-size: 1.32rem; text-transform: uppercase; text-align: center; letter-spacing: 0.005em; margin: 2px 0 6px; overflow-wrap: anywhere; }
+.dispatch.is-background h3 { font-size: 1.08rem; font-weight: 700; }
+main .dispatch p.dates { text-align: center; font-size: 0.92rem; border-bottom: 1px solid var(--ink); padding-bottom: 4px; margin-bottom: 6px; }
+.story-body p + p { margin-top: 6px; text-indent: 1.2em; }
+.analysis, .caveat, .quotes, .sources { border-top: 1px solid var(--ink); margin-top: 7px; padding-top: 5px; }
+.analysis { font-style: italic; }
+.analysis .label, .caveat .label { font-style: normal; }
+.caveat { font-weight: 700; }
+.quotes blockquote { margin: 4px 0 0; padding-left: 10px; border-left: 1px solid var(--ink); }
+.quotes blockquote + blockquote { margin-top: 6px; }
+main .quotes p.attribution { text-align: right; font-size: 0.92rem; }
+.sources ol { margin: 3px 0 0; padding-left: 1.4em; }
+main .sources li, main .box li, main .box dd { text-align: left; }
+.sources li { font-size: 0.95rem; margin-top: 3px; }
+.source-link { font-weight: 700; }
+.source-meta { font-style: italic; }
+
+/* Notices, key patterns, colophon */
+main p.empty-notice { border: 4px double var(--ink); padding: 10px 12px; text-align: center; font-style: italic; font-size: 1.1rem; margin-bottom: 14px; }
+.box { border: 1px solid var(--ink); padding: 8px 10px 10px; font-size: 0.98rem; }
+.box h3 { font-size: 1rem; text-transform: uppercase; letter-spacing: 0.12em; text-align: center; border-bottom: 1px solid var(--ink); padding-bottom: 4px; margin-bottom: 6px; }
+.box ul { list-style: none; padding: 0; }
+.box li { padding-left: 1.1em; text-indent: -1.1em; margin-top: 3px; }
+.box li::before { content: "\2014\00a0"; }
+.box dl > div { margin-top: 3px; }
+.box dt { display: inline; font-variant: small-caps; font-weight: 700; letter-spacing: 0.04em; }
+.box dt::after { content: ":"; }
+.box dd { display: inline; margin-left: 4px; }
+.engine-footer { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 0.95rem; }
+main p.engine-footer { text-align: left; }
+
+/* Archive */
+.table-scroll { width: 100%; overflow-x: auto; border-top: 4px double var(--ink); border-bottom: 1px solid var(--ink); }
+.archive-table { width: 100%; border-collapse: collapse; font-size: 1rem; }
+.archive-table th, .archive-table td { text-align: left; vertical-align: top; padding: 5px 8px; border-bottom: 1px solid var(--ink); border-left: 1px solid var(--ink); }
+.archive-table th:first-child, .archive-table td:first-child { border-left: 0; padding-left: 0; }
+.archive-table th { font-variant: small-caps; letter-spacing: 0.08em; }
+
+.site-footer { border-top: 4px double var(--ink); margin-top: 8px; padding: 8px 0 16px; font-size: 0.95rem; }
+.site-footer p + p { margin-top: 6px; }
+
+@media (min-width: 640px) {
+  :root { --gutter: 16px; }
+  .grid-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grid-cols > .cell { padding: 0 var(--half-gap) 14px; border-left: 1px solid var(--ink); }
+  .grid-cols > .cell:nth-child(2n+1) { border-left: 0; padding-left: 0; }
+  .grid-cols > .cell:nth-child(2n) { padding-right: 0; }
+}
+@media (min-width: 1024px) {
+  .grid-cols { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .grid-cols > .cell:nth-child(n) { padding: 0 var(--half-gap) 14px; border-left: 1px solid var(--ink); }
+  .grid-cols > .cell:nth-child(3n+1) { border-left: 0; padding-left: 0; }
+  .grid-cols > .cell:nth-child(3n) { padding-right: 0; }
+}
+@media (max-width: 639px) {
+  .dateline { flex-direction: column; align-items: center; gap: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+@media print {
+  @page { margin: 12mm; }
+  html, body { background: #f4ecd8 !important; color: #1a1a1a !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .skip-link, .site-nav { display: none !important; }
+  .grid-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grid-cols > .cell:nth-child(n) { padding: 0 var(--half-gap) 14px; border-left: 1px solid var(--ink); }
+  .grid-cols > .cell:nth-child(2n+1) { border-left: 0; padding-left: 0; }
+  .grid-cols > .cell:nth-child(2n) { padding-right: 0; }
+  .brand { font-size: 3.4rem; }
+  .table-scroll { overflow: visible; }
+  a.source-link::after { content: " <" attr(href) ">"; font-weight: 400; font-size: 0.85em; overflow-wrap: anywhere; }
+}
+.share-drafts { margin-top: 8px; padding-top: 5px; border-top: 1px solid var(--ink); font-size: 0.95rem;
+  text-align: left; hyphens: manual; overflow-wrap: break-word; }
+.share-drafts > summary { display: inline-block; cursor: pointer; list-style: none; font-variant: small-caps;
+  font-weight: 700; letter-spacing: 0.06em; text-decoration: underline; text-decoration-thickness: 1px;
+  text-underline-offset: 2px; }
+.share-drafts > summary::-webkit-details-marker { display: none; }
+.share-drafts > summary:hover { text-decoration-thickness: 2px; }
+.share-drafts > summary:focus, .share-drafts > summary:focus-visible,
+.share-drafts .share-text:focus { outline: 2px solid var(--ink); outline-offset: 2px; }
+.share-panel { margin-top: 5px; }
+main .share-drafts p, main .share-drafts a { text-align: left; hyphens: manual; }
+.share-field + .share-field, .share-panel > .share-actions { margin-top: 8px; }
+.share-drafts label { display: block; font-variant: small-caps; font-weight: 700; letter-spacing: 0.04em; }
+.share-text { display: block; width: 100%; max-width: 100%; margin: 3px 0 0; padding: 4px; border: 1px solid var(--ink);
+  background: transparent; color: var(--ink); font-family: var(--font-body); font-size: 1rem; line-height: 1.35;
+  resize: vertical; }
+main .share-drafts p.share-count { font-size: 0.9rem; font-style: italic; margin-top: 2px; }
+.share-drafts .share-actions { margin-top: 3px; }
+.share-drafts a { color: var(--ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 2px; }
+.share-drafts a:hover { text-decoration-thickness: 2px; }
+main .share-drafts p.share-status { font-style: italic; margin-top: 3px; }
+@media print { .share-drafts { display: none !important; } }
+/* Reader's highlighter: a muted ink wash, as if marked by hand with an old highlighter. */
+mark.hl{background:rgba(201,162,39,.30);color:inherit;padding:0;margin:0;
+  -webkit-box-decoration-break:clone;box-decoration-break:clone;
+  -webkit-print-color-adjust:exact;print-color-adjust:exact}
+.analysis mark.hl,.caveat mark.hl{background:rgba(201,162,39,.24)}
+@media print{mark.hl{background:rgba(201,162,39,.30)}}
+
+.public-nav { text-align: center; padding: 4px 0; border-bottom: 1px solid var(--ink); }
+@media print { .public-nav { display: none !important; } }
+</style>
+<!--running-head-css--><style>
+html { scroll-padding-top: 3.2rem; }
+.running-head {
+  position: sticky; top: 0; z-index: 100; width: 100%;
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 16px;
+  background: var(--paper, #f4ecd8); color: var(--ink, #1a1a1a);
+  border-bottom: 3px double var(--ink, #1a1a1a);
+  padding: 4px var(--gutter, 12px) 3px;
+  font-family: var(--font-body, Georgia, serif); font-size: 0.82rem; line-height: 1.3;
+  font-variant: small-caps; letter-spacing: 0.06em;
+}
+.running-head .rh-title { font-weight: 700; }
+.running-head .rh-url { font-variant: normal; letter-spacing: 0; font-style: italic; overflow-wrap: anywhere; }
+@media (max-width: 639px) { .running-head { font-size: 0.74rem; } }
+@media print { .running-head { display: none !important; } }
+</style><!--/running-head-css-->
+</head>
+<body class="page page-report">
+<a class="skip-link" href="#main">Skip to content</a>
+<!--running-head--><div class="running-head" role="note" aria-label="Where this page is from"><span class="rh-title">The AI Gazette · Afternoon edition · Monday 28 December 2026</span><span class="rh-url">luongnv.com/news/reports/2026-12-28-afternoon.html</span></div><!--/running-head-->
+<header class="site-header">
+<div class="wrap masthead">
+<a class="brand" href="../index.html">The AI Gazette</a>
+<p class="tagline">Models, machines, and matters of consequence</p>
+<div class="dateline"><p>Paris, <time datetime="2026-12-28T16:09:47+01:00">Monday 28 December 2026</time></p><p>Afternoon edition &middot; No. 2026-12-28-afternoon</p><p>Issued 16:09 CET</p><p>Price: Complimentary</p></div>
+</div>
+<nav class="wrap" aria-label="Site"><div class="site-nav"><a href="../index.html">Latest edition</a><a href="../archive.html">Archive</a><a href="2026-12-28-afternoon.html">This edition</a><a href="2026-12-28-afternoon.md">Markdown</a><a href="2026-12-28-afternoon.json">JSON</a></div></nav>
+<nav class="wrap" aria-label="Editions and downloads"><p class="public-nav"><a href="../index.html">Latest edition</a> &middot; <a href="../archive.html">Archive</a> &middot; <a href="2026-12-28-afternoon.html">This edition (HTML)</a></p></nav>
+</header>
+<main id="main" class="wrap">
+<section class="lead" aria-labelledby="lead-title"><h1 id="lead-title">Afternoon edition &mdash; Monday 28 December 2026</h1><p class="window-line">Reporting window: <time datetime="2026-12-28T03:00:00+01:00">28 Dec 2026, 03:00 CET</time> to <time datetime="2026-12-28T16:09:27+01:00">28 Dec 2026, 16:09 CET</time> (Paris time). Issued <time datetime="2026-12-28T16:09:47+01:00">28 Dec 2026, 16:09 CET</time>.</p><p class="lead-note">This edition covers Monday, mostly from Asia, with <mark class="hl">no new frontier model</mark>. The lead is China&#x27;s <mark class="hl">draft AI law</mark>, which went to the national legislature for its first reading. Singapore charged Megaspeed, the cloud firm at the centre of the Nvidia chip affair, over 576 servers. The FT reports that OpenAI missed its fourth-quarter targets, and Reuters that China&#x27;s biggest banks will spend more to keep out AI-assisted hackers. South Korea appears twice: its privacy regulator says firms answer for what their AI agents do, and its free national AI service is being repaired after simple mistakes. Three of the six news stories are updates. The window opens at 03:00 instead of 05:37, to include three official acts that this morning&#x27;s paper did not carry.</p><p class="tally">6 new or updated dispatches &middot; 1 background item &middot; Previous: <a href="2026-12-28-morning.html">2026-12-28-morning</a></p></section>
+<section class="paper-section" aria-labelledby="news-title"><h2 id="news-title">The News</h2><div class="grid-cols dispatches"><div class="cell"><article class="dispatch fresh-updated" id="story-south-korea-ai-for-all" aria-labelledby="h-south-korea-ai-for-all"><p class="kicker"><span class="section-name">Models</span> <span class="freshness">Updated</span></p><h3 id="h-south-korea-ai-for-all">UPDATE: South Korea promises &#x27;all-out efforts&#x27; to fix its free national AI service after it got simple questions wrong, such as whether 9.11 or 9.9 is higher</h3><p class="dates"><span class="label">Published:</span> <time datetime="2026-12-28T07:16:13Z">28 Dec 2026, 08:16 CET</time></p><div class="story-body"><p>Update to this paper&#x27;s 14 December afternoon story on the launch of <mark class="hl">AI for All</mark>, the free government-backed service built on South Korean models. Two weeks into its public trial, a senior presidential aide, Lee Haimin, said on Monday that the government is making <mark class="hl">&#x27;all-out efforts&#x27; to fix errors</mark> reported by users, Reuters reports.</p><p>The science ministry said on Sunday that the service had given wrong answers to simple questions, such as <mark class="hl">whether 9.11 or 9.9 is higher</mark>. It had also tried to verify phone numbers people shared with it before placing calls by voice command. Volunteers will keep testing until Wednesday, and the operators, SK Telecom, KT and Kakao, plan to train the AI on sets of questions and answers.</p><p>Lee also said South Korea will start developing <mark class="hl">&#x27;frontier AI&#x27; as early as the first half of 2027</mark> and aims to match Chinese open-weight models by the end of that year. Use of the service &#x27;wasn&#x27;t that bad&#x27;, she said, without giving figures.</p></div><aside class="analysis" aria-label="Analysis"><p><span class="label">Analysis &mdash; why it matters.</span> Analysis: countries building their own AI are judged against the best global chatbots from the first day. A public trial that exposes <mark class="hl">basic mistakes</mark> is embarrassing, but finding them is also what a trial is for.</p></aside><p class="caveat"><span class="label">Caveat.</span> This rests on <mark class="hl">one Reuters report</mark>. It does not say which of the three operators&#x27; versions made the mistakes, how common they are or when they will be fixed. The 2027 goals are the government&#x27;s ambitions.</p><section class="sources" aria-label="Sources"><p class="label">Sources</p><ol><li><a class="source-link" data-source-type="reporting" href="https://finance.yahoo.com/news/articles/south-korea-mounts-efforts-fix-071613176.html" rel="noopener noreferrer">Reuters on Yahoo Finance: South Korea mounts &#x27;all-out efforts&#x27; to fix errors in homegrown AI service</a> <span class="source-meta">(reporting) <span class="label">Checked:</span> <time datetime="2026-12-28T16:04:42+01:00">28 Dec 2026, 16:04 CET</time></span></li></ol></section><details class="share share-drafts" data-permalink="https://luongnv.com/news/reports/2026-12-28-afternoon.html#story-south-korea-ai-for-all"><summary>Share</summary><div class="share-panel"><div class="share-field"><label for="share-x-story-south-korea-ai-for-all">Draft for X</label><textarea id="share-x-story-south-korea-ai-for-all" class="share-text share-text-x" rows="9" aria-describedby="share-x-story-south-korea-ai-for-all-count">UPDATE: South Korea promises &#x27;all-out efforts&#x27; to fix its free national AI service after it got simple questions wrong, such as whether 9.11 or 9.9 is higher
+
+Source: Reuters on Yahoo Finance; via The AI Gazette</textarea><p class="share-count" id="share-x-story-south-korea-ai-for-all-count">235 of 280 characters, link counted as 23; X adds the link after the text.</p><p class="share-actions"><a class="share-post-x" href="https://x.com/intent/post?text=UPDATE%3A%20South%20Korea%20promises%20%27all-out%20efforts%27%20to%20fix%20its%20free%20national%20AI%20service%20after%20it%20got%20simple%20questions%20wrong%2C%20such%20as%20whether%209.11%20or%209.9%20is%20higher%0A%0ASource%3A%20Reuters%20on%20Yahoo%20Finance%3B%20via%20The%20AI%20Gazette&amp;url=https%3A%2F%2Fluongnv.com%2Fnews%2Freports%2F2026-12-28-afternoon.html%23story-south-korea-ai-for-all" target="_blank" rel="noopener noreferrer">Post on X</a> &middot; <a class="share-copy-x" href="https://luongnv.com/news/reports/2026-12-28-afternoon.html#story-south-korea-ai-for-all">Copy X draft</a></p></div><div class="share-field"><label for="share-li-story-south-korea-ai-for-all">Draft for LinkedIn</label><textarea id="share-li-story-south-korea-ai-for-all" class="share-text share-text-li" rows="12">UPDATE: South Korea promises &#x27;all-out efforts&#x27; to fix its free national AI service after it got simple questions wrong, such as whether 9.11 or 9.9 is higher
+
+→ Volunteers will keep testing until Wednesday, and the operators, SK Telecom, KT and Kakao, plan to train the AI on sets of questions and answers.
+
+https://luongnv.com/news/reports/2026-12-28-afternoon.html#story-south-korea-ai-for-all
+Source: Reuters on Yahoo Finance; via The AI Gazette
+#AI #AINews</textarea><p class="share-actions"><a class="share-post-li" href="https://www.linkedin.com/feed/?shareActive=true&amp;text=UPDATE%3A%20South%20Korea%20promises%20%27all-out%20efforts%27%20to%20fix%20its%20free%20national%20AI%20service%20after%20it%20got%20simple%20questions%20wrong%2C%20such%20as%20whether%209.11%20or%209.9%20is%20higher%0A%0A%E2%86%92%20Volunteers%20will%20keep%20testing%20until%20Wednesday%2C%20and%20the%20operators%2C%20SK%20Telecom%2C%20KT%20and%20Kakao%2C%20plan%20to%20train%20the%20AI%20on%20sets%20of%20questions%20and%20answers.%0A%0Ahttps%3A%2F%2Fluongnv.com%2Fnews%2Freports%2F2026-12-28-afternoon.html%23story-south-korea-ai-for-all%0ASource%3A%20Reuters%20on%20Yahoo%20Finance%3B%20via%20The%20AI%20Gazette%0A%23AI%20%23AINews" target="_blank" rel="noopener noreferrer">Post on LinkedIn</a> &middot; <a class="share-copy-li" href="https://luongnv.com/news/reports/2026-12-28-afternoon.html#story-south-korea-ai-for-all">Copy LinkedIn draft</a></p></div><p class="share-actions"><a class="share-copy-link" href="https://luongnv.com/news/reports/2026-12-28-afternoon.html#story-south-korea-ai-for-all">Copy link</a></p><p class="share-status" aria-live="polite"></p></div></details></article></div><div class="cell"><article class="dispatch fresh-new" id="story-south-korea-agentic-ai-privacy-guide" aria-labelledby="h-south-korea-agentic-ai-privacy-guide"><p class="kicker"><span class="section-name">Coding &amp; agents</span> <span class="freshness">New</span></p><h3 id="h-south-korea-agentic-ai-privacy-guide">South Korea tells companies they answer for what their AI agents do with personal data, even when a user clicked &#x27;approve&#x27;</h3><p class="dates"><span class="label">Published:</span> <time datetime="2026-12-28">28 Dec 2026</time></p><div class="story-body"><p>South Korea&#x27;s Personal Information Protection Commission on Monday published a <mark class="hl">guide to AI agents</mark>, the tools that book, shop and send messages for people. The company that decides why and how an agent uses personal data <mark class="hl">stays responsible for it</mark>, even when the agent acts on its own.</p><p>A user&#x27;s approval is not a shield: &#x27;The mere fact that a user approved an action <mark class="hl">does not exempt a business</mark> from its duty to take protective measures,&#x27; the guide says, in The Next Web&#x27;s translation. If a user deliberately tells an agent to break the law, the blame does not automatically fall on the company.</p><p>Agents should see only the data a task needs, so one comparing prices has no use for a full home address. Companies should <mark class="hl">get human approval before high-risk or irreversible steps</mark> such as payments, Yonhap reports, and let people view, correct and delete what an agent remembers. A booking agent can pass on a name and phone number without asking each time, if the user would expect it.</p></div><aside class="analysis" aria-label="Analysis"><p><span class="label">Analysis &mdash; why it matters.</span> Analysis: many agent products lean on a confirmation button as their main safeguard. A regulator has now said in writing that <mark class="hl">the button is not enough</mark>, which gives design teams a reason to limit access and keep logs from the start.</p></aside><p class="caveat"><span class="label">Caveat.</span> The guide <mark class="hl">creates no new legal duties</mark>: of 35 checklist points, 10 are existing obligations and 25 are advice, The Next Web reports. It covers personal data only, not who pays when an agent buys the wrong thing. We read the regulator&#x27;s notice page and press accounts, not the full Korean guide.</p><section class="sources" aria-label="Sources"><p class="label">Sources</p><ol><li><a class="source-link" data-source-type="primary" href="https://www.korea.kr/briefing/pressReleaseView.do?newsId=156795550" rel="noopener noreferrer">Personal Information Protection Commission: notice of the agentic AI guide (in Korean)</a> <span class="source-meta">(primary source) <span class="label">Checked:</span> <time datetime="2026-12-28T16:04:38+01:00">28 Dec 2026, 16:04 CET</time></span></li><li><a class="source-link" data-source-type="reporting" href="https://thenextweb.com/news/south-korea-ai-agents-privacy-guide-user-approval" rel="noopener noreferrer">The Next Web: A click on &#x27;approve&#x27; won&#x27;t shield AI agent firms, South Korea says</a> <span class="source-meta">(reporting) <span class="label">Checked:</span> <time datetime="2026-12-28T16:04:38+01:00">28 Dec 2026, 16:04 CET</time></span></li><li><a class="source-link" data-source-type="reporting" href="https://en.yna.co.kr/view/AEN20261228006200315" rel="noopener noreferrer">Yonhap: S. Korea issues guidelines specifying firms&#x27; responsibility for protecting user data in AI services</a> <span class="source-meta">(reporting) <span class="label">Checked:</span> <time datetime="2026-12-28T16:04:41+01:00">28 Dec 2026, 16:04 CET</time></span></li><li><a class="source-link" data-source-type="reporting" href="https://biz.chosun.com/en/en-it/2026/12/28/Q77YY4GWZNC6LKBVD7JODF5Q7A/" rel="noopener noreferrer">Chosun Biz: Korea issues privacy guide for AI agents</a> <span class="source-meta">(reporting) <span class="label">Checked:</span> <time datetime="2026-12-28T16:04:42+01:00">28 Dec 2026, 16:04 CET</time></span></li></ol></section><details class="share share-drafts" data-permalink="https://luongnv.com/news/reports/2026-12-28-afternoon.html#story-south-korea-agentic-ai-privacy-guide"><summary>Share</summary><div class="share-panel"><div class="share-field"><label for="share-x-story-south-korea-agentic-ai-privacy-guide">Draft for X</label><textarea id="share-x-story-south-korea-agentic-ai-privacy-guide" class="share-text share-text-x" rows="9" aria-describedby="share-x-story-south-korea-agentic-ai-privacy-guide-count">South Korea tells companies they answer for what their AI agents do with personal data, even when a user clicked &#x27;approve&#x27;
+
+Sources: The Next Web, Yonhap, Chosun Biz; via The AI Gazette</textarea><p class="share-count" id="share-x-story-south-korea-agentic-ai-privacy-guide-count">209 of 280 characters, link counted as 23; X adds the link after the text.</p><p class="share-actions"><a class="share-post-x" href="https://x.com/intent/post?text=South%20Korea%20tells%20companies%20they%20answer%20for%20what%20their%20AI%20agents%20do%20with%20personal%20data%2C%20even%20when%20a%20user%20clicked%20%27approve%27%0A%0ASources%3A%20The%20Next%20Web%2C%20Yonhap%2C%20Chosun%20Biz%3B%20via%20The%20AI%20Gazette&amp;url=https%3A%2F%2Fluongnv.com%2Fnews%2Freports%2F2026-12-28-afternoon.html%23story-south-korea-agentic-ai-privacy-guide" target="_blank" rel="noopener noreferrer">Post on X</a> &middot; <a class="share-copy-x" href="https://luongnv.com/news/reports/2026-12-28-afternoon.html#story-south-korea-agentic-ai-privacy-guide">Copy X draft</a></p></div><div class="share-field"><label for="share-li-story-south-korea-agentic-ai-privacy-guide">Draft for LinkedIn</label><textarea id="share-li-story-south-korea-agentic-ai-privacy-guide" class="share-text share-text-li" rows="12">South Korea tells companies they answer for what their AI agents do with personal data, even when a user clicked &#x27;approve&#x27;
+
+→ South Korea&#x27;s Personal Information Protection Commission on Monday published a guide to AI agents, the tools that book, shop and send messages for people.
+
+https://luongnv.com/news/reports/2026-12-28-afternoon.html#story-south-korea-agentic-ai-privacy-guide
+Sources: The Next Web, Yonhap, Chosun Biz; via The AI Gazette
+#AI #AINews</textarea><p class="share-actions"><a class="share-post-li" href="https://www.linkedin.com/feed/?shareActive=true&amp;text=South%20Korea%20tells%20companies%20they%20answer%20for%20what%20their%20AI%20agents%20do%20with%20personal%20data%2C%20even%20when%20a%20user%20clicked%20%27approve%27%0A%0A%E2%86%92%20South%20Korea%27s%20Personal%20Information%20Protection%20Commission%20on%20Monday%20published%20a%20guide%20to%20AI%20agents%2C%20the%20tools%20that%20book%2C%20shop%20and%20send%20messages%20for%20people.%0A%0Ahttps%3A%2F%2Fluongnv.com%2Fnews%2Freports%2F2026-12-28-afternoon.html%23story-south-korea-agentic-ai-privacy-guide%0ASources%3A%20The%20Next%20Web%2C%20Yonhap%2C%20Chosun%20Biz%3B%20via%20The%20AI%20Gazette%0A%23AI%20%23AINews" target="_blank" rel="noopener noreferrer">Post on LinkedIn</a> &middot; <a class="share-copy-li" href="https://luongnv.com/news/reports/2026-12-28-afternoon.html#story-south-korea-agentic-ai-privacy-guide">Copy LinkedIn draft</a></p></div><p class="share-actions"><a class="share-copy-link" href="https://luongnv.com/news/reports/2026-12-28-afternoon.html#story-south-korea-agentic-ai-privacy-guide">Copy link</a></p><p class="share-status" aria-live="polite"></p></div></details></article></div><div class="cell"><article class="dispatch fresh-new" id="story-china-ai-law-first-reading" aria-labelledby="h-china-ai-law-first-reading"><p class="kicker"><span class="section-name">Industry &amp; policy</span> <span class="freshness">New</span></p><h3 id="h-china-ai-law-first-reading">China&#x27;s legislature starts work on a comprehensive AI law: 81 articles, special rules for &#x27;critical AI&#x27; and liability for safety failures</h3><p class="dates"><span class="label">Published:</span> <time datetime="2026-12-28">28 Dec 2026</time></p><div class="story-body"><p>China&#x27;s draft Artificial Intelligence Law was submitted on Monday to the Standing Committee of the National People&#x27;s Congress for its <mark class="hl">first reading</mark>, the state news agency Xinhua reports. It calls the draft foundational and comprehensive, with <mark class="hl">six chapters and 81 articles</mark>. The committee&#x27;s session runs until Thursday.</p><p>The draft would sort AI into tiers and categories for regulation, set general rules on ethics and safety, and add <mark class="hl">special provisions for &#x27;critical AI&#x27;</mark>. It would create a national coordination body and a system for managing safety risks over the whole life of an AI system.</p><p>It also sets out <mark class="hl">legal liability</mark> for failing to meet safety duties, for causing safety risks or serious harm, and for acts that endanger the security of AI itself. The same text promises more support for research and industry, and asks for studies of AI&#x27;s effects on society.</p><p>This paper reported on 26 December that China&#x27;s data regulator wants faster rules on using data to train AI. Monday&#x27;s draft is the broader law that such sector rules would sit beneath.</p></div><aside class="analysis" aria-label="Analysis"><p><span class="label">Analysis &mdash; why it matters.</span> Analysis: a single law would put general duties and penalties over a field China has governed mainly with narrower rules. The decisive question for developers is <mark class="hl">which systems count as &#x27;critical&#x27;</mark>, and Xinhua&#x27;s summary does not say.</p></aside><p class="caveat"><span class="label">Caveat.</span> <mark class="hl">The draft text was not published</mark> with Xinhua&#x27;s report, which gives no definition of &#x27;critical AI&#x27;, no size of penalties and no date for a vote. &#x27;Critical AI&#x27; is our translation of the Chinese report; Xinhua&#x27;s English version says &#x27;key AI technologies&#x27;. A first reading is an early step, and the text can change.</p><section class="sources" aria-label="Sources"><p class="label">Sources</p><ol><li><a class="source-link" data-source-type="primary" href="https://www.news.cn/politics/20261228/cecb266678354c819fd48d442d3c0a62/c.html" rel="noopener noreferrer">Xinhua: Draft AI law submitted to the NPC Standing Committee for first reading (in Chinese)</a> <span class="source-meta">(primary source) <span class="label">Checked:</span> <time datetime="2026-12-28T16:04:31+01:00">28 Dec 2026, 16:04 CET</time></span></li><li><a class="source-link" data-source-type="primary" href="https://english.news.cn/20261228/4bca4c36ca1e419ea215b8d95c5b98c7/c.html" rel="noopener noreferrer">Xinhua: China&#x27;s top legislature mulls draft AI law</a> <span class="source-meta">(primary source) <span class="label">Checked:</span> <time datetime="2026-12-28T16:09:35+01:00">28 Dec 2026, 16:09 CET</time></span></li><li><a class="source-link" data-source-type="primary" href="https://english.news.cn/20261228/29c00ff8e5164db5a8206b3dddacbcd9/c.html" rel="noopener noreferrer">Xinhua: China seeks to steer AI development, strengthen safety governance through new legislation</a> <span class="source-meta">(primary source) <span class="label">Checked:</span> <time datetime="2026-12-28T16:04:32+01:00">28 Dec 2026, 16:04 CET</time></span></li><li><a class="source-link" data-source-type="reporting" href="https://aa.com.tr/en/economy/china-unveils-landmark-draft-law-on-artificial-intelligence/4173228" rel="noopener noreferrer">Anadolu: China unveils landmark draft law on artificial intelligence</a> <span class="source-meta">(reporting) <span class="label">Checked:</span> <time datetime="2026-12-28T16:09:36+01:00">28 Dec 2026, 16:09 CET</time></span></li></ol></section><details class="share share-drafts" data-permalink="https://luongnv.com/news/reports/2026-12-28-afternoon.html#story-china-ai-law-first-reading"><summary>Share</summary><div class="share-panel"><div class="share-field"><label for="share-x-story-china-ai-law-first-reading">Draft for X</label><textarea id="share-x-story-china-ai-law-first-reading" class="share-text share-text-x" rows="9" aria-describedby="share-x-story-china-ai-law-first-reading-count">China&#x27;s legislature starts work on a comprehensive AI law: 81 articles, special rules for &#x27;critical AI&#x27; and liability for safety failures
+
+→ The committee&#x27;s session runs until Thursday.
+
+Sources: Xinhua, Anadolu; via The AI Gazette</textarea><p class="share-count" id="share-x-story-china-ai-law-first-reading-count">256 of 280 characters, link counted as 23; X adds the link after the text.</p><p class="share-actions"><a class="share-post-x" href="https://x.com/intent/post?text=China%27s%20legislature%20starts%20work%20on%20a%20comprehensive%20AI%20law%3A%2081%20articles%2C%20special%20rules%20for%20%27critical%20AI%27%20and%20liability%20for%20safety%20failures%0A%0A%E2%86%92%20The%20committee%27s%20session%20runs%20until%20Thursday.%0A%0ASources%3A%20Xinhua%2C%20Anadolu%3B%20via%20The%20AI%20Gazette&amp;url=https%3A%2F%2Fluongnv.com%2Fnews%2Freports%2F2026-12-28-afternoon.html%23story-china-ai-law-first-reading" target="_blank" rel="noopener noreferrer">Post on X</a> &middot; <a class="share-copy-x" href="https://luongnv.com/news/reports/2026-12-28-afternoon.html#story-china-ai-law-first-reading">Copy X draft</a></p></div><div class="share-field"><label for="share-li-story-china-ai-law-first-reading">Draft for LinkedIn</label><textarea id="share-li-story-china-ai-law-first-reading" class="share-text share-text-li" rows="12">China&#x27;s legislature starts work on a comprehensive AI law: 81 articles, special rules for &#x27;critical AI&#x27; and liability for safety failures
+
+→ China&#x27;s draft Artificial Intelligence Law was submitted on Monday to the Standing Committee of the National People&#x27;s Congress for its first reading, the state news agency Xinhua reports.
+
+https://luongnv.com/news/reports/2026-12-28-afternoon.html#story-china-ai-law-first-reading
+Sources: Xinhua, Anadolu; via The AI Gazette
+#AI #AINews</textarea><p class="share-actions"><a class="share-post-li" href="https://www.linkedin.com/feed/?shareActive=true&amp;text=China%27s%20legislature%20starts%20work%20on%20a%20comprehensive%20AI%20law%3A%2081%20articles%2C%20special%20rules%20for%20%27critical%20AI%27%20and%20liability%20for%20safety%20failures%0A%0A%E2%86%92%20China%27s%20draft%20Artificial%20Intelligence%20Law%20was%20submitted%20on%20Monday%20to%20the%20Standing%20Committee%20of%20the%20National%20People%27s%20Congress%20for%20its%20first%20reading%2C%20the%20state%20news%20agency%20Xinhua%20reports.%0A%0Ahttps%3A%2F%2Fluongnv.com%2Fnews%2Freports%2F2026-12-28-afternoon.html%23story-china-ai-law-first-reading%0ASources%3A%20Xinhua%2C%20Anadolu%3B%20via%20The%20AI%20Gazette%0A%23AI%20%23AINews" target="_blank" rel="noopener noreferrer">Post on LinkedIn</a> &middot; <a class="share-copy-li" href="https://luongnv.com/news/reports/2026-12-28-afternoon.html#story-china-ai-law-first-reading">Copy LinkedIn draft</a></p></div><p class="share-actions"><a class="share-copy-link" href="https://luongnv.com/news/reports/2026-12-28-afternoon.html#story-china-ai-law-first-reading">Copy link</a></p><p class="share-status" aria-live="polite"></p></div></details></article></div><div class="cell"><article class="dispatch fresh-updated" id="story-nvidia-huang-spy-report" aria-labelledby="h-nvidia-huang-spy-report"><p class="kicker"><span class="section-name">Industry &amp; policy</span> <span class="freshness">Updated</span></p><h3 id="h-nvidia-huang-spy-report">UPDATE: Singapore charges Megaspeed with conspiring to move 576 servers holding Nvidia chips, worth about $162 million</h3><p class="dates"><span class="label">Published:</span> <time datetime="2026-12-28">28 Dec 2026</time></p><div class="story-body"><p>Update to this paper&#x27;s 24 December afternoon story, when a court list showed that two charges were coming but not what they alleged. On Monday Singapore charged Megaspeed International with conspiring with another firm, Aperia International, to illegally transfer <mark class="hl">576 servers with Nvidia chips</mark> to a third, Superphi. The police value them at <mark class="hl">about US$161.84 million</mark>.</p><p>The charges cover January to May 2024 and treat the servers as proceeds of crime, CNA reports. Aperia is alleged to have sold Superphi 512 Dell servers and 64 Asus servers, all with <mark class="hl">Nvidia&#x27;s H800 chips</mark>. Aperia and a sister company were charged earlier this year with making false declarations when they bought the machines.</p><p>Megaspeed is the <mark class="hl">seventh company charged</mark>, alongside five people. Its lawyer asked for eight weeks to study the charges, and the next hearing is set for <mark class="hl">22 February</mark>, Investing.com reports, citing Bloomberg.</p></div><aside class="analysis" aria-label="Analysis"><p><span class="label">Analysis &mdash; why it matters.</span> Analysis: this is the first criminal case against the company itself, and it rests on Singapore&#x27;s law on criminal proceeds. It therefore <mark class="hl">does not test whether chips reached China</mark>, the question driving the US inquiries.</p></aside><p class="caveat"><span class="label">Caveat.</span> <mark class="hl">These are allegations</mark>. Megaspeed has entered no plea and has previously denied wrongdoing. The police statement does not say where the servers went after Superphi. The maximum fine per charge is S$1 million or twice the proceeds, whichever is higher.</p><section class="sources" aria-label="Sources"><p class="label">Sources</p><ol><li><a class="source-link" data-source-type="primary" href="https://www.police.gov.sg/media-hub/news/2026/12/20261228_megaspeed_international_pte_ltd_charged_for_conspiring_to_illegally_transfer_servers_containing_nvidia_chips_which_were_benefits_of_criminal_conduct" rel="noopener noreferrer">Singapore Police Force: Megaspeed International charged</a> <span class="source-meta">(primary source) <span class="label">Checked:</span> <time datetime="2026-12-28T16:04:32+01:00">28 Dec 2026, 16:04 CET</time></span></li><li><a class="source-link" data-source-type="reporting" href="https://www.channelnewsasia.com/singapore/nvidia-megaspeed-charged-alleged-criminal-proceeds-6738441" rel="noopener noreferrer">CNA: Megaspeed charged with conspiring to transfer servers containing Nvidia chips</a> <span class="source-meta">(reporting) <span class="label">Checked:</span> <time datetime="2026-12-28T16:04:33+01:00">28 Dec 2026, 16:04 CET</time></span></li><li><a class="source-link" data-source-type="reporting" href="https://www.aljazeera.com/economy/2026/12/28/singapore-charges-megaspeed-with-illegally-transferring-nvidia-chips" rel="noopener noreferrer">Al Jazeera: Singapore charges Megaspeed with illegally transferring Nvidia chips</a> <span class="source-meta">(reporting) <span class="label">Checked:</span> <time datetime="2026-12-28T16:04:33+01:00">28 Dec 2026, 16:04 CET</time></span></li><li><a class="source-link" data-source-type="reporting" href="https://ca.finance.yahoo.com/news/singapore-charges-megaspeed-over-alleged-034412348.html" rel="noopener noreferrer">Investing.com on Yahoo Finance: Singapore charges Megaspeed over alleged handling of criminal proceeds</a> <span class="source-meta">(reporting) <span class="label">Checked:</span> <time datetime="2026-12-28T16:04:33+01:00">28 Dec 2026, 16:04 CET</time></span></li></ol></section><details class="share share-drafts" data-permalink="https://luongnv.com/news/reports/2026-12-28-afternoon.html#story-nvidia-huang-spy-report"><summary>Share</summary><div class="share-panel"><div class="share-field"><label for="share-x-story-nvidia-huang-spy-report">Draft for X</label><textarea id="share-x-story-nvidia-huang-spy-report" class="share-text share-text-x" rows="9" aria-describedby="share-x-story-nvidia-huang-spy-report-count">UPDATE: Singapore charges Megaspeed with conspiring to move 576 servers holding Nvidia chips, worth about $162 million
+
+Sources: Singapore Police Force, CNA, Al Jazeera; via The AI Gazette</textarea><p class="share-count" id="share-x-story-nvidia-huang-spy-report-count">212 of 280 characters, link counted as 23; X adds the link after the text.</p><p class="share-actions"><a class="share-post-x" href="https://x.com/intent/post?text=UPDATE%3A%20Singapore%20charges%20Megaspeed%20with%20conspiring%20to%20move%20576%20servers%20holding%20Nvidia%20chips%2C%20worth%20about%20%24162%20million%0A%0ASources%3A%20Singapore%20Police%20Force%2C%20CNA%2C%20Al%20Jazeera%3B%20via%20The%20AI%20Gazette&amp;url=https%3A%2F%2Fluongnv.com%2Fnews%2Freports%2F2026-12-28-afternoon.html%23story-nvidia-huang-spy-report" target="_blank" rel="noopener noreferrer">Post on X</a> &middot; <a class="share-copy-x" href="https://luongnv.com/news/reports/2026-12-28-afternoon.html#story-nvidia-huang-spy-report">Copy X draft</a></p></div><div class="share-field"><label for="share-li-story-nvidia-huang-spy-report">Draft for LinkedIn</label><textarea id="share-li-story-nvidia-huang-spy-report" class="share-text share-text-li" rows="12">UPDATE: Singapore charges Megaspeed with conspiring to move 576 servers holding Nvidia chips, worth about $162 million
+
+→ On Monday Singapore charged Megaspeed International with conspiring with another firm, Aperia International, to illegally transfer 576 servers with Nvidia chips to a third, Superphi.
+
+https://luongnv.com/news/reports/2026-12-28-afternoon.html#story-nvidia-huang-spy-report
+Sources: Singapore Police Force, CNA, Al Jazeera; via The AI Gazette
+#AI #AINews</textarea><p class="share-actions"><a class="share-post-li" href="https://www.linkedin.com/feed/?shareActive=true&amp;text=UPDATE%3A%20Singapore%20charges%20Megaspeed%20with%20conspiring%20to%20move%20576%20servers%20holding%20Nvidia%20chips%2C%20worth%20about%20%24162%20million%0A%0A%E2%86%92%20On%20Monday%20Singapore%20charged%20Megaspeed%20International%20with%20conspiring%20with%20another%20firm%2C%20Aperia%20International%2C%20to%20illegally%20transfer%20576%20servers%20with%20Nvidia%20chips%20to%20a%20third%2C%20Superphi.%0A%0Ahttps%3A%2F%2Fluongnv.com%2Fnews%2Freports%2F2026-12-28-afternoon.html%23story-nvidia-huang-spy-report%0ASources%3A%20Singapore%20Police%20Force%2C%20CNA%2C%20Al%20Jazeera%3B%20via%20The%20AI%20Gazette%0A%23AI%20%23AINews" target="_blank" rel="noopener noreferrer">Post on LinkedIn</a> &middot; <a class="share-copy-li" href="https://luongnv.com/news/reports/2026-12-28-afternoon.html#story-nvidia-huang-spy-report">Copy LinkedIn draft</a></p></div><p class="share-actions"><a class="share-copy-link" href="https://luongnv.com/news/reports/2026-12-28-afternoon.html#story-nvidia-huang-spy-report">Copy link</a></p><p class="share-status" aria-live="polite"></p></div></details></article></div><div class="cell"><article class="dispatch fresh-updated" id="story-openai-q4-revenue-shortfall" aria-labelledby="h-openai-q4-revenue-shortfall"><p class="kicker"><span class="section-name">Industry &amp; policy</span> <span class="freshness">Updated</span></p><h3 id="h-openai-q4-revenue-shortfall">UPDATE: OpenAI missed its fourth-quarter targets and burned $13.5 billion in its latest quarter, the FT reports, and its cloud suppliers&#x27; shares slip</h3><p class="dates"><span class="label">Published:</span> <time datetime="2026-12-28">28 Dec 2026</time></p><div class="story-body"><p>Update to this paper&#x27;s 4 and 14 December stories, which carried Wall Street Journal reports of stalled revenue and missed November targets. The Financial Times now reports that OpenAI&#x27;s <mark class="hl">fourth-quarter results fell short</mark> of its internal targets and that it burned <mark class="hl">$13.5 billion in cash</mark> in the latest quarter, according to Investing.com&#x27;s summary.</p><p>Growth has slowed since annualised revenue reached $50 billion in the summer, the FT says, citing people familiar with the matter. President Greg Brockman has told staff that <mark class="hl">revenue and efficiency now come before user numbers</mark>. OpenAI plans more advertising, customised models and possibly chip sales, and aims to list its shares in the first half of 2027.</p><p>Before US markets opened on Monday, CoreWeave was down 5.6%, Nebius 5.1% and Oracle 3.6%, Stocktwits reported. It noted that the chip-export bill and the US strike on Cuba were also weighing on shares.</p></div><aside class="analysis" aria-label="Analysis"><p><span class="label">Analysis &mdash; why it matters.</span> Analysis: OpenAI plans to spend about $600 billion on computing by 2030, so a shortfall <mark class="hl">spreads to the companies building for it</mark>. The new detail is the size of the quarterly cash burn.</p></aside><p class="caveat"><span class="label">Caveat.</span> <mark class="hl">The FT article is paywalled and was not read</mark>; this story relies on two summaries of it. The FT&#x27;s sources are unnamed, the size of the miss is not given, and neither summary carries a comment from OpenAI. The share prices are from before the market opened.</p><aside class="quotes" aria-label="Community reaction"><p class="label">Community reaction (opinion, not verified fact)</p><blockquote><p>&ldquo;How can the market punish $NBIS, $ORCL and $CRWV equally when one of them has virtually NO direct exposure to OpenAI?&rdquo;</p><p class="attribution">&mdash; <a href="https://x.com/AlphaMetrics_1/status/2137494024269209731" rel="noopener noreferrer">Alpha Metrics (@AlphaMetrics_1)</a></p></blockquote></aside><section class="sources" aria-label="Sources"><p class="label">Sources</p><ol><li><a class="source-link" data-source-type="reporting" href="https://finance.yahoo.com/technology/ai/articles/openai-revenue-growth-slows-q4-054830540.html" rel="noopener noreferrer">Investing.com on Yahoo Finance: OpenAI revenue growth slows as Q4 results miss targets, FT reports</a> <span class="source-meta">(reporting) <span class="label">Checked:</span> <time datetime="2026-12-28T16:04:33+01:00">28 Dec 2026, 16:04 CET</time></span></li><li><a class="source-link" data-source-type="reporting" href="https://finance.yahoo.com/markets/stocks/articles/crwv-nbis-orcl-openai-suppliers-090457679.html" rel="noopener noreferrer">Stocktwits on Yahoo Finance: OpenAI suppliers fall premarket</a> <span class="source-meta">(reporting) <span class="label">Checked:</span> <time datetime="2026-12-28T16:04:34+01:00">28 Dec 2026, 16:04 CET</time></span></li><li><a class="source-link" data-source-type="community" href="https://x.com/AlphaMetrics_1/status/2137494024269209731" rel="noopener noreferrer">Alpha Metrics on X</a> <span class="source-meta">(community) <span class="label">Checked:</span> <time datetime="2026-12-28T16:03:46+01:00">28 Dec 2026, 16:03 CET</time></span></li></ol></section><details class="share share-drafts" data-permalink="https://luongnv.com/news/reports/2026-12-28-afternoon.html#story-openai-q4-revenue-shortfall"><summary>Share</summary><div class="share-panel"><div class="share-field"><label for="share-x-story-openai-q4-revenue-shortfall">Draft for X</label><textarea id="share-x-story-openai-q4-revenue-shortfall" class="share-text share-text-x" rows="9" aria-describedby="share-x-story-openai-q4-revenue-shortfall-count">UPDATE: OpenAI missed its fourth-quarter targets and burned $13.5 billion in its latest quarter, the FT reports, and its cloud suppliers&#x27; shares slip
+
+Source: Investing.com on Yahoo Finance; via The AI Gazette</textarea><p class="share-count" id="share-x-story-openai-q4-revenue-shortfall-count">233 of 280 characters, link counted as 23; X adds the link after the text.</p><p class="share-actions"><a class="share-post-x" href="https://x.com/intent/post?text=UPDATE%3A%20OpenAI%20missed%20its%20fourth-quarter%20targets%20and%20burned%20%2413.5%20billion%20in%20its%20latest%20quarter%2C%20the%20FT%20reports%2C%20and%20its%20cloud%20suppliers%27%20shares%20slip%0A%0ASource%3A%20Investing.com%20on%20Yahoo%20Finance%3B%20via%20The%20AI%20Gazette&amp;url=https%3A%2F%2Fluongnv.com%2Fnews%2Freports%2F2026-12-28-afternoon.html%23story-openai-q4-revenue-shortfall" target="_blank" rel="noopener noreferrer">Post on X</a> &middot; <a class="share-copy-x" href="https://luongnv.com/news/reports/2026-12-28-afternoon.html#story-openai-q4-revenue-shortfall">Copy X draft</a></p></div><div class="share-field"><label for="share-li-story-openai-q4-revenue-shortfall">Draft for LinkedIn</label><textarea id="share-li-story-openai-q4-revenue-shortfall" class="share-text share-text-li" rows="12">UPDATE: OpenAI missed its fourth-quarter targets and burned $13.5 billion in its latest quarter, the FT reports, and its cloud suppliers&#x27; shares slip
+
+→ Growth has slowed since annualised revenue reached $50 billion in the summer, the FT says, citing people familiar with the matter.
+
+https://luongnv.com/news/reports/2026-12-28-afternoon.html#story-openai-q4-revenue-shortfall
+Source: Investing.com on Yahoo Finance; via The AI Gazette
+#AI #AINews</textarea><p class="share-actions"><a class="share-post-li" href="https://www.linkedin.com/feed/?shareActive=true&amp;text=UPDATE%3A%20OpenAI%20missed%20its%20fourth-quarter%20targets%20and%20burned%20%2413.5%20billion%20in%20its%20latest%20quarter%2C%20the%20FT%20reports%2C%20and%20its%20cloud%20suppliers%27%20shares%20slip%0A%0A%E2%86%92%20Growth%20has%20slowed%20since%20annualised%20revenue%20reached%20%2450%20billion%20in%20the%20summer%2C%20the%20FT%20says%2C%20citing%20people%20familiar%20with%20the%20matter.%0A%0Ahttps%3A%2F%2Fluongnv.com%2Fnews%2Freports%2F2026-12-28-afternoon.html%23story-openai-q4-revenue-shortfall%0ASource%3A%20Investing.com%20on%20Yahoo%20Finance%3B%20via%20The%20AI%20Gazette%0A%23AI%20%23AINews" target="_blank" rel="noopener noreferrer">Post on LinkedIn</a> &middot; <a class="share-copy-li" href="https://luongnv.com/news/reports/2026-12-28-afternoon.html#story-openai-q4-revenue-shortfall">Copy LinkedIn draft</a></p></div><p class="share-actions"><a class="share-copy-link" href="https://luongnv.com/news/reports/2026-12-28-afternoon.html#story-openai-q4-revenue-shortfall">Copy link</a></p><p class="share-status" aria-live="polite"></p></div></details></article></div><div class="cell"><article class="dispatch fresh-new" id="story-china-state-banks-ai-cyber-budgets" aria-labelledby="h-china-state-banks-ai-cyber-budgets"><p class="kicker"><span class="section-name">Industry &amp; policy</span> <span class="freshness">New</span></p><h3 id="h-china-state-banks-ai-cyber-budgets">China&#x27;s biggest state banks will raise cybersecurity budgets by 10% to 15% as AI-assisted hacking spreads, Reuters reports</h3><p class="dates"><span class="label">Published:</span> <time datetime="2026-12-28T08:49:55Z">28 Dec 2026, 09:49 CET</time></p><div class="story-body"><p>Industrial and Commercial Bank of China, Agricultural Bank of China and China Construction Bank plan to raise cybersecurity spending <mark class="hl">by around 10% to 15% in 2027</mark>, two people with knowledge of the matter told Reuters. Another, unnamed, bank plans to lift its budget for AI-related security by more than 50%, from a low base.</p><p>The money is for stricter identity checks, for protecting links to outside suppliers&#x27; software and for <mark class="hl">trials of quantum-resistant encryption</mark>. Staff at big state lenders have been told not to use models from foreign firms such as OpenAI and Anthropic, two sources said; the banks run Chinese models on their own servers.</p><p>The plans follow a breach that Caixin reported on Saturday: hackers using AI tools got into settlement accounts linked to <mark class="hl">more than 50 Chinese payment firms</mark>, and one business lost millions of yuan. One of Reuters&#x27; sources confirmed that report. Caixin called it mainland China&#x27;s first case in a wave of AI-assisted attacks on financial firms since late September.</p></div><aside class="analysis" aria-label="Analysis"><p><span class="label">Analysis &mdash; why it matters.</span> Analysis: this paper reported on 24 December Microsoft&#x27;s estimate that one AI-run campaign against 25 financial targets cost about $30. Attacks that cheap <mark class="hl">change the sums for defenders</mark>, even in a system the banks had thought was shielded by home-grown software.</p></aside><p class="caveat"><span class="label">Caveat.</span> <mark class="hl">The sources are anonymous</mark>, and the three banks and the regulators did not immediately respond to Reuters. How the hackers used AI against the payment firms is not explained. Caixin&#x27;s own article was seen only as a subscriber preview, so its findings are given as Reuters reports them.</p><section class="sources" aria-label="Sources"><p class="label">Sources</p><ol><li><a class="source-link" data-source-type="reporting" href="https://finance.yahoo.com/technology/ai/articles/exclusive-chinese-banks-raise-cybersecurity-084955943.html" rel="noopener noreferrer">Reuters on Yahoo Finance: Chinese banks to raise cybersecurity spending in 2027 as AI hacking fears mount</a> <span class="source-meta">(reporting) <span class="label">Checked:</span> <time datetime="2026-12-28T16:04:34+01:00">28 Dec 2026, 16:04 CET</time></span></li></ol></section><details class="share share-drafts" data-permalink="https://luongnv.com/news/reports/2026-12-28-afternoon.html#story-china-state-banks-ai-cyber-budgets"><summary>Share</summary><div class="share-panel"><div class="share-field"><label for="share-x-story-china-state-banks-ai-cyber-budgets">Draft for X</label><textarea id="share-x-story-china-state-banks-ai-cyber-budgets" class="share-text share-text-x" rows="9" aria-describedby="share-x-story-china-state-banks-ai-cyber-budgets-count">China&#x27;s biggest state banks will raise cybersecurity budgets by 10% to 15% as AI-assisted hacking spreads, Reuters reports
+
+→ One of Reuters&#x27; sources confirmed that report.
+
+Source: Reuters on Yahoo Finance; via The AI Gazette</textarea><p class="share-count" id="share-x-story-china-state-banks-ai-cyber-budgets-count">251 of 280 characters, link counted as 23; X adds the link after the text.</p><p class="share-actions"><a class="share-post-x" href="https://x.com/intent/post?text=China%27s%20biggest%20state%20banks%20will%20raise%20cybersecurity%20budgets%20by%2010%25%20to%2015%25%20as%20AI-assisted%20hacking%20spreads%2C%20Reuters%20reports%0A%0A%E2%86%92%20One%20of%20Reuters%27%20sources%20confirmed%20that%20report.%0A%0ASource%3A%20Reuters%20on%20Yahoo%20Finance%3B%20via%20The%20AI%20Gazette&amp;url=https%3A%2F%2Fluongnv.com%2Fnews%2Freports%2F2026-12-28-afternoon.html%23story-china-state-banks-ai-cyber-budgets" target="_blank" rel="noopener noreferrer">Post on X</a> &middot; <a class="share-copy-x" href="https://luongnv.com/news/reports/2026-12-28-afternoon.html#story-china-state-banks-ai-cyber-budgets">Copy X draft</a></p></div><div class="share-field"><label for="share-li-story-china-state-banks-ai-cyber-budgets">Draft for LinkedIn</label><textarea id="share-li-story-china-state-banks-ai-cyber-budgets" class="share-text share-text-li" rows="12">China&#x27;s biggest state banks will raise cybersecurity budgets by 10% to 15% as AI-assisted hacking spreads, Reuters reports
+
+→ The money is for stricter identity checks, for protecting links to outside suppliers&#x27; software and for trials of quantum-resistant encryption.
+→ One of Reuters&#x27; sources confirmed that report.
+
+https://luongnv.com/news/reports/2026-12-28-afternoon.html#story-china-state-banks-ai-cyber-budgets
+Source: Reuters on Yahoo Finance; via The AI Gazette
+#AI #AINews</textarea><p class="share-actions"><a class="share-post-li" href="https://www.linkedin.com/feed/?shareActive=true&amp;text=China%27s%20biggest%20state%20banks%20will%20raise%20cybersecurity%20budgets%20by%2010%25%20to%2015%25%20as%20AI-assisted%20hacking%20spreads%2C%20Reuters%20reports%0A%0A%E2%86%92%20The%20money%20is%20for%20stricter%20identity%20checks%2C%20for%20protecting%20links%20to%20outside%20suppliers%27%20software%20and%20for%20trials%20of%20quantum-resistant%20encryption.%0A%E2%86%92%20One%20of%20Reuters%27%20sources%20confirmed%20that%20report.%0A%0Ahttps%3A%2F%2Fluongnv.com%2Fnews%2Freports%2F2026-12-28-afternoon.html%23story-china-state-banks-ai-cyber-budgets%0ASource%3A%20Reuters%20on%20Yahoo%20Finance%3B%20via%20The%20AI%20Gazette%0A%23AI%20%23AINews" target="_blank" rel="noopener noreferrer">Post on LinkedIn</a> &middot; <a class="share-copy-li" href="https://luongnv.com/news/reports/2026-12-28-afternoon.html#story-china-state-banks-ai-cyber-budgets">Copy LinkedIn draft</a></p></div><p class="share-actions"><a class="share-copy-link" href="https://luongnv.com/news/reports/2026-12-28-afternoon.html#story-china-state-banks-ai-cyber-budgets">Copy link</a></p><p class="share-status" aria-live="polite"></p></div></details></article></div></div></section>
+<section class="paper-section" aria-labelledby="bg-title"><h2 id="bg-title">Background &mdash; older or undated context</h2><p class="section-note">Earlier or undated items, carried for context only. They are not new reporting.</p><div class="grid-cols dispatches"><div class="cell"><article class="dispatch fresh-background is-background" id="story-riemann-8k-lean-training-data" aria-labelledby="h-riemann-8k-lean-training-data"><p class="kicker"><span class="section-name">Research</span> <span class="freshness">Background — older context</span></p><h3 id="h-riemann-8k-lean-training-data">BACKGROUND: Researchers mined the Claude-aided Riemann proof for training data and nearly doubled a small Qwen model&#x27;s score on a maths test</h3><p class="dates"><span class="label">Published:</span> <time datetime="2026-12-19">19 Dec 2026</time></p><div class="story-body"><p>Background: this preprint was submitted on 19 December and was widely discussed on Hacker News on Monday. Its authors turned the computer-checked proof of the Riemann hypothesis, which this paper covered from 20 to 26 November, into <mark class="hl">8,058 worked examples</mark> for training other models.</p><p>After training on them, the open-weight model <mark class="hl">Qwen3.8-27B</mark> solved 70.49% of the miniF2F test within four attempts, up from 39.34%, and 22.04% of the harder ProofNet, up from 8.60%. The authors say all three models they trained improved on all four tests.</p></div><aside class="analysis" aria-label="Analysis"><p><span class="label">Analysis &mdash; why it matters.</span> Analysis: if the result holds, every large proof a lab publishes also becomes <mark class="hl">training material for its rivals</mark>.</p></aside><p class="caveat"><span class="label">Caveat.</span> A <mark class="hl">preprint, not peer-reviewed</mark>, and the scores are the authors&#x27; own.</p><aside class="quotes" aria-label="Community reaction"><p class="label">Community reaction (opinion, not verified fact)</p><blockquote><p>&ldquo;Welp, there goes any chance of frontier labs now releasing lean proofs generated by their models.&rdquo;</p><p class="attribution">&mdash; <a href="https://news.ycombinator.com/item?id=51081039" rel="noopener noreferrer">pkoird on Hacker News</a></p></blockquote><blockquote><p>&ldquo;The fact that Qwen 3.8 27B is getting 70% on miniF2F is crazy. That was a hard benchmark two years ago.&rdquo;</p><p class="attribution">&mdash; <a href="https://news.ycombinator.com/item?id=51081771" rel="noopener noreferrer">vatsachak on Hacker News</a></p></blockquote></aside><section class="sources" aria-label="Sources"><p class="label">Sources</p><ol><li><a class="source-link" data-source-type="primary" href="https://arxiv.org/abs/2612.32252" rel="noopener noreferrer">arXiv: Riemann-8K, mining a Riemann hypothesis formalization for training data</a> <span class="source-meta">(primary source) <span class="label">Checked:</span> <time datetime="2026-12-28T16:04:43+01:00">28 Dec 2026, 16:04 CET</time></span></li><li><a class="source-link" data-source-type="primary" href="https://github.com/waltonfuture/Riemann-8K" rel="noopener noreferrer">GitHub: waltonfuture/Riemann-8K</a> <span class="source-meta">(primary source) <span class="label">Checked:</span> <time datetime="2026-12-28T16:04:44+01:00">28 Dec 2026, 16:04 CET</time></span></li><li><a class="source-link" data-source-type="community" href="https://news.ycombinator.com/item?id=51080492" rel="noopener noreferrer">Hacker News discussion</a> <span class="source-meta">(community) <span class="label">Checked:</span> <time datetime="2026-12-28T16:04:44+01:00">28 Dec 2026, 16:04 CET</time></span></li></ol></section><details class="share share-drafts" data-permalink="https://luongnv.com/news/reports/2026-12-28-afternoon.html#story-riemann-8k-lean-training-data"><summary>Share</summary><div class="share-panel"><div class="share-field"><label for="share-x-story-riemann-8k-lean-training-data">Draft for X</label><textarea id="share-x-story-riemann-8k-lean-training-data" class="share-text share-text-x" rows="9" aria-describedby="share-x-story-riemann-8k-lean-training-data-count">BACKGROUND: Researchers mined the Claude-aided Riemann proof for training data and nearly doubled a small Qwen model&#x27;s score on a maths test
+
+Sources: arXiv, GitHub; via The AI Gazette</textarea><p class="share-count" id="share-x-story-riemann-8k-lean-training-data-count">208 of 280 characters, link counted as 23; X adds the link after the text.</p><p class="share-actions"><a class="share-post-x" href="https://x.com/intent/post?text=BACKGROUND%3A%20Researchers%20mined%20the%20Claude-aided%20Riemann%20proof%20for%20training%20data%20and%20nearly%20doubled%20a%20small%20Qwen%20model%27s%20score%20on%20a%20maths%20test%0A%0ASources%3A%20arXiv%2C%20GitHub%3B%20via%20The%20AI%20Gazette&amp;url=https%3A%2F%2Fluongnv.com%2Fnews%2Freports%2F2026-12-28-afternoon.html%23story-riemann-8k-lean-training-data" target="_blank" rel="noopener noreferrer">Post on X</a> &middot; <a class="share-copy-x" href="https://luongnv.com/news/reports/2026-12-28-afternoon.html#story-riemann-8k-lean-training-data">Copy X draft</a></p></div><div class="share-field"><label for="share-li-story-riemann-8k-lean-training-data">Draft for LinkedIn</label><textarea id="share-li-story-riemann-8k-lean-training-data" class="share-text share-text-li" rows="12">BACKGROUND: Researchers mined the Claude-aided Riemann proof for training data and nearly doubled a small Qwen model&#x27;s score on a maths test
+
+https://luongnv.com/news/reports/2026-12-28-afternoon.html#story-riemann-8k-lean-training-data
+Sources: arXiv, GitHub; via The AI Gazette
+#AI #AINews</textarea><p class="share-actions"><a class="share-post-li" href="https://www.linkedin.com/feed/?shareActive=true&amp;text=BACKGROUND%3A%20Researchers%20mined%20the%20Claude-aided%20Riemann%20proof%20for%20training%20data%20and%20nearly%20doubled%20a%20small%20Qwen%20model%27s%20score%20on%20a%20maths%20test%0A%0Ahttps%3A%2F%2Fluongnv.com%2Fnews%2Freports%2F2026-12-28-afternoon.html%23story-riemann-8k-lean-training-data%0ASources%3A%20arXiv%2C%20GitHub%3B%20via%20The%20AI%20Gazette%0A%23AI%20%23AINews" target="_blank" rel="noopener noreferrer">Post on LinkedIn</a> &middot; <a class="share-copy-li" href="https://luongnv.com/news/reports/2026-12-28-afternoon.html#story-riemann-8k-lean-training-data">Copy LinkedIn draft</a></p></div><p class="share-actions"><a class="share-copy-link" href="https://luongnv.com/news/reports/2026-12-28-afternoon.html#story-riemann-8k-lean-training-data">Copy link</a></p><p class="share-status" aria-live="polite"></p></div></details></article></div></div></section>
+<section class="paper-section" aria-labelledby="kp-title"><h2 id="kp-title">Key patterns &mdash; editorial analysis</h2><div class="box"><ul><li>Asia set Monday&#x27;s rules: <mark class="hl">China opened debate on an AI law</mark>, South Korea spelled out who answers for AI agents, and Singapore took the Nvidia chip affair to criminal court.</li><li>Responsibility is moving to the operator: Seoul says a user&#x27;s click is no shield, and Beijing&#x27;s draft attaches <mark class="hl">legal liability to safety failures</mark>.</li><li>AI-assisted hacking is now <mark class="hl">a budget line</mark>: China&#x27;s largest banks are raising security spending after a breach that touched more than 50 payment firms.</li></ul></div></section>
+<section class="paper-section colophon" aria-labelledby="col-title"><h2 id="col-title">Source coverage &amp; colophon</h2><div class="grid-cols"><div class="cell"><div class="box"><h3>Collection engine</h3><dl><div><dt>Version</dt><dd>5.1.2</dd></div><div><dt>Ran this edition</dt><dd>yes</dd></div><div><dt>Engine look-back</dt><dd>2 days</dd></div></dl></div></div><div class="cell"><div class="box"><h3>Source status</h3><dl><div><dt>hackernews</dt><dd>ok (35 stories)</dd></div><div><dt>github</dt><dd>ok (8 items)</dd></div><div><dt>dev.to</dt><dd>ok (12 articles)</dd></div><div><dt>reddit</dt><dd>not reached (blocked): HTTP 403 on Reddit requests and an outage at the Arctic Shift archive, 0 items</dd></div><div><dt>youtube</dt><dd>not searched (yt-dlp not installed on this machine)</dd></div><div><dt>polymarket</dt><dd>not used: blocked in France (ANJ)</dd></div><div><dt>x</dt><dd>8 posts read via web search + public oEmbed (partial; not a full X search)</dd></div></dl></div></div><div class="cell"><div class="box"><h3>Coverage notes</h3><ul><li>Polymarket not used: blocked in France (ANJ).</li><li>X: 8 posts read via web search + public oEmbed (partial; not a full X search). One is quoted as a community reaction; none is the source for a fact.</li><li>Reddit not reached (blocked): the engine returned no Reddit items. This is not a quiet Reddit.</li><li>YouTube not searched.</li><li>Window widened from 05:37 (this morning&#x27;s edition) to 03:00 Paris on 28 December, about two and a half hours, for three official acts of Monday morning in Asia that no earlier edition carried: the first reading of China&#x27;s draft AI law (Xinhua&#x27;s report is stamped 03:09 Paris time), the charges against Megaspeed (court listing for 03:00) and South Korea&#x27;s guide on AI agents (released at 03:00).</li><li>Paywalled and not read: the Financial Times on OpenAI, and Caixin&#x27;s full article on the payment-firm breach (preview only). The South China Morning Post&#x27;s report on China&#x27;s AI law answered plain requests with HTTP 403 and is not cited. The Hacker News page answered HTTP 419; the thread was read through its public search API.</li><li>The engine finished (exit 0) with evidence from Hacker News, dev.to and GitHub. The six news stories came from a scan of news feeds and web searches, each checked against the pages cited. Five of the 16 news-feed searches and the VentureBeat feed were rate-limited (HTTP 429), and the Google DeepMind feed could not be parsed.</li><li>Considered but not carried: Beijing&#x27;s and Taipei&#x27;s replies to Trump on the chip-export bill (China&#x27;s foreign ministry repeated its pledge of countermeasures, and Taiwan rejected being called part of China; the bill&#x27;s status is as reported this morning), Satya Nadella&#x27;s essay asking whether AI will leave people better off (opinion), a report that Nvidia is reorganising its chip-testing group (Business Insider, not read), and SemiAnalysis&#x27;s count of 228 AI models released in the fourth quarter (seen only as a post).</li><li>Newsletter leads: Iris&#x27;s file for 28 December held nine leads, none with a source link. JFrog&#x27;s fake agent skills had already run, and GLM-5.4&#x27;s public model pages date from 1 December. The others were not verified and are not carried.</li></ul></div></div><div class="cell"><div class="box"><h3>Engine footer</h3><p class="engine-footer">---
+ All agents reported back!
+├─  HN: 35 stories │ 2,528 points │ 1,756 comments
+├─  dev.to: 12 articles │ 190 reactions │ 251 comments
+├─  GitHub: 8 items │ 4 reactions │ 20 comments
+---</p></div></div><div class="cell"><div class="box"><h3>This edition</h3><ul><li><a href="2026-12-28-afternoon.json" download>Exact input JSON</a></li><li><a href="2026-12-28-afternoon.md">Markdown text</a></li><li><a href="2026-12-28-afternoon.html">Permanent page</a></li></ul></div></div></div></section>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>The AI Gazette is a locally rendered digest. Each dispatch separates reported facts, labeled analysis and caveats, and cites the sources checked at the times shown. Background items are older or undated context, not new reporting.</p>
+<p>Rendered as static HTML with inline styles and one inline share-panel script; no cookies or analytics. Typefaces are requested from Google Fonts (fonts.googleapis.com, fonts.gstatic.com); if that request is blocked, Georgia, Times or another installed serif is used.</p>
+</div></footer>
+<script id="share-drafts">(function () {
+  "use strict";
+  var LIMIT = 280;
+  var LINK = 23;
+  var LIGHT = [[0x0000, 0x10FF], [0x2000, 0x200D], [0x2010, 0x201F], [0x2032, 0x2037]];
+  var URL_RE = /https?:\/\/[!-~]*[A-Za-z0-9\/\-_+=#&@]/gi;
+  function weight(text) {
+    var total = 0;
+    for (var i = 0; i < text.length; i += 1) {
+      var cp = text.codePointAt(i);
+      var light = false;
+      if (cp > 0xFFFF) { i += 1; }
+      for (var j = 0; j < LIGHT.length; j += 1) {
+        if (cp >= LIGHT[j][0] && cp <= LIGHT[j][1]) { light = true; }
+      }
+      total += light ? 1 : 2;
+    }
+    return total;
+  }
+  function xLength(text) {
+    var total = 0;
+    var pos = 0;
+    var m;
+    URL_RE.lastIndex = 0;
+    while ((m = URL_RE.exec(text)) !== null) {
+      total += weight(text.slice(pos, m.index)) + LINK;
+      pos = m.index + m[0].length;
+    }
+    return total + weight(text.slice(pos)) + 1 + LINK;
+  }
+  function countText(n) {
+    var over = n > LIMIT ? " \u2014 " + (n - LIMIT) + " over the limit" : "";
+    return n + " of " + LIMIT + " characters, link counted as " + LINK + over + "; X adds the link after the text.";
+  }
+  function enc(text) {
+    return encodeURIComponent(text).replace(/[!'()*]/g, function (c) {
+      return "%" + c.charCodeAt(0).toString(16).toUpperCase();
+    });
+  }
+  function wire(panel) {
+    var permalink = panel.getAttribute("data-permalink");
+    var xBox = panel.querySelector("textarea.share-text-x");
+    var liBox = panel.querySelector("textarea.share-text-li");
+    var xPost = panel.querySelector("a.share-post-x");
+    var liPost = panel.querySelector("a.share-post-li");
+    var count = panel.querySelector(".share-count");
+    var status = panel.querySelector(".share-status");
+    if (!permalink || !xBox || !liBox || !xPost || !liPost || !count || !status) { return; }
+    function announce(message) { status.textContent = message; }
+    function refresh() {
+      count.textContent = countText(xLength(xBox.value));
+      xPost.setAttribute("href", "https://x.com/intent/post?text=" + enc(xBox.value) + "&url=" + enc(permalink));
+      liPost.setAttribute("href", "https://www.linkedin.com/feed/?shareActive=true&text=" + enc(liBox.value));
+    }
+    function selectFallback(box, start, end) {
+      box.focus();
+      if (typeof start === "number") { box.setSelectionRange(start, end); } else { box.select(); }
+    }
+    function copy(text, done, failed) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () { announce(done); }, failed);
+      } else {
+        failed();
+      }
+    }
+    function copyDraft(text, box, done, failedMessage) {
+      copy(text, done, function () {
+        selectFallback(box);
+        announce(failedMessage || "Copy failed \u2014 the draft is selected; press Ctrl+C or Command+C.");
+      });
+    }
+    function on(selector, handler) {
+      var el = panel.querySelector(selector);
+      if (el) { el.addEventListener("click", handler); }
+    }
+    xBox.addEventListener("input", refresh);
+    liBox.addEventListener("input", refresh);
+    refresh();
+    on("a.share-post-x", refresh);
+    on("a.share-post-li", function () {
+      refresh();
+      copyDraft(liBox.value, liBox, "Copied the LinkedIn draft. If LinkedIn opens with an empty box, paste it there.",
+        "Copy failed \u2014 if LinkedIn opened empty, come back here: the draft is selected; press Ctrl+C or Command+C.");
+    });
+    on("a.share-copy-x", function (event) {
+      event.preventDefault();
+      copyDraft(xBox.value + "\n" + permalink, xBox, "Copied the X draft and the link.");
+    });
+    on("a.share-copy-li", function (event) {
+      event.preventDefault();
+      copyDraft(liBox.value, liBox, "Copied the LinkedIn draft.");
+    });
+    on("a.share-copy-link", function (event) {
+      event.preventDefault();
+      copy(permalink, "Copied the link.", function () {
+        var at = liBox.value.indexOf(permalink);
+        if (at >= 0) {
+          selectFallback(liBox, at, at + permalink.length);
+          announce("Copy failed \u2014 the link is selected in the LinkedIn draft; press Ctrl+C or Command+C.");
+        } else {
+          announce("Copy failed \u2014 copy the link by hand: " + permalink);
+        }
+      });
+    });
+  }
+  var panels = document.querySelectorAll("details.share-drafts");
+  for (var k = 0; k < panels.length; k += 1) { wire(panels[k]); }
+}());</script>
+</body>
+</html>
