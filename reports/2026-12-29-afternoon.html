@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The AI Gazette — Afternoon edition, Tuesday 29 December 2026</title>
+<meta name="description" content="Afternoon edition of The AI Gazette, issue 2026-12-29-afternoon.">
+<meta name="referrer" content="no-referrer">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&amp;family=Playfair+Display:wght@700;900&amp;family=UnifrakturMaguntia&amp;display=swap">
+<style>
+:root {
+  --paper: #f4ecd8;
+  --ink: #1a1a1a;
+  --font-masthead: "UnifrakturMaguntia", "Old English Text MT", "Goudy Text MT", "Playfair Display", Georgia, "Times New Roman", Times, serif;
+  --font-display: "Playfair Display", Georgia, "Times New Roman", Times, serif;
+  --font-body: "Old Standard TT", Georgia, "Times New Roman", Times, serif;
+  --gutter: 12px;
+  --half-gap: 12px;
+  color-scheme: light;
+}
+*, *::before, *::after { box-sizing: border-box; border-radius: 0; box-shadow: none; text-shadow: none; }
+html { background: #f4ecd8; color: #1a1a1a; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body {
+  margin: 0; width: 100%; background: var(--paper); color: var(--ink);
+  font-family: var(--font-body); font-size: 1.0625rem; line-height: 1.35;
+  overflow-wrap: break-word;
+}
+a { color: var(--ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 2px; }
+a:hover { text-decoration-thickness: 2px; }
+a:focus, a:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+h1, h2, h3 { font-family: var(--font-display); font-weight: 700; line-height: 1.12; margin: 0; hyphens: manual; }
+p, ul, ol, dl, dd, blockquote, figure { margin: 0; }
+main p, main li, main dd, .site-footer p { text-align: justify; hyphens: auto; -webkit-hyphens: auto; orphans: 3; widows: 3; }
+.wrap { width: 100%; max-width: none; margin: 0; padding: 0 var(--gutter); }
+.skip-link { position: absolute; left: 8px; top: -200px; background: var(--paper); color: var(--ink); border: 1px solid var(--ink); padding: 4px 10px; font-weight: 700; }
+.skip-link:focus { top: 8px; }
+.label { font-variant: small-caps; font-weight: 700; letter-spacing: 0.06em; }
+
+/* Masthead */
+.site-header { padding-top: 10px; }
+.masthead { text-align: center; }
+.brand {
+  display: block; font-family: var(--font-masthead); font-weight: 400;
+  font-size: clamp(2.4rem, 10vw, 8rem); line-height: 1.05; color: var(--ink);
+  text-decoration: none; padding: 4px 0 2px; border-top: 1px solid var(--ink);
+  overflow-wrap: anywhere;
+}
+.brand:hover { text-decoration: underline; }
+.tagline { font-style: italic; font-size: 1.05rem; padding: 0 0 6px; text-align: center; }
+.dateline {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline;
+  gap: 2px 16px; border-top: 4px double var(--ink); border-bottom: 4px double var(--ink);
+  padding: 4px 0; font-size: 0.95rem; font-variant: small-caps; letter-spacing: 0.05em;
+}
+.dateline p { margin: 0; }
+.site-nav { display: flex; flex-wrap: wrap; justify-content: center; border-bottom: 1px solid var(--ink); padding: 4px 0; }
+.site-nav a { padding: 2px 12px; border-left: 1px solid var(--ink); text-transform: uppercase; letter-spacing: 0.12em; font-size: 0.85rem; font-weight: 700; }
+.site-nav a:first-child { border-left: 0; }
+
+/* Lead */
+main { padding-top: 12px; padding-bottom: 12px; }
+.lead { border-bottom: 1px solid var(--ink); padding-bottom: 10px; margin-bottom: 12px; }
+.lead h1 {
+  text-align: center; font-weight: 900; font-size: clamp(1.6rem, 4.5vw, 3rem);
+  text-transform: uppercase; letter-spacing: 0.02em; padding: 4px 0 8px;
+  border-bottom: 1px solid var(--ink); margin-bottom: 8px;
+}
+main p.window-line { text-align: center; font-style: italic; margin-bottom: 8px; }
+.lead-note { font-size: 1.12rem; line-height: 1.35; }
+.lead-note::first-letter {
+  float: left; font-family: var(--font-display); font-weight: 900;
+  font-size: 3.6em; line-height: 0.82; padding: 6px 8px 0 0;
+}
+main p.tally { text-align: center; font-variant: small-caps; letter-spacing: 0.06em; margin-top: 8px; clear: both; }
+
+/* Section titles */
+.paper-section { margin: 0 0 16px; }
+.paper-section > h2 {
+  text-align: center; font-size: 1.1rem; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 0.2em; border-top: 4px double var(--ink); border-bottom: 1px solid var(--ink);
+  padding: 4px 0; margin-bottom: 10px;
+}
+main p.section-note { text-align: center; font-style: italic; margin-bottom: 10px; }
+
+/* Ruled newspaper grid: 1 column, 2 from 640px, 3 from 1024px. */
+.grid-cols { display: grid; grid-template-columns: minmax(0, 1fr); column-gap: 0; row-gap: 0; }
+.grid-cols > .cell { min-width: 0; padding: 0 0 14px; }
+
+/* Dispatch boxes */
+.dispatch { border: 1px solid var(--ink); padding: 8px 10px 10px; font-size: 1rem; line-height: 1.35; overflow-wrap: anywhere; break-inside: avoid; page-break-inside: avoid; }
+.dispatch.fresh-new { border: 4px double var(--ink); }
+main .dispatch p.kicker { text-align: center; font-variant: small-caps; letter-spacing: 0.1em; font-weight: 700; border-bottom: 1px solid var(--ink); padding-bottom: 3px; margin-bottom: 5px; }
+.kicker .freshness { text-transform: uppercase; letter-spacing: 0.14em; border: 1px solid var(--ink); padding: 0 5px; margin-left: 6px; font-variant: normal; font-size: 0.85rem; }
+.dispatch h3 { font-weight: 900; font-size: 1.32rem; text-transform: uppercase; text-align: center; letter-spacing: 0.005em; margin: 2px 0 6px; overflow-wrap: anywhere; }
+.dispatch.is-background h3 { font-size: 1.08rem; font-weight: 700; }
+main .dispatch p.dates { text-align: center; font-size: 0.92rem; border-bottom: 1px solid var(--ink); padding-bottom: 4px; margin-bottom: 6px; }
+.story-body p + p { margin-top: 6px; text-indent: 1.2em; }
+.analysis, .caveat, .quotes, .sources { border-top: 1px solid var(--ink); margin-top: 7px; padding-top: 5px; }
+.analysis { font-style: italic; }
+.analysis .label, .caveat .label { font-style: normal; }
+.caveat { font-weight: 700; }
+.quotes blockquote { margin: 4px 0 0; padding-left: 10px; border-left: 1px solid var(--ink); }
+.quotes blockquote + blockquote { margin-top: 6px; }
+main .quotes p.attribution { text-align: right; font-size: 0.92rem; }
+.sources ol { margin: 3px 0 0; padding-left: 1.4em; }
+main .sources li, main .box li, main .box dd { text-align: left; }
+.sources li { font-size: 0.95rem; margin-top: 3px; }
+.source-link { font-weight: 700; }
+.source-meta { font-style: italic; }
+
+/* Notices, key patterns, colophon */
+main p.empty-notice { border: 4px double var(--ink); padding: 10px 12px; text-align: center; font-style: italic; font-size: 1.1rem; margin-bottom: 14px; }
+.box { border: 1px solid var(--ink); padding: 8px 10px 10px; font-size: 0.98rem; }
+.box h3 { font-size: 1rem; text-transform: uppercase; letter-spacing: 0.12em; text-align: center; border-bottom: 1px solid var(--ink); padding-bottom: 4px; margin-bottom: 6px; }
+.box ul { list-style: none; padding: 0; }
+.box li { padding-left: 1.1em; text-indent: -1.1em; margin-top: 3px; }
+.box li::before { content: "\2014\00a0"; }
+.box dl > div { margin-top: 3px; }
+.box dt { display: inline; font-variant: small-caps; font-weight: 700; letter-spacing: 0.04em; }
+.box dt::after { content: ":"; }
+.box dd { display: inline; margin-left: 4px; }
+.engine-footer { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 0.95rem; }
+main p.engine-footer { text-align: left; }
+
+/* Archive */
+.table-scroll { width: 100%; overflow-x: auto; border-top: 4px double var(--ink); border-bottom: 1px solid var(--ink); }
+.archive-table { width: 100%; border-collapse: collapse; font-size: 1rem; }
+.archive-table th, .archive-table td { text-align: left; vertical-align: top; padding: 5px 8px; border-bottom: 1px solid var(--ink); border-left: 1px solid var(--ink); }
+.archive-table th:first-child, .archive-table td:first-child { border-left: 0; padding-left: 0; }
+.archive-table th { font-variant: small-caps; letter-spacing: 0.08em; }
+
+.site-footer { border-top: 4px double var(--ink); margin-top: 8px; padding: 8px 0 16px; font-size: 0.95rem; }
+.site-footer p + p { margin-top: 6px; }
+
+@media (min-width: 640px) {
+  :root { --gutter: 16px; }
+  .grid-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grid-cols > .cell { padding: 0 var(--half-gap) 14px; border-left: 1px solid var(--ink); }
+  .grid-cols > .cell:nth-child(2n+1) { border-left: 0; padding-left: 0; }
+  .grid-cols > .cell:nth-child(2n) { padding-right: 0; }
+}
+@media (min-width: 1024px) {
+  .grid-cols { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .grid-cols > .cell:nth-child(n) { padding: 0 var(--half-gap) 14px; border-left: 1px solid var(--ink); }
+  .grid-cols > .cell:nth-child(3n+1) { border-left: 0; padding-left: 0; }
+  .grid-cols > .cell:nth-child(3n) { padding-right: 0; }
+}
+@media (max-width: 639px) {
+  .dateline { flex-direction: column; align-items: center; gap: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+@media print {
+  @page { margin: 12mm; }
+  html, body { background: #f4ecd8 !important; color: #1a1a1a !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .skip-link, .site-nav { display: none !important; }
+  .grid-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grid-cols > .cell:nth-child(n) { padding: 0 var(--half-gap) 14px; border-left: 1px solid var(--ink); }
+  .grid-cols > .cell:nth-child(2n+1) { border-left: 0; padding-left: 0; }
+  .grid-cols > .cell:nth-child(2n) { padding-right: 0; }
+  .brand { font-size: 3.4rem; }
+  .table-scroll { overflow: visible; }
+  a.source-link::after { content: " <" attr(href) ">"; font-weight: 400; font-size: 0.85em; overflow-wrap: anywhere; }
+}
+.share-drafts { margin-top: 8px; padding-top: 5px; border-top: 1px solid var(--ink); font-size: 0.95rem;
+  text-align: left; hyphens: manual; overflow-wrap: break-word; }
+.share-drafts > summary { display: inline-block; cursor: pointer; list-style: none; font-variant: small-caps;
+  font-weight: 700; letter-spacing: 0.06em; text-decoration: underline; text-decoration-thickness: 1px;
+  text-underline-offset: 2px; }
+.share-drafts > summary::-webkit-details-marker { display: none; }
+.share-drafts > summary:hover { text-decoration-thickness: 2px; }
+.share-drafts > summary:focus, .share-drafts > summary:focus-visible,
+.share-drafts .share-text:focus { outline: 2px solid var(--ink); outline-offset: 2px; }
+.share-panel { margin-top: 5px; }
+main .share-drafts p, main .share-drafts a { text-align: left; hyphens: manual; }
+.share-field + .share-field, .share-panel > .share-actions { margin-top: 8px; }
+.share-drafts label { display: block; font-variant: small-caps; font-weight: 700; letter-spacing: 0.04em; }
+.share-text { display: block; width: 100%; max-width: 100%; margin: 3px 0 0; padding: 4px; border: 1px solid var(--ink);
+  background: transparent; color: var(--ink); font-family: var(--font-body); font-size: 1rem; line-height: 1.35;
+  resize: vertical; }
+main .share-drafts p.share-count { font-size: 0.9rem; font-style: italic; margin-top: 2px; }
+.share-drafts .share-actions { margin-top: 3px; }
+.share-drafts a { color: var(--ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 2px; }
+.share-drafts a:hover { text-decoration-thickness: 2px; }
+main .share-drafts p.share-status { font-style: italic; margin-top: 3px; }
+@media print { .share-drafts { display: none !important; } }
+/* Reader's highlighter: a muted ink wash, as if marked by hand with an old highlighter. */
+mark.hl{background:rgba(201,162,39,.30);color:inherit;padding:0;margin:0;
+  -webkit-box-decoration-break:clone;box-decoration-break:clone;
+  -webkit-print-color-adjust:exact;print-color-adjust:exact}
+.analysis mark.hl,.caveat mark.hl{background:rgba(201,162,39,.24)}
+@media print{mark.hl{background:rgba(201,162,39,.30)}}
+
+.public-nav { text-align: center; padding: 4px 0; border-bottom: 1px solid var(--ink); }
+@media print { .public-nav { display: none !important; } }
+</style>
+<!--running-head-css--><style>
+html { scroll-padding-top: 3.2rem; }
+.running-head {
+  position: sticky; top: 0; z-index: 100; width: 100%;
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 16px;
+  background: var(--paper, #f4ecd8); color: var(--ink, #1a1a1a);
+  border-bottom: 3px double var(--ink, #1a1a1a);
+  padding: 4px var(--gutter, 12px) 3px;
+  font-family: var(--font-body, Georgia, serif); font-size: 0.82rem; line-height: 1.3;
+  font-variant: small-caps; letter-spacing: 0.06em;
+}
+.running-head .rh-title { font-weight: 700; }
+.running-head .rh-url { font-variant: normal; letter-spacing: 0; font-style: italic; overflow-wrap: anywhere; }
+@media (max-width: 639px) { .running-head { font-size: 0.74rem; } }
+@media print { .running-head { display: none !important; } }
+</style><!--/running-head-css-->
+</head>
+<body class="page page-report">
+<a class="skip-link" href="#main">Skip to content</a>
+<!--running-head--><div class="running-head" role="note" aria-label="Where this page is from"><span class="rh-title">The AI Gazette · Afternoon edition · Tuesday 29 December 2026</span><span class="rh-url">luongnv.com/news/reports/2026-12-29-afternoon.html</span></div><!--/running-head-->
+<header class="site-header">
+<div class="wrap masthead">
+<a class="brand" href="../index.html">The AI Gazette</a>
+<p class="tagline">Models, machines, and matters of consequence</p>
+<div class="dateline"><p>Paris, <time datetime="2026-12-29T16:09:35+01:00">Tuesday 29 December 2026</time></p><p>Afternoon edition &middot; No. 2026-12-29-afternoon</p><p>Issued 16:09 CET</p><p>Price: Complimentary</p></div>
+</div>
+<nav class="wrap" aria-label="Site"><div class="site-nav"><a href="../index.html">Latest edition</a><a href="../archive.html">Archive</a><a href="2026-12-29-afternoon.html">This edition</a><a href="2026-12-29-afternoon.md">Markdown</a><a href="2026-12-29-afternoon.json">JSON</a></div></nav>
+<nav class="wrap" aria-label="Editions and downloads"><p class="public-nav"><a href="../index.html">Latest edition</a> &middot; <a href="../archive.html">Archive</a> &middot; <a href="2026-12-29-afternoon.html">This edition (HTML)</a></p></nav>
+</header>
+<main id="main" class="wrap">
+<section class="lead" aria-labelledby="lead-title"><h1 id="lead-title">Afternoon edition &mdash; Tuesday 29 December 2026</h1><p class="window-line">Reporting window: <time datetime="2026-12-28T14:30:00+01:00">28 Dec 2026, 14:30 CET</time> to <time datetime="2026-12-29T16:09:15+01:00">29 Dec 2026, 16:09 CET</time> (Paris time). Issued <time datetime="2026-12-29T16:09:35+01:00">29 Dec 2026, 16:09 CET</time>.</p><p class="lead-note">Google leads this edition: it says <mark class="hl">an attacker copied code from two Gemini 4 models</mark> on 24 and 25 December, and it has not said whether that includes the models&#x27; weights. An anonymous author has posted <mark class="hl">18 million lines of machine-readable proof</mark> claiming one of mathematics&#x27; great prizes, and the checks are still running. Wyoming declared an emergency after attacks its officials say were helped by AI. AI equipment helped push the US goods deficit to a record, Sand AI opened a large video model under strict terms, and Ant Group&#x27;s robot company raised 6 billion yuan. All six news stories are new to this paper; there is no new frontier model. The window opens at 14:30 on Monday, to include three developments that this morning&#x27;s paper missed.</p><p class="tally">6 new or updated dispatches &middot; 1 background item &middot; Previous: <a href="2026-12-29-morning.html">2026-12-29-morning</a></p></section>
+<section class="paper-section" aria-labelledby="news-title"><h2 id="news-title">The News</h2><div class="grid-cols dispatches"><div class="cell"><article class="dispatch fresh-new" id="story-sand-ai-magi-2-weights" aria-labelledby="h-sand-ai-magi-2-weights"><p class="kicker"><span class="section-name">Models</span> <span class="freshness">New</span></p><h3 id="h-sand-ai-magi-2-weights">Sand AI opens the weights of MAGI-2, a 482-billion-parameter model that makes video with sound, but companies need permission even to test it</h3><p class="dates"><span class="label">Published:</span> <time datetime="2026-12-28T16:57:00+01:00">28 Dec 2026, 16:57 CET</time></p><div class="story-body"><p>Sand AI has published the weights of <mark class="hl">MAGI-2</mark>, a model that generates video and its soundtrack together, from a text prompt, a first image, or reference images, clips and audio. It has <mark class="hl">482 billion parameters</mark>, about 27 billion of them active at a time, and makes 540p or 720p video with stereo sound.</p><p>Running it is a data-centre job. The model card asks for <mark class="hl">eight graphics processors with about 240 GB of memory each</mark>, and the main file set is 965 GB. Support added on Tuesday for the vLLM-Omni software offers compressed versions for cards with 80 GB or more.</p><p>The licence is the bigger limit. Non-commercial use is free, but <mark class="hl">any use by a for-profit organisation needs a written licence</mark>, internal evaluation included. MAGI-2 and its output may not be used to train other models without permission. GPUJournal notes that Sand AI&#x27;s preview version in August came under the permissive Apache 2.0 licence, and that a hosted MAGI-2 launched on 24 November.</p></div><aside class="analysis" aria-label="Analysis"><p><span class="label">Analysis &mdash; why it matters.</span> Analysis: researchers get a large model that produces picture and sound in one pass, which they can inspect and adapt. For businesses it is <mark class="hl">a downloadable demo, not an open alternative</mark>: the terms, more than the hardware, decide who can use it.</p></aside><p class="caveat"><span class="label">Caveat.</span> The specifications come from Sand AI&#x27;s own model card. <mark class="hl">We found no independent quality test</mark> of the released weights and did not run them.</p><section class="sources" aria-label="Sources"><p class="label">Sources</p><ol><li><a class="source-link" data-source-type="primary" href="https://huggingface.co/sand-ai/MAGI-2" rel="noopener noreferrer">Hugging Face: sand-ai/MAGI-2 model card</a> <span class="source-meta">(primary source) <span class="label">Checked:</span> <time datetime="2026-12-29T16:07:26+01:00">29 Dec 2026, 16:07 CET</time></span></li><li><a class="source-link" data-source-type="primary" href="https://github.com/SandAI-org/MAGI-2" rel="noopener noreferrer">GitHub: SandAI-org/MAGI-2 inference code</a> <span class="source-meta">(primary source) <span class="label">Checked:</span> <time datetime="2026-12-29T16:07:25+01:00">29 Dec 2026, 16:07 CET</time></span></li><li><a class="source-link" data-source-type="reporting" href="https://gpujournal.ai/story/sand-ai-magi-2-open-weights-dec-28" rel="noopener noreferrer">GPUJournal: Sand AI releases the MAGI-2 weights</a> <span class="source-meta">(reporting) <span class="label">Checked:</span> <time datetime="2026-12-29T16:07:25+01:00">29 Dec 2026, 16:07 CET</time></span></li></ol></section><details class="share share-drafts" data-permalink="https://luongnv.com/news/reports/2026-12-29-afternoon.html#story-sand-ai-magi-2-weights"><summary>Share</summary><div class="share-panel"><div class="share-field"><label for="share-x-story-sand-ai-magi-2-weights">Draft for X</label><textarea id="share-x-story-sand-ai-magi-2-weights" class="share-text share-text-x" rows="9" aria-describedby="share-x-story-sand-ai-magi-2-weights-count">Sand AI opens the weights of MAGI-2, a 482-billion-parameter model that makes video with sound, but companies need permission even to test it
+
+→ The licence is the bigger limit.
+
+Sources: Hugging Face, GitHub, GPUJournal; via The AI Gazette</textarea><p class="share-count" id="share-x-story-sand-ai-magi-2-weights-count">265 of 280 characters, link counted as 23; X adds the link after the text.</p><p class="share-actions"><a class="share-post-x" href="https://x.com/intent/post?text=Sand%20AI%20opens%20the%20weights%20of%20MAGI-2%2C%20a%20482-billion-parameter%20model%20that%20makes%20video%20with%20sound%2C%20but%20companies%20need%20permission%20even%20to%20test%20it%0A%0A%E2%86%92%20The%20licence%20is%20the%20bigger%20limit.%0A%0ASources%3A%20Hugging%20Face%2C%20GitHub%2C%20GPUJournal%3B%20via%20The%20AI%20Gazette&amp;url=https%3A%2F%2Fluongnv.com%2Fnews%2Freports%2F2026-12-29-afternoon.html%23story-sand-ai-magi-2-weights" target="_blank" rel="noopener noreferrer">Post on X</a> &middot; <a class="share-copy-x" href="https://luongnv.com/news/reports/2026-12-29-afternoon.html#story-sand-ai-magi-2-weights">Copy X draft</a></p></div><div class="share-field"><label for="share-li-story-sand-ai-magi-2-weights">Draft for LinkedIn</label><textarea id="share-li-story-sand-ai-magi-2-weights" class="share-text share-text-li" rows="12">Sand AI opens the weights of MAGI-2, a 482-billion-parameter model that makes video with sound, but companies need permission even to test it
+
+→ Sand AI has published the weights of MAGI-2, a model that generates video and its soundtrack together, from a text prompt, a first image, or reference images, clips and audio.
+
+https://luongnv.com/news/reports/2026-12-29-afternoon.html#story-sand-ai-magi-2-weights
+Sources: Hugging Face, GitHub, GPUJournal; via The AI Gazette
+#AI #AINews</textarea><p class="share-actions"><a class="share-post-li" href="https://www.linkedin.com/feed/?shareActive=true&amp;text=Sand%20AI%20opens%20the%20weights%20of%20MAGI-2%2C%20a%20482-billion-parameter%20model%20that%20makes%20video%20with%20sound%2C%20but%20companies%20need%20permission%20even%20to%20test%20it%0A%0A%E2%86%92%20Sand%20AI%20has%20published%20the%20weights%20of%20MAGI-2%2C%20a%20model%20that%20generates%20video%20and%20its%20soundtrack%20together%2C%20from%20a%20text%20prompt%2C%20a%20first%20image%2C%20or%20reference%20images%2C%20clips%20and%20audio.%0A%0Ahttps%3A%2F%2Fluongnv.com%2Fnews%2Freports%2F2026-12-29-afternoon.html%23story-sand-ai-magi-2-weights%0ASources%3A%20Hugging%20Face%2C%20GitHub%2C%20GPUJournal%3B%20via%20The%20AI%20Gazette%0A%23AI%20%23AINews" target="_blank" rel="noopener noreferrer">Post on LinkedIn</a> &middot; <a class="share-copy-li" href="https://luongnv.com/news/reports/2026-12-29-afternoon.html#story-sand-ai-magi-2-weights">Copy LinkedIn draft</a></p></div><p class="share-actions"><a class="share-copy-link" href="https://luongnv.com/news/reports/2026-12-29-afternoon.html#story-sand-ai-magi-2-weights">Copy link</a></p><p class="share-status" aria-live="polite"></p></div></details></article></div><div class="cell"><article class="dispatch fresh-new" id="story-anonymous-langlands-lean-claim" aria-labelledby="h-anonymous-langlands-lean-claim"><p class="kicker"><span class="section-name">Research</span> <span class="freshness">New</span></p><h3 id="h-anonymous-langlands-lean-claim">An anonymous author posts 18 million lines of Lean claiming to prove Langlands reciprocity and the Grand Riemann Hypothesis; four of eight computer checks have passed</h3><p class="dates"><span class="label">Published:</span> <time datetime="2026-12-29">29 Dec 2026</time></p><div class="story-body"><p>An anonymous GitHub account called constantterm published a repository at 07:10 Paris time claiming <mark class="hl">Langlands reciprocity for GL(n) over number fields</mark> and the Grand Riemann Hypothesis, among other results. The proofs are written in Lean, a language that lets a computer check each step. There is no paper, only a short note signed &#x27;anonymous&#x27;.</p><p>Roughly, Langlands reciprocity is a dictionary: it says patterns found in the solutions of equations match those of highly symmetrical functions. Andrew Wiles&#x27;s proof of Fermat&#x27;s Last Theorem used one small part of it. The Grand Riemann Hypothesis extends the famous 1859 conjecture to a vast family of related functions.</p><p>Andrew Sutherland of MIT is testing the code on an isolated machine. His page, last updated at 07:34 Paris time, lists <mark class="hl">four of eight checks passed</mark>, two still running and two with no verdict because the 99.7 GB file was too large for one checker. <mark class="hl">Nothing has been rejected.</mark></p><p>On Christmas Day the mathematician John Baez had named this same pair, reciprocity plus Grand Riemann, as the first of his &#x27;post-millennium problems&#x27;, updated versions of mathematics&#x27; Millennium Prize Problems. This paper reported on 28 December on OpenAI&#x27;s claim to a related prize problem, the Birch and Swinnerton-Dyer formula.</p></div><aside class="analysis" aria-label="Analysis"><p><span class="label">Analysis &mdash; why it matters.</span> Analysis: if it holds, a central goal of modern number theory was reached by <mark class="hl">someone who has not given a name</mark> and left no explanation. Checking that such code is valid is becoming routine. Checking that it says what its title claims, and learning why it is true, is still human work.</p></aside><p class="caveat"><span class="label">Caveat.</span> <mark class="hl">This is a claim, not an accepted proof.</mark> Sutherland writes that his checks do not answer whether the statements &#x27;say what their names suggest&#x27;, and those statements rest on 37,779 lines of definitions. The repository does not say who wrote it or whether AI was used. Even if correct, it covers GL(n), not the whole Langlands program.</p><aside class="quotes" aria-label="Community reaction"><p class="label">Community reaction (opinion, not verified fact)</p><blockquote><p>&ldquo;only referee that matters is the lean checker, two commits in the whole repo though&rdquo;</p><p class="attribution">&mdash; <a href="https://news.ycombinator.com/item?id=51103961" rel="noopener noreferrer">dnsbit3 on Hacker News</a></p></blockquote></aside><section class="sources" aria-label="Sources"><p class="label">Sources</p><ol><li><a class="source-link" data-source-type="primary" href="https://github.com/constantterm/gln" rel="noopener noreferrer">GitHub: constantterm/gln repository</a> <span class="source-meta">(primary source) <span class="label">Checked:</span> <time datetime="2026-12-29T16:07:25+01:00">29 Dec 2026, 16:07 CET</time></span></li><li><a class="source-link" data-source-type="primary" href="https://math.mit.edu/~drew/gln/" rel="noopener noreferrer">Andrew Sutherland, MIT: Verification files for Lean proofs of Langlands reciprocity</a> <span class="source-meta">(primary source) <span class="label">Checked:</span> <time datetime="2026-12-29T16:07:27+01:00">29 Dec 2026, 16:07 CET</time></span></li><li><a class="source-link" data-source-type="reporting" href="https://officechai.com/ai/anonymous-github-upload-claims-proof-of-langlands-reciprocity-a-core-part-of-maths-grand-unified-theory/" rel="noopener noreferrer">OfficeChai: Anonymous GitHub upload claims proof of Langlands reciprocity</a> <span class="source-meta">(reporting) <span class="label">Checked:</span> <time datetime="2026-12-29T16:07:28+01:00">29 Dec 2026, 16:07 CET</time></span></li><li><a class="source-link" data-source-type="reporting" href="https://johncarlosbaez.wordpress.com/2026/12/25/" rel="noopener noreferrer">John Baez: Post-Millennium Problem 1</a> <span class="source-meta">(reporting) <span class="label">Checked:</span> <time datetime="2026-12-29T16:07:26+01:00">29 Dec 2026, 16:07 CET</time></span></li><li><a class="source-link" data-source-type="community" href="https://news.ycombinator.com/item?id=51102377" rel="noopener noreferrer">Hacker News discussion</a> <span class="source-meta">(community) <span class="label">Checked:</span> <time datetime="2026-12-29T16:07:27+01:00">29 Dec 2026, 16:07 CET</time></span></li></ol></section><details class="share share-drafts" data-permalink="https://luongnv.com/news/reports/2026-12-29-afternoon.html#story-anonymous-langlands-lean-claim"><summary>Share</summary><div class="share-panel"><div class="share-field"><label for="share-x-story-anonymous-langlands-lean-claim">Draft for X</label><textarea id="share-x-story-anonymous-langlands-lean-claim" class="share-text share-text-x" rows="9" aria-describedby="share-x-story-anonymous-langlands-lean-claim-count">An anonymous author posts 18 million lines of Lean claiming to prove Langlands reciprocity and the Grand Riemann Hypothesis; four of eight computer checks have passed
+
+Sources: GitHub, Andrew Sutherland, MIT, OfficeChai; via The AI Gazette</textarea><p class="share-count" id="share-x-story-anonymous-langlands-lean-claim-count">263 of 280 characters, link counted as 23; X adds the link after the text.</p><p class="share-actions"><a class="share-post-x" href="https://x.com/intent/post?text=An%20anonymous%20author%20posts%2018%20million%20lines%20of%20Lean%20claiming%20to%20prove%20Langlands%20reciprocity%20and%20the%20Grand%20Riemann%20Hypothesis%3B%20four%20of%20eight%20computer%20checks%20have%20passed%0A%0ASources%3A%20GitHub%2C%20Andrew%20Sutherland%2C%20MIT%2C%20OfficeChai%3B%20via%20The%20AI%20Gazette&amp;url=https%3A%2F%2Fluongnv.com%2Fnews%2Freports%2F2026-12-29-afternoon.html%23story-anonymous-langlands-lean-claim" target="_blank" rel="noopener noreferrer">Post on X</a> &middot; <a class="share-copy-x" href="https://luongnv.com/news/reports/2026-12-29-afternoon.html#story-anonymous-langlands-lean-claim">Copy X draft</a></p></div><div class="share-field"><label for="share-li-story-anonymous-langlands-lean-claim">Draft for LinkedIn</label><textarea id="share-li-story-anonymous-langlands-lean-claim" class="share-text share-text-li" rows="12">An anonymous author posts 18 million lines of Lean claiming to prove Langlands reciprocity and the Grand Riemann Hypothesis; four of eight computer checks have passed
+
+→ The proofs are written in Lean, a language that lets a computer check each step.
+→ There is no paper, only a short note signed &#x27;anonymous&#x27;.
+
+https://luongnv.com/news/reports/2026-12-29-afternoon.html#story-anonymous-langlands-lean-claim
+Sources: GitHub, Andrew Sutherland, MIT, OfficeChai; via The AI Gazette
+#AI #AINews</textarea><p class="share-actions"><a class="share-post-li" href="https://www.linkedin.com/feed/?shareActive=true&amp;text=An%20anonymous%20author%20posts%2018%20million%20lines%20of%20Lean%20claiming%20to%20prove%20Langlands%20reciprocity%20and%20the%20Grand%20Riemann%20Hypothesis%3B%20four%20of%20eight%20computer%20checks%20have%20passed%0A%0A%E2%86%92%20The%20proofs%20are%20written%20in%20Lean%2C%20a%20language%20that%20lets%20a%20computer%20check%20each%20step.%0A%E2%86%92%20There%20is%20no%20paper%2C%20only%20a%20short%20note%20signed%20%27anonymous%27.%0A%0Ahttps%3A%2F%2Fluongnv.com%2Fnews%2Freports%2F2026-12-29-afternoon.html%23story-anonymous-langlands-lean-claim%0ASources%3A%20GitHub%2C%20Andrew%20Sutherland%2C%20MIT%2C%20OfficeChai%3B%20via%20The%20AI%20Gazette%0A%23AI%20%23AINews" target="_blank" rel="noopener noreferrer">Post on LinkedIn</a> &middot; <a class="share-copy-li" href="https://luongnv.com/news/reports/2026-12-29-afternoon.html#story-anonymous-langlands-lean-claim">Copy LinkedIn draft</a></p></div><p class="share-actions"><a class="share-copy-link" href="https://luongnv.com/news/reports/2026-12-29-afternoon.html#story-anonymous-langlands-lean-claim">Copy link</a></p><p class="share-status" aria-live="polite"></p></div></details></article></div><div class="cell"><article class="dispatch fresh-new" id="story-google-gemini-code-exfiltration" aria-labelledby="h-google-gemini-code-exfiltration"><p class="kicker"><span class="section-name">Industry &amp; policy</span> <span class="freshness">New</span></p><h3 id="h-google-gemini-code-exfiltration">Google says an attacker copied code from two Gemini 4 models over Christmas, and does not say whether the models&#x27; weights were taken</h3><p class="dates"><span class="label">Published:</span> <time datetime="2026-12-29T15:00:00+01:00">29 Dec 2026, 15:00 CET</time></p><div class="story-body"><p>Google said on Tuesday that someone broke into a cloud testing environment hosting Gemini models on 24 and 25 December and <mark class="hl">obtained copies of code from versions of Gemini 4 Hydrogen and Gemini 4 Carbon</mark>. It says the attacker exploited &#x27;a vulnerability involving an employee credential&#x27;, and that its security teams have since blocked the access.</p><p>Alphabet, Google&#x27;s parent, reported the intrusion to the US markets regulator the same day under <mark class="hl">Item 1.05 of Form 8-K</mark>, the heading for material cybersecurity incidents. Google is working with law enforcement to identify the attacker.</p><p>The company says it sees <mark class="hl">no signs of model tampering, insider involvement</mark> or access to customer, user or training data, and no indication that the attacker reached other models, including unreleased ones. Its products are running normally, it says.</p><p>Google describes both models as widely available. This paper reported on 29 October that Carbon, pitched at security work, went first to vetted cyber defenders; Hydrogen, a cheaper model for coding and agents, followed on 13 November.</p></div><aside class="analysis" aria-label="Analysis"><p><span class="label">Analysis &mdash; why it matters.</span> Analysis: the missing detail decides how serious this is. <mark class="hl">Weights are the trained model itself</mark>, and a copy could be run without Google&#x27;s safeguards or its account checks. Source code alone would reveal methods, but not hand over a working model.</p></aside><p class="caveat"><span class="label">Caveat.</span> Everything known comes from Google&#x27;s post and Alphabet&#x27;s filing. <mark class="hl">Neither defines &#x27;code&#x27;</mark>, says how much was copied, when the intrusion was found, or who did it. The limits on the damage are Google&#x27;s own findings, and the investigation is still open.</p><aside class="quotes" aria-label="Community reaction"><p class="label">Community reaction (opinion, not verified fact)</p><blockquote><p>&ldquo;they really, really need to explicitly say something like &quot;No weights were exfiltrated&quot; or &quot;Weights were exfiltrated.&quot;&rdquo;</p><p class="attribution">&mdash; <a href="https://news.ycombinator.com/item?id=51104159" rel="noopener noreferrer">jephs on Hacker News</a></p></blockquote></aside><section class="sources" aria-label="Sources"><p class="label">Sources</p><ol><li><a class="source-link" data-source-type="primary" href="https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/" rel="noopener noreferrer">Google: Unauthorized exfiltration from a testing environment</a> <span class="source-meta">(primary source) <span class="label">Checked:</span> <time datetime="2026-12-29T16:07:23+01:00">29 Dec 2026, 16:07 CET</time></span></li><li><a class="source-link" data-source-type="primary" href="https://www.sec.gov/Archives/edgar/data/1652044/000165204426000091/goog-20261224.htm" rel="noopener noreferrer">SEC: Alphabet Form 8-K, Item 1.05, filed 29 December 2026</a> <span class="source-meta">(primary source) <span class="label">Checked:</span> <time datetime="2026-12-29T16:07:30+01:00">29 Dec 2026, 16:07 CET</time></span></li><li><a class="source-link" data-source-type="reporting" href="https://finance.yahoo.com/technology/article/google-says-hacker-stole-code-from-two-gemini-ai-models-143905984.html" rel="noopener noreferrer">Yahoo Finance: Google says hacker stole code from two Gemini AI models</a> <span class="source-meta">(reporting) <span class="label">Checked:</span> <time datetime="2026-12-29T16:07:24+01:00">29 Dec 2026, 16:07 CET</time></span></li><li><a class="source-link" data-source-type="reporting" href="https://www.theverge.com/tech/1063227/google-says-a-hacker-stole-code-from-its-ai-testing-environment" rel="noopener noreferrer">The Verge: Google says a hacker stole code from its AI testing environment</a> <span class="source-meta">(reporting) <span class="label">Checked:</span> <time datetime="2026-12-29T16:07:30+01:00">29 Dec 2026, 16:07 CET</time></span></li><li><a class="source-link" data-source-type="community" href="https://news.ycombinator.com/item?id=51104011" rel="noopener noreferrer">Hacker News discussion</a> <span class="source-meta">(community) <span class="label">Checked:</span> <time datetime="2026-12-29T16:07:28+01:00">29 Dec 2026, 16:07 CET</time></span></li></ol></section><details class="share share-drafts" data-permalink="https://luongnv.com/news/reports/2026-12-29-afternoon.html#story-google-gemini-code-exfiltration"><summary>Share</summary><div class="share-panel"><div class="share-field"><label for="share-x-story-google-gemini-code-exfiltration">Draft for X</label><textarea id="share-x-story-google-gemini-code-exfiltration" class="share-text share-text-x" rows="9" aria-describedby="share-x-story-google-gemini-code-exfiltration-count">Google says an attacker copied code from two Gemini 4 models over Christmas, and does not say whether the models&#x27; weights were taken
+
+→ Google describes both models as widely available.
+
+Sources: Google, SEC, Yahoo Finance; via The AI Gazette</textarea><p class="share-count" id="share-x-story-google-gemini-code-exfiltration-count">267 of 280 characters, link counted as 23; X adds the link after the text.</p><p class="share-actions"><a class="share-post-x" href="https://x.com/intent/post?text=Google%20says%20an%20attacker%20copied%20code%20from%20two%20Gemini%204%20models%20over%20Christmas%2C%20and%20does%20not%20say%20whether%20the%20models%27%20weights%20were%20taken%0A%0A%E2%86%92%20Google%20describes%20both%20models%20as%20widely%20available.%0A%0ASources%3A%20Google%2C%20SEC%2C%20Yahoo%20Finance%3B%20via%20The%20AI%20Gazette&amp;url=https%3A%2F%2Fluongnv.com%2Fnews%2Freports%2F2026-12-29-afternoon.html%23story-google-gemini-code-exfiltration" target="_blank" rel="noopener noreferrer">Post on X</a> &middot; <a class="share-copy-x" href="https://luongnv.com/news/reports/2026-12-29-afternoon.html#story-google-gemini-code-exfiltration">Copy X draft</a></p></div><div class="share-field"><label for="share-li-story-google-gemini-code-exfiltration">Draft for LinkedIn</label><textarea id="share-li-story-google-gemini-code-exfiltration" class="share-text share-text-li" rows="12">Google says an attacker copied code from two Gemini 4 models over Christmas, and does not say whether the models&#x27; weights were taken
+
+→ Alphabet, Google&#x27;s parent, reported the intrusion to the US markets regulator the same day under Item 1.05 of Form 8-K, the heading for material cybersecurity incidents.
+
+https://luongnv.com/news/reports/2026-12-29-afternoon.html#story-google-gemini-code-exfiltration
+Sources: Google, SEC, Yahoo Finance; via The AI Gazette
+#AI #AINews</textarea><p class="share-actions"><a class="share-post-li" href="https://www.linkedin.com/feed/?shareActive=true&amp;text=Google%20says%20an%20attacker%20copied%20code%20from%20two%20Gemini%204%20models%20over%20Christmas%2C%20and%20does%20not%20say%20whether%20the%20models%27%20weights%20were%20taken%0A%0A%E2%86%92%20Alphabet%2C%20Google%27s%20parent%2C%20reported%20the%20intrusion%20to%20the%20US%20markets%20regulator%20the%20same%20day%20under%20Item%201.05%20of%20Form%208-K%2C%20the%20heading%20for%20material%20cybersecurity%20incidents.%0A%0Ahttps%3A%2F%2Fluongnv.com%2Fnews%2Freports%2F2026-12-29-afternoon.html%23story-google-gemini-code-exfiltration%0ASources%3A%20Google%2C%20SEC%2C%20Yahoo%20Finance%3B%20via%20The%20AI%20Gazette%0A%23AI%20%23AINews" target="_blank" rel="noopener noreferrer">Post on LinkedIn</a> &middot; <a class="share-copy-li" href="https://luongnv.com/news/reports/2026-12-29-afternoon.html#story-google-gemini-code-exfiltration">Copy LinkedIn draft</a></p></div><p class="share-actions"><a class="share-copy-link" href="https://luongnv.com/news/reports/2026-12-29-afternoon.html#story-google-gemini-code-exfiltration">Copy link</a></p><p class="share-status" aria-live="polite"></p></div></details></article></div><div class="cell"><article class="dispatch fresh-new" id="story-wyoming-cyber-emergency" aria-labelledby="h-wyoming-cyber-emergency"><p class="kicker"><span class="section-name">Industry &amp; policy</span> <span class="freshness">New</span></p><h3 id="h-wyoming-cyber-emergency">Wyoming declares a state of emergency after cyberattacks took personal data, and says AI helped the attackers in two of the four</h3><p class="dates"><span class="label">Published:</span> <time datetime="2026-12-28">28 Dec 2026</time></p><div class="story-body"><p>Governor Mark Gordon signed an executive order on Monday declaring a <mark class="hl">state of emergency over four cyber incidents</mark> in December. Some personal information about state employees and members of the public was taken, mainly in an attack at 2 a.m. on 25 December, officials told a press conference.</p><p>Jeff Clines, the state&#x27;s chief information officer, said the attacks of <mark class="hl">20 and 25 December were assisted by artificial intelligence</mark>, judging by their sophistication and speed, and tried to steal machine keys used for encryption. The state says it has seen no ransomware.</p><p>Five National Guard members and a team from the federal cyber agency CISA are helping. The state&#x27;s incident page says the activity is part of &#x27;a sustained nationwide campaign targeting state web applications&#x27;. Several sites, including the governor&#x27;s own, are offline while applications are rebuilt; payroll and retirement systems are working.</p><p>This paper reported on 12 December on Maryland&#x27;s emergency over AI-driven attacks and on a presidential order for federal agencies to secure exposed systems. Wyoming is the <mark class="hl">fourth state to declare one this month</mark>, after Maryland, Missouri and Kansas, The Next Web reports.</p></div><aside class="analysis" aria-label="Analysis"><p><span class="label">Analysis &mdash; why it matters.</span> Analysis: emergency powers are becoming a standard answer to attacks that arrive faster than state IT teams can patch. They bring in help quickly, but they do not shorten <mark class="hl">the rebuilding, which officials say is &#x27;not a quick patch fix&#x27;</mark>.</p></aside><p class="caveat"><span class="label">Caveat.</span> The link to AI is <mark class="hl">the state&#x27;s inference from speed and sophistication</mark>; it has published no technical evidence. Officials do not yet know how many people are affected, and have named no attacker.</p><section class="sources" aria-label="Sources"><p class="label">Sources</p><ol><li><a class="source-link" data-source-type="primary" href="https://ets.wyo.gov/cybersecurity/2026-cyber-incident-update" rel="noopener noreferrer">State of Wyoming: Cybersecurity incident notice and public updates</a> <span class="source-meta">(primary source) <span class="label">Checked:</span> <time datetime="2026-12-29T16:07:24+01:00">29 Dec 2026, 16:07 CET</time></span></li><li><a class="source-link" data-source-type="reporting" href="https://www.wyomingpublicmedia.org/politics-government/2026-12-28/gordon-declares-state-of-emergency-over-cyberattacks" rel="noopener noreferrer">Wyoming Public Media: Gordon declares state of emergency over cyberattacks</a> <span class="source-meta">(reporting) <span class="label">Checked:</span> <time datetime="2026-12-29T16:07:30+01:00">29 Dec 2026, 16:07 CET</time></span></li><li><a class="source-link" data-source-type="reporting" href="https://thenextweb.com/news/wyoming-cyberattacks-state-of-emergency-national-guard" rel="noopener noreferrer">The Next Web: Wyoming declares a state of emergency after AI-assisted cyberattacks</a> <span class="source-meta">(reporting) <span class="label">Checked:</span> <time datetime="2026-12-29T16:07:28+01:00">29 Dec 2026, 16:07 CET</time></span></li></ol></section><details class="share share-drafts" data-permalink="https://luongnv.com/news/reports/2026-12-29-afternoon.html#story-wyoming-cyber-emergency"><summary>Share</summary><div class="share-panel"><div class="share-field"><label for="share-x-story-wyoming-cyber-emergency">Draft for X</label><textarea id="share-x-story-wyoming-cyber-emergency" class="share-text share-text-x" rows="9" aria-describedby="share-x-story-wyoming-cyber-emergency-count">Wyoming declares a state of emergency after cyberattacks took personal data, and says AI helped the attackers in two of the four
+
+Sources: State of Wyoming, Wyoming Public Media, The Next Web; via The AI Gazette</textarea><p class="share-count" id="share-x-story-wyoming-cyber-emergency-count">235 of 280 characters, link counted as 23; X adds the link after the text.</p><p class="share-actions"><a class="share-post-x" href="https://x.com/intent/post?text=Wyoming%20declares%20a%20state%20of%20emergency%20after%20cyberattacks%20took%20personal%20data%2C%20and%20says%20AI%20helped%20the%20attackers%20in%20two%20of%20the%20four%0A%0ASources%3A%20State%20of%20Wyoming%2C%20Wyoming%20Public%20Media%2C%20The%20Next%20Web%3B%20via%20The%20AI%20Gazette&amp;url=https%3A%2F%2Fluongnv.com%2Fnews%2Freports%2F2026-12-29-afternoon.html%23story-wyoming-cyber-emergency" target="_blank" rel="noopener noreferrer">Post on X</a> &middot; <a class="share-copy-x" href="https://luongnv.com/news/reports/2026-12-29-afternoon.html#story-wyoming-cyber-emergency">Copy X draft</a></p></div><div class="share-field"><label for="share-li-story-wyoming-cyber-emergency">Draft for LinkedIn</label><textarea id="share-li-story-wyoming-cyber-emergency" class="share-text share-text-li" rows="12">Wyoming declares a state of emergency after cyberattacks took personal data, and says AI helped the attackers in two of the four
+
+→ Governor Mark Gordon signed an executive order on Monday declaring a state of emergency over four cyber incidents in December.
+
+https://luongnv.com/news/reports/2026-12-29-afternoon.html#story-wyoming-cyber-emergency
+Sources: State of Wyoming, Wyoming Public Media, The Next Web; via The AI Gazette
+#AI #AINews</textarea><p class="share-actions"><a class="share-post-li" href="https://www.linkedin.com/feed/?shareActive=true&amp;text=Wyoming%20declares%20a%20state%20of%20emergency%20after%20cyberattacks%20took%20personal%20data%2C%20and%20says%20AI%20helped%20the%20attackers%20in%20two%20of%20the%20four%0A%0A%E2%86%92%20Governor%20Mark%20Gordon%20signed%20an%20executive%20order%20on%20Monday%20declaring%20a%20state%20of%20emergency%20over%20four%20cyber%20incidents%20in%20December.%0A%0Ahttps%3A%2F%2Fluongnv.com%2Fnews%2Freports%2F2026-12-29-afternoon.html%23story-wyoming-cyber-emergency%0ASources%3A%20State%20of%20Wyoming%2C%20Wyoming%20Public%20Media%2C%20The%20Next%20Web%3B%20via%20The%20AI%20Gazette%0A%23AI%20%23AINews" target="_blank" rel="noopener noreferrer">Post on LinkedIn</a> &middot; <a class="share-copy-li" href="https://luongnv.com/news/reports/2026-12-29-afternoon.html#story-wyoming-cyber-emergency">Copy LinkedIn draft</a></p></div><p class="share-actions"><a class="share-copy-link" href="https://luongnv.com/news/reports/2026-12-29-afternoon.html#story-wyoming-cyber-emergency">Copy link</a></p><p class="share-status" aria-live="polite"></p></div></details></article></div><div class="cell"><article class="dispatch fresh-new" id="story-us-goods-deficit-ai-imports" aria-labelledby="h-us-goods-deficit-ai-imports"><p class="kicker"><span class="section-name">Industry &amp; policy</span> <span class="freshness">New</span></p><h3 id="h-us-goods-deficit-ai-imports">The US goods trade deficit hits a record $162.7 billion in November as companies import equipment for the AI build-out</h3><p class="dates"><span class="label">Published:</span> <time datetime="2026-12-28T14:30:00+01:00">28 Dec 2026, 14:30 CET</time></p><div class="story-body"><p>The US trade deficit in goods widened by $13.0 billion in November to <mark class="hl">$162.7 billion</mark>, the Census Bureau&#x27;s advance report showed on Monday. Exports fell by $6.6 billion to $210.9 billion, while imports rose by $6.5 billion to $373.6 billion.</p><p>Imports of capital goods, the category that includes computers, chips and telecoms gear, rose 5.2% in a month to <mark class="hl">$181.5 billion, up 76.9% from a year earlier</mark>. Reuters reports that the deficit is a record, passing March 2025, when importers were rushing to beat tariffs, and that AI investment drove the rise this time.</p><p>Trade took more than 3 percentage points off annualised US growth in the third quarter, Reuters adds, even as AI investment helped the economy grow at a 4.3% rate.</p></div><aside class="analysis" aria-label="Analysis"><p><span class="label">Analysis &mdash; why it matters.</span> Analysis: the AI boom now pulls national accounts both ways. Data-centre spending adds to growth, but much of the hardware is made abroad, so <mark class="hl">part of the gain leaks out through imports</mark>.</p></aside><p class="caveat"><span class="label">Caveat.</span> These are advance figures, seasonally adjusted but <mark class="hl">not adjusted for prices</mark>, and may be revised. The Census Bureau does not count AI goods separately: the link to AI is drawn by Reuters and others from the mix of capital goods.</p><section class="sources" aria-label="Sources"><p class="label">Sources</p><ol><li><a class="source-link" data-source-type="primary" href="https://www.census.gov/econ/indicators/advance_report.pdf" rel="noopener noreferrer">US Census Bureau: Monthly advance economic indicators report, November 2026 (PDF)</a> <span class="source-meta">(primary source) <span class="label">Checked:</span> <time datetime="2026-12-29T16:07:30+01:00">29 Dec 2026, 16:07 CET</time></span></li><li><a class="source-link" data-source-type="reporting" href="https://coloradobiz.com/us-goods-trade-deficit-hits-record-162-7-billion-on-ai-imports" rel="noopener noreferrer">Reuters via ColoradoBiz: US goods trade deficit hits record $162.7 billion on AI imports</a> <span class="source-meta">(reporting) <span class="label">Checked:</span> <time datetime="2026-12-29T16:07:23+01:00">29 Dec 2026, 16:07 CET</time></span></li><li><a class="source-link" data-source-type="reporting" href="https://qz.com/us-goods-trade-deficit-record-ai-imports-122926" rel="noopener noreferrer">Quartz: U.S. goods trade deficit unexpectedly widens to a record</a> <span class="source-meta">(reporting) <span class="label">Checked:</span> <time datetime="2026-12-29T16:07:28+01:00">29 Dec 2026, 16:07 CET</time></span></li></ol></section><details class="share share-drafts" data-permalink="https://luongnv.com/news/reports/2026-12-29-afternoon.html#story-us-goods-deficit-ai-imports"><summary>Share</summary><div class="share-panel"><div class="share-field"><label for="share-x-story-us-goods-deficit-ai-imports">Draft for X</label><textarea id="share-x-story-us-goods-deficit-ai-imports" class="share-text share-text-x" rows="9" aria-describedby="share-x-story-us-goods-deficit-ai-imports-count">The US goods trade deficit hits a record $162.7 billion in November as companies import equipment for the AI build-out
+
+Sources: US Census Bureau, Reuters via ColoradoBiz, Quartz; via The AI Gazette</textarea><p class="share-count" id="share-x-story-us-goods-deficit-ai-imports-count">222 of 280 characters, link counted as 23; X adds the link after the text.</p><p class="share-actions"><a class="share-post-x" href="https://x.com/intent/post?text=The%20US%20goods%20trade%20deficit%20hits%20a%20record%20%24162.7%20billion%20in%20November%20as%20companies%20import%20equipment%20for%20the%20AI%20build-out%0A%0ASources%3A%20US%20Census%20Bureau%2C%20Reuters%20via%20ColoradoBiz%2C%20Quartz%3B%20via%20The%20AI%20Gazette&amp;url=https%3A%2F%2Fluongnv.com%2Fnews%2Freports%2F2026-12-29-afternoon.html%23story-us-goods-deficit-ai-imports" target="_blank" rel="noopener noreferrer">Post on X</a> &middot; <a class="share-copy-x" href="https://luongnv.com/news/reports/2026-12-29-afternoon.html#story-us-goods-deficit-ai-imports">Copy X draft</a></p></div><div class="share-field"><label for="share-li-story-us-goods-deficit-ai-imports">Draft for LinkedIn</label><textarea id="share-li-story-us-goods-deficit-ai-imports" class="share-text share-text-li" rows="12">The US goods trade deficit hits a record $162.7 billion in November as companies import equipment for the AI build-out
+
+→ The US trade deficit in goods widened by $13.0 billion in November to $162.7 billion, the Census Bureau&#x27;s advance report showed on Monday.
+
+https://luongnv.com/news/reports/2026-12-29-afternoon.html#story-us-goods-deficit-ai-imports
+Sources: US Census Bureau, Reuters via ColoradoBiz, Quartz; via The AI Gazette
+#AI #AINews</textarea><p class="share-actions"><a class="share-post-li" href="https://www.linkedin.com/feed/?shareActive=true&amp;text=The%20US%20goods%20trade%20deficit%20hits%20a%20record%20%24162.7%20billion%20in%20November%20as%20companies%20import%20equipment%20for%20the%20AI%20build-out%0A%0A%E2%86%92%20The%20US%20trade%20deficit%20in%20goods%20widened%20by%20%2413.0%20billion%20in%20November%20to%20%24162.7%20billion%2C%20the%20Census%20Bureau%27s%20advance%20report%20showed%20on%20Monday.%0A%0Ahttps%3A%2F%2Fluongnv.com%2Fnews%2Freports%2F2026-12-29-afternoon.html%23story-us-goods-deficit-ai-imports%0ASources%3A%20US%20Census%20Bureau%2C%20Reuters%20via%20ColoradoBiz%2C%20Quartz%3B%20via%20The%20AI%20Gazette%0A%23AI%20%23AINews" target="_blank" rel="noopener noreferrer">Post on LinkedIn</a> &middot; <a class="share-copy-li" href="https://luongnv.com/news/reports/2026-12-29-afternoon.html#story-us-goods-deficit-ai-imports">Copy LinkedIn draft</a></p></div><p class="share-actions"><a class="share-copy-link" href="https://luongnv.com/news/reports/2026-12-29-afternoon.html#story-us-goods-deficit-ai-imports">Copy link</a></p><p class="share-status" aria-live="polite"></p></div></details></article></div><div class="cell"><article class="dispatch fresh-new" id="story-robbyant-series-a" aria-labelledby="h-robbyant-series-a"><p class="kicker"><span class="section-name">Industry &amp; policy</span> <span class="freshness">New</span></p><h3 id="h-robbyant-series-a">Ant Group&#x27;s robot-AI company Robbyant raises 6 billion yuan in its first funding round, while its chief says real use is still small trials</h3><p class="dates"><span class="label">Published:</span> <time datetime="2026-12-29">29 Dec 2026</time></p><div class="story-body"><p>Robbyant, a Chinese company founded by the fintech group Ant, said on Tuesday that it had raised <mark class="hl">6 billion yuan in a Series A round</mark> from more than 20 investors. It will spend the money mainly on AI models that control robots and on getting them to customers.</p><p>The round values it at <mark class="hl">more than 20 billion yuan</mark>, two people with knowledge of the matter told Reuters. They named Lens Technology, Legend Capital, Primavera Capital and Cathay Capital among the investors. Robbyant disclosed neither its valuation nor its backers, and declined to comment further.</p><p>In a letter to staff, chief executive Zhu Xing wrote that real use is <mark class="hl">still at the stage of small, early trials</mark> and that the industry has not settled on how best to train its models, The Next Web reports. The letter gives no sales figures and no number of robots in use.</p></div><aside class="analysis" aria-label="Analysis"><p><span class="label">Analysis &mdash; why it matters.</span> Analysis: investors are paying for <mark class="hl">the software that runs robots, ahead of proof that customers want it</mark>. Robbyant&#x27;s own chief executive says the technology and the market are both unsettled.</p></aside><p class="caveat"><span class="label">Caveat.</span> The valuation and investor names come from <mark class="hl">unnamed sources</mark>. Reuters converts the round to $840 million; other outlets, using a different exchange rate, say close to $900 million.</p><section class="sources" aria-label="Sources"><p class="label">Sources</p><ol><li><a class="source-link" data-source-type="reporting" href="https://www.thehindubusinessline.com/info-tech/ant-group-founded-ai-firm-robbyantraises-840-million-in-funding-round/article71867858.ece" rel="noopener noreferrer">Reuters via The Hindu BusinessLine: Ant Group-founded AI firm Robbyant raises $840 million</a> <span class="source-meta">(reporting) <span class="label">Checked:</span> <time datetime="2026-12-29T16:07:30+01:00">29 Dec 2026, 16:07 CET</time></span></li><li><a class="source-link" data-source-type="reporting" href="https://www.aa.com.tr/en/economy/robbyant-raises-nearly-895m-in-series-a-funding-to-advance-robotics/4174167" rel="noopener noreferrer">Anadolu: Robbyant raises nearly $895M in Series A funding</a> <span class="source-meta">(reporting) <span class="label">Checked:</span> <time datetime="2026-12-29T16:07:29+01:00">29 Dec 2026, 16:07 CET</time></span></li><li><a class="source-link" data-source-type="reporting" href="https://thenextweb.com/news/robbyant-funding-6-billion-yuan-ant-group-robot-ai" rel="noopener noreferrer">The Next Web: Ant Group&#x27;s Robbyant raises 6B yuan to build one AI brain for robots</a> <span class="source-meta">(reporting) <span class="label">Checked:</span> <time datetime="2026-12-29T16:07:28+01:00">29 Dec 2026, 16:07 CET</time></span></li></ol></section><details class="share share-drafts" data-permalink="https://luongnv.com/news/reports/2026-12-29-afternoon.html#story-robbyant-series-a"><summary>Share</summary><div class="share-panel"><div class="share-field"><label for="share-x-story-robbyant-series-a">Draft for X</label><textarea id="share-x-story-robbyant-series-a" class="share-text share-text-x" rows="9" aria-describedby="share-x-story-robbyant-series-a-count">Ant Group&#x27;s robot-AI company Robbyant raises 6 billion yuan in its first funding round, while its chief says real use is still small trials
+
+Sources: Reuters via The Hindu BusinessLine, Anadolu, The Next Web; via The AI Gazette</textarea><p class="share-count" id="share-x-story-robbyant-series-a-count">251 of 280 characters, link counted as 23; X adds the link after the text.</p><p class="share-actions"><a class="share-post-x" href="https://x.com/intent/post?text=Ant%20Group%27s%20robot-AI%20company%20Robbyant%20raises%206%20billion%20yuan%20in%20its%20first%20funding%20round%2C%20while%20its%20chief%20says%20real%20use%20is%20still%20small%20trials%0A%0ASources%3A%20Reuters%20via%20The%20Hindu%20BusinessLine%2C%20Anadolu%2C%20The%20Next%20Web%3B%20via%20The%20AI%20Gazette&amp;url=https%3A%2F%2Fluongnv.com%2Fnews%2Freports%2F2026-12-29-afternoon.html%23story-robbyant-series-a" target="_blank" rel="noopener noreferrer">Post on X</a> &middot; <a class="share-copy-x" href="https://luongnv.com/news/reports/2026-12-29-afternoon.html#story-robbyant-series-a">Copy X draft</a></p></div><div class="share-field"><label for="share-li-story-robbyant-series-a">Draft for LinkedIn</label><textarea id="share-li-story-robbyant-series-a" class="share-text share-text-li" rows="12">Ant Group&#x27;s robot-AI company Robbyant raises 6 billion yuan in its first funding round, while its chief says real use is still small trials
+
+→ Robbyant disclosed neither its valuation nor its backers, and declined to comment further.
+
+https://luongnv.com/news/reports/2026-12-29-afternoon.html#story-robbyant-series-a
+Sources: Reuters via The Hindu BusinessLine, Anadolu, The Next Web; via The AI Gazette
+#AI #AINews</textarea><p class="share-actions"><a class="share-post-li" href="https://www.linkedin.com/feed/?shareActive=true&amp;text=Ant%20Group%27s%20robot-AI%20company%20Robbyant%20raises%206%20billion%20yuan%20in%20its%20first%20funding%20round%2C%20while%20its%20chief%20says%20real%20use%20is%20still%20small%20trials%0A%0A%E2%86%92%20Robbyant%20disclosed%20neither%20its%20valuation%20nor%20its%20backers%2C%20and%20declined%20to%20comment%20further.%0A%0Ahttps%3A%2F%2Fluongnv.com%2Fnews%2Freports%2F2026-12-29-afternoon.html%23story-robbyant-series-a%0ASources%3A%20Reuters%20via%20The%20Hindu%20BusinessLine%2C%20Anadolu%2C%20The%20Next%20Web%3B%20via%20The%20AI%20Gazette%0A%23AI%20%23AINews" target="_blank" rel="noopener noreferrer">Post on LinkedIn</a> &middot; <a class="share-copy-li" href="https://luongnv.com/news/reports/2026-12-29-afternoon.html#story-robbyant-series-a">Copy LinkedIn draft</a></p></div><p class="share-actions"><a class="share-copy-link" href="https://luongnv.com/news/reports/2026-12-29-afternoon.html#story-robbyant-series-a">Copy link</a></p><p class="share-status" aria-live="polite"></p></div></details></article></div></div></section>
+<section class="paper-section" aria-labelledby="bg-title"><h2 id="bg-title">Background &mdash; older or undated context</h2><p class="section-note">Earlier or undated items, carried for context only. They are not new reporting.</p><div class="grid-cols dispatches"><div class="cell"><article class="dispatch fresh-background is-background" id="story-playstation-policy-ai-training" aria-labelledby="h-playstation-policy-ai-training"><p class="kicker"><span class="section-name">Industry &amp; policy</span> <span class="freshness">Background — older context</span></p><h3 id="h-playstation-policy-ai-training">BACKGROUND: Sony&#x27;s PlayStation policy has allowed AI training on players&#x27; personal data since 29 September, and many players learned of it only around Christmas</h3><p class="dates"><span class="label">Published:</span> <time datetime="2026-12-24">24 Dec 2026</time></p><div class="story-body"><p>Background: PlayStation&#x27;s global privacy policy says Sony may use personal information for <mark class="hl">developing and training AI and machine-learning models</mark>. The policy took effect on <mark class="hl">29 September 2026</mark>, but emails telling players about it went out in late December. The gaming site Inven Global reported the change on 24 December; The Verge and The Next Web covered it on Tuesday.</p><p>The policy lists seven privacy choices, and <mark class="hl">none covers AI training</mark>. Players can limit the data their console shares, but the policy does not say that this keeps their data out of training. It does not say which data may be used, or whether training has begun.</p></div><p class="caveat"><span class="label">Caveat.</span> The policy <mark class="hl">permits training; it does not show that training has happened</mark>. The Verge asked Sony whether players can opt out and had no answer when its article was published.</p><section class="sources" aria-label="Sources"><p class="label">Sources</p><ol><li><a class="source-link" data-source-type="primary" href="https://www.playstation.com/en-us/legal/privacy-policy/" rel="noopener noreferrer">PlayStation: Privacy policy, version 10</a> <span class="source-meta">(primary source) <span class="label">Checked:</span> <time datetime="2026-12-29T16:07:30+01:00">29 Dec 2026, 16:07 CET</time></span></li><li><a class="source-link" data-source-type="reporting" href="https://www.theverge.com/games/1063188/sony-playstation-policy-update-ai-training" rel="noopener noreferrer">The Verge: PlayStation has been training AI on your personal data for months</a> <span class="source-meta">(reporting) <span class="label">Checked:</span> <time datetime="2026-12-29T16:07:30+01:00">29 Dec 2026, 16:07 CET</time></span></li><li><a class="source-link" data-source-type="reporting" href="https://thenextweb.com/news/playstation-privacy-policy-ai-training-no-opt-out" rel="noopener noreferrer">The Next Web: PlayStation tells players months later that it can train AI on their data</a> <span class="source-meta">(reporting) <span class="label">Checked:</span> <time datetime="2026-12-29T16:07:28+01:00">29 Dec 2026, 16:07 CET</time></span></li></ol></section><details class="share share-drafts" data-permalink="https://luongnv.com/news/reports/2026-12-29-afternoon.html#story-playstation-policy-ai-training"><summary>Share</summary><div class="share-panel"><div class="share-field"><label for="share-x-story-playstation-policy-ai-training">Draft for X</label><textarea id="share-x-story-playstation-policy-ai-training" class="share-text share-text-x" rows="9" aria-describedby="share-x-story-playstation-policy-ai-training-count">BACKGROUND: Sony&#x27;s PlayStation policy has allowed AI training on players&#x27; personal data since 29 September, and many players learned of it only around Christmas
+
+Sources: PlayStation, The Verge, The Next Web; via The AI Gazette</textarea><p class="share-count" id="share-x-story-playstation-policy-ai-training-count">251 of 280 characters, link counted as 23; X adds the link after the text.</p><p class="share-actions"><a class="share-post-x" href="https://x.com/intent/post?text=BACKGROUND%3A%20Sony%27s%20PlayStation%20policy%20has%20allowed%20AI%20training%20on%20players%27%20personal%20data%20since%2029%20September%2C%20and%20many%20players%20learned%20of%20it%20only%20around%20Christmas%0A%0ASources%3A%20PlayStation%2C%20The%20Verge%2C%20The%20Next%20Web%3B%20via%20The%20AI%20Gazette&amp;url=https%3A%2F%2Fluongnv.com%2Fnews%2Freports%2F2026-12-29-afternoon.html%23story-playstation-policy-ai-training" target="_blank" rel="noopener noreferrer">Post on X</a> &middot; <a class="share-copy-x" href="https://luongnv.com/news/reports/2026-12-29-afternoon.html#story-playstation-policy-ai-training">Copy X draft</a></p></div><div class="share-field"><label for="share-li-story-playstation-policy-ai-training">Draft for LinkedIn</label><textarea id="share-li-story-playstation-policy-ai-training" class="share-text share-text-li" rows="12">BACKGROUND: Sony&#x27;s PlayStation policy has allowed AI training on players&#x27; personal data since 29 September, and many players learned of it only around Christmas
+
+→ The gaming site Inven Global reported the change on 24 December; The Verge and The Next Web covered it on Tuesday.
+
+https://luongnv.com/news/reports/2026-12-29-afternoon.html#story-playstation-policy-ai-training
+Sources: PlayStation, The Verge, The Next Web; via The AI Gazette
+#AI #AINews</textarea><p class="share-actions"><a class="share-post-li" href="https://www.linkedin.com/feed/?shareActive=true&amp;text=BACKGROUND%3A%20Sony%27s%20PlayStation%20policy%20has%20allowed%20AI%20training%20on%20players%27%20personal%20data%20since%2029%20September%2C%20and%20many%20players%20learned%20of%20it%20only%20around%20Christmas%0A%0A%E2%86%92%20The%20gaming%20site%20Inven%20Global%20reported%20the%20change%20on%2024%20December%3B%20The%20Verge%20and%20The%20Next%20Web%20covered%20it%20on%20Tuesday.%0A%0Ahttps%3A%2F%2Fluongnv.com%2Fnews%2Freports%2F2026-12-29-afternoon.html%23story-playstation-policy-ai-training%0ASources%3A%20PlayStation%2C%20The%20Verge%2C%20The%20Next%20Web%3B%20via%20The%20AI%20Gazette%0A%23AI%20%23AINews" target="_blank" rel="noopener noreferrer">Post on LinkedIn</a> &middot; <a class="share-copy-li" href="https://luongnv.com/news/reports/2026-12-29-afternoon.html#story-playstation-policy-ai-training">Copy LinkedIn draft</a></p></div><p class="share-actions"><a class="share-copy-link" href="https://luongnv.com/news/reports/2026-12-29-afternoon.html#story-playstation-policy-ai-training">Copy link</a></p><p class="share-status" aria-live="polite"></p></div></details></article></div></div></section>
+<section class="paper-section" aria-labelledby="kp-title"><h2 id="kp-title">Key patterns &mdash; editorial analysis</h2><div class="box"><ul><li>AI companies and the governments that rely on software are <mark class="hl">both on the defensive</mark>: Google lost model code to an intruder, and Wyoming called in the National Guard.</li><li>What is left unsaid matters as much as what is announced: <mark class="hl">weights or not</mark> at Google, the author&#x27;s name on the Langlands claim, and which player data Sony may use.</li><li>Open does not always mean usable: MAGI-2 can be downloaded by anyone, but <mark class="hl">companies may not even evaluate it</mark> without a written licence.</li></ul></div></section>
+<section class="paper-section colophon" aria-labelledby="col-title"><h2 id="col-title">Source coverage &amp; colophon</h2><div class="grid-cols"><div class="cell"><div class="box"><h3>Collection engine</h3><dl><div><dt>Version</dt><dd>5.1.2</dd></div><div><dt>Ran this edition</dt><dd>yes</dd></div><div><dt>Engine look-back</dt><dd>2 days</dd></div></dl></div></div><div class="cell"><div class="box"><h3>Source status</h3><dl><div><dt>hackernews</dt><dd>ok (31 stories)</dd></div><div><dt>github</dt><dd>ok (7 items)</dd></div><div><dt>dev.to</dt><dd>ok (12 articles)</dd></div><div><dt>reddit</dt><dd>not reached (blocked): HTTP 403 on Reddit requests and an outage at the Arctic Shift archive, 0 items</dd></div><div><dt>youtube</dt><dd>not searched (yt-dlp not installed on this machine)</dd></div><div><dt>polymarket</dt><dd>not used: blocked in France (ANJ)</dd></div><div><dt>x</dt><dd>5 posts read via web search + public oEmbed (partial; not a full X search)</dd></div></dl></div></div><div class="cell"><div class="box"><h3>Coverage notes</h3><ul><li>Polymarket not used: blocked in France (ANJ).</li><li>X: 5 posts read via web search + public oEmbed (partial; not a full X search). None is quoted or used as a source.</li><li>Reddit not reached (blocked): the engine returned no Reddit items. This is not a quiet Reddit.</li><li>YouTube not searched.</li><li>Window widened from 05:36 (this morning&#x27;s edition) to 14:30 Paris on 28 December, about 15 hours, for three developments that no earlier edition carried: the US trade report (released 14:30), the MAGI-2 weights (published 16:57) and Wyoming&#x27;s emergency order (Monday, US time).</li><li>Read through a web-extraction tool because the sites answered plain requests with HTTP 403: ColoradoBiz (the Reuters trade report), Quartz and OfficeChai. Reuters&#x27;s own report on the Google breach answered 403 at StreetInsider on every route and is not cited. The Hacker News pages answered HTTP 419; the threads were read through the public search API.</li><li>The engine finished (exit 0) with evidence from Hacker News, dev.to and GitHub. The stories came from a Hacker News scan, a scan of news feeds and web searches, each checked against the pages cited. Six of the 16 news-feed searches and the VentureBeat feed were rate-limited (HTTP 429).</li><li>Considered but not carried: Kimi K3.2 Flash&#x27;s API opening on 28 December (the price and features are as this paper reported on 22 December), the breach of Ansible Galaxy (its finder says only that AI tools may have been used), a Microsoft Research paper on coding agents without a lead agent (submitted on 21 December), an Nvidia researcher&#x27;s podcast remark about a 2-trillion-parameter Nemotron model, the Reed recruitment chief&#x27;s comments on AI and UK jobs, and Turkey&#x27;s tally of six Google antitrust probes (the AI case was opened on 2 November).</li><li>Newsletter leads: Iris&#x27;s file for 29 December held six leads, none with a source link. Tencent&#x27;s Hy4.1-flash was published on 24 December, outside the window; the others were not verified and are not carried.</li></ul></div></div><div class="cell"><div class="box"><h3>Engine footer</h3><p class="engine-footer">---
+ All agents reported back!
+├─  HN: 31 stories │ 2,031 points │ 1,135 comments
+├─  dev.to: 12 articles │ 98 reactions │ 77 comments
+├─  GitHub: 7 items │ 6 reactions │ 99 comments
+---</p></div></div><div class="cell"><div class="box"><h3>This edition</h3><ul><li><a href="2026-12-29-afternoon.json" download>Exact input JSON</a></li><li><a href="2026-12-29-afternoon.md">Markdown text</a></li><li><a href="2026-12-29-afternoon.html">Permanent page</a></li></ul></div></div></div></section>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>The AI Gazette is a locally rendered digest. Each dispatch separates reported facts, labeled analysis and caveats, and cites the sources checked at the times shown. Background items are older or undated context, not new reporting.</p>
+<p>Rendered as static HTML with inline styles and one inline share-panel script; no cookies or analytics. Typefaces are requested from Google Fonts (fonts.googleapis.com, fonts.gstatic.com); if that request is blocked, Georgia, Times or another installed serif is used.</p>
+</div></footer>
+<script id="share-drafts">(function () {
+  "use strict";
+  var LIMIT = 280;
+  var LINK = 23;
+  var LIGHT = [[0x0000, 0x10FF], [0x2000, 0x200D], [0x2010, 0x201F], [0x2032, 0x2037]];
+  var URL_RE = /https?:\/\/[!-~]*[A-Za-z0-9\/\-_+=#&@]/gi;
+  function weight(text) {
+    var total = 0;
+    for (var i = 0; i < text.length; i += 1) {
+      var cp = text.codePointAt(i);
+      var light = false;
+      if (cp > 0xFFFF) { i += 1; }
+      for (var j = 0; j < LIGHT.length; j += 1) {
+        if (cp >= LIGHT[j][0] && cp <= LIGHT[j][1]) { light = true; }
+      }
+      total += light ? 1 : 2;
+    }
+    return total;
+  }
+  function xLength(text) {
+    var total = 0;
+    var pos = 0;
+    var m;
+    URL_RE.lastIndex = 0;
+    while ((m = URL_RE.exec(text)) !== null) {
+      total += weight(text.slice(pos, m.index)) + LINK;
+      pos = m.index + m[0].length;
+    }
+    return total + weight(text.slice(pos)) + 1 + LINK;
+  }
+  function countText(n) {
+    var over = n > LIMIT ? " \u2014 " + (n - LIMIT) + " over the limit" : "";
+    return n + " of " + LIMIT + " characters, link counted as " + LINK + over + "; X adds the link after the text.";
+  }
+  function enc(text) {
+    return encodeURIComponent(text).replace(/[!'()*]/g, function (c) {
+      return "%" + c.charCodeAt(0).toString(16).toUpperCase();
+    });
+  }
+  function wire(panel) {
+    var permalink = panel.getAttribute("data-permalink");
+    var xBox = panel.querySelector("textarea.share-text-x");
+    var liBox = panel.querySelector("textarea.share-text-li");
+    var xPost = panel.querySelector("a.share-post-x");
+    var liPost = panel.querySelector("a.share-post-li");
+    var count = panel.querySelector(".share-count");
+    var status = panel.querySelector(".share-status");
+    if (!permalink || !xBox || !liBox || !xPost || !liPost || !count || !status) { return; }
+    function announce(message) { status.textContent = message; }
+    function refresh() {
+      count.textContent = countText(xLength(xBox.value));
+      xPost.setAttribute("href", "https://x.com/intent/post?text=" + enc(xBox.value) + "&url=" + enc(permalink));
+      liPost.setAttribute("href", "https://www.linkedin.com/feed/?shareActive=true&text=" + enc(liBox.value));
+    }
+    function selectFallback(box, start, end) {
+      box.focus();
+      if (typeof start === "number") { box.setSelectionRange(start, end); } else { box.select(); }
+    }
+    function copy(text, done, failed) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () { announce(done); }, failed);
+      } else {
+        failed();
+      }
+    }
+    function copyDraft(text, box, done, failedMessage) {
+      copy(text, done, function () {
+        selectFallback(box);
+        announce(failedMessage || "Copy failed \u2014 the draft is selected; press Ctrl+C or Command+C.");
+      });
+    }
+    function on(selector, handler) {
+      var el = panel.querySelector(selector);
+      if (el) { el.addEventListener("click", handler); }
+    }
+    xBox.addEventListener("input", refresh);
+    liBox.addEventListener("input", refresh);
+    refresh();
+    on("a.share-post-x", refresh);
+    on("a.share-post-li", function () {
+      refresh();
+      copyDraft(liBox.value, liBox, "Copied the LinkedIn draft. If LinkedIn opens with an empty box, paste it there.",
+        "Copy failed \u2014 if LinkedIn opened empty, come back here: the draft is selected; press Ctrl+C or Command+C.");
+    });
+    on("a.share-copy-x", function (event) {
+      event.preventDefault();
+      copyDraft(xBox.value + "\n" + permalink, xBox, "Copied the X draft and the link.");
+    });
+    on("a.share-copy-li", function (event) {
+      event.preventDefault();
+      copyDraft(liBox.value, liBox, "Copied the LinkedIn draft.");
+    });
+    on("a.share-copy-link", function (event) {
+      event.preventDefault();
+      copy(permalink, "Copied the link.", function () {
+        var at = liBox.value.indexOf(permalink);
+        if (at >= 0) {
+          selectFallback(liBox, at, at + permalink.length);
+          announce("Copy failed \u2014 the link is selected in the LinkedIn draft; press Ctrl+C or Command+C.");
+        } else {
+          announce("Copy failed \u2014 copy the link by hand: " + permalink);
+        }
+      });
+    });
+  }
+  var panels = document.querySelectorAll("details.share-drafts");
+  for (var k = 0; k < panels.length; k += 1) { wire(panels[k]); }
+}());</script>
+</body>
+</html>
