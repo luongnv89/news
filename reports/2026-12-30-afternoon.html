@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The AI Gazette — Afternoon edition, Wednesday 30 December 2026</title>
+<meta name="description" content="Afternoon edition of The AI Gazette, issue 2026-12-30-afternoon.">
+<meta name="referrer" content="no-referrer">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&amp;family=Playfair+Display:wght@700;900&amp;family=UnifrakturMaguntia&amp;display=swap">
+<style>
+:root {
+  --paper: #f4ecd8;
+  --ink: #1a1a1a;
+  --font-masthead: "UnifrakturMaguntia", "Old English Text MT", "Goudy Text MT", "Playfair Display", Georgia, "Times New Roman", Times, serif;
+  --font-display: "Playfair Display", Georgia, "Times New Roman", Times, serif;
+  --font-body: "Old Standard TT", Georgia, "Times New Roman", Times, serif;
+  --gutter: 12px;
+  --half-gap: 12px;
+  color-scheme: light;
+}
+*, *::before, *::after { box-sizing: border-box; border-radius: 0; box-shadow: none; text-shadow: none; }
+html { background: #f4ecd8; color: #1a1a1a; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body {
+  margin: 0; width: 100%; background: var(--paper); color: var(--ink);
+  font-family: var(--font-body); font-size: 1.0625rem; line-height: 1.35;
+  overflow-wrap: break-word;
+}
+a { color: var(--ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 2px; }
+a:hover { text-decoration-thickness: 2px; }
+a:focus, a:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+h1, h2, h3 { font-family: var(--font-display); font-weight: 700; line-height: 1.12; margin: 0; hyphens: manual; }
+p, ul, ol, dl, dd, blockquote, figure { margin: 0; }
+main p, main li, main dd, .site-footer p { text-align: justify; hyphens: auto; -webkit-hyphens: auto; orphans: 3; widows: 3; }
+.wrap { width: 100%; max-width: none; margin: 0; padding: 0 var(--gutter); }
+.skip-link { position: absolute; left: 8px; top: -200px; background: var(--paper); color: var(--ink); border: 1px solid var(--ink); padding: 4px 10px; font-weight: 700; }
+.skip-link:focus { top: 8px; }
+.label { font-variant: small-caps; font-weight: 700; letter-spacing: 0.06em; }
+
+/* Masthead */
+.site-header { padding-top: 10px; }
+.masthead { text-align: center; }
+.brand {
+  display: block; font-family: var(--font-masthead); font-weight: 400;
+  font-size: clamp(2.4rem, 10vw, 8rem); line-height: 1.05; color: var(--ink);
+  text-decoration: none; padding: 4px 0 2px; border-top: 1px solid var(--ink);
+  overflow-wrap: anywhere;
+}
+.brand:hover { text-decoration: underline; }
+.tagline { font-style: italic; font-size: 1.05rem; padding: 0 0 6px; text-align: center; }
+.dateline {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline;
+  gap: 2px 16px; border-top: 4px double var(--ink); border-bottom: 4px double var(--ink);
+  padding: 4px 0; font-size: 0.95rem; font-variant: small-caps; letter-spacing: 0.05em;
+}
+.dateline p { margin: 0; }
+.site-nav { display: flex; flex-wrap: wrap; justify-content: center; border-bottom: 1px solid var(--ink); padding: 4px 0; }
+.site-nav a { padding: 2px 12px; border-left: 1px solid var(--ink); text-transform: uppercase; letter-spacing: 0.12em; font-size: 0.85rem; font-weight: 700; }
+.site-nav a:first-child { border-left: 0; }
+
+/* Lead */
+main { padding-top: 12px; padding-bottom: 12px; }
+.lead { border-bottom: 1px solid var(--ink); padding-bottom: 10px; margin-bottom: 12px; }
+.lead h1 {
+  text-align: center; font-weight: 900; font-size: clamp(1.6rem, 4.5vw, 3rem);
+  text-transform: uppercase; letter-spacing: 0.02em; padding: 4px 0 8px;
+  border-bottom: 1px solid var(--ink); margin-bottom: 8px;
+}
+main p.window-line { text-align: center; font-style: italic; margin-bottom: 8px; }
+.lead-note { font-size: 1.12rem; line-height: 1.35; }
+.lead-note::first-letter {
+  float: left; font-family: var(--font-display); font-weight: 900;
+  font-size: 3.6em; line-height: 0.82; padding: 6px 8px 0 0;
+}
+main p.tally { text-align: center; font-variant: small-caps; letter-spacing: 0.06em; margin-top: 8px; clear: both; }
+
+/* Section titles */
+.paper-section { margin: 0 0 16px; }
+.paper-section > h2 {
+  text-align: center; font-size: 1.1rem; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 0.2em; border-top: 4px double var(--ink); border-bottom: 1px solid var(--ink);
+  padding: 4px 0; margin-bottom: 10px;
+}
+main p.section-note { text-align: center; font-style: italic; margin-bottom: 10px; }
+
+/* Ruled newspaper grid: 1 column, 2 from 640px, 3 from 1024px. */
+.grid-cols { display: grid; grid-template-columns: minmax(0, 1fr); column-gap: 0; row-gap: 0; }
+.grid-cols > .cell { min-width: 0; padding: 0 0 14px; }
+
+/* Dispatch boxes */
+.dispatch { border: 1px solid var(--ink); padding: 8px 10px 10px; font-size: 1rem; line-height: 1.35; overflow-wrap: anywhere; break-inside: avoid; page-break-inside: avoid; }
+.dispatch.fresh-new { border: 4px double var(--ink); }
+main .dispatch p.kicker { text-align: center; font-variant: small-caps; letter-spacing: 0.1em; font-weight: 700; border-bottom: 1px solid var(--ink); padding-bottom: 3px; margin-bottom: 5px; }
+.kicker .freshness { text-transform: uppercase; letter-spacing: 0.14em; border: 1px solid var(--ink); padding: 0 5px; margin-left: 6px; font-variant: normal; font-size: 0.85rem; }
+.dispatch h3 { font-weight: 900; font-size: 1.32rem; text-transform: uppercase; text-align: center; letter-spacing: 0.005em; margin: 2px 0 6px; overflow-wrap: anywhere; }
+.dispatch.is-background h3 { font-size: 1.08rem; font-weight: 700; }
+main .dispatch p.dates { text-align: center; font-size: 0.92rem; border-bottom: 1px solid var(--ink); padding-bottom: 4px; margin-bottom: 6px; }
+.story-body p + p { margin-top: 6px; text-indent: 1.2em; }
+.analysis, .caveat, .quotes, .sources { border-top: 1px solid var(--ink); margin-top: 7px; padding-top: 5px; }
+.analysis { font-style: italic; }
+.analysis .label, .caveat .label { font-style: normal; }
+.caveat { font-weight: 700; }
+.quotes blockquote { margin: 4px 0 0; padding-left: 10px; border-left: 1px solid var(--ink); }
+.quotes blockquote + blockquote { margin-top: 6px; }
+main .quotes p.attribution { text-align: right; font-size: 0.92rem; }
+.sources ol { margin: 3px 0 0; padding-left: 1.4em; }
+main .sources li, main .box li, main .box dd { text-align: left; }
+.sources li { font-size: 0.95rem; margin-top: 3px; }
+.source-link { font-weight: 700; }
+.source-meta { font-style: italic; }
+
+/* Notices, key patterns, colophon */
+main p.empty-notice { border: 4px double var(--ink); padding: 10px 12px; text-align: center; font-style: italic; font-size: 1.1rem; margin-bottom: 14px; }
+.box { border: 1px solid var(--ink); padding: 8px 10px 10px; font-size: 0.98rem; }
+.box h3 { font-size: 1rem; text-transform: uppercase; letter-spacing: 0.12em; text-align: center; border-bottom: 1px solid var(--ink); padding-bottom: 4px; margin-bottom: 6px; }
+.box ul { list-style: none; padding: 0; }
+.box li { padding-left: 1.1em; text-indent: -1.1em; margin-top: 3px; }
+.box li::before { content: "\2014\00a0"; }
+.box dl > div { margin-top: 3px; }
+.box dt { display: inline; font-variant: small-caps; font-weight: 700; letter-spacing: 0.04em; }
+.box dt::after { content: ":"; }
+.box dd { display: inline; margin-left: 4px; }
+.engine-footer { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 0.95rem; }
+main p.engine-footer { text-align: left; }
+
+/* Archive */
+.table-scroll { width: 100%; overflow-x: auto; border-top: 4px double var(--ink); border-bottom: 1px solid var(--ink); }
+.archive-table { width: 100%; border-collapse: collapse; font-size: 1rem; }
+.archive-table th, .archive-table td { text-align: left; vertical-align: top; padding: 5px 8px; border-bottom: 1px solid var(--ink); border-left: 1px solid var(--ink); }
+.archive-table th:first-child, .archive-table td:first-child { border-left: 0; padding-left: 0; }
+.archive-table th { font-variant: small-caps; letter-spacing: 0.08em; }
+
+.site-footer { border-top: 4px double var(--ink); margin-top: 8px; padding: 8px 0 16px; font-size: 0.95rem; }
+.site-footer p + p { margin-top: 6px; }
+
+@media (min-width: 640px) {
+  :root { --gutter: 16px; }
+  .grid-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grid-cols > .cell { padding: 0 var(--half-gap) 14px; border-left: 1px solid var(--ink); }
+  .grid-cols > .cell:nth-child(2n+1) { border-left: 0; padding-left: 0; }
+  .grid-cols > .cell:nth-child(2n) { padding-right: 0; }
+}
+@media (min-width: 1024px) {
+  .grid-cols { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .grid-cols > .cell:nth-child(n) { padding: 0 var(--half-gap) 14px; border-left: 1px solid var(--ink); }
+  .grid-cols > .cell:nth-child(3n+1) { border-left: 0; padding-left: 0; }
+  .grid-cols > .cell:nth-child(3n) { padding-right: 0; }
+}
+@media (max-width: 639px) {
+  .dateline { flex-direction: column; align-items: center; gap: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+@media print {
+  @page { margin: 12mm; }
+  html, body { background: #f4ecd8 !important; color: #1a1a1a !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .skip-link, .site-nav { display: none !important; }
+  .grid-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grid-cols > .cell:nth-child(n) { padding: 0 var(--half-gap) 14px; border-left: 1px solid var(--ink); }
+  .grid-cols > .cell:nth-child(2n+1) { border-left: 0; padding-left: 0; }
+  .grid-cols > .cell:nth-child(2n) { padding-right: 0; }
+  .brand { font-size: 3.4rem; }
+  .table-scroll { overflow: visible; }
+  a.source-link::after { content: " <" attr(href) ">"; font-weight: 400; font-size: 0.85em; overflow-wrap: anywhere; }
+}
+.share-drafts { margin-top: 8px; padding-top: 5px; border-top: 1px solid var(--ink); font-size: 0.95rem;
+  text-align: left; hyphens: manual; overflow-wrap: break-word; }
+.share-drafts > summary { display: inline-block; cursor: pointer; list-style: none; font-variant: small-caps;
+  font-weight: 700; letter-spacing: 0.06em; text-decoration: underline; text-decoration-thickness: 1px;
+  text-underline-offset: 2px; }
+.share-drafts > summary::-webkit-details-marker { display: none; }
+.share-drafts > summary:hover { text-decoration-thickness: 2px; }
+.share-drafts > summary:focus, .share-drafts > summary:focus-visible,
+.share-drafts .share-text:focus { outline: 2px solid var(--ink); outline-offset: 2px; }
+.share-panel { margin-top: 5px; }
+main .share-drafts p, main .share-drafts a { text-align: left; hyphens: manual; }
+.share-field + .share-field, .share-panel > .share-actions { margin-top: 8px; }
+.share-drafts label { display: block; font-variant: small-caps; font-weight: 700; letter-spacing: 0.04em; }
+.share-text { display: block; width: 100%; max-width: 100%; margin: 3px 0 0; padding: 4px; border: 1px solid var(--ink);
+  background: transparent; color: var(--ink); font-family: var(--font-body); font-size: 1rem; line-height: 1.35;
+  resize: vertical; }
+main .share-drafts p.share-count { font-size: 0.9rem; font-style: italic; margin-top: 2px; }
+.share-drafts .share-actions { margin-top: 3px; }
+.share-drafts a { color: var(--ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 2px; }
+.share-drafts a:hover { text-decoration-thickness: 2px; }
+main .share-drafts p.share-status { font-style: italic; margin-top: 3px; }
+@media print { .share-drafts { display: none !important; } }
+/* Reader's highlighter: a muted ink wash, as if marked by hand with an old highlighter. */
+mark.hl{background:rgba(201,162,39,.30);color:inherit;padding:0;margin:0;
+  -webkit-box-decoration-break:clone;box-decoration-break:clone;
+  -webkit-print-color-adjust:exact;print-color-adjust:exact}
+.analysis mark.hl,.caveat mark.hl{background:rgba(201,162,39,.24)}
+@media print{mark.hl{background:rgba(201,162,39,.30)}}
+
+.public-nav { text-align: center; padding: 4px 0; border-bottom: 1px solid var(--ink); }
+@media print { .public-nav { display: none !important; } }
+</style>
+<!--running-head-css--><style>
+html { scroll-padding-top: 3.2rem; }
+.running-head {
+  position: sticky; top: 0; z-index: 100; width: 100%;
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 16px;
+  background: var(--paper, #f4ecd8); color: var(--ink, #1a1a1a);
+  border-bottom: 3px double var(--ink, #1a1a1a);
+  padding: 4px var(--gutter, 12px) 3px;
+  font-family: var(--font-body, Georgia, serif); font-size: 0.82rem; line-height: 1.3;
+  font-variant: small-caps; letter-spacing: 0.06em;
+}
+.running-head .rh-title { font-weight: 700; }
+.running-head .rh-url { font-variant: normal; letter-spacing: 0; font-style: italic; overflow-wrap: anywhere; }
+@media (max-width: 639px) { .running-head { font-size: 0.74rem; } }
+@media print { .running-head { display: none !important; } }
+</style><!--/running-head-css-->
+</head>
+<body class="page page-report">
+<a class="skip-link" href="#main">Skip to content</a>
+<!--running-head--><div class="running-head" role="note" aria-label="Where this page is from"><span class="rh-title">The AI Gazette · Afternoon edition · Wednesday 30 December 2026</span><span class="rh-url">luongnv.com/news/reports/2026-12-30-afternoon.html</span></div><!--/running-head-->
+<header class="site-header">
+<div class="wrap masthead">
+<a class="brand" href="../index.html">The AI Gazette</a>
+<p class="tagline">Models, machines, and matters of consequence</p>
+<div class="dateline"><p>Paris, <time datetime="2026-12-30T16:07:14+01:00">Wednesday 30 December 2026</time></p><p>Afternoon edition &middot; No. 2026-12-30-afternoon</p><p>Issued 16:07 CET</p><p>Price: Complimentary</p></div>
+</div>
+<nav class="wrap" aria-label="Site"><div class="site-nav"><a href="../index.html">Latest edition</a><a href="../archive.html">Archive</a><a href="2026-12-30-afternoon.html">This edition</a><a href="2026-12-30-afternoon.md">Markdown</a><a href="2026-12-30-afternoon.json">JSON</a></div></nav>
+<nav class="wrap" aria-label="Editions and downloads"><p class="public-nav"><a href="../index.html">Latest edition</a> &middot; <a href="../archive.html">Archive</a> &middot; <a href="2026-12-30-afternoon.html">This edition (HTML)</a></p></nav>
+</header>
+<main id="main" class="wrap">
+<section class="lead" aria-labelledby="lead-title"><h1 id="lead-title">Afternoon edition &mdash; Wednesday 30 December 2026</h1><p class="window-line">Reporting window: <time datetime="2026-12-29T16:09:35+01:00">29 Dec 2026, 16:09 CET</time> to <time datetime="2026-12-30T16:06:54+01:00">30 Dec 2026, 16:06 CET</time> (Paris time). Issued <time datetime="2026-12-30T16:07:14+01:00">30 Dec 2026, 16:07 CET</time>.</p><p class="lead-note">South Korea leads this edition: it will put <mark class="hl">4.645 trillion won into a new company</mark> meant to rival OpenAI and Anthropic, and wants private investors to hold most of it. In the US, five Democratic governors set out shared rules for the most powerful AI, and filings show Oracle has <mark class="hl">a $15.7 billion chip loan</mark> ready to use. China&#x27;s biggest banks bring back manual checks after thefts that police link to AI tools, India&#x27;s central bank orders attack drills, and Alibaba releases new voice and image models. There is <mark class="hl">no new frontier model</mark>. The window reaches back to Tuesday 16:09 for the Oracle story. Two background items cover a Chinese training chip and an experiment that swaps neural networks for plain code.</p><p class="tally">6 new or updated dispatches &middot; 2 background items &middot; Previous: <a href="2026-12-30-morning.html">2026-12-30-morning</a></p></section>
+<section class="paper-section" aria-labelledby="news-title"><h2 id="news-title">The News</h2><div class="grid-cols dispatches"><div class="cell"><article class="dispatch fresh-new" id="story-alibaba-qwen-audio-4-image-3-5" aria-labelledby="h-alibaba-qwen-audio-4-image-3-5"><p class="kicker"><span class="section-name">Models</span> <span class="freshness">New</span></p><h3 id="h-alibaba-qwen-audio-4-image-3-5">Alibaba releases voice models that listen while they talk and an image model it says survives 100 edits without spoiling the picture</h3><p class="dates"><span class="label">Published:</span> <time datetime="2026-12-30">30 Dec 2026</time></p><div class="story-body"><p>Alibaba released two model families on Wednesday. <mark class="hl">Qwen-Audio-4</mark> has three voice models: Live for conversation, one that turns text into speech and one that turns speech into text. <mark class="hl">Qwen-Image-3.5</mark> makes and edits pictures.</p><p>Live can listen and speak at once and carry out coding tasks while the user talks, adding to or cancelling them by voice. It starts at <mark class="hl">0.18 yuan (about 2.7 US cents) a minute</mark>, TechNode reports. Part of the voice models&#x27; later training ran on Alibaba&#x27;s own Zhenwu chips.</p><p>In blind listening votes run by Artificial Analysis, the text-to-speech model ranks first for voice cloning in English with 1,274 points against 1,245 for the next. With companies&#x27; own voices it leads by five points, which is <mark class="hl">within the margin of error</mark>.</p><p>The Qwen team says the image model keeps details unchanged through more than 100 edits in a row, takes up to 10 reference pictures and makes transparent backgrounds. Arena, which ranks models by user votes, puts it <mark class="hl">tied for third in image editing</mark>. The smaller image size costs $0.012 outside China, The Decoder reports.</p></div><aside class="analysis" aria-label="Analysis"><p><span class="label">Analysis &mdash; why it matters.</span> Talking and working at once is becoming the standard for voice AI. OpenBMB&#x27;s MiniCPM-o 5.5, in this morning&#x27;s edition, does it as a free download; Alibaba is <mark class="hl">selling it by the minute</mark>.</p></aside><p class="caveat"><span class="label">Caveat.</span> The 100-edit claim is <mark class="hl">Alibaba&#x27;s own</mark>, shown in its demos. The Decoder says the image model&#x27;s weights are not available to download, and Artificial Analysis lists no available API for the text-to-speech model.</p><section class="sources" aria-label="Sources"><p class="label">Sources</p><ol><li><a class="source-link" data-source-type="primary" href="https://qwen.ai/blog?id=qwen-image-3.5" rel="noopener noreferrer">Qwen team: Qwen-Image-3.5, From Generation to the 100th Edit</a> <span class="source-meta">(primary source) <span class="label">Checked:</span> <time datetime="2026-12-30T16:06:46+01:00">30 Dec 2026, 16:06 CET</time></span></li><li><a class="source-link" data-source-type="primary" href="https://x.com/Alibaba_Qwen/status/2138184689110405281" rel="noopener noreferrer">Qwen on X: announcement of Qwen-Image-3.5</a> <span class="source-meta">(primary source) <span class="label">Checked:</span> <time datetime="2026-12-30T16:03:16+01:00">30 Dec 2026, 16:03 CET</time></span></li><li><a class="source-link" data-source-type="primary" href="https://x.com/arena/status/2138185083374764109" rel="noopener noreferrer">Arena on X: Qwen-Image-3.5 in the Image Edit Arena</a> <span class="source-meta">(primary source) <span class="label">Checked:</span> <time datetime="2026-12-30T16:03:16+01:00">30 Dec 2026, 16:03 CET</time></span></li><li><a class="source-link" data-source-type="primary" href="https://artificialanalysis.ai/text-to-speech/leaderboard/controlled-voice" rel="noopener noreferrer">Artificial Analysis: Controlled Voice leaderboard</a> <span class="source-meta">(primary source) <span class="label">Checked:</span> <time datetime="2026-12-30T16:06:40+01:00">30 Dec 2026, 16:06 CET</time></span></li><li><a class="source-link" data-source-type="primary" href="https://artificialanalysis.ai/text-to-speech/leaderboard/provider-voice" rel="noopener noreferrer">Artificial Analysis: Provider Voice leaderboard</a> <span class="source-meta">(primary source) <span class="label">Checked:</span> <time datetime="2026-12-30T16:06:40+01:00">30 Dec 2026, 16:06 CET</time></span></li><li><a class="source-link" data-source-type="reporting" href="https://technode.com/2026/12/30/alibaba-launches-qwen-audio-4-models-trained-partly-on-its-own-ai-chips" rel="noopener noreferrer">TechNode: Alibaba launches Qwen-Audio-4 models trained partly on its own AI chips</a> <span class="source-meta">(reporting) <span class="label">Checked:</span> <time datetime="2026-12-30T16:03:19+01:00">30 Dec 2026, 16:03 CET</time></span></li><li><a class="source-link" data-source-type="reporting" href="https://the-decoder.com/alibaba-says-qwen-image-3-5-can-preserve-image-details-through-hundreds-of-edits/" rel="noopener noreferrer">The Decoder: Alibaba says Qwen-Image-3.5 can preserve image details through hundreds of edits</a> <span class="source-meta">(reporting) <span class="label">Checked:</span> <time datetime="2026-12-30T16:06:46+01:00">30 Dec 2026, 16:06 CET</time></span></li></ol></section><details class="share share-drafts" data-permalink="https://luongnv.com/news/reports/2026-12-30-afternoon.html#story-alibaba-qwen-audio-4-image-3-5"><summary>Share</summary><div class="share-panel"><div class="share-field"><label for="share-x-story-alibaba-qwen-audio-4-image-3-5">Draft for X</label><textarea id="share-x-story-alibaba-qwen-audio-4-image-3-5" class="share-text share-text-x" rows="9" aria-describedby="share-x-story-alibaba-qwen-audio-4-image-3-5-count">Alibaba releases voice models that listen while they talk and an image model it says survives 100 edits without spoiling the picture
+
+Sources: Qwen team, Qwen on X, Artificial Analysis; via The AI Gazette</textarea><p class="share-count" id="share-x-story-alibaba-qwen-audio-4-image-3-5-count">228 of 280 characters, link counted as 23; X adds the link after the text.</p><p class="share-actions"><a class="share-post-x" href="https://x.com/intent/post?text=Alibaba%20releases%20voice%20models%20that%20listen%20while%20they%20talk%20and%20an%20image%20model%20it%20says%20survives%20100%20edits%20without%20spoiling%20the%20picture%0A%0ASources%3A%20Qwen%20team%2C%20Qwen%20on%20X%2C%20Artificial%20Analysis%3B%20via%20The%20AI%20Gazette&amp;url=https%3A%2F%2Fluongnv.com%2Fnews%2Freports%2F2026-12-30-afternoon.html%23story-alibaba-qwen-audio-4-image-3-5" target="_blank" rel="noopener noreferrer">Post on X</a> &middot; <a class="share-copy-x" href="https://luongnv.com/news/reports/2026-12-30-afternoon.html#story-alibaba-qwen-audio-4-image-3-5">Copy X draft</a></p></div><div class="share-field"><label for="share-li-story-alibaba-qwen-audio-4-image-3-5">Draft for LinkedIn</label><textarea id="share-li-story-alibaba-qwen-audio-4-image-3-5" class="share-text share-text-li" rows="12">Alibaba releases voice models that listen while they talk and an image model it says survives 100 edits without spoiling the picture
+
+→ Alibaba released two model families on Wednesday.
+→ Live can listen and speak at once and carry out coding tasks while the user talks, adding to or cancelling them by voice.
+
+https://luongnv.com/news/reports/2026-12-30-afternoon.html#story-alibaba-qwen-audio-4-image-3-5
+Sources: Qwen team, Qwen on X, Artificial Analysis; via The AI Gazette
+#AI #AINews</textarea><p class="share-actions"><a class="share-post-li" href="https://www.linkedin.com/feed/?shareActive=true&amp;text=Alibaba%20releases%20voice%20models%20that%20listen%20while%20they%20talk%20and%20an%20image%20model%20it%20says%20survives%20100%20edits%20without%20spoiling%20the%20picture%0A%0A%E2%86%92%20Alibaba%20released%20two%20model%20families%20on%20Wednesday.%0A%E2%86%92%20Live%20can%20listen%20and%20speak%20at%20once%20and%20carry%20out%20coding%20tasks%20while%20the%20user%20talks%2C%20adding%20to%20or%20cancelling%20them%20by%20voice.%0A%0Ahttps%3A%2F%2Fluongnv.com%2Fnews%2Freports%2F2026-12-30-afternoon.html%23story-alibaba-qwen-audio-4-image-3-5%0ASources%3A%20Qwen%20team%2C%20Qwen%20on%20X%2C%20Artificial%20Analysis%3B%20via%20The%20AI%20Gazette%0A%23AI%20%23AINews" target="_blank" rel="noopener noreferrer">Post on LinkedIn</a> &middot; <a class="share-copy-li" href="https://luongnv.com/news/reports/2026-12-30-afternoon.html#story-alibaba-qwen-audio-4-image-3-5">Copy LinkedIn draft</a></p></div><p class="share-actions"><a class="share-copy-link" href="https://luongnv.com/news/reports/2026-12-30-afternoon.html#story-alibaba-qwen-audio-4-image-3-5">Copy link</a></p><p class="share-status" aria-live="polite"></p></div></details></article></div><div class="cell"><article class="dispatch fresh-new" id="story-korea-frontier-ai-company" aria-labelledby="h-korea-frontier-ai-company"><p class="kicker"><span class="section-name">Industry &amp; policy</span> <span class="freshness">New</span></p><h3 id="h-korea-frontier-ai-company">South Korea will put 4.645 trillion won into a new company to rival OpenAI and Anthropic, and wants private owners to hold more than 70%</h3><p class="dates"><span class="label">Published:</span> <time datetime="2026-12-30T08:00:00+01:00">30 Dec 2026, 08:00 CET</time></p><div class="story-body"><p>South Korea&#x27;s science ministry approved a plan on Wednesday to set up a &#x27;frontier AI company&#x27; owned jointly by the state and private investors. The state will put in <mark class="hl">4.645 trillion won (about $3.5 billion) in 2027</mark> and hold less than 30%; private owners must hold more than 70%. The ministry wants the company <mark class="hl">running by July 2027</mark>.</p><p>Groups of companies can apply from Thursday until 30 March. A group led by a large company must invest at least <mark class="hl">6.968 trillion won by 2030</mark>. One led by a startup or smaller firm must invest at least 4.645 trillion. Any state money that would push the public share too high goes in as bonds that can later become shares.</p><p>Applicants must show how they will secure computing power on the scale of <mark class="hl">10,000 Nvidia Vera Rubin chips</mark> and start work in 2027 on models with at least 2 trillion parameters, the internal values a model learns. The first goal is to match the world&#x27;s best open models next year. Defence, security and key industries such as telecoms and energy come first in line to use the results.</p><p>The Korea Times reports that the most advanced models would be offered only as an online service, with their inner workings kept private, while smaller ones would be released openly. Mergers and moving the headquarters or core technology abroad would be restricted.</p><p>This paper reported on 2 November that the 2027 budget set aside 4.7 trillion won for frontier AI, and on 28 December that an aide to the president aimed to match Chinese open models by the end of 2027. New today are the ownership rules, the entry price and the timetable.</p></div><aside class="analysis" aria-label="Analysis"><p><span class="label">Analysis &mdash; why it matters.</span> Most governments fund AI research or buy chips. South Korea is <mark class="hl">taking a stake in one company</mark> and asking private investors to carry most of the bill and the control.</p></aside><p class="caveat"><span class="label">Caveat.</span> This is <mark class="hl">a plan, not a company</mark>: no group has been chosen and no private money is committed. Matching the best open models within months of a July launch is the government&#x27;s ambition.</p><section class="sources" aria-label="Sources"><p class="label">Sources</p><ol><li><a class="source-link" data-source-type="primary" href="https://eiec.kdi.re.kr/policy/callDownload.do?dtime=20261230165640&amp;filenum=1&amp;num=292358" rel="noopener noreferrer">South Korea&#x27;s Ministry of Science and ICT: frontier AI project plan, press release of 30 December 2026 (Korean)</a> <span class="source-meta">(primary source) <span class="label">Checked:</span> <time datetime="2026-12-30T16:06:43+01:00">30 Dec 2026, 16:06 CET</time></span></li><li><a class="source-link" data-source-type="reporting" href="https://www.yna.co.kr/view/AKR20261230120400017" rel="noopener noreferrer">Yonhap: state and private sector to put more than 9 trillion won into frontier AI (Korean)</a> <span class="source-meta">(reporting) <span class="label">Checked:</span> <time datetime="2026-12-30T16:06:54+01:00">30 Dec 2026, 16:06 CET</time></span></li><li><a class="source-link" data-source-type="reporting" href="https://www.koreajoongangdaily.com/business/korea-to-invest-35-billion-in-publicprivate-frontier-ai-company/13047653" rel="noopener noreferrer">Korea JoongAng Daily: South Korea to invest $3.5 billion in public-private frontier AI company</a> <span class="source-meta">(reporting) <span class="label">Checked:</span> <time datetime="2026-12-30T16:06:51+01:00">30 Dec 2026, 16:06 CET</time></span></li><li><a class="source-link" data-source-type="reporting" href="https://www.koreatimes.co.kr/business/tech-science/20261230/korea-to-invest-at-least-676-bil-to-set-up-frontier-ai-model-developer" rel="noopener noreferrer">The Korea Times: Korea to invest at least $6.76 bil. to set up frontier AI model developer</a> <span class="source-meta">(reporting) <span class="label">Checked:</span> <time datetime="2026-12-30T16:03:20+01:00">30 Dec 2026, 16:03 CET</time></span></li></ol></section><details class="share share-drafts" data-permalink="https://luongnv.com/news/reports/2026-12-30-afternoon.html#story-korea-frontier-ai-company"><summary>Share</summary><div class="share-panel"><div class="share-field"><label for="share-x-story-korea-frontier-ai-company">Draft for X</label><textarea id="share-x-story-korea-frontier-ai-company" class="share-text share-text-x" rows="9" aria-describedby="share-x-story-korea-frontier-ai-company-count">South Korea will put 4.645 trillion won into a new company to rival OpenAI and Anthropic, and wants private owners to hold more than 70%
+
+Sources: Yonhap, Korea JoongAng Daily, The Korea Times; via The AI Gazette</textarea><p class="share-count" id="share-x-story-korea-frontier-ai-company-count">236 of 280 characters, link counted as 23; X adds the link after the text.</p><p class="share-actions"><a class="share-post-x" href="https://x.com/intent/post?text=South%20Korea%20will%20put%204.645%20trillion%20won%20into%20a%20new%20company%20to%20rival%20OpenAI%20and%20Anthropic%2C%20and%20wants%20private%20owners%20to%20hold%20more%20than%2070%25%0A%0ASources%3A%20Yonhap%2C%20Korea%20JoongAng%20Daily%2C%20The%20Korea%20Times%3B%20via%20The%20AI%20Gazette&amp;url=https%3A%2F%2Fluongnv.com%2Fnews%2Freports%2F2026-12-30-afternoon.html%23story-korea-frontier-ai-company" target="_blank" rel="noopener noreferrer">Post on X</a> &middot; <a class="share-copy-x" href="https://luongnv.com/news/reports/2026-12-30-afternoon.html#story-korea-frontier-ai-company">Copy X draft</a></p></div><div class="share-field"><label for="share-li-story-korea-frontier-ai-company">Draft for LinkedIn</label><textarea id="share-li-story-korea-frontier-ai-company" class="share-text share-text-li" rows="12">South Korea will put 4.645 trillion won into a new company to rival OpenAI and Anthropic, and wants private owners to hold more than 70%
+
+→ South Korea&#x27;s science ministry approved a plan on Wednesday to set up a &#x27;frontier AI company&#x27; owned jointly by the state and private investors.
+
+https://luongnv.com/news/reports/2026-12-30-afternoon.html#story-korea-frontier-ai-company
+Sources: Yonhap, Korea JoongAng Daily, The Korea Times; via The AI Gazette
+#AI #AINews</textarea><p class="share-actions"><a class="share-post-li" href="https://www.linkedin.com/feed/?shareActive=true&amp;text=South%20Korea%20will%20put%204.645%20trillion%20won%20into%20a%20new%20company%20to%20rival%20OpenAI%20and%20Anthropic%2C%20and%20wants%20private%20owners%20to%20hold%20more%20than%2070%25%0A%0A%E2%86%92%20South%20Korea%27s%20science%20ministry%20approved%20a%20plan%20on%20Wednesday%20to%20set%20up%20a%20%27frontier%20AI%20company%27%20owned%20jointly%20by%20the%20state%20and%20private%20investors.%0A%0Ahttps%3A%2F%2Fluongnv.com%2Fnews%2Freports%2F2026-12-30-afternoon.html%23story-korea-frontier-ai-company%0ASources%3A%20Yonhap%2C%20Korea%20JoongAng%20Daily%2C%20The%20Korea%20Times%3B%20via%20The%20AI%20Gazette%0A%23AI%20%23AINews" target="_blank" rel="noopener noreferrer">Post on LinkedIn</a> &middot; <a class="share-copy-li" href="https://luongnv.com/news/reports/2026-12-30-afternoon.html#story-korea-frontier-ai-company">Copy LinkedIn draft</a></p></div><p class="share-actions"><a class="share-copy-link" href="https://luongnv.com/news/reports/2026-12-30-afternoon.html#story-korea-frontier-ai-company">Copy link</a></p><p class="share-status" aria-live="polite"></p></div></details></article></div><div class="cell"><article class="dispatch fresh-new" id="story-five-governors-frontier-ai-framework" aria-labelledby="h-five-governors-frontier-ai-framework"><p class="kicker"><span class="section-name">Industry &amp; policy</span> <span class="freshness">New</span></p><h3 id="h-five-governors-frontier-ai-framework">Five Democratic governors want the power to order rogue AI shut down, and say every new model should be tested independently before release</h3><p class="dates"><span class="label">Published:</span> <time datetime="2026-12-30">30 Dec 2026</time></p><div class="story-body"><p>The governors of <mark class="hl">New Jersey, Pennsylvania, Delaware, Virginia and Maryland</mark> agreed on Wednesday to work from the same principles on the most powerful AI models. New Jersey&#x27;s Mikie Sherrill announced the effort alongside a joint article in The Washington Post.</p><p>The five want companies to report imminent dangers at once and whistleblowers to be protected. They want <mark class="hl">&#x27;kill procedures&#x27;</mark> that let governments order a company to shut down a system threatening lives, and legal liability when a model causes serious harm. Humans must stay in charge when AI builds new AI.</p><p>They also want each new model <mark class="hl">tested by independent experts before and after release</mark>, at the companies&#x27; expense and with the same access as the companies&#x27; own staff. &#x27;If Washington won&#x27;t lead, states must,&#x27; they wrote.</p><p>Virginia&#x27;s Abigail Spanberger proposed letting her state cut computing power to dangerous models earlier this month (this paper, 11 December). Maryland&#x27;s Wes Moore helped lead the bipartisan governors&#x27; principles of 22 November. The new framework goes further on shutdown powers and liability. This morning&#x27;s edition covered the five AI chiefs due before Congress on 9 February.</p></div><aside class="analysis" aria-label="Analysis"><p><span class="label">Analysis &mdash; why it matters.</span> If several states pass matching rules, AI companies could face <mark class="hl">something close to a national standard without Congress</mark>. The governors say they want to avoid a patchwork of state laws.</p></aside><p class="caveat"><span class="label">Caveat.</span> These are principles from <mark class="hl">five governors of one party, not laws</mark>. The announcement names no bills, dates or penalties, and state legislatures would have to act.</p><section class="sources" aria-label="Sources"><p class="label">Sources</p><ol><li><a class="source-link" data-source-type="primary" href="https://www.nj.gov/governor/news/2026/20261230a.shtml" rel="noopener noreferrer">Office of the Governor of New Jersey: Governor Sherrill announces joint effort on AI safety with other governors, with the full article</a> <span class="source-meta">(primary source) <span class="label">Checked:</span> <time datetime="2026-12-30T16:06:52+01:00">30 Dec 2026, 16:06 CET</time></span></li><li><a class="source-link" data-source-type="reporting" href="https://insidernj.com/governor-sherrill-announces-joint-effort-on-ai-safety-with-other-governors" rel="noopener noreferrer">Insider NJ: Governor Sherrill Announces Joint Effort on AI Safety with Other Governors</a> <span class="source-meta">(reporting) <span class="label">Checked:</span> <time datetime="2026-12-30T16:06:45+01:00">30 Dec 2026, 16:06 CET</time></span></li></ol></section><details class="share share-drafts" data-permalink="https://luongnv.com/news/reports/2026-12-30-afternoon.html#story-five-governors-frontier-ai-framework"><summary>Share</summary><div class="share-panel"><div class="share-field"><label for="share-x-story-five-governors-frontier-ai-framework">Draft for X</label><textarea id="share-x-story-five-governors-frontier-ai-framework" class="share-text share-text-x" rows="9" aria-describedby="share-x-story-five-governors-frontier-ai-framework-count">Five Democratic governors want the power to order rogue AI shut down, and say every new model should be tested independently before release
+
+Sources: Office of the Governor of New Jersey, Insider NJ; via The AI Gazette</textarea><p class="share-count" id="share-x-story-five-governors-frontier-ai-framework-count">242 of 280 characters, link counted as 23; X adds the link after the text.</p><p class="share-actions"><a class="share-post-x" href="https://x.com/intent/post?text=Five%20Democratic%20governors%20want%20the%20power%20to%20order%20rogue%20AI%20shut%20down%2C%20and%20say%20every%20new%20model%20should%20be%20tested%20independently%20before%20release%0A%0ASources%3A%20Office%20of%20the%20Governor%20of%20New%20Jersey%2C%20Insider%20NJ%3B%20via%20The%20AI%20Gazette&amp;url=https%3A%2F%2Fluongnv.com%2Fnews%2Freports%2F2026-12-30-afternoon.html%23story-five-governors-frontier-ai-framework" target="_blank" rel="noopener noreferrer">Post on X</a> &middot; <a class="share-copy-x" href="https://luongnv.com/news/reports/2026-12-30-afternoon.html#story-five-governors-frontier-ai-framework">Copy X draft</a></p></div><div class="share-field"><label for="share-li-story-five-governors-frontier-ai-framework">Draft for LinkedIn</label><textarea id="share-li-story-five-governors-frontier-ai-framework" class="share-text share-text-li" rows="12">Five Democratic governors want the power to order rogue AI shut down, and say every new model should be tested independently before release
+
+→ The governors of New Jersey, Pennsylvania, Delaware, Virginia and Maryland agreed on Wednesday to work from the same principles on the most powerful AI models.
+
+https://luongnv.com/news/reports/2026-12-30-afternoon.html#story-five-governors-frontier-ai-framework
+Sources: Office of the Governor of New Jersey, Insider NJ; via The AI Gazette
+#AI #AINews</textarea><p class="share-actions"><a class="share-post-li" href="https://www.linkedin.com/feed/?shareActive=true&amp;text=Five%20Democratic%20governors%20want%20the%20power%20to%20order%20rogue%20AI%20shut%20down%2C%20and%20say%20every%20new%20model%20should%20be%20tested%20independently%20before%20release%0A%0A%E2%86%92%20The%20governors%20of%20New%20Jersey%2C%20Pennsylvania%2C%20Delaware%2C%20Virginia%20and%20Maryland%20agreed%20on%20Wednesday%20to%20work%20from%20the%20same%20principles%20on%20the%20most%20powerful%20AI%20models.%0A%0Ahttps%3A%2F%2Fluongnv.com%2Fnews%2Freports%2F2026-12-30-afternoon.html%23story-five-governors-frontier-ai-framework%0ASources%3A%20Office%20of%20the%20Governor%20of%20New%20Jersey%2C%20Insider%20NJ%3B%20via%20The%20AI%20Gazette%0A%23AI%20%23AINews" target="_blank" rel="noopener noreferrer">Post on LinkedIn</a> &middot; <a class="share-copy-li" href="https://luongnv.com/news/reports/2026-12-30-afternoon.html#story-five-governors-frontier-ai-framework">Copy LinkedIn draft</a></p></div><p class="share-actions"><a class="share-copy-link" href="https://luongnv.com/news/reports/2026-12-30-afternoon.html#story-five-governors-frontier-ai-framework">Copy link</a></p><p class="share-status" aria-live="polite"></p></div></details></article></div><div class="cell"><article class="dispatch fresh-new" id="story-oracle-15-7bn-supplier-loan" aria-labelledby="h-oracle-15-7bn-supplier-loan"><p class="kicker"><span class="section-name">Industry &amp; policy</span> <span class="freshness">New</span></p><h3 id="h-oracle-15-7bn-supplier-loan">Filings show Oracle can borrow $15.7 billion from an unnamed supplier; a report says it is Broadcom, lending so Oracle can buy OpenAI&#x27;s own chips</h3><p class="dates"><span class="label">Published:</span> <time datetime="2026-12-29">29 Dec 2026</time></p><div class="story-body"><p>Oracle has a loan agreement worth <mark class="hl">up to $15.7 billion with &#x27;a supplier&#x27;</mark>, its quarterly report of 15 December shows. A day later Broadcom, which builds custom AI chips, disclosed a loan of the same size to &#x27;a customer&#x27; for racks of AI equipment. Neither filing names the other company.</p><p>The Information reported on Tuesday that the two are one deal: Broadcom would lend Oracle the money to buy <mark class="hl">Jalapeño, the chip OpenAI designed with Broadcom</mark>, and Oracle would lease the chips to OpenAI. CNBC and The Next Web, whose accounts this paper read, compared the filings and found that the terms match.</p><p>Both loans can be drawn until <mark class="hl">29 March 2029</mark>, and each part must be repaid within five years, with the equipment as security. Oracle pays a fixed 5.5% a year. It had borrowed nothing by 30 November.</p><p>On Tuesday a Michigan judge also <mark class="hl">froze a property tax break</mark> for Oracle&#x27;s $43 billion data centre in Saline Township, two days before it was due to start. A resident says a required public hearing was never held. Building can go on, and a court hearing is set for 5 January.</p></div><aside class="analysis" aria-label="Analysis"><p><span class="label">Analysis &mdash; why it matters.</span> If the report is right, a chip supplier is <mark class="hl">lending a customer the money to buy its product</mark>, for use by the company that designed it. The risk of one slowdown would then spread to all three.</p></aside><p class="caveat"><span class="label">Caveat.</span> The link to Broadcom, OpenAI and Jalapeño <mark class="hl">rests on The Information&#x27;s two unnamed sources</mark>; its article is paywalled and was not read. Semafor reported on 15 December that the lender was Nvidia, The Next Web notes.</p><section class="sources" aria-label="Sources"><p class="label">Sources</p><ol><li><a class="source-link" data-source-type="primary" href="https://www.sec.gov/Archives/edgar/data/1341439/000119312526497485/R13.htm" rel="noopener noreferrer">Oracle: quarterly report for the period to 30 November 2026, borrowings note (SEC)</a> <span class="source-meta">(primary source) <span class="label">Checked:</span> <time datetime="2026-12-30T16:04:04+01:00">30 Dec 2026, 16:04 CET</time></span></li><li><a class="source-link" data-source-type="primary" href="https://www.sec.gov/Archives/edgar/data/1730168/000173016826000094/avgo-20261101.htm" rel="noopener noreferrer">Broadcom: annual report for the year to 1 November 2026 (SEC)</a> <span class="source-meta">(primary source) <span class="label">Checked:</span> <time datetime="2026-12-30T16:03:22+01:00">30 Dec 2026, 16:03 CET</time></span></li><li><a class="source-link" data-source-type="reporting" href="https://www.cnbc.com/2026/12/30/oracle-broadcom-financing-openai-chips.html" rel="noopener noreferrer">CNBC: Oracle lines up to $15.7 billion from Broadcom for OpenAI chips, report says</a> <span class="source-meta">(reporting) <span class="label">Checked:</span> <time datetime="2026-12-30T16:06:47+01:00">30 Dec 2026, 16:06 CET</time></span></li><li><a class="source-link" data-source-type="reporting" href="https://thenextweb.com/news/oracle-broadcom-loan-openai-jalapeno-chips" rel="noopener noreferrer">The Next Web: Broadcom to lend Oracle $15.7B for OpenAI&#x27;s chips, The Information reports</a> <span class="source-meta">(reporting) <span class="label">Checked:</span> <time datetime="2026-12-30T16:06:46+01:00">30 Dec 2026, 16:06 CET</time></span></li><li><a class="source-link" data-source-type="reporting" href="https://thesuntimesnews.com/judge-temporarily-halts-oracles-saline-township-data-center-tax-break" rel="noopener noreferrer">The Sun Times News: Judge Temporarily Halts Oracle&#x27;s Saline Township Data Center Tax Break</a> <span class="source-meta">(reporting) <span class="label">Checked:</span> <time datetime="2026-12-30T16:06:46+01:00">30 Dec 2026, 16:06 CET</time></span></li></ol></section><details class="share share-drafts" data-permalink="https://luongnv.com/news/reports/2026-12-30-afternoon.html#story-oracle-15-7bn-supplier-loan"><summary>Share</summary><div class="share-panel"><div class="share-field"><label for="share-x-story-oracle-15-7bn-supplier-loan">Draft for X</label><textarea id="share-x-story-oracle-15-7bn-supplier-loan" class="share-text share-text-x" rows="9" aria-describedby="share-x-story-oracle-15-7bn-supplier-loan-count">Filings show Oracle can borrow $15.7 billion from an unnamed supplier; a report says it is Broadcom, lending so Oracle can buy OpenAI&#x27;s own chips
+
+→ Neither filing names the other company.
+
+Sources: Oracle, CNBC, The Next Web; via The AI Gazette</textarea><p class="share-count" id="share-x-story-oracle-15-7bn-supplier-loan-count">270 of 280 characters, link counted as 23; X adds the link after the text.</p><p class="share-actions"><a class="share-post-x" href="https://x.com/intent/post?text=Filings%20show%20Oracle%20can%20borrow%20%2415.7%20billion%20from%20an%20unnamed%20supplier%3B%20a%20report%20says%20it%20is%20Broadcom%2C%20lending%20so%20Oracle%20can%20buy%20OpenAI%27s%20own%20chips%0A%0A%E2%86%92%20Neither%20filing%20names%20the%20other%20company.%0A%0ASources%3A%20Oracle%2C%20CNBC%2C%20The%20Next%20Web%3B%20via%20The%20AI%20Gazette&amp;url=https%3A%2F%2Fluongnv.com%2Fnews%2Freports%2F2026-12-30-afternoon.html%23story-oracle-15-7bn-supplier-loan" target="_blank" rel="noopener noreferrer">Post on X</a> &middot; <a class="share-copy-x" href="https://luongnv.com/news/reports/2026-12-30-afternoon.html#story-oracle-15-7bn-supplier-loan">Copy X draft</a></p></div><div class="share-field"><label for="share-li-story-oracle-15-7bn-supplier-loan">Draft for LinkedIn</label><textarea id="share-li-story-oracle-15-7bn-supplier-loan" class="share-text share-text-li" rows="12">Filings show Oracle can borrow $15.7 billion from an unnamed supplier; a report says it is Broadcom, lending so Oracle can buy OpenAI&#x27;s own chips
+
+→ Oracle has a loan agreement worth up to $15.7 billion with &#x27;a supplier&#x27;, its quarterly report of 15 December shows.
+→ Neither filing names the other company.
+
+https://luongnv.com/news/reports/2026-12-30-afternoon.html#story-oracle-15-7bn-supplier-loan
+Sources: Oracle, CNBC, The Next Web; via The AI Gazette
+#AI #AINews</textarea><p class="share-actions"><a class="share-post-li" href="https://www.linkedin.com/feed/?shareActive=true&amp;text=Filings%20show%20Oracle%20can%20borrow%20%2415.7%20billion%20from%20an%20unnamed%20supplier%3B%20a%20report%20says%20it%20is%20Broadcom%2C%20lending%20so%20Oracle%20can%20buy%20OpenAI%27s%20own%20chips%0A%0A%E2%86%92%20Oracle%20has%20a%20loan%20agreement%20worth%20up%20to%20%2415.7%20billion%20with%20%27a%20supplier%27%2C%20its%20quarterly%20report%20of%2015%20December%20shows.%0A%E2%86%92%20Neither%20filing%20names%20the%20other%20company.%0A%0Ahttps%3A%2F%2Fluongnv.com%2Fnews%2Freports%2F2026-12-30-afternoon.html%23story-oracle-15-7bn-supplier-loan%0ASources%3A%20Oracle%2C%20CNBC%2C%20The%20Next%20Web%3B%20via%20The%20AI%20Gazette%0A%23AI%20%23AINews" target="_blank" rel="noopener noreferrer">Post on LinkedIn</a> &middot; <a class="share-copy-li" href="https://luongnv.com/news/reports/2026-12-30-afternoon.html#story-oracle-15-7bn-supplier-loan">Copy LinkedIn draft</a></p></div><p class="share-actions"><a class="share-copy-link" href="https://luongnv.com/news/reports/2026-12-30-afternoon.html#story-oracle-15-7bn-supplier-loan">Copy link</a></p><p class="share-status" aria-live="polite"></p></div></details></article></div><div class="cell"><article class="dispatch fresh-updated" id="story-china-state-banks-ai-cyber-budgets" aria-labelledby="h-china-state-banks-ai-cyber-budgets"><p class="kicker"><span class="section-name">Industry &amp; policy</span> <span class="freshness">Updated</span></p><h3 id="h-china-state-banks-ai-cyber-budgets">UPDATE: China&#x27;s biggest banks bring back manual checks on company payments after thefts that police say used AI tools</h3><p class="dates"><span class="label">Published:</span> <time datetime="2026-12-30T09:38:00+01:00">30 Dec 2026, 09:38 CET</time></p><div class="story-body"><p>Update to this paper&#x27;s 28 December story on Chinese banks raising their security budgets. The four largest state banks and several others are <mark class="hl">resuming manual checks on corporate payments</mark>, four people told Reuters. They have also urged business clients to disconnect outside software links that could let hackers in.</p><p>Police have now described the method. The Ministry of Public Security&#x27;s criminal investigation bureau said on Tuesday that hackers used AI tools to find holes in companies&#x27; office and accounting software, then <mark class="hl">forged payment orders</mark>. The weak point is a direct link that lets a company&#x27;s software pay through its bank with no person involved.</p><p>The Global Times, a state newspaper, cites two police cases. A Shanghai company lost <mark class="hl">more than 18 million yuan (about $2.7 million)</mark> in over 400 transfers. A firm in Urumqi saw hundreds of irregular transfers in 17 hours.</p><p>The payments industry association now says the attacks mainly hit <mark class="hl">companies&#x27; own finance systems</mark>. Reuters&#x27; sources say settlement accounts linked to dozens of payment firms were compromised.</p></div><aside class="analysis" aria-label="Analysis"><p><span class="label">Analysis &mdash; why it matters.</span> Automatic payments were built to remove people from the process. The first defence against faster attackers is <mark class="hl">putting a person back in</mark>.</p></aside><p class="caveat"><span class="label">Caveat.</span> Reuters <mark class="hl">could not establish how AI was used or whether it mattered much</mark>. Its sources are unnamed, the four banks did not immediately respond, and there is no official total of the losses.</p><section class="sources" aria-label="Sources"><p class="label">Sources</p><ol><li><a class="source-link" data-source-type="reporting" href="https://www.channelnewsasia.com/east-asia/china-banks-payment-controls-ai-cyberattacks-6742801" rel="noopener noreferrer">Reuters via CNA: Chinese banks tighten payment controls after AI-powered cyberattacks, sources say</a> <span class="source-meta">(reporting) <span class="label">Checked:</span> <time datetime="2026-12-30T16:06:47+01:00">30 Dec 2026, 16:06 CET</time></span></li><li><a class="source-link" data-source-type="reporting" href="https://www.globaltimes.cn/page/202612/1377188.shtml" rel="noopener noreferrer">Global Times: China&#x27;s payment association to urge sweeping security checks amid reports of AI-assisted cyberattacks</a> <span class="source-meta">(reporting) <span class="label">Checked:</span> <time datetime="2026-12-30T16:06:50+01:00">30 Dec 2026, 16:06 CET</time></span></li></ol></section><details class="share share-drafts" data-permalink="https://luongnv.com/news/reports/2026-12-30-afternoon.html#story-china-state-banks-ai-cyber-budgets"><summary>Share</summary><div class="share-panel"><div class="share-field"><label for="share-x-story-china-state-banks-ai-cyber-budgets">Draft for X</label><textarea id="share-x-story-china-state-banks-ai-cyber-budgets" class="share-text share-text-x" rows="9" aria-describedby="share-x-story-china-state-banks-ai-cyber-budgets-count">UPDATE: China&#x27;s biggest banks bring back manual checks on company payments after thefts that police say used AI tools
+
+→ Police have now described the method.
+
+Sources: Reuters via CNA, Global Times; via The AI Gazette</textarea><p class="share-count" id="share-x-story-china-state-banks-ai-cyber-budgets-count">243 of 280 characters, link counted as 23; X adds the link after the text.</p><p class="share-actions"><a class="share-post-x" href="https://x.com/intent/post?text=UPDATE%3A%20China%27s%20biggest%20banks%20bring%20back%20manual%20checks%20on%20company%20payments%20after%20thefts%20that%20police%20say%20used%20AI%20tools%0A%0A%E2%86%92%20Police%20have%20now%20described%20the%20method.%0A%0ASources%3A%20Reuters%20via%20CNA%2C%20Global%20Times%3B%20via%20The%20AI%20Gazette&amp;url=https%3A%2F%2Fluongnv.com%2Fnews%2Freports%2F2026-12-30-afternoon.html%23story-china-state-banks-ai-cyber-budgets" target="_blank" rel="noopener noreferrer">Post on X</a> &middot; <a class="share-copy-x" href="https://luongnv.com/news/reports/2026-12-30-afternoon.html#story-china-state-banks-ai-cyber-budgets">Copy X draft</a></p></div><div class="share-field"><label for="share-li-story-china-state-banks-ai-cyber-budgets">Draft for LinkedIn</label><textarea id="share-li-story-china-state-banks-ai-cyber-budgets" class="share-text share-text-li" rows="12">UPDATE: China&#x27;s biggest banks bring back manual checks on company payments after thefts that police say used AI tools
+
+→ The four largest state banks and several others are resuming manual checks on corporate payments, four people told Reuters.
+→ Police have now described the method.
+
+https://luongnv.com/news/reports/2026-12-30-afternoon.html#story-china-state-banks-ai-cyber-budgets
+Sources: Reuters via CNA, Global Times; via The AI Gazette
+#AI #AINews</textarea><p class="share-actions"><a class="share-post-li" href="https://www.linkedin.com/feed/?shareActive=true&amp;text=UPDATE%3A%20China%27s%20biggest%20banks%20bring%20back%20manual%20checks%20on%20company%20payments%20after%20thefts%20that%20police%20say%20used%20AI%20tools%0A%0A%E2%86%92%20The%20four%20largest%20state%20banks%20and%20several%20others%20are%20resuming%20manual%20checks%20on%20corporate%20payments%2C%20four%20people%20told%20Reuters.%0A%E2%86%92%20Police%20have%20now%20described%20the%20method.%0A%0Ahttps%3A%2F%2Fluongnv.com%2Fnews%2Freports%2F2026-12-30-afternoon.html%23story-china-state-banks-ai-cyber-budgets%0ASources%3A%20Reuters%20via%20CNA%2C%20Global%20Times%3B%20via%20The%20AI%20Gazette%0A%23AI%20%23AINews" target="_blank" rel="noopener noreferrer">Post on LinkedIn</a> &middot; <a class="share-copy-li" href="https://luongnv.com/news/reports/2026-12-30-afternoon.html#story-china-state-banks-ai-cyber-budgets">Copy LinkedIn draft</a></p></div><p class="share-actions"><a class="share-copy-link" href="https://luongnv.com/news/reports/2026-12-30-afternoon.html#story-china-state-banks-ai-cyber-budgets">Copy link</a></p><p class="share-status" aria-live="polite"></p></div></details></article></div><div class="cell"><article class="dispatch fresh-new" id="story-rbi-bank-attack-simulations" aria-labelledby="h-rbi-bank-attack-simulations"><p class="kicker"><span class="section-name">Industry &amp; policy</span> <span class="freshness">New</span></p><h3 id="h-rbi-bank-attack-simulations">India&#x27;s central bank tells banks to rehearse more than two dozen cyberattacks and report the results within 10 days, Reuters reports</h3><p class="dates"><span class="label">Published:</span> <time datetime="2026-12-30">30 Dec 2026</time></p><div class="story-body"><p>The Reserve Bank of India asked banks last week to simulate <mark class="hl">more than two dozen attack and fraud scenarios</mark>, three people told Reuters. The tests cover stolen customer logins, one-time passwords and the country&#x27;s instant and high-value payment systems. Banks must send in results <mark class="hl">within 10 days of finishing</mark>.</p><p>Such tests were voluntary until now. The central bank believes many lenders, especially smaller ones, do not fully follow its existing security rules, one of the people said. It also urged banks to use automated tools that spot attacks and decoy systems that lure hackers.</p><p>Five Indian banks have reported attacks this month, and one small lender lost <mark class="hl">more than 900 million rupees ($9.6 million)</mark>. Firms the central bank regulates reported 384 incidents this year, more than double last year&#x27;s total, the government told parliament on Tuesday.</p></div><aside class="analysis" aria-label="Analysis"><p><span class="label">Analysis &mdash; why it matters.</span> A drill with a deadline gives the regulator <mark class="hl">results it can compare</mark>, not just assurances that banks are ready.</p></aside><p class="caveat"><span class="label">Caveat.</span> The order is <mark class="hl">confidential and known only through Reuters&#x27; unnamed sources</mark>; the central bank did not immediately comment. The report does not say that AI was used in this month&#x27;s attacks on Indian banks.</p><section class="sources" aria-label="Sources"><p class="label">Sources</p><ol><li><a class="source-link" data-source-type="reporting" href="https://www.dawn.com/news/2054751" rel="noopener noreferrer">Reuters via Dawn: India asks banks to simulate cyberattacks as AI-powered threats mount, sources say</a> <span class="source-meta">(reporting) <span class="label">Checked:</span> <time datetime="2026-12-30T16:04:04+01:00">30 Dec 2026, 16:04 CET</time></span></li></ol></section><details class="share share-drafts" data-permalink="https://luongnv.com/news/reports/2026-12-30-afternoon.html#story-rbi-bank-attack-simulations"><summary>Share</summary><div class="share-panel"><div class="share-field"><label for="share-x-story-rbi-bank-attack-simulations">Draft for X</label><textarea id="share-x-story-rbi-bank-attack-simulations" class="share-text share-text-x" rows="9" aria-describedby="share-x-story-rbi-bank-attack-simulations-count">India&#x27;s central bank tells banks to rehearse more than two dozen cyberattacks and report the results within 10 days, Reuters reports
+
+→ Such tests were voluntary until now.
+
+Source: Reuters via Dawn; via The AI Gazette</textarea><p class="share-count" id="share-x-story-rbi-bank-attack-simulations-count">243 of 280 characters, link counted as 23; X adds the link after the text.</p><p class="share-actions"><a class="share-post-x" href="https://x.com/intent/post?text=India%27s%20central%20bank%20tells%20banks%20to%20rehearse%20more%20than%20two%20dozen%20cyberattacks%20and%20report%20the%20results%20within%2010%20days%2C%20Reuters%20reports%0A%0A%E2%86%92%20Such%20tests%20were%20voluntary%20until%20now.%0A%0ASource%3A%20Reuters%20via%20Dawn%3B%20via%20The%20AI%20Gazette&amp;url=https%3A%2F%2Fluongnv.com%2Fnews%2Freports%2F2026-12-30-afternoon.html%23story-rbi-bank-attack-simulations" target="_blank" rel="noopener noreferrer">Post on X</a> &middot; <a class="share-copy-x" href="https://luongnv.com/news/reports/2026-12-30-afternoon.html#story-rbi-bank-attack-simulations">Copy X draft</a></p></div><div class="share-field"><label for="share-li-story-rbi-bank-attack-simulations">Draft for LinkedIn</label><textarea id="share-li-story-rbi-bank-attack-simulations" class="share-text share-text-li" rows="12">India&#x27;s central bank tells banks to rehearse more than two dozen cyberattacks and report the results within 10 days, Reuters reports
+
+→ The Reserve Bank of India asked banks last week to simulate more than two dozen attack and fraud scenarios, three people told Reuters.
+→ Such tests were voluntary until now.
+
+https://luongnv.com/news/reports/2026-12-30-afternoon.html#story-rbi-bank-attack-simulations
+Source: Reuters via Dawn; via The AI Gazette
+#AI #AINews</textarea><p class="share-actions"><a class="share-post-li" href="https://www.linkedin.com/feed/?shareActive=true&amp;text=India%27s%20central%20bank%20tells%20banks%20to%20rehearse%20more%20than%20two%20dozen%20cyberattacks%20and%20report%20the%20results%20within%2010%20days%2C%20Reuters%20reports%0A%0A%E2%86%92%20The%20Reserve%20Bank%20of%20India%20asked%20banks%20last%20week%20to%20simulate%20more%20than%20two%20dozen%20attack%20and%20fraud%20scenarios%2C%20three%20people%20told%20Reuters.%0A%E2%86%92%20Such%20tests%20were%20voluntary%20until%20now.%0A%0Ahttps%3A%2F%2Fluongnv.com%2Fnews%2Freports%2F2026-12-30-afternoon.html%23story-rbi-bank-attack-simulations%0ASource%3A%20Reuters%20via%20Dawn%3B%20via%20The%20AI%20Gazette%0A%23AI%20%23AINews" target="_blank" rel="noopener noreferrer">Post on LinkedIn</a> &middot; <a class="share-copy-li" href="https://luongnv.com/news/reports/2026-12-30-afternoon.html#story-rbi-bank-attack-simulations">Copy LinkedIn draft</a></p></div><p class="share-actions"><a class="share-copy-link" href="https://luongnv.com/news/reports/2026-12-30-afternoon.html#story-rbi-bank-attack-simulations">Copy link</a></p><p class="share-status" aria-live="polite"></p></div></details></article></div></div></section>
+<section class="paper-section" aria-labelledby="bg-title"><h2 id="bg-title">Background &mdash; older or undated context</h2><p class="section-note">Earlier or undated items, carried for context only. They are not new reporting.</p><div class="grid-cols dispatches"><div class="cell"><article class="dispatch fresh-background is-background" id="story-weng-code-instead-of-neural-nets" aria-labelledby="h-weng-code-instead-of-neural-nets"><p class="kicker"><span class="section-name">Research</span> <span class="freshness">Background — older context</span></p><h3 id="h-weng-code-instead-of-neural-nets">BACKGROUND: A researcher had GPT-6.3 Astra write an image classifier with no neural network, and it beat the one that started the AI boom</h3><p class="dates"><span class="label">Published:</span> <time datetime="2026-12-24">24 Dec 2026</time></p><div class="story-body"><p>Background from <mark class="hl">24 December</mark>, widely discussed today: Jiayi Weng asked OpenAI&#x27;s GPT-6.3 Astra to write ordinary code that recognises photos, with neural networks banned. The program got <mark class="hl">66.0% of images right on ImageNet</mark>, a standard test. AlexNet, the 2012 network that set off the deep-learning boom, scores 56.5%.</p><p>The part that reads a photo is <mark class="hl">237 lines of Python</mark>. It compares patches of the picture with 992 patterns learned from the training photos, a technique that came second to AlexNet in 2012. Weng also had the model write players for 57 Atari games; they beat DeepMind&#x27;s Agent57 in 19 and lost in 37.</p><p>In Go, the model won 19% of its games against the Pachi program when it chose each move itself. A Go program it wrote and kept improving <mark class="hl">won 75%</mark>, and uses no AI model while playing.</p></div><p class="caveat"><span class="label">Caveat.</span> This is <mark class="hl">one person&#x27;s blog post, not peer-reviewed</mark>, though the code is public. The score is far below modern neural networks, and the Atari comparison uses different starting conditions.</p><aside class="quotes" aria-label="Community reaction"><p class="label">Community reaction (opinion, not verified fact)</p><blockquote><p>&ldquo;I wonder how much of the improvement comes from overfitting to the specific benchmark.&rdquo;</p><p class="attribution">&mdash; <a href="https://news.ycombinator.com/item?id=51115808" rel="noopener noreferrer">langs on Hacker News</a></p></blockquote><blockquote><p>&ldquo;remind me of the charts in the book &quot;Genetic Programming&quot; by John R. Koza from 1992.&rdquo;</p><p class="attribution">&mdash; <a href="https://news.ycombinator.com/item?id=51115769" rel="noopener noreferrer">mg on Hacker News</a></p></blockquote></aside><section class="sources" aria-label="Sources"><p class="label">Sources</p><ol><li><a class="source-link" data-source-type="primary" href="https://trinkle23897.github.io/beating-neural-nets/" rel="noopener noreferrer">Jiayi Weng: Beating Neural Nets with Code</a> <span class="source-meta">(primary source) <span class="label">Checked:</span> <time datetime="2026-12-30T16:06:46+01:00">30 Dec 2026, 16:06 CET</time></span></li><li><a class="source-link" data-source-type="community" href="https://news.ycombinator.com/item?id=51115249" rel="noopener noreferrer">Hacker News discussion</a> <span class="source-meta">(community) <span class="label">Checked:</span> <time datetime="2026-12-30T16:04:23+01:00">30 Dec 2026, 16:04 CET</time></span></li></ol></section><details class="share share-drafts" data-permalink="https://luongnv.com/news/reports/2026-12-30-afternoon.html#story-weng-code-instead-of-neural-nets"><summary>Share</summary><div class="share-panel"><div class="share-field"><label for="share-x-story-weng-code-instead-of-neural-nets">Draft for X</label><textarea id="share-x-story-weng-code-instead-of-neural-nets" class="share-text share-text-x" rows="9" aria-describedby="share-x-story-weng-code-instead-of-neural-nets-count">BACKGROUND: A researcher had GPT-6.3 Astra write an image classifier with no neural network, and it beat the one that started the AI boom
+
+→ The program got 66.0% of images right on ImageNet, a standard test.
+
+Source: Jiayi Weng; via The AI Gazette</textarea><p class="share-count" id="share-x-story-weng-code-instead-of-neural-nets-count">273 of 280 characters, link counted as 23; X adds the link after the text.</p><p class="share-actions"><a class="share-post-x" href="https://x.com/intent/post?text=BACKGROUND%3A%20A%20researcher%20had%20GPT-6.3%20Astra%20write%20an%20image%20classifier%20with%20no%20neural%20network%2C%20and%20it%20beat%20the%20one%20that%20started%20the%20AI%20boom%0A%0A%E2%86%92%20The%20program%20got%2066.0%25%20of%20images%20right%20on%20ImageNet%2C%20a%20standard%20test.%0A%0ASource%3A%20Jiayi%20Weng%3B%20via%20The%20AI%20Gazette&amp;url=https%3A%2F%2Fluongnv.com%2Fnews%2Freports%2F2026-12-30-afternoon.html%23story-weng-code-instead-of-neural-nets" target="_blank" rel="noopener noreferrer">Post on X</a> &middot; <a class="share-copy-x" href="https://luongnv.com/news/reports/2026-12-30-afternoon.html#story-weng-code-instead-of-neural-nets">Copy X draft</a></p></div><div class="share-field"><label for="share-li-story-weng-code-instead-of-neural-nets">Draft for LinkedIn</label><textarea id="share-li-story-weng-code-instead-of-neural-nets" class="share-text share-text-li" rows="12">BACKGROUND: A researcher had GPT-6.3 Astra write an image classifier with no neural network, and it beat the one that started the AI boom
+
+→ Background from 24 December, widely discussed today: Jiayi Weng asked OpenAI&#x27;s GPT-6.3 Astra to write ordinary code that recognises photos, with neural networks banned.
+
+https://luongnv.com/news/reports/2026-12-30-afternoon.html#story-weng-code-instead-of-neural-nets
+Source: Jiayi Weng; via The AI Gazette
+#AI #AINews</textarea><p class="share-actions"><a class="share-post-li" href="https://www.linkedin.com/feed/?shareActive=true&amp;text=BACKGROUND%3A%20A%20researcher%20had%20GPT-6.3%20Astra%20write%20an%20image%20classifier%20with%20no%20neural%20network%2C%20and%20it%20beat%20the%20one%20that%20started%20the%20AI%20boom%0A%0A%E2%86%92%20Background%20from%2024%20December%2C%20widely%20discussed%20today%3A%20Jiayi%20Weng%20asked%20OpenAI%27s%20GPT-6.3%20Astra%20to%20write%20ordinary%20code%20that%20recognises%20photos%2C%20with%20neural%20networks%20banned.%0A%0Ahttps%3A%2F%2Fluongnv.com%2Fnews%2Freports%2F2026-12-30-afternoon.html%23story-weng-code-instead-of-neural-nets%0ASource%3A%20Jiayi%20Weng%3B%20via%20The%20AI%20Gazette%0A%23AI%20%23AINews" target="_blank" rel="noopener noreferrer">Post on LinkedIn</a> &middot; <a class="share-copy-li" href="https://luongnv.com/news/reports/2026-12-30-afternoon.html#story-weng-code-instead-of-neural-nets">Copy LinkedIn draft</a></p></div><p class="share-actions"><a class="share-copy-link" href="https://luongnv.com/news/reports/2026-12-30-afternoon.html#story-weng-code-instead-of-neural-nets">Copy link</a></p><p class="share-status" aria-live="polite"></p></div></details></article></div><div class="cell"><article class="dispatch fresh-background is-background" id="story-moore-threads-s6000" aria-labelledby="h-moore-threads-s6000"><p class="kicker"><span class="section-name">Industry &amp; policy</span> <span class="freshness">Background — older context</span></p><h3 id="h-moore-threads-s6000">BACKGROUND: China&#x27;s Moore Threads shows a chip for training AI and claims to beat an unnamed &#x27;flagship&#x27;, but its own filing says there are no sales yet</h3><p class="dates"><span class="label">Published:</span> <time datetime="2026-12-29">29 Dec 2026</time></p><div class="story-body"><p>Background from <mark class="hl">Tuesday 29 December</mark>: at its developer conference in Beijing, Moore Threads launched the MTT S6000, which it says has three times the AI computing power of its last chip. A machine linking 256 of them does <mark class="hl">6% more work than an &#x27;international flagship&#x27; system</mark>, the company says, without naming the rival.</p><p>In a stock exchange filing the same day, the company said its new products <mark class="hl">have brought in no sales revenue</mark> and that it is still discussing needs and orders with key customers, The Next Web reports. It gave no prices or delivery dates and did not say who makes the chip.</p><p>Online retailer JD.com said it is testing the S6000. The launch came three days before a US law that will ban sales of Nvidia&#x27;s Blackwell chips to China.</p></div><p class="caveat"><span class="label">Caveat.</span> The performance figures are <mark class="hl">the company&#x27;s own</mark>, and The Next Web found no independent test. The filing itself was not read.</p><section class="sources" aria-label="Sources"><p class="label">Sources</p><ol><li><a class="source-link" data-source-type="reporting" href="https://thenextweb.com/news/moore-threads-ai-chip-s6000-us-china-computing-gap" rel="noopener noreferrer">The Next Web: Moore Threads unveils AI chip as CEO says US leads 7 to 1 in computing</a> <span class="source-meta">(reporting) <span class="label">Checked:</span> <time datetime="2026-12-30T16:06:46+01:00">30 Dec 2026, 16:06 CET</time></span></li></ol></section><details class="share share-drafts" data-permalink="https://luongnv.com/news/reports/2026-12-30-afternoon.html#story-moore-threads-s6000"><summary>Share</summary><div class="share-panel"><div class="share-field"><label for="share-x-story-moore-threads-s6000">Draft for X</label><textarea id="share-x-story-moore-threads-s6000" class="share-text share-text-x" rows="9" aria-describedby="share-x-story-moore-threads-s6000-count">BACKGROUND: China&#x27;s Moore Threads shows a chip for training AI and claims to beat an unnamed &#x27;flagship&#x27;, but its own filing says there are no sales yet
+
+→ Online retailer JD.com said it is testing the S6000.
+
+Source: The Next Web; via The AI Gazette</textarea><p class="share-count" id="share-x-story-moore-threads-s6000-count">274 of 280 characters, link counted as 23; X adds the link after the text.</p><p class="share-actions"><a class="share-post-x" href="https://x.com/intent/post?text=BACKGROUND%3A%20China%27s%20Moore%20Threads%20shows%20a%20chip%20for%20training%20AI%20and%20claims%20to%20beat%20an%20unnamed%20%27flagship%27%2C%20but%20its%20own%20filing%20says%20there%20are%20no%20sales%20yet%0A%0A%E2%86%92%20Online%20retailer%20JD.com%20said%20it%20is%20testing%20the%20S6000.%0A%0ASource%3A%20The%20Next%20Web%3B%20via%20The%20AI%20Gazette&amp;url=https%3A%2F%2Fluongnv.com%2Fnews%2Freports%2F2026-12-30-afternoon.html%23story-moore-threads-s6000" target="_blank" rel="noopener noreferrer">Post on X</a> &middot; <a class="share-copy-x" href="https://luongnv.com/news/reports/2026-12-30-afternoon.html#story-moore-threads-s6000">Copy X draft</a></p></div><div class="share-field"><label for="share-li-story-moore-threads-s6000">Draft for LinkedIn</label><textarea id="share-li-story-moore-threads-s6000" class="share-text share-text-li" rows="12">BACKGROUND: China&#x27;s Moore Threads shows a chip for training AI and claims to beat an unnamed &#x27;flagship&#x27;, but its own filing says there are no sales yet
+
+→ Background from Tuesday 29 December: at its developer conference in Beijing, Moore Threads launched the MTT S6000, which it says has three times the AI computing power of its last chip.
+
+https://luongnv.com/news/reports/2026-12-30-afternoon.html#story-moore-threads-s6000
+Source: The Next Web; via The AI Gazette
+#AI #AINews</textarea><p class="share-actions"><a class="share-post-li" href="https://www.linkedin.com/feed/?shareActive=true&amp;text=BACKGROUND%3A%20China%27s%20Moore%20Threads%20shows%20a%20chip%20for%20training%20AI%20and%20claims%20to%20beat%20an%20unnamed%20%27flagship%27%2C%20but%20its%20own%20filing%20says%20there%20are%20no%20sales%20yet%0A%0A%E2%86%92%20Background%20from%20Tuesday%2029%20December%3A%20at%20its%20developer%20conference%20in%20Beijing%2C%20Moore%20Threads%20launched%20the%20MTT%20S6000%2C%20which%20it%20says%20has%20three%20times%20the%20AI%20computing%20power%20of%20its%20last%20chip.%0A%0Ahttps%3A%2F%2Fluongnv.com%2Fnews%2Freports%2F2026-12-30-afternoon.html%23story-moore-threads-s6000%0ASource%3A%20The%20Next%20Web%3B%20via%20The%20AI%20Gazette%0A%23AI%20%23AINews" target="_blank" rel="noopener noreferrer">Post on LinkedIn</a> &middot; <a class="share-copy-li" href="https://luongnv.com/news/reports/2026-12-30-afternoon.html#story-moore-threads-s6000">Copy LinkedIn draft</a></p></div><p class="share-actions"><a class="share-copy-link" href="https://luongnv.com/news/reports/2026-12-30-afternoon.html#story-moore-threads-s6000">Copy link</a></p><p class="share-status" aria-live="polite"></p></div></details></article></div></div></section>
+<section class="paper-section" aria-labelledby="kp-title"><h2 id="kp-title">Key patterns &mdash; editorial analysis</h2><div class="box"><ul><li>Governments are <mark class="hl">moving from advice to ownership and orders</mark>: Seoul buys into an AI company, India&#x27;s central bank sets compulsory drills, and five US governors ask for shutdown powers.</li><li>The money behind AI chips is <mark class="hl">getting harder to trace</mark>: Oracle and Broadcom each disclosed a $15.7 billion loan without saying who is on the other side.</li><li>Attackers who work at machine speed are pushing banks <mark class="hl">back to human checks</mark>, at least for now.</li></ul></div></section>
+<section class="paper-section colophon" aria-labelledby="col-title"><h2 id="col-title">Source coverage &amp; colophon</h2><div class="grid-cols"><div class="cell"><div class="box"><h3>Collection engine</h3><dl><div><dt>Version</dt><dd>5.1.2</dd></div><div><dt>Ran this edition</dt><dd>yes</dd></div><div><dt>Engine look-back</dt><dd>2 days</dd></div></dl></div></div><div class="cell"><div class="box"><h3>Source status</h3><dl><div><dt>hackernews</dt><dd>ok (32 stories)</dd></div><div><dt>github</dt><dd>ok (5 items)</dd></div><div><dt>dev.to</dt><dd>ok (12 articles)</dd></div><div><dt>reddit</dt><dd>not reached (blocked): HTTP 403 on Reddit requests and HTTP 500 from the public archive, 0 items</dd></div><div><dt>youtube</dt><dd>not searched (yt-dlp not installed on this machine)</dd></div><div><dt>polymarket</dt><dd>not used: blocked in France (ANJ)</dd></div><div><dt>x</dt><dd>5 posts read via web search + public oEmbed (partial; not a full X search)</dd></div></dl></div></div><div class="cell"><div class="box"><h3>Coverage notes</h3><ul><li>Polymarket not used: blocked in France (ANJ).</li><li>X: 5 posts read via web search + public oEmbed (partial; not a full X search). Two are cited as the account holders&#x27; own announcements (Qwen, Arena).</li><li>Reddit not reached (blocked): the engine returned no Reddit items. This is not a quiet Reddit.</li><li>YouTube not searched.</li><li>The window was widened from 05:37 on Wednesday to 16:09 on Tuesday (Paris) for one story, the Oracle loan. This morning&#x27;s edition left it out because The Information&#x27;s report is paywalled; the two companies&#x27; filings have now been read and confirm the loan itself, though not the reported link to OpenAI&#x27;s chips.</li><li>The engine finished (exit 0) with evidence from Hacker News, dev.to and GitHub. Most stories came from a scan of news feeds and from web searches, each checked against the pages cited. Two of the 16 news-feed searches and the VentureBeat feed were rate-limited (HTTP 429).</li><li>Read in syndicated copies: Reuters on Chinese banks at CNA and on India&#x27;s central bank at Dawn. The Chinese police notice is given as the Global Times reports it. Dawn, TechNode, The Korea Times and Hacker News were read once and then refused or delayed a second automatic check; Hacker News comments come from its public search API.</li><li>Google&#x27;s Gemini code theft (29 December afternoon) is not updated: the Financial Times report that the FBI is investigating is paywalled, the FBI neither confirms nor denies it, and Google still has not said whether the models&#x27; weights were taken.</li><li>Considered but not carried: a developer&#x27;s claim that Claude Opus 5.6 removed features from his project without telling him. It rests on his X post alone; this paper covered the same reported behaviour on 25 and 26 December.</li><li>Also not carried: Anthropic&#x27;s 30-day data retention for Opus 5.6 (its terms date from 21 December), the OpenAI Foundation&#x27;s $1 billion in signed grants (announced 23 December) and NRG&#x27;s $3.2 billion gas plant for a Texas data centre.</li><li>Newsletter leads: Iris&#x27;s file for 30 December held seven leads, none with a source link. None was verified and none is carried.</li></ul></div></div><div class="cell"><div class="box"><h3>Engine footer</h3><p class="engine-footer">---
+ All agents reported back!
+├─  HN: 32 stories │ 2,323 points │ 1,515 comments
+├─  dev.to: 12 articles │ 206 reactions │ 189 comments
+├─  GitHub: 5 items │ 1 reactions │ 2 comments
+---</p></div></div><div class="cell"><div class="box"><h3>This edition</h3><ul><li><a href="2026-12-30-afternoon.json" download>Exact input JSON</a></li><li><a href="2026-12-30-afternoon.md">Markdown text</a></li><li><a href="2026-12-30-afternoon.html">Permanent page</a></li></ul></div></div></div></section>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>The AI Gazette is a locally rendered digest. Each dispatch separates reported facts, labeled analysis and caveats, and cites the sources checked at the times shown. Background items are older or undated context, not new reporting.</p>
+<p>Rendered as static HTML with inline styles and one inline share-panel script; no cookies or analytics. Typefaces are requested from Google Fonts (fonts.googleapis.com, fonts.gstatic.com); if that request is blocked, Georgia, Times or another installed serif is used.</p>
+</div></footer>
+<script id="share-drafts">(function () {
+  "use strict";
+  var LIMIT = 280;
+  var LINK = 23;
+  var LIGHT = [[0x0000, 0x10FF], [0x2000, 0x200D], [0x2010, 0x201F], [0x2032, 0x2037]];
+  var URL_RE = /https?:\/\/[!-~]*[A-Za-z0-9\/\-_+=#&@]/gi;
+  function weight(text) {
+    var total = 0;
+    for (var i = 0; i < text.length; i += 1) {
+      var cp = text.codePointAt(i);
+      var light = false;
+      if (cp > 0xFFFF) { i += 1; }
+      for (var j = 0; j < LIGHT.length; j += 1) {
+        if (cp >= LIGHT[j][0] && cp <= LIGHT[j][1]) { light = true; }
+      }
+      total += light ? 1 : 2;
+    }
+    return total;
+  }
+  function xLength(text) {
+    var total = 0;
+    var pos = 0;
+    var m;
+    URL_RE.lastIndex = 0;
+    while ((m = URL_RE.exec(text)) !== null) {
+      total += weight(text.slice(pos, m.index)) + LINK;
+      pos = m.index + m[0].length;
+    }
+    return total + weight(text.slice(pos)) + 1 + LINK;
+  }
+  function countText(n) {
+    var over = n > LIMIT ? " \u2014 " + (n - LIMIT) + " over the limit" : "";
+    return n + " of " + LIMIT + " characters, link counted as " + LINK + over + "; X adds the link after the text.";
+  }
+  function enc(text) {
+    return encodeURIComponent(text).replace(/[!'()*]/g, function (c) {
+      return "%" + c.charCodeAt(0).toString(16).toUpperCase();
+    });
+  }
+  function wire(panel) {
+    var permalink = panel.getAttribute("data-permalink");
+    var xBox = panel.querySelector("textarea.share-text-x");
+    var liBox = panel.querySelector("textarea.share-text-li");
+    var xPost = panel.querySelector("a.share-post-x");
+    var liPost = panel.querySelector("a.share-post-li");
+    var count = panel.querySelector(".share-count");
+    var status = panel.querySelector(".share-status");
+    if (!permalink || !xBox || !liBox || !xPost || !liPost || !count || !status) { return; }
+    function announce(message) { status.textContent = message; }
+    function refresh() {
+      count.textContent = countText(xLength(xBox.value));
+      xPost.setAttribute("href", "https://x.com/intent/post?text=" + enc(xBox.value) + "&url=" + enc(permalink));
+      liPost.setAttribute("href", "https://www.linkedin.com/feed/?shareActive=true&text=" + enc(liBox.value));
+    }
+    function selectFallback(box, start, end) {
+      box.focus();
+      if (typeof start === "number") { box.setSelectionRange(start, end); } else { box.select(); }
+    }
+    function copy(text, done, failed) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () { announce(done); }, failed);
+      } else {
+        failed();
+      }
+    }
+    function copyDraft(text, box, done, failedMessage) {
+      copy(text, done, function () {
+        selectFallback(box);
+        announce(failedMessage || "Copy failed \u2014 the draft is selected; press Ctrl+C or Command+C.");
+      });
+    }
+    function on(selector, handler) {
+      var el = panel.querySelector(selector);
+      if (el) { el.addEventListener("click", handler); }
+    }
+    xBox.addEventListener("input", refresh);
+    liBox.addEventListener("input", refresh);
+    refresh();
+    on("a.share-post-x", refresh);
+    on("a.share-post-li", function () {
+      refresh();
+      copyDraft(liBox.value, liBox, "Copied the LinkedIn draft. If LinkedIn opens with an empty box, paste it there.",
+        "Copy failed \u2014 if LinkedIn opened empty, come back here: the draft is selected; press Ctrl+C or Command+C.");
+    });
+    on("a.share-copy-x", function (event) {
+      event.preventDefault();
+      copyDraft(xBox.value + "\n" + permalink, xBox, "Copied the X draft and the link.");
+    });
+    on("a.share-copy-li", function (event) {
+      event.preventDefault();
+      copyDraft(liBox.value, liBox, "Copied the LinkedIn draft.");
+    });
+    on("a.share-copy-link", function (event) {
+      event.preventDefault();
+      copy(permalink, "Copied the link.", function () {
+        var at = liBox.value.indexOf(permalink);
+        if (at >= 0) {
+          selectFallback(liBox, at, at + permalink.length);
+          announce("Copy failed \u2014 the link is selected in the LinkedIn draft; press Ctrl+C or Command+C.");
+        } else {
+          announce("Copy failed \u2014 copy the link by hand: " + permalink);
+        }
+      });
+    });
+  }
+  var panels = document.querySelectorAll("details.share-drafts");
+  for (var k = 0; k < panels.length; k += 1) { wire(panels[k]); }
+}());</script>
+</body>
+</html>
