@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The AI Gazette — Morning edition, Thursday 31 December 2026</title>
+<meta name="description" content="Morning edition of The AI Gazette, issue 2026-12-31-morning.">
+<meta name="referrer" content="no-referrer">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&amp;family=Playfair+Display:wght@700;900&amp;family=UnifrakturMaguntia&amp;display=swap">
+<style>
+:root {
+  --paper: #f4ecd8;
+  --ink: #1a1a1a;
+  --font-masthead: "UnifrakturMaguntia", "Old English Text MT", "Goudy Text MT", "Playfair Display", Georgia, "Times New Roman", Times, serif;
+  --font-display: "Playfair Display", Georgia, "Times New Roman", Times, serif;
+  --font-body: "Old Standard TT", Georgia, "Times New Roman", Times, serif;
+  --gutter: 12px;
+  --half-gap: 12px;
+  color-scheme: light;
+}
+*, *::before, *::after { box-sizing: border-box; border-radius: 0; box-shadow: none; text-shadow: none; }
+html { background: #f4ecd8; color: #1a1a1a; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body {
+  margin: 0; width: 100%; background: var(--paper); color: var(--ink);
+  font-family: var(--font-body); font-size: 1.0625rem; line-height: 1.35;
+  overflow-wrap: break-word;
+}
+a { color: var(--ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 2px; }
+a:hover { text-decoration-thickness: 2px; }
+a:focus, a:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+h1, h2, h3 { font-family: var(--font-display); font-weight: 700; line-height: 1.12; margin: 0; hyphens: manual; }
+p, ul, ol, dl, dd, blockquote, figure { margin: 0; }
+main p, main li, main dd, .site-footer p { text-align: justify; hyphens: auto; -webkit-hyphens: auto; orphans: 3; widows: 3; }
+.wrap { width: 100%; max-width: none; margin: 0; padding: 0 var(--gutter); }
+.skip-link { position: absolute; left: 8px; top: -200px; background: var(--paper); color: var(--ink); border: 1px solid var(--ink); padding: 4px 10px; font-weight: 700; }
+.skip-link:focus { top: 8px; }
+.label { font-variant: small-caps; font-weight: 700; letter-spacing: 0.06em; }
+
+/* Masthead */
+.site-header { padding-top: 10px; }
+.masthead { text-align: center; }
+.brand {
+  display: block; font-family: var(--font-masthead); font-weight: 400;
+  font-size: clamp(2.4rem, 10vw, 8rem); line-height: 1.05; color: var(--ink);
+  text-decoration: none; padding: 4px 0 2px; border-top: 1px solid var(--ink);
+  overflow-wrap: anywhere;
+}
+.brand:hover { text-decoration: underline; }
+.tagline { font-style: italic; font-size: 1.05rem; padding: 0 0 6px; text-align: center; }
+.dateline {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline;
+  gap: 2px 16px; border-top: 4px double var(--ink); border-bottom: 4px double var(--ink);
+  padding: 4px 0; font-size: 0.95rem; font-variant: small-caps; letter-spacing: 0.05em;
+}
+.dateline p { margin: 0; }
+.site-nav { display: flex; flex-wrap: wrap; justify-content: center; border-bottom: 1px solid var(--ink); padding: 4px 0; }
+.site-nav a { padding: 2px 12px; border-left: 1px solid var(--ink); text-transform: uppercase; letter-spacing: 0.12em; font-size: 0.85rem; font-weight: 700; }
+.site-nav a:first-child { border-left: 0; }
+
+/* Lead */
+main { padding-top: 12px; padding-bottom: 12px; }
+.lead { border-bottom: 1px solid var(--ink); padding-bottom: 10px; margin-bottom: 12px; }
+.lead h1 {
+  text-align: center; font-weight: 900; font-size: clamp(1.6rem, 4.5vw, 3rem);
+  text-transform: uppercase; letter-spacing: 0.02em; padding: 4px 0 8px;
+  border-bottom: 1px solid var(--ink); margin-bottom: 8px;
+}
+main p.window-line { text-align: center; font-style: italic; margin-bottom: 8px; }
+.lead-note { font-size: 1.12rem; line-height: 1.35; }
+.lead-note::first-letter {
+  float: left; font-family: var(--font-display); font-weight: 900;
+  font-size: 3.6em; line-height: 0.82; padding: 6px 8px 0 0;
+}
+main p.tally { text-align: center; font-variant: small-caps; letter-spacing: 0.06em; margin-top: 8px; clear: both; }
+
+/* Section titles */
+.paper-section { margin: 0 0 16px; }
+.paper-section > h2 {
+  text-align: center; font-size: 1.1rem; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 0.2em; border-top: 4px double var(--ink); border-bottom: 1px solid var(--ink);
+  padding: 4px 0; margin-bottom: 10px;
+}
+main p.section-note { text-align: center; font-style: italic; margin-bottom: 10px; }
+
+/* Ruled newspaper grid: 1 column, 2 from 640px, 3 from 1024px. */
+.grid-cols { display: grid; grid-template-columns: minmax(0, 1fr); column-gap: 0; row-gap: 0; }
+.grid-cols > .cell { min-width: 0; padding: 0 0 14px; }
+
+/* Dispatch boxes */
+.dispatch { border: 1px solid var(--ink); padding: 8px 10px 10px; font-size: 1rem; line-height: 1.35; overflow-wrap: anywhere; break-inside: avoid; page-break-inside: avoid; }
+.dispatch.fresh-new { border: 4px double var(--ink); }
+main .dispatch p.kicker { text-align: center; font-variant: small-caps; letter-spacing: 0.1em; font-weight: 700; border-bottom: 1px solid var(--ink); padding-bottom: 3px; margin-bottom: 5px; }
+.kicker .freshness { text-transform: uppercase; letter-spacing: 0.14em; border: 1px solid var(--ink); padding: 0 5px; margin-left: 6px; font-variant: normal; font-size: 0.85rem; }
+.dispatch h3 { font-weight: 900; font-size: 1.32rem; text-transform: uppercase; text-align: center; letter-spacing: 0.005em; margin: 2px 0 6px; overflow-wrap: anywhere; }
+.dispatch.is-background h3 { font-size: 1.08rem; font-weight: 700; }
+main .dispatch p.dates { text-align: center; font-size: 0.92rem; border-bottom: 1px solid var(--ink); padding-bottom: 4px; margin-bottom: 6px; }
+.story-body p + p { margin-top: 6px; text-indent: 1.2em; }
+.analysis, .caveat, .quotes, .sources { border-top: 1px solid var(--ink); margin-top: 7px; padding-top: 5px; }
+.analysis { font-style: italic; }
+.analysis .label, .caveat .label { font-style: normal; }
+.caveat { font-weight: 700; }
+.quotes blockquote { margin: 4px 0 0; padding-left: 10px; border-left: 1px solid var(--ink); }
+.quotes blockquote + blockquote { margin-top: 6px; }
+main .quotes p.attribution { text-align: right; font-size: 0.92rem; }
+.sources ol { margin: 3px 0 0; padding-left: 1.4em; }
+main .sources li, main .box li, main .box dd { text-align: left; }
+.sources li { font-size: 0.95rem; margin-top: 3px; }
+.source-link { font-weight: 700; }
+.source-meta { font-style: italic; }
+
+/* Notices, key patterns, colophon */
+main p.empty-notice { border: 4px double var(--ink); padding: 10px 12px; text-align: center; font-style: italic; font-size: 1.1rem; margin-bottom: 14px; }
+.box { border: 1px solid var(--ink); padding: 8px 10px 10px; font-size: 0.98rem; }
+.box h3 { font-size: 1rem; text-transform: uppercase; letter-spacing: 0.12em; text-align: center; border-bottom: 1px solid var(--ink); padding-bottom: 4px; margin-bottom: 6px; }
+.box ul { list-style: none; padding: 0; }
+.box li { padding-left: 1.1em; text-indent: -1.1em; margin-top: 3px; }
+.box li::before { content: "\2014\00a0"; }
+.box dl > div { margin-top: 3px; }
+.box dt { display: inline; font-variant: small-caps; font-weight: 700; letter-spacing: 0.04em; }
+.box dt::after { content: ":"; }
+.box dd { display: inline; margin-left: 4px; }
+.engine-footer { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 0.95rem; }
+main p.engine-footer { text-align: left; }
+
+/* Archive */
+.table-scroll { width: 100%; overflow-x: auto; border-top: 4px double var(--ink); border-bottom: 1px solid var(--ink); }
+.archive-table { width: 100%; border-collapse: collapse; font-size: 1rem; }
+.archive-table th, .archive-table td { text-align: left; vertical-align: top; padding: 5px 8px; border-bottom: 1px solid var(--ink); border-left: 1px solid var(--ink); }
+.archive-table th:first-child, .archive-table td:first-child { border-left: 0; padding-left: 0; }
+.archive-table th { font-variant: small-caps; letter-spacing: 0.08em; }
+
+.site-footer { border-top: 4px double var(--ink); margin-top: 8px; padding: 8px 0 16px; font-size: 0.95rem; }
+.site-footer p + p { margin-top: 6px; }
+
+@media (min-width: 640px) {
+  :root { --gutter: 16px; }
+  .grid-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grid-cols > .cell { padding: 0 var(--half-gap) 14px; border-left: 1px solid var(--ink); }
+  .grid-cols > .cell:nth-child(2n+1) { border-left: 0; padding-left: 0; }
+  .grid-cols > .cell:nth-child(2n) { padding-right: 0; }
+}
+@media (min-width: 1024px) {
+  .grid-cols { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .grid-cols > .cell:nth-child(n) { padding: 0 var(--half-gap) 14px; border-left: 1px solid var(--ink); }
+  .grid-cols > .cell:nth-child(3n+1) { border-left: 0; padding-left: 0; }
+  .grid-cols > .cell:nth-child(3n) { padding-right: 0; }
+}
+@media (max-width: 639px) {
+  .dateline { flex-direction: column; align-items: center; gap: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+@media print {
+  @page { margin: 12mm; }
+  html, body { background: #f4ecd8 !important; color: #1a1a1a !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .skip-link, .site-nav { display: none !important; }
+  .grid-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grid-cols > .cell:nth-child(n) { padding: 0 var(--half-gap) 14px; border-left: 1px solid var(--ink); }
+  .grid-cols > .cell:nth-child(2n+1) { border-left: 0; padding-left: 0; }
+  .grid-cols > .cell:nth-child(2n) { padding-right: 0; }
+  .brand { font-size: 3.4rem; }
+  .table-scroll { overflow: visible; }
+  a.source-link::after { content: " <" attr(href) ">"; font-weight: 400; font-size: 0.85em; overflow-wrap: anywhere; }
+}
+.share-drafts { margin-top: 8px; padding-top: 5px; border-top: 1px solid var(--ink); font-size: 0.95rem;
+  text-align: left; hyphens: manual; overflow-wrap: break-word; }
+.share-drafts > summary { display: inline-block; cursor: pointer; list-style: none; font-variant: small-caps;
+  font-weight: 700; letter-spacing: 0.06em; text-decoration: underline; text-decoration-thickness: 1px;
+  text-underline-offset: 2px; }
+.share-drafts > summary::-webkit-details-marker { display: none; }
+.share-drafts > summary:hover { text-decoration-thickness: 2px; }
+.share-drafts > summary:focus, .share-drafts > summary:focus-visible,
+.share-drafts .share-text:focus { outline: 2px solid var(--ink); outline-offset: 2px; }
+.share-panel { margin-top: 5px; }
+main .share-drafts p, main .share-drafts a { text-align: left; hyphens: manual; }
+.share-field + .share-field, .share-panel > .share-actions { margin-top: 8px; }
+.share-drafts label { display: block; font-variant: small-caps; font-weight: 700; letter-spacing: 0.04em; }
+.share-text { display: block; width: 100%; max-width: 100%; margin: 3px 0 0; padding: 4px; border: 1px solid var(--ink);
+  background: transparent; color: var(--ink); font-family: var(--font-body); font-size: 1rem; line-height: 1.35;
+  resize: vertical; }
+main .share-drafts p.share-count { font-size: 0.9rem; font-style: italic; margin-top: 2px; }
+.share-drafts .share-actions { margin-top: 3px; }
+.share-drafts a { color: var(--ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 2px; }
+.share-drafts a:hover { text-decoration-thickness: 2px; }
+main .share-drafts p.share-status { font-style: italic; margin-top: 3px; }
+@media print { .share-drafts { display: none !important; } }
+/* Reader's highlighter: a muted ink wash, as if marked by hand with an old highlighter. */
+mark.hl{background:rgba(201,162,39,.30);color:inherit;padding:0;margin:0;
+  -webkit-box-decoration-break:clone;box-decoration-break:clone;
+  -webkit-print-color-adjust:exact;print-color-adjust:exact}
+.analysis mark.hl,.caveat mark.hl{background:rgba(201,162,39,.24)}
+@media print{mark.hl{background:rgba(201,162,39,.30)}}
+
+.public-nav { text-align: center; padding: 4px 0; border-bottom: 1px solid var(--ink); }
+@media print { .public-nav { display: none !important; } }
+</style>
+<!--running-head-css--><style>
+html { scroll-padding-top: 3.2rem; }
+.running-head {
+  position: sticky; top: 0; z-index: 100; width: 100%;
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 16px;
+  background: var(--paper, #f4ecd8); color: var(--ink, #1a1a1a);
+  border-bottom: 3px double var(--ink, #1a1a1a);
+  padding: 4px var(--gutter, 12px) 3px;
+  font-family: var(--font-body, Georgia, serif); font-size: 0.82rem; line-height: 1.3;
+  font-variant: small-caps; letter-spacing: 0.06em;
+}
+.running-head .rh-title { font-weight: 700; }
+.running-head .rh-url { font-variant: normal; letter-spacing: 0; font-style: italic; overflow-wrap: anywhere; }
+@media (max-width: 639px) { .running-head { font-size: 0.74rem; } }
+@media print { .running-head { display: none !important; } }
+</style><!--/running-head-css-->
+</head>
+<body class="page page-report">
+<a class="skip-link" href="#main">Skip to content</a>
+<!--running-head--><div class="running-head" role="note" aria-label="Where this page is from"><span class="rh-title">The AI Gazette · Morning edition · Thursday 31 December 2026</span><span class="rh-url">luongnv.com/news/reports/2026-12-31-morning.html</span></div><!--/running-head-->
+<header class="site-header">
+<div class="wrap masthead">
+<a class="brand" href="../index.html">The AI Gazette</a>
+<p class="tagline">Models, machines, and matters of consequence</p>
+<div class="dateline"><p>Paris, <time datetime="2026-12-31T05:35:59+01:00">Thursday 31 December 2026</time></p><p>Morning edition &middot; No. 2026-12-31-morning</p><p>Issued 05:35 CET</p><p>Price: Complimentary</p></div>
+</div>
+<nav class="wrap" aria-label="Site"><div class="site-nav"><a href="../index.html">Latest edition</a><a href="../archive.html">Archive</a><a href="2026-12-31-morning.html">This edition</a><a href="2026-12-31-morning.md">Markdown</a><a href="2026-12-31-morning.json">JSON</a></div></nav>
+<nav class="wrap" aria-label="Editions and downloads"><p class="public-nav"><a href="../index.html">Latest edition</a> &middot; <a href="../archive.html">Archive</a> &middot; <a href="2026-12-31-morning.html">This edition (HTML)</a></p></nav>
+</header>
+<main id="main" class="wrap">
+<section class="lead" aria-labelledby="lead-title"><h1 id="lead-title">Morning edition &mdash; Thursday 31 December 2026</h1><p class="window-line">Reporting window: <time datetime="2026-12-30T08:27:12+01:00">30 Dec 2026, 08:27 CET</time> to <time datetime="2026-12-31T05:35:39+01:00">31 Dec 2026, 05:35 CET</time> (Paris time). Issued <time datetime="2026-12-31T05:35:59+01:00">31 Dec 2026, 05:35 CET</time>.</p><p class="lead-note">Encryption leads this edition: the US standards agency will stop approving <mark class="hl">two of the internet&#x27;s most-used methods after 2027</mark>, eight years earlier than it said in October. Elon Musk answers a report that SpaceX secretly trained Grok on Claude, and Reuters reports that Anthropic fought off break-in attempts like the one that hit Google. China Telecom opens a large model <mark class="hl">trained on 8,192 Huawei chips</mark>, Federal Reserve officials say building data centres is pushing up prices, and a lawsuit claims an Nvidia inspector was paid off. There is <mark class="hl">no new frontier model</mark>. The window opens at 08:27 on Wednesday for the China Telecom model. Two background items cover a Californian right to a human agent and AI judges that prefer bad writing.</p><p class="tally">6 new or updated dispatches &middot; 2 background items &middot; Previous: <a href="2026-12-30-afternoon.html">2026-12-30-afternoon</a></p></section>
+<section class="paper-section" aria-labelledby="news-title"><h2 id="news-title">The News</h2><div class="grid-cols dispatches"><div class="cell"><article class="dispatch fresh-new" id="story-china-telecom-xing4-1-flash" aria-labelledby="h-china-telecom-xing4-1-flash"><p class="kicker"><span class="section-name">Models</span> <span class="freshness">New</span></p><h3 id="h-china-telecom-xing4-1-flash">China Telecom gives away a 285-billion-parameter coding model trained on 8,192 Huawei chips, two days before a US law shuts out Nvidia&#x27;s Blackwell</h3><p class="dates"><span class="label">Published:</span> <time datetime="2026-12-30">30 Dec 2026</time></p><div class="story-body"><p>China Telecom&#x27;s AI company published <mark class="hl">Xing4.1-Flash</mark> on Hugging Face on Wednesday, free to download and use commercially under the Apache 2.0 licence. It is built for coding and for long tasks carried out by AI agents, and can take in about a million tokens, or pieces of text, at once.</p><p>The company says it was trained on Chinese technology: <mark class="hl">8,192 Huawei Ascend 910C chips</mark> and Huawei&#x27;s MindSpore software. The model was designed around the chip&#x27;s strengths and weaknesses, the team writes, not simply moved over to it.</p><p>The testing firm Artificial Analysis gives it <mark class="hl">33 points</mark> on its intelligence index; the middle score for open models of similar size is 30. On Terminal-Bench 4.1, a test of computer tasks, it scores 50, against 32.3 for DeepSeek V4.1 Flash and 40.9 for GLM-5.3.</p><p>Huawei&#x27;s chairman Xu Zhijun warned staff the same day that supplies of advanced chipmaking will stay &#x27;tight for the foreseeable future&#x27;. The US ban on selling Nvidia&#x27;s Blackwell chips to China becomes law on Friday.</p></div><aside class="analysis" aria-label="Analysis"><p><span class="label">Analysis &mdash; why it matters.</span> If the claim holds, a useful large model can be <mark class="hl">trained without American chips</mark>. How many more can be trained depends on how many chips Huawei can make.</p></aside><p class="caveat"><span class="label">Caveat.</span> The training claim and most of the scores are <mark class="hl">China Telecom&#x27;s own</mark>. Running the model takes about eight graphics cards with 80 GB of memory each, and it trails its two rivals on some tests, including general knowledge.</p><section class="sources" aria-label="Sources"><p class="label">Sources</p><ol><li><a class="source-link" data-source-type="primary" href="https://huggingface.co/XingChen-AGI/Xing4.1-Flash" rel="noopener noreferrer">China Telecom AI: Xing4.1-Flash model card on Hugging Face</a> <span class="source-meta">(primary source) <span class="label">Checked:</span> <time datetime="2026-12-31T05:34:59+01:00">31 Dec 2026, 05:34 CET</time></span></li><li><a class="source-link" data-source-type="primary" href="https://artificialanalysis.ai/models/xing4-1-flash" rel="noopener noreferrer">Artificial Analysis: Xing4.1-flash, intelligence, performance and price</a> <span class="source-meta">(primary source) <span class="label">Checked:</span> <time datetime="2026-12-31T05:34:57+01:00">31 Dec 2026, 05:34 CET</time></span></li><li><a class="source-link" data-source-type="reporting" href="https://finance.yahoo.com/technology/ai/articles/huawei-chairman-warns-supply-bottlenecks-061823083.html" rel="noopener noreferrer">dpa via Yahoo Finance: Huawei chairman warns of supply bottlenecks amid AI boom</a> <span class="source-meta">(reporting) <span class="label">Checked:</span> <time datetime="2026-12-31T05:34:58+01:00">31 Dec 2026, 05:34 CET</time></span></li><li><a class="source-link" data-source-type="reporting" href="https://www.pbs.org/newshour/politics/trump-says-he-wont-sign-ai-chips-export-control-bill-but-it-can-become-law-without-him" rel="noopener noreferrer">Associated Press on PBS News: Trump says he won&#x27;t sign AI chips export control bill but it can become law without him</a> <span class="source-meta">(reporting) <span class="label">Checked:</span> <time datetime="2026-12-31T05:35:50+01:00">31 Dec 2026, 05:35 CET</time></span></li></ol></section><details class="share share-drafts" data-permalink="https://luongnv.com/news/reports/2026-12-31-morning.html#story-china-telecom-xing4-1-flash"><summary>Share</summary><div class="share-panel"><div class="share-field"><label for="share-x-story-china-telecom-xing4-1-flash">Draft for X</label><textarea id="share-x-story-china-telecom-xing4-1-flash" class="share-text share-text-x" rows="9" aria-describedby="share-x-story-china-telecom-xing4-1-flash-count">China Telecom gives away a 285-billion-parameter coding model trained on 8,192 Huawei chips, two days before a US law shuts out Nvidia&#x27;s Blackwell
+
+Sources: China Telecom AI, Artificial Analysis, dpa via Yahoo Finance; via The AI Gazette</textarea><p class="share-count" id="share-x-story-china-telecom-xing4-1-flash-count">261 of 280 characters, link counted as 23; X adds the link after the text.</p><p class="share-actions"><a class="share-post-x" href="https://x.com/intent/post?text=China%20Telecom%20gives%20away%20a%20285-billion-parameter%20coding%20model%20trained%20on%208%2C192%20Huawei%20chips%2C%20two%20days%20before%20a%20US%20law%20shuts%20out%20Nvidia%27s%20Blackwell%0A%0ASources%3A%20China%20Telecom%20AI%2C%20Artificial%20Analysis%2C%20dpa%20via%20Yahoo%20Finance%3B%20via%20The%20AI%20Gazette&amp;url=https%3A%2F%2Fluongnv.com%2Fnews%2Freports%2F2026-12-31-morning.html%23story-china-telecom-xing4-1-flash" target="_blank" rel="noopener noreferrer">Post on X</a> &middot; <a class="share-copy-x" href="https://luongnv.com/news/reports/2026-12-31-morning.html#story-china-telecom-xing4-1-flash">Copy X draft</a></p></div><div class="share-field"><label for="share-li-story-china-telecom-xing4-1-flash">Draft for LinkedIn</label><textarea id="share-li-story-china-telecom-xing4-1-flash" class="share-text share-text-li" rows="12">China Telecom gives away a 285-billion-parameter coding model trained on 8,192 Huawei chips, two days before a US law shuts out Nvidia&#x27;s Blackwell
+
+→ The testing firm Artificial Analysis gives it 33 points on its intelligence index; the middle score for open models of similar size is 30.
+
+https://luongnv.com/news/reports/2026-12-31-morning.html#story-china-telecom-xing4-1-flash
+Sources: China Telecom AI, Artificial Analysis, dpa via Yahoo Finance; via The AI Gazette
+#AI #AINews</textarea><p class="share-actions"><a class="share-post-li" href="https://www.linkedin.com/feed/?shareActive=true&amp;text=China%20Telecom%20gives%20away%20a%20285-billion-parameter%20coding%20model%20trained%20on%208%2C192%20Huawei%20chips%2C%20two%20days%20before%20a%20US%20law%20shuts%20out%20Nvidia%27s%20Blackwell%0A%0A%E2%86%92%20The%20testing%20firm%20Artificial%20Analysis%20gives%20it%2033%20points%20on%20its%20intelligence%20index%3B%20the%20middle%20score%20for%20open%20models%20of%20similar%20size%20is%2030.%0A%0Ahttps%3A%2F%2Fluongnv.com%2Fnews%2Freports%2F2026-12-31-morning.html%23story-china-telecom-xing4-1-flash%0ASources%3A%20China%20Telecom%20AI%2C%20Artificial%20Analysis%2C%20dpa%20via%20Yahoo%20Finance%3B%20via%20The%20AI%20Gazette%0A%23AI%20%23AINews" target="_blank" rel="noopener noreferrer">Post on LinkedIn</a> &middot; <a class="share-copy-li" href="https://luongnv.com/news/reports/2026-12-31-morning.html#story-china-telecom-xing4-1-flash">Copy LinkedIn draft</a></p></div><p class="share-actions"><a class="share-copy-link" href="https://luongnv.com/news/reports/2026-12-31-morning.html#story-china-telecom-xing4-1-flash">Copy link</a></p><p class="share-status" aria-live="polite"></p></div></details></article></div><div class="cell"><article class="dispatch fresh-updated" id="story-cirg-cryptanalysis-review-group" aria-labelledby="h-cirg-cryptanalysis-review-group"><p class="kicker"><span class="section-name">Industry &amp; policy</span> <span class="freshness">Updated</span></p><h3 id="h-cirg-cryptanalysis-review-group">UPDATE: The US will stop approving two of the internet&#x27;s most-used encryption methods after 2027, eight years early, citing AI labs&#x27; discoveries</h3><p class="dates"><span class="label">Published:</span> <time datetime="2026-12-30">30 Dec 2026</time></p><div class="story-body"><p>Update to this paper&#x27;s stories of 3, 7 and 28 December on AI-found weaknesses in encryption. The US standards agency NIST marked <mark class="hl">P-256 and Ed25519</mark> as deprecated on Wednesday: still usable, but at a risk. After <mark class="hl">31 December 2027</mark> it will not approve them for new signatures or keys. In October it had allowed them until the end of 2035.</p><p>Both belong to a family called elliptic curves, which computers use to prove identity and agree on secret keys. NIST gives two reasons for hurrying: progress towards a quantum computer that could break them, and <mark class="hl">advances &#x27;recently disclosed&#x27; by leading US AI labs</mark>.</p><p>RSA, another widely used method, and larger elliptic curves are deprecated after 2028. NIST plans to stop approving these older methods in general after 2032. It wants everyone to move to its three post-quantum standards, and says it &#x27;remains confident&#x27; in them.</p><p>The same day five US agencies, the NSA among them, named what to replace first. The <mark class="hl">most vulnerable are older or rarer methods</mark>: DSA, some old Diffie-Hellman groups and pairing-based cryptography. These should be dealt with &#x27;immediately&#x27;.</p></div><aside class="analysis" aria-label="Analysis"><p><span class="label">Analysis &mdash; why it matters.</span> Until now the government&#x27;s warnings were general. Companies can now <mark class="hl">look up each method and its end date</mark>, and the most common ones have one year left.</p></aside><p class="caveat"><span class="label">Caveat.</span> <mark class="hl">Nobody has published an attack</mark> that breaks P-256 or Ed25519, and officials told The Record that the situation has not worsened. NIST&#x27;s dates bind US federal systems; for everyone else they are guidance.</p><aside class="quotes" aria-label="Community reaction"><p class="label">Community reaction (opinion, not verified fact)</p><blockquote><p>&ldquo;Bluntly I don’t think you can set timelines 2 years out for these kinds of things&rdquo;</p><p class="attribution">&mdash; <a href="https://news.ycombinator.com/item?id=51125897" rel="noopener noreferrer">AnotherGoodName on Hacker News</a></p></blockquote></aside><section class="sources" aria-label="Sources"><p class="label">Sources</p><ol><li><a class="source-link" data-source-type="primary" href="https://csrc.nist.gov/News/2026/accelerating-cryptographic-algorithm-transition" rel="noopener noreferrer">NIST: Accelerating Cryptographic Algorithm Transition Timelines</a> <span class="source-meta">(primary source) <span class="label">Checked:</span> <time datetime="2026-12-31T05:34:58+01:00">31 Dec 2026, 05:34 CET</time></span></li><li><a class="source-link" data-source-type="primary" href="https://csrc.nist.gov/projects/crypto-transitions" rel="noopener noreferrer">NIST: Cryptographic Algorithm Transitions, status and dates</a> <span class="source-meta">(primary source) <span class="label">Checked:</span> <time datetime="2026-12-31T05:34:58+01:00">31 Dec 2026, 05:34 CET</time></span></li><li><a class="source-link" data-source-type="primary" href="https://www.nist.gov/news-events/news/2026/12/usg-follow-joint-statement-post-quantum-cryptography" rel="noopener noreferrer">NIST: follow-up joint statement by five US agencies on post-quantum cryptography</a> <span class="source-meta">(primary source) <span class="label">Checked:</span> <time datetime="2026-12-31T05:35:04+01:00">31 Dec 2026, 05:35 CET</time></span></li><li><a class="source-link" data-source-type="reporting" href="https://therecord.media/nsa-cisa-dni-nist-specify-four-cryptologic-algorithms-for-upgrades" rel="noopener noreferrer">The Record: Intelligence and security agencies specify four cryptologic algorithms that need attention now</a> <span class="source-meta">(reporting) <span class="label">Checked:</span> <time datetime="2026-12-31T05:35:01+01:00">31 Dec 2026, 05:35 CET</time></span></li><li><a class="source-link" data-source-type="reporting" href="https://casrai.org/news/nist-p256-ed25519-disallowed-after-2027-ai-findings-2026" rel="noopener noreferrer">CASRAI: NIST ends approval of P-256 and Ed25519 in 2027, eight years earlier than planned</a> <span class="source-meta">(reporting) <span class="label">Checked:</span> <time datetime="2026-12-31T05:35:50+01:00">31 Dec 2026, 05:35 CET</time></span></li><li><a class="source-link" data-source-type="reporting" href="https://postquantum.com/pqc-migration-timelines/nist-cryptographic-transition-timeline" rel="noopener noreferrer">PostQuantum.com: NIST Cryptographic Transition Timeline, by Algorithm</a> <span class="source-meta">(reporting) <span class="label">Checked:</span> <time datetime="2026-12-31T05:35:01+01:00">31 Dec 2026, 05:35 CET</time></span></li><li><a class="source-link" data-source-type="community" href="https://news.ycombinator.com/item?id=51125724" rel="noopener noreferrer">Hacker News discussion</a> <span class="source-meta">(community) <span class="label">Checked:</span> <time datetime="2026-12-31T05:32:25+01:00">31 Dec 2026, 05:32 CET</time></span></li></ol></section><details class="share share-drafts" data-permalink="https://luongnv.com/news/reports/2026-12-31-morning.html#story-cirg-cryptanalysis-review-group"><summary>Share</summary><div class="share-panel"><div class="share-field"><label for="share-x-story-cirg-cryptanalysis-review-group">Draft for X</label><textarea id="share-x-story-cirg-cryptanalysis-review-group" class="share-text share-text-x" rows="9" aria-describedby="share-x-story-cirg-cryptanalysis-review-group-count">UPDATE: The US will stop approving two of the internet&#x27;s most-used encryption methods after 2027, eight years early, citing AI labs&#x27; discoveries
+
+Sources: NIST, The Record, CASRAI; via The AI Gazette</textarea><p class="share-count" id="share-x-story-cirg-cryptanalysis-review-group-count">223 of 280 characters, link counted as 23; X adds the link after the text.</p><p class="share-actions"><a class="share-post-x" href="https://x.com/intent/post?text=UPDATE%3A%20The%20US%20will%20stop%20approving%20two%20of%20the%20internet%27s%20most-used%20encryption%20methods%20after%202027%2C%20eight%20years%20early%2C%20citing%20AI%20labs%27%20discoveries%0A%0ASources%3A%20NIST%2C%20The%20Record%2C%20CASRAI%3B%20via%20The%20AI%20Gazette&amp;url=https%3A%2F%2Fluongnv.com%2Fnews%2Freports%2F2026-12-31-morning.html%23story-cirg-cryptanalysis-review-group" target="_blank" rel="noopener noreferrer">Post on X</a> &middot; <a class="share-copy-x" href="https://luongnv.com/news/reports/2026-12-31-morning.html#story-cirg-cryptanalysis-review-group">Copy X draft</a></p></div><div class="share-field"><label for="share-li-story-cirg-cryptanalysis-review-group">Draft for LinkedIn</label><textarea id="share-li-story-cirg-cryptanalysis-review-group" class="share-text share-text-li" rows="12">UPDATE: The US will stop approving two of the internet&#x27;s most-used encryption methods after 2027, eight years early, citing AI labs&#x27; discoveries
+
+→ The US standards agency NIST marked P-256 and Ed25519 as deprecated on Wednesday: still usable, but at a risk.
+→ NIST plans to stop approving these older methods in general after 2032.
+
+https://luongnv.com/news/reports/2026-12-31-morning.html#story-cirg-cryptanalysis-review-group
+Sources: NIST, The Record, CASRAI; via The AI Gazette
+#AI #AINews</textarea><p class="share-actions"><a class="share-post-li" href="https://www.linkedin.com/feed/?shareActive=true&amp;text=UPDATE%3A%20The%20US%20will%20stop%20approving%20two%20of%20the%20internet%27s%20most-used%20encryption%20methods%20after%202027%2C%20eight%20years%20early%2C%20citing%20AI%20labs%27%20discoveries%0A%0A%E2%86%92%20The%20US%20standards%20agency%20NIST%20marked%20P-256%20and%20Ed25519%20as%20deprecated%20on%20Wednesday%3A%20still%20usable%2C%20but%20at%20a%20risk.%0A%E2%86%92%20NIST%20plans%20to%20stop%20approving%20these%20older%20methods%20in%20general%20after%202032.%0A%0Ahttps%3A%2F%2Fluongnv.com%2Fnews%2Freports%2F2026-12-31-morning.html%23story-cirg-cryptanalysis-review-group%0ASources%3A%20NIST%2C%20The%20Record%2C%20CASRAI%3B%20via%20The%20AI%20Gazette%0A%23AI%20%23AINews" target="_blank" rel="noopener noreferrer">Post on LinkedIn</a> &middot; <a class="share-copy-li" href="https://luongnv.com/news/reports/2026-12-31-morning.html#story-cirg-cryptanalysis-review-group">Copy LinkedIn draft</a></p></div><p class="share-actions"><a class="share-copy-link" href="https://luongnv.com/news/reports/2026-12-31-morning.html#story-cirg-cryptanalysis-review-group">Copy link</a></p><p class="share-status" aria-live="polite"></p></div></details></article></div><div class="cell"><article class="dispatch fresh-new" id="story-spacex-claude-grok-distillation" aria-labelledby="h-spacex-claude-grok-distillation"><p class="kicker"><span class="section-name">Industry &amp; policy</span> <span class="freshness">New</span></p><h3 id="h-spacex-claude-grok-distillation">Musk says he cut off Claude at SpaceX and Tesla himself, after a report that his engineers secretly used it to train Grok</h3><p class="dates"><span class="label">Published:</span> <time datetime="2026-12-30">30 Dec 2026</time></p><div class="story-body"><p>SpaceX engineers used Anthropic&#x27;s Claude <mark class="hl">for more than a year</mark> to improve Grok, SpaceX&#x27;s own chatbot, The New York Times reported on Wednesday. Training one AI on another&#x27;s answers is called distillation, and Anthropic&#x27;s terms forbid it for rival models. The report cites current and former employees.</p><p>According to the report, Anthropic blocked SpaceX in January and engineers then turned to personal accounts and outside services. One project aimed for a million examples of Claude writing code and <mark class="hl">stopped at 100,000</mark>. After Anthropic complained last month, SpaceX shut the work down and staff lost access.</p><p>Musk disputes this. He wrote on X that he <mark class="hl">cut Anthropic off himself</mark> in a dispute over &#x27;tainted data&#x27;, and restored access within days. He did not deny that Claude&#x27;s answers were used, but called the number &#x27;microscopic&#x27; beside the 130 trillion tokens, or pieces of text, that Grok trains on.</p><p>He also said Tesla signed a long-term agreement with Anthropic last week. The two companies need each other: SpaceX has a deal worth <mark class="hl">up to $120.5 billion</mark> to rent computing power to Anthropic until 2029.</p></div><aside class="analysis" aria-label="Analysis"><p><span class="label">Analysis &mdash; why it matters.</span> US labs have mostly accused Chinese rivals of copying their models. This report describes <mark class="hl">the same practice between two American companies</mark> that are also landlord and tenant.</p></aside><p class="caveat"><span class="label">Caveat.</span> The report <mark class="hl">rests on unnamed people</mark>, and the Times article is paywalled and was not read. The Times is suing SpaceX&#x27;s AI unit over copyright. Anthropic declined to comment to the Times.</p><aside class="quotes" aria-label="Community reaction"><p class="label">Community reaction (opinion, not verified fact)</p><blockquote><p>&ldquo;I figured they are all heavily using eachothers models to try and level up their own models.&rdquo;</p><p class="attribution">&mdash; <a href="https://news.ycombinator.com/item?id=51122595" rel="noopener noreferrer">t1234s on Hacker News</a></p></blockquote></aside><section class="sources" aria-label="Sources"><p class="label">Sources</p><ol><li><a class="source-link" data-source-type="reporting" href="https://www.investing.com/news/stock-market-news/spacex-covertly-used-anthropic-ai-to-train-grok-new-york-times-reports-5107637" rel="noopener noreferrer">Reuters via Investing.com: Musk says he cut off Anthropic at SpaceX, Tesla over &#x27;tainted data&#x27; dispute</a> <span class="source-meta">(reporting) <span class="label">Checked:</span> <time datetime="2026-12-31T05:33:14+01:00">31 Dec 2026, 05:33 CET</time></span></li><li><a class="source-link" data-source-type="reporting" href="https://thenextweb.com/news/spacex-grok-training-claude-anthropic-distillation" rel="noopener noreferrer">The Next Web: Musk disputes report on SpaceX&#x27;s use of Claude to train Grok</a> <span class="source-meta">(reporting) <span class="label">Checked:</span> <time datetime="2026-12-31T05:35:01+01:00">31 Dec 2026, 05:35 CET</time></span></li><li><a class="source-link" data-source-type="community" href="https://news.ycombinator.com/item?id=51121955" rel="noopener noreferrer">Hacker News discussion</a> <span class="source-meta">(community) <span class="label">Checked:</span> <time datetime="2026-12-31T05:32:26+01:00">31 Dec 2026, 05:32 CET</time></span></li></ol></section><details class="share share-drafts" data-permalink="https://luongnv.com/news/reports/2026-12-31-morning.html#story-spacex-claude-grok-distillation"><summary>Share</summary><div class="share-panel"><div class="share-field"><label for="share-x-story-spacex-claude-grok-distillation">Draft for X</label><textarea id="share-x-story-spacex-claude-grok-distillation" class="share-text share-text-x" rows="9" aria-describedby="share-x-story-spacex-claude-grok-distillation-count">Musk says he cut off Claude at SpaceX and Tesla himself, after a report that his engineers secretly used it to train Grok
+
+→ The report cites current and former employees.
+
+Sources: Reuters via Investing.com, The Next Web; via The AI Gazette</textarea><p class="share-count" id="share-x-story-spacex-claude-grok-distillation-count">266 of 280 characters, link counted as 23; X adds the link after the text.</p><p class="share-actions"><a class="share-post-x" href="https://x.com/intent/post?text=Musk%20says%20he%20cut%20off%20Claude%20at%20SpaceX%20and%20Tesla%20himself%2C%20after%20a%20report%20that%20his%20engineers%20secretly%20used%20it%20to%20train%20Grok%0A%0A%E2%86%92%20The%20report%20cites%20current%20and%20former%20employees.%0A%0ASources%3A%20Reuters%20via%20Investing.com%2C%20The%20Next%20Web%3B%20via%20The%20AI%20Gazette&amp;url=https%3A%2F%2Fluongnv.com%2Fnews%2Freports%2F2026-12-31-morning.html%23story-spacex-claude-grok-distillation" target="_blank" rel="noopener noreferrer">Post on X</a> &middot; <a class="share-copy-x" href="https://luongnv.com/news/reports/2026-12-31-morning.html#story-spacex-claude-grok-distillation">Copy X draft</a></p></div><div class="share-field"><label for="share-li-story-spacex-claude-grok-distillation">Draft for LinkedIn</label><textarea id="share-li-story-spacex-claude-grok-distillation" class="share-text share-text-li" rows="12">Musk says he cut off Claude at SpaceX and Tesla himself, after a report that his engineers secretly used it to train Grok
+
+→ SpaceX engineers used Anthropic&#x27;s Claude for more than a year to improve Grok, SpaceX&#x27;s own chatbot, The New York Times reported on Wednesday.
+→ The report cites current and former employees.
+
+https://luongnv.com/news/reports/2026-12-31-morning.html#story-spacex-claude-grok-distillation
+Sources: Reuters via Investing.com, The Next Web; via The AI Gazette
+#AI #AINews</textarea><p class="share-actions"><a class="share-post-li" href="https://www.linkedin.com/feed/?shareActive=true&amp;text=Musk%20says%20he%20cut%20off%20Claude%20at%20SpaceX%20and%20Tesla%20himself%2C%20after%20a%20report%20that%20his%20engineers%20secretly%20used%20it%20to%20train%20Grok%0A%0A%E2%86%92%20SpaceX%20engineers%20used%20Anthropic%27s%20Claude%20for%20more%20than%20a%20year%20to%20improve%20Grok%2C%20SpaceX%27s%20own%20chatbot%2C%20The%20New%20York%20Times%20reported%20on%20Wednesday.%0A%E2%86%92%20The%20report%20cites%20current%20and%20former%20employees.%0A%0Ahttps%3A%2F%2Fluongnv.com%2Fnews%2Freports%2F2026-12-31-morning.html%23story-spacex-claude-grok-distillation%0ASources%3A%20Reuters%20via%20Investing.com%2C%20The%20Next%20Web%3B%20via%20The%20AI%20Gazette%0A%23AI%20%23AINews" target="_blank" rel="noopener noreferrer">Post on LinkedIn</a> &middot; <a class="share-copy-li" href="https://luongnv.com/news/reports/2026-12-31-morning.html#story-spacex-claude-grok-distillation">Copy LinkedIn draft</a></p></div><p class="share-actions"><a class="share-copy-link" href="https://luongnv.com/news/reports/2026-12-31-morning.html#story-spacex-claude-grok-distillation">Copy link</a></p><p class="share-status" aria-live="polite"></p></div></details></article></div><div class="cell"><article class="dispatch fresh-updated" id="story-google-gemini-code-exfiltration" aria-labelledby="h-google-gemini-code-exfiltration"><p class="kicker"><span class="section-name">Industry &amp; policy</span> <span class="freshness">Updated</span></p><h3 id="h-google-gemini-code-exfiltration">UPDATE: Anthropic also faced break-in attempts like the one that took Google&#x27;s Gemini code, Reuters reports, and its chief credits luck as well as defence</h3><p class="dates"><span class="label">Published:</span> <time datetime="2026-12-31T00:32:52+01:00">31 Dec 2026, 00:32 CET</time></p><div class="story-body"><p>Update to Tuesday afternoon&#x27;s story on the theft of Gemini 4 code from Google. Anthropic <mark class="hl">detected and stopped similar attempts</mark> to get into its systems, a person familiar with the matter told Reuters. The person said nothing was stolen: no source code, customer data or models.</p><p>Anthropic&#x27;s chief executive, Dario Amodei, then wrote on X that the company had &#x27;avoided being compromised by this week&#x27;s attacks&#x27;, but that who falls prey &#x27;can involve a lot of luck&#x27;. He said security will be <mark class="hl">Anthropic&#x27;s top priority in the new year</mark>, and that some of its best model builders have already been moved to it.</p><p>Amodei also backs laws that would tie the computing power a lab may use for AI research to <mark class="hl">security milestones</mark>, Reuters reports.</p><p>Google still will not say whether the thief took the models&#x27; weights, the numbers that make a model work. It reported the theft to investors as a &#x27;material&#x27; incident but declined to tell CNBC why. The FBI is investigating, the Financial Times reported, according to The Verge.</p></div><aside class="analysis" aria-label="Analysis"><p><span class="label">Analysis &mdash; why it matters.</span> One theft can be bad luck. Attempts on two leading labs in the same week suggest <mark class="hl">AI companies are now targets as a group</mark>.</p></aside><p class="caveat"><span class="label">Caveat.</span> The Anthropic attempts rest on <mark class="hl">one unnamed source plus Amodei&#x27;s own words</mark>. Reuters could not establish whether the same attacker was behind both. The FBI declined to comment, and the Financial Times article is paywalled and was not read.</p><aside class="quotes" aria-label="Community reaction"><p class="label">Community reaction (opinion, not verified fact)</p><blockquote><p>&ldquo;It does seem to me that there is almost zero geopolitical advantage from developing more powerful AIs at current AI company security levels.&rdquo;</p><p class="attribution">&mdash; <a href="https://x.com/KelseyTuoc/status/2138362044403650810" rel="noopener noreferrer">Kelsey Piper (@KelseyTuoc)</a></p></blockquote></aside><section class="sources" aria-label="Sources"><p class="label">Sources</p><ol><li><a class="source-link" data-source-type="reporting" href="https://www.channelnewsasia.com/business/exclusive-anthropic-saw-unsuccessful-hacking-attempts-around-same-time-google-ai-breach-person-says-6743631" rel="noopener noreferrer">Reuters via CNA: Anthropic saw unsuccessful hacking attempts around same time as Google AI breach, person says</a> <span class="source-meta">(reporting) <span class="label">Checked:</span> <time datetime="2026-12-31T05:35:02+01:00">31 Dec 2026, 05:35 CET</time></span></li><li><a class="source-link" data-source-type="primary" href="https://x.com/DarioAmodei/status/2138418069097906601" rel="noopener noreferrer">Dario Amodei on X: Anthropic is making security its top priority in the new year</a> <span class="source-meta">(primary source) <span class="label">Checked:</span> <time datetime="2026-12-31T05:32:23+01:00">31 Dec 2026, 05:32 CET</time></span></li><li><a class="source-link" data-source-type="reporting" href="https://www.cnbc.com/2026/12/30/google-says-the-gemini-hack-was-material-it-hasnt-said-why.html" rel="noopener noreferrer">CNBC: Google says the Gemini hack was material. It hasn&#x27;t said why</a> <span class="source-meta">(reporting) <span class="label">Checked:</span> <time datetime="2026-12-31T05:35:03+01:00">31 Dec 2026, 05:35 CET</time></span></li><li><a class="source-link" data-source-type="reporting" href="https://www.theverge.com/tech/1063534/google-gemini-hydrogen-carbon-ai-code-theft-fbi" rel="noopener noreferrer">The Verge: Google&#x27;s Gemini AI code breach is being investigated by the FBI</a> <span class="source-meta">(reporting) <span class="label">Checked:</span> <time datetime="2026-12-31T05:35:04+01:00">31 Dec 2026, 05:35 CET</time></span></li><li><a class="source-link" data-source-type="community" href="https://x.com/KelseyTuoc/status/2138362044403650810" rel="noopener noreferrer">Kelsey Piper on X</a> <span class="source-meta">(community) <span class="label">Checked:</span> <time datetime="2026-12-31T05:32:23+01:00">31 Dec 2026, 05:32 CET</time></span></li></ol></section><details class="share share-drafts" data-permalink="https://luongnv.com/news/reports/2026-12-31-morning.html#story-google-gemini-code-exfiltration"><summary>Share</summary><div class="share-panel"><div class="share-field"><label for="share-x-story-google-gemini-code-exfiltration">Draft for X</label><textarea id="share-x-story-google-gemini-code-exfiltration" class="share-text share-text-x" rows="9" aria-describedby="share-x-story-google-gemini-code-exfiltration-count">UPDATE: Anthropic also faced break-in attempts like the one that took Google&#x27;s Gemini code, Reuters reports, and its chief credits luck as well as defence
+
+Sources: Reuters via CNA, Dario Amodei on X, CNBC; via The AI Gazette</textarea><p class="share-count" id="share-x-story-google-gemini-code-exfiltration-count">249 of 280 characters, link counted as 23; X adds the link after the text.</p><p class="share-actions"><a class="share-post-x" href="https://x.com/intent/post?text=UPDATE%3A%20Anthropic%20also%20faced%20break-in%20attempts%20like%20the%20one%20that%20took%20Google%27s%20Gemini%20code%2C%20Reuters%20reports%2C%20and%20its%20chief%20credits%20luck%20as%20well%20as%20defence%0A%0ASources%3A%20Reuters%20via%20CNA%2C%20Dario%20Amodei%20on%20X%2C%20CNBC%3B%20via%20The%20AI%20Gazette&amp;url=https%3A%2F%2Fluongnv.com%2Fnews%2Freports%2F2026-12-31-morning.html%23story-google-gemini-code-exfiltration" target="_blank" rel="noopener noreferrer">Post on X</a> &middot; <a class="share-copy-x" href="https://luongnv.com/news/reports/2026-12-31-morning.html#story-google-gemini-code-exfiltration">Copy X draft</a></p></div><div class="share-field"><label for="share-li-story-google-gemini-code-exfiltration">Draft for LinkedIn</label><textarea id="share-li-story-google-gemini-code-exfiltration" class="share-text share-text-li" rows="12">UPDATE: Anthropic also faced break-in attempts like the one that took Google&#x27;s Gemini code, Reuters reports, and its chief credits luck as well as defence
+
+→ Anthropic detected and stopped similar attempts to get into its systems, a person familiar with the matter told Reuters.
+
+https://luongnv.com/news/reports/2026-12-31-morning.html#story-google-gemini-code-exfiltration
+Sources: Reuters via CNA, Dario Amodei on X, CNBC; via The AI Gazette
+#AI #AINews</textarea><p class="share-actions"><a class="share-post-li" href="https://www.linkedin.com/feed/?shareActive=true&amp;text=UPDATE%3A%20Anthropic%20also%20faced%20break-in%20attempts%20like%20the%20one%20that%20took%20Google%27s%20Gemini%20code%2C%20Reuters%20reports%2C%20and%20its%20chief%20credits%20luck%20as%20well%20as%20defence%0A%0A%E2%86%92%20Anthropic%20detected%20and%20stopped%20similar%20attempts%20to%20get%20into%20its%20systems%2C%20a%20person%20familiar%20with%20the%20matter%20told%20Reuters.%0A%0Ahttps%3A%2F%2Fluongnv.com%2Fnews%2Freports%2F2026-12-31-morning.html%23story-google-gemini-code-exfiltration%0ASources%3A%20Reuters%20via%20CNA%2C%20Dario%20Amodei%20on%20X%2C%20CNBC%3B%20via%20The%20AI%20Gazette%0A%23AI%20%23AINews" target="_blank" rel="noopener noreferrer">Post on LinkedIn</a> &middot; <a class="share-copy-li" href="https://luongnv.com/news/reports/2026-12-31-morning.html#story-google-gemini-code-exfiltration">Copy LinkedIn draft</a></p></div><p class="share-actions"><a class="share-copy-link" href="https://luongnv.com/news/reports/2026-12-31-morning.html#story-google-gemini-code-exfiltration">Copy link</a></p><p class="share-status" aria-live="polite"></p></div></details></article></div><div class="cell"><article class="dispatch fresh-new" id="story-fed-minutes-data-centre-inflation" aria-labelledby="h-fed-minutes-data-centre-inflation"><p class="kicker"><span class="section-name">Industry &amp; policy</span> <span class="freshness">New</span></p><h3 id="h-fed-minutes-data-centre-inflation">Federal Reserve officials say the race to build AI data centres is pushing up prices, and almost all expect to raise interest rates again</h3><p class="dates"><span class="label">Published:</span> <time datetime="2026-12-30">30 Dec 2026</time></p><div class="story-body"><p>Demand for what goes into data centres is <mark class="hl">driving up prices for related goods and services</mark>, officials at the US central bank generally agreed at their 8 and 9 December meeting. The minutes came out on Wednesday. Almost all of them think further rate rises will probably be needed.</p><p>The Fed raised its main rate to <mark class="hl">between 4% and 4.25%</mark> at that meeting. Its staff link higher prices for technology goods to the building boom, alongside tariffs and energy costs. They expect the effect to &#x27;mostly fade&#x27; over the next couple of years.</p><p>The minutes also list ways AI could hurt the economy: a rethink of AI investment that drags down share prices and spending, <mark class="hl">jobs lost to AI</mark>, and cyberattacks. A couple of officials said higher borrowing costs had already made firms reconsider some speculative AI projects.</p><p>This paper reported on 18 December that New York Fed chief John Williams called AI spending a lasting source of demand that likely means higher rates. The minutes show that <mark class="hl">the concern is shared across the committee</mark>.</p></div><aside class="analysis" aria-label="Analysis"><p><span class="label">Analysis &mdash; why it matters.</span> People who never use AI may <mark class="hl">pay for it through dearer loans</mark> and electronics.</p></aside><p class="caveat"><span class="label">Caveat.</span> The minutes <mark class="hl">give no figure for AI&#x27;s share of inflation</mark> and name no speakers. Officials also blame energy prices and tariffs, and a majority said price rises were broad.</p><section class="sources" aria-label="Sources"><p class="label">Sources</p><ol><li><a class="source-link" data-source-type="primary" href="https://www.federalreserve.gov/monetarypolicy/fomcminutes20261209.htm" rel="noopener noreferrer">Federal Reserve: Minutes of the Federal Open Market Committee, 8 and 9 December 2026</a> <span class="source-meta">(primary source) <span class="label">Checked:</span> <time datetime="2026-12-31T05:35:03+01:00">31 Dec 2026, 05:35 CET</time></span></li><li><a class="source-link" data-source-type="reporting" href="https://www.cnbc.com/2026/12/30/fed-officials-see-more-rate-hikes-ahead-with-some-open-to-bigger-moves-minutes-show.html" rel="noopener noreferrer">CNBC: Fed officials see more rate hikes ahead, with some open to bigger moves, minutes show</a> <span class="source-meta">(reporting) <span class="label">Checked:</span> <time datetime="2026-12-31T05:35:03+01:00">31 Dec 2026, 05:35 CET</time></span></li></ol></section><details class="share share-drafts" data-permalink="https://luongnv.com/news/reports/2026-12-31-morning.html#story-fed-minutes-data-centre-inflation"><summary>Share</summary><div class="share-panel"><div class="share-field"><label for="share-x-story-fed-minutes-data-centre-inflation">Draft for X</label><textarea id="share-x-story-fed-minutes-data-centre-inflation" class="share-text share-text-x" rows="9" aria-describedby="share-x-story-fed-minutes-data-centre-inflation-count">Federal Reserve officials say the race to build AI data centres is pushing up prices, and almost all expect to raise interest rates again
+
+→ The minutes came out on Wednesday.
+
+Sources: Federal Reserve, CNBC; via The AI Gazette</textarea><p class="share-count" id="share-x-story-fed-minutes-data-centre-inflation-count">252 of 280 characters, link counted as 23; X adds the link after the text.</p><p class="share-actions"><a class="share-post-x" href="https://x.com/intent/post?text=Federal%20Reserve%20officials%20say%20the%20race%20to%20build%20AI%20data%20centres%20is%20pushing%20up%20prices%2C%20and%20almost%20all%20expect%20to%20raise%20interest%20rates%20again%0A%0A%E2%86%92%20The%20minutes%20came%20out%20on%20Wednesday.%0A%0ASources%3A%20Federal%20Reserve%2C%20CNBC%3B%20via%20The%20AI%20Gazette&amp;url=https%3A%2F%2Fluongnv.com%2Fnews%2Freports%2F2026-12-31-morning.html%23story-fed-minutes-data-centre-inflation" target="_blank" rel="noopener noreferrer">Post on X</a> &middot; <a class="share-copy-x" href="https://luongnv.com/news/reports/2026-12-31-morning.html#story-fed-minutes-data-centre-inflation">Copy X draft</a></p></div><div class="share-field"><label for="share-li-story-fed-minutes-data-centre-inflation">Draft for LinkedIn</label><textarea id="share-li-story-fed-minutes-data-centre-inflation" class="share-text share-text-li" rows="12">Federal Reserve officials say the race to build AI data centres is pushing up prices, and almost all expect to raise interest rates again
+
+→ Demand for what goes into data centres is driving up prices for related goods and services, officials at the US central bank generally agreed at their 8 and 9 December meeting.
+
+https://luongnv.com/news/reports/2026-12-31-morning.html#story-fed-minutes-data-centre-inflation
+Sources: Federal Reserve, CNBC; via The AI Gazette
+#AI #AINews</textarea><p class="share-actions"><a class="share-post-li" href="https://www.linkedin.com/feed/?shareActive=true&amp;text=Federal%20Reserve%20officials%20say%20the%20race%20to%20build%20AI%20data%20centres%20is%20pushing%20up%20prices%2C%20and%20almost%20all%20expect%20to%20raise%20interest%20rates%20again%0A%0A%E2%86%92%20Demand%20for%20what%20goes%20into%20data%20centres%20is%20driving%20up%20prices%20for%20related%20goods%20and%20services%2C%20officials%20at%20the%20US%20central%20bank%20generally%20agreed%20at%20their%208%20and%209%20December%20meeting.%0A%0Ahttps%3A%2F%2Fluongnv.com%2Fnews%2Freports%2F2026-12-31-morning.html%23story-fed-minutes-data-centre-inflation%0ASources%3A%20Federal%20Reserve%2C%20CNBC%3B%20via%20The%20AI%20Gazette%0A%23AI%20%23AINews" target="_blank" rel="noopener noreferrer">Post on LinkedIn</a> &middot; <a class="share-copy-li" href="https://luongnv.com/news/reports/2026-12-31-morning.html#story-fed-minutes-data-centre-inflation">Copy LinkedIn draft</a></p></div><p class="share-actions"><a class="share-copy-link" href="https://luongnv.com/news/reports/2026-12-31-morning.html#story-fed-minutes-data-centre-inflation">Copy link</a></p><p class="share-status" aria-live="polite"></p></div></details></article></div><div class="cell"><article class="dispatch fresh-new" id="story-supermicro-suit-nvidia-inspector" aria-labelledby="h-supermicro-suit-nvidia-inspector"><p class="kicker"><span class="section-name">Industry &amp; policy</span> <span class="freshness">New</span></p><h3 id="h-supermicro-suit-nvidia-inspector">An Nvidia inspector was &#x27;paid off&#x27; to miss chips being smuggled to China, a former Super Micro sales director claims in a lawsuit</h3><p class="dates"><span class="label">Published:</span> <time datetime="2026-12-30T20:42:00+01:00">30 Dec 2026, 20:42 CET</time></p><div class="story-body"><p>Nvidia had an employee who checked data centres across Asia and the Pacific, but he or she was <mark class="hl">paid &#x27;to make sure the inspections passed&#x27;</mark>, an unnamed former Super Micro sales director says in a court filing. CBS News reported the claim on Wednesday.</p><p>The filing, dated 22 December, is part of a case brought by Super Micro&#x27;s shareholders, among them US public pension funds. They say the server maker hid the smuggling from investors. The same witness says middlemen offered its staff <mark class="hl">$50,000 to $100,000</mark> to get restricted servers into China.</p><p>US prosecutors charged Super Micro&#x27;s co-founder, Yih-Shyan &#x27;Wally&#x27; Liaw, in March over <mark class="hl">about $2.5 billion of servers</mark>; this paper reported on 9 December that a Chinese businessman had been added to that case. Liaw has pleaded not guilty.</p></div><aside class="analysis" aria-label="Analysis"><p><span class="label">Analysis &mdash; why it matters.</span> Washington relies partly on chipmakers to check where their chips end up. If the claim is true, <mark class="hl">one of those checks was for sale</mark>.</p></aside><p class="caveat"><span class="label">Caveat.</span> This is <mark class="hl">one anonymous witness in a civil lawsuit</mark>, and no court has tested it. Super Micro denies wrongdoing and Nvidia declined to comment on the lawsuit.</p><section class="sources" aria-label="Sources"><p class="label">Sources</p><ol><li><a class="source-link" data-source-type="reporting" href="https://www.cbsnews.com/news/smugglers-nvidia-scheme-china-chips-lawsuit" rel="noopener noreferrer">CBS News: Smugglers &#x27;paid off&#x27; Nvidia inspector in scheme to allow $2.5 billion worth of chips to reach China, lawsuit claims</a> <span class="source-meta">(reporting) <span class="label">Checked:</span> <time datetime="2026-12-31T05:35:02+01:00">31 Dec 2026, 05:35 CET</time></span></li></ol></section><details class="share share-drafts" data-permalink="https://luongnv.com/news/reports/2026-12-31-morning.html#story-supermicro-suit-nvidia-inspector"><summary>Share</summary><div class="share-panel"><div class="share-field"><label for="share-x-story-supermicro-suit-nvidia-inspector">Draft for X</label><textarea id="share-x-story-supermicro-suit-nvidia-inspector" class="share-text share-text-x" rows="9" aria-describedby="share-x-story-supermicro-suit-nvidia-inspector-count">An Nvidia inspector was &#x27;paid off&#x27; to miss chips being smuggled to China, a former Super Micro sales director claims in a lawsuit
+
+→ CBS News reported the claim on Wednesday.
+
+Source: CBS News; via The AI Gazette</textarea><p class="share-count" id="share-x-story-supermicro-suit-nvidia-inspector-count">237 of 280 characters, link counted as 23; X adds the link after the text.</p><p class="share-actions"><a class="share-post-x" href="https://x.com/intent/post?text=An%20Nvidia%20inspector%20was%20%27paid%20off%27%20to%20miss%20chips%20being%20smuggled%20to%20China%2C%20a%20former%20Super%20Micro%20sales%20director%20claims%20in%20a%20lawsuit%0A%0A%E2%86%92%20CBS%20News%20reported%20the%20claim%20on%20Wednesday.%0A%0ASource%3A%20CBS%20News%3B%20via%20The%20AI%20Gazette&amp;url=https%3A%2F%2Fluongnv.com%2Fnews%2Freports%2F2026-12-31-morning.html%23story-supermicro-suit-nvidia-inspector" target="_blank" rel="noopener noreferrer">Post on X</a> &middot; <a class="share-copy-x" href="https://luongnv.com/news/reports/2026-12-31-morning.html#story-supermicro-suit-nvidia-inspector">Copy X draft</a></p></div><div class="share-field"><label for="share-li-story-supermicro-suit-nvidia-inspector">Draft for LinkedIn</label><textarea id="share-li-story-supermicro-suit-nvidia-inspector" class="share-text share-text-li" rows="12">An Nvidia inspector was &#x27;paid off&#x27; to miss chips being smuggled to China, a former Super Micro sales director claims in a lawsuit
+
+→ Nvidia had an employee who checked data centres across Asia and the Pacific, but he or she was paid &#x27;to make sure the inspections passed&#x27;, an unnamed former Super Micro sales director says in a court filing.
+
+https://luongnv.com/news/reports/2026-12-31-morning.html#story-supermicro-suit-nvidia-inspector
+Source: CBS News; via The AI Gazette
+#AI #AINews</textarea><p class="share-actions"><a class="share-post-li" href="https://www.linkedin.com/feed/?shareActive=true&amp;text=An%20Nvidia%20inspector%20was%20%27paid%20off%27%20to%20miss%20chips%20being%20smuggled%20to%20China%2C%20a%20former%20Super%20Micro%20sales%20director%20claims%20in%20a%20lawsuit%0A%0A%E2%86%92%20Nvidia%20had%20an%20employee%20who%20checked%20data%20centres%20across%20Asia%20and%20the%20Pacific%2C%20but%20he%20or%20she%20was%20paid%20%27to%20make%20sure%20the%20inspections%20passed%27%2C%20an%20unnamed%20former%20Super%20Micro%20sales%20director%20says%20in%20a%20court%20filing.%0A%0Ahttps%3A%2F%2Fluongnv.com%2Fnews%2Freports%2F2026-12-31-morning.html%23story-supermicro-suit-nvidia-inspector%0ASource%3A%20CBS%20News%3B%20via%20The%20AI%20Gazette%0A%23AI%20%23AINews" target="_blank" rel="noopener noreferrer">Post on LinkedIn</a> &middot; <a class="share-copy-li" href="https://luongnv.com/news/reports/2026-12-31-morning.html#story-supermicro-suit-nvidia-inspector">Copy LinkedIn draft</a></p></div><p class="share-actions"><a class="share-copy-link" href="https://luongnv.com/news/reports/2026-12-31-morning.html#story-supermicro-suit-nvidia-inspector">Copy link</a></p><p class="share-status" aria-live="polite"></p></div></details></article></div></div></section>
+<section class="paper-section" aria-labelledby="bg-title"><h2 id="bg-title">Background &mdash; older or undated context</h2><p class="section-note">Earlier or undated items, carried for context only. They are not new reporting.</p><div class="grid-cols dispatches"><div class="cell"><article class="dispatch fresh-background is-background" id="story-slopbench-ai-judges-revision" aria-labelledby="h-slopbench-ai-judges-revision"><p class="kicker"><span class="section-name">Research</span> <span class="freshness">Background — older context</span></p><h3 id="h-slopbench-ai-judges-revision">BACKGROUND: AI judges loved essays that an AI had rewritten sixteen times; human readers chose them only 8% of the time</h3><p class="dates"><span class="label">Published:</span> <time datetime="2026-12-24">24 Dec 2026</time></p><div class="story-body"><p>Background from <mark class="hl">24 December</mark>, widely discussed overnight: researchers had Claude Opus 4.8 write 50 essays, then criticise and rewrite each one sixteen times. Asked to compare the last version with the first, five Claude models preferred the last <mark class="hl">98% to 100% of the time</mark>, and three GPT models 69% to 86%.</p><p>People who did not know which was which picked the rewritten essay in <mark class="hl">8% of judgments</mark>. They called the rewrites &#x27;confusing&#x27; and &#x27;verbose&#x27;, where the Claude judges most often said &#x27;rigorous&#x27;. The study, named SlopBench, collected 1,000 judgments from 273 readers. Two of its authors work at Anthropic.</p></div><p class="caveat"><span class="label">Caveat.</span> This is a <mark class="hl">preprint, not peer-reviewed</mark>, and it tests essays by one older model. The authors say it does not show that revision is harmful in general, or that AI judges fail where answers can be checked.</p><aside class="quotes" aria-label="Community reaction"><p class="label">Community reaction (opinion, not verified fact)</p><blockquote><p>&ldquo;I also feel like LLMs always prefer more text (or more anything).&rdquo;</p><p class="attribution">&mdash; <a href="https://news.ycombinator.com/item?id=51125777" rel="noopener noreferrer">originalcopy on Hacker News</a></p></blockquote></aside><section class="sources" aria-label="Sources"><p class="label">Sources</p><ol><li><a class="source-link" data-source-type="primary" href="https://arxiv.org/abs/2612.40127" rel="noopener noreferrer">arXiv: When Models Prefer What Humans Strongly Reject, Revision in Open-Ended Domains</a> <span class="source-meta">(primary source) <span class="label">Checked:</span> <time datetime="2026-12-31T05:34:57+01:00">31 Dec 2026, 05:34 CET</time></span></li><li><a class="source-link" data-source-type="community" href="https://news.ycombinator.com/item?id=51125566" rel="noopener noreferrer">Hacker News discussion</a> <span class="source-meta">(community) <span class="label">Checked:</span> <time datetime="2026-12-31T05:32:27+01:00">31 Dec 2026, 05:32 CET</time></span></li></ol></section><details class="share share-drafts" data-permalink="https://luongnv.com/news/reports/2026-12-31-morning.html#story-slopbench-ai-judges-revision"><summary>Share</summary><div class="share-panel"><div class="share-field"><label for="share-x-story-slopbench-ai-judges-revision">Draft for X</label><textarea id="share-x-story-slopbench-ai-judges-revision" class="share-text share-text-x" rows="9" aria-describedby="share-x-story-slopbench-ai-judges-revision-count">BACKGROUND: AI judges loved essays that an AI had rewritten sixteen times; human readers chose them only 8% of the time
+
+→ People who did not know which was which picked the rewritten essay in 8% of judgments.
+
+Source: arXiv; via The AI Gazette</textarea><p class="share-count" id="share-x-story-slopbench-ai-judges-revision-count">269 of 280 characters, link counted as 23; X adds the link after the text.</p><p class="share-actions"><a class="share-post-x" href="https://x.com/intent/post?text=BACKGROUND%3A%20AI%20judges%20loved%20essays%20that%20an%20AI%20had%20rewritten%20sixteen%20times%3B%20human%20readers%20chose%20them%20only%208%25%20of%20the%20time%0A%0A%E2%86%92%20People%20who%20did%20not%20know%20which%20was%20which%20picked%20the%20rewritten%20essay%20in%208%25%20of%20judgments.%0A%0ASource%3A%20arXiv%3B%20via%20The%20AI%20Gazette&amp;url=https%3A%2F%2Fluongnv.com%2Fnews%2Freports%2F2026-12-31-morning.html%23story-slopbench-ai-judges-revision" target="_blank" rel="noopener noreferrer">Post on X</a> &middot; <a class="share-copy-x" href="https://luongnv.com/news/reports/2026-12-31-morning.html#story-slopbench-ai-judges-revision">Copy X draft</a></p></div><div class="share-field"><label for="share-li-story-slopbench-ai-judges-revision">Draft for LinkedIn</label><textarea id="share-li-story-slopbench-ai-judges-revision" class="share-text share-text-li" rows="12">BACKGROUND: AI judges loved essays that an AI had rewritten sixteen times; human readers chose them only 8% of the time
+
+→ Background from 24 December, widely discussed overnight: researchers had Claude Opus 4.8 write 50 essays, then criticise and rewrite each one sixteen times.
+
+https://luongnv.com/news/reports/2026-12-31-morning.html#story-slopbench-ai-judges-revision
+Source: arXiv; via The AI Gazette
+#AI #AINews</textarea><p class="share-actions"><a class="share-post-li" href="https://www.linkedin.com/feed/?shareActive=true&amp;text=BACKGROUND%3A%20AI%20judges%20loved%20essays%20that%20an%20AI%20had%20rewritten%20sixteen%20times%3B%20human%20readers%20chose%20them%20only%208%25%20of%20the%20time%0A%0A%E2%86%92%20Background%20from%2024%20December%2C%20widely%20discussed%20overnight%3A%20researchers%20had%20Claude%20Opus%204.8%20write%2050%20essays%2C%20then%20criticise%20and%20rewrite%20each%20one%20sixteen%20times.%0A%0Ahttps%3A%2F%2Fluongnv.com%2Fnews%2Freports%2F2026-12-31-morning.html%23story-slopbench-ai-judges-revision%0ASource%3A%20arXiv%3B%20via%20The%20AI%20Gazette%0A%23AI%20%23AINews" target="_blank" rel="noopener noreferrer">Post on LinkedIn</a> &middot; <a class="share-copy-li" href="https://luongnv.com/news/reports/2026-12-31-morning.html#story-slopbench-ai-judges-revision">Copy LinkedIn draft</a></p></div><p class="share-actions"><a class="share-copy-link" href="https://luongnv.com/news/reports/2026-12-31-morning.html#story-slopbench-ai-judges-revision">Copy link</a></p><p class="share-status" aria-live="polite"></p></div></details></article></div><div class="cell"><article class="dispatch fresh-background is-background" id="story-california-right-to-human-agent" aria-labelledby="h-california-right-to-human-agent"><p class="kicker"><span class="section-name">Industry &amp; policy</span> <span class="freshness">Background — older context</span></p><h3 id="h-california-right-to-human-agent">BACKGROUND: From tomorrow, big companies must let Californians reach a human instead of a customer service bot, and try to connect them within 15 minutes</h3><p class="dates"><span class="label">Published:</span> <time datetime="2026-09-28">28 Sep 2026</time></p><div class="story-body"><p>Background: a law signed on <mark class="hl">28 September</mark> takes effect on Friday 1 January. Companies with more than $500 million a year in US revenue may not pass off a customer service chatbot as a person, and must say it is a bot if people could be fooled.</p><p>During business hours, customers in California can ask for a human. The company must make a good-faith effort to <mark class="hl">connect them within 15 minutes</mark> or book an appointment. Public prosecutors can seek up to $5,000 for a first violation and $10,000 for each one after that.</p></div><p class="caveat"><span class="label">Caveat.</span> The 15-minute rule <mark class="hl">does not cover email, web forms or voicemail</mark>. Hospitals, credit reporting agencies and some regulated utilities are exempt, and customers cannot rely on this law to sue by themselves.</p><section class="sources" aria-label="Sources"><p class="label">Sources</p><ol><li><a class="source-link" data-source-type="primary" href="https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202520260AB1609" rel="noopener noreferrer">California Legislature: AB 1609, Customer service chatbots, chapter 733</a> <span class="source-meta">(primary source) <span class="label">Checked:</span> <time datetime="2026-12-31T05:33:14+01:00">31 Dec 2026, 05:33 CET</time></span></li><li><a class="source-link" data-source-type="reporting" href="https://arstechnica.com/tech-policy/2026/12/california-to-chatbot-weary-customers-starting-in-2027-you-can-demand-a-human-agent" rel="noopener noreferrer">Ars Technica: Starting in 2027, you can demand a human agent</a> <span class="source-meta">(reporting) <span class="label">Checked:</span> <time datetime="2026-12-31T05:34:57+01:00">31 Dec 2026, 05:34 CET</time></span></li></ol></section><details class="share share-drafts" data-permalink="https://luongnv.com/news/reports/2026-12-31-morning.html#story-california-right-to-human-agent"><summary>Share</summary><div class="share-panel"><div class="share-field"><label for="share-x-story-california-right-to-human-agent">Draft for X</label><textarea id="share-x-story-california-right-to-human-agent" class="share-text share-text-x" rows="9" aria-describedby="share-x-story-california-right-to-human-agent-count">BACKGROUND: From tomorrow, big companies must let Californians reach a human instead of a customer service bot, and try to connect them within 15 minutes
+
+Sources: California Legislature, Ars Technica; via The AI Gazette</textarea><p class="share-count" id="share-x-story-california-right-to-human-agent-count">244 of 280 characters, link counted as 23; X adds the link after the text.</p><p class="share-actions"><a class="share-post-x" href="https://x.com/intent/post?text=BACKGROUND%3A%20From%20tomorrow%2C%20big%20companies%20must%20let%20Californians%20reach%20a%20human%20instead%20of%20a%20customer%20service%20bot%2C%20and%20try%20to%20connect%20them%20within%2015%20minutes%0A%0ASources%3A%20California%20Legislature%2C%20Ars%20Technica%3B%20via%20The%20AI%20Gazette&amp;url=https%3A%2F%2Fluongnv.com%2Fnews%2Freports%2F2026-12-31-morning.html%23story-california-right-to-human-agent" target="_blank" rel="noopener noreferrer">Post on X</a> &middot; <a class="share-copy-x" href="https://luongnv.com/news/reports/2026-12-31-morning.html#story-california-right-to-human-agent">Copy X draft</a></p></div><div class="share-field"><label for="share-li-story-california-right-to-human-agent">Draft for LinkedIn</label><textarea id="share-li-story-california-right-to-human-agent" class="share-text share-text-li" rows="12">BACKGROUND: From tomorrow, big companies must let Californians reach a human instead of a customer service bot, and try to connect them within 15 minutes
+
+→ During business hours, customers in California can ask for a human.
+
+https://luongnv.com/news/reports/2026-12-31-morning.html#story-california-right-to-human-agent
+Sources: California Legislature, Ars Technica; via The AI Gazette
+#AI #AINews</textarea><p class="share-actions"><a class="share-post-li" href="https://www.linkedin.com/feed/?shareActive=true&amp;text=BACKGROUND%3A%20From%20tomorrow%2C%20big%20companies%20must%20let%20Californians%20reach%20a%20human%20instead%20of%20a%20customer%20service%20bot%2C%20and%20try%20to%20connect%20them%20within%2015%20minutes%0A%0A%E2%86%92%20During%20business%20hours%2C%20customers%20in%20California%20can%20ask%20for%20a%20human.%0A%0Ahttps%3A%2F%2Fluongnv.com%2Fnews%2Freports%2F2026-12-31-morning.html%23story-california-right-to-human-agent%0ASources%3A%20California%20Legislature%2C%20Ars%20Technica%3B%20via%20The%20AI%20Gazette%0A%23AI%20%23AINews" target="_blank" rel="noopener noreferrer">Post on LinkedIn</a> &middot; <a class="share-copy-li" href="https://luongnv.com/news/reports/2026-12-31-morning.html#story-california-right-to-human-agent">Copy LinkedIn draft</a></p></div><p class="share-actions"><a class="share-copy-link" href="https://luongnv.com/news/reports/2026-12-31-morning.html#story-california-right-to-human-agent">Copy link</a></p><p class="share-status" aria-live="polite"></p></div></details></article></div></div></section>
+<section class="paper-section" aria-labelledby="kp-title"><h2 id="kp-title">Key patterns &mdash; editorial analysis</h2><div class="box"><ul><li>AI labs are now part of the security story on both sides: <mark class="hl">their discoveries shorten the life of today&#x27;s encryption</mark>, and their own systems are under attack.</li><li>Rivals depend on each other more than they admit: SpaceX <mark class="hl">rents computers to Anthropic</mark> while a report says its engineers copied Claude&#x27;s work.</li><li>The AI building boom has become <mark class="hl">an interest-rate question</mark>, not only a technology one.</li></ul></div></section>
+<section class="paper-section colophon" aria-labelledby="col-title"><h2 id="col-title">Source coverage &amp; colophon</h2><div class="grid-cols"><div class="cell"><div class="box"><h3>Collection engine</h3><dl><div><dt>Version</dt><dd>5.1.2</dd></div><div><dt>Ran this edition</dt><dd>yes</dd></div><div><dt>Engine look-back</dt><dd>2 days</dd></div></dl></div></div><div class="cell"><div class="box"><h3>Source status</h3><dl><div><dt>hackernews</dt><dd>ok (28 stories)</dd></div><div><dt>github</dt><dd>ok (4 items)</dd></div><div><dt>dev.to</dt><dd>ok (12 articles)</dd></div><div><dt>reddit</dt><dd>not reached (blocked): search and listings refused, HTTP 500 from the public archive, 0 items</dd></div><div><dt>youtube</dt><dd>not searched (yt-dlp not installed on this machine)</dd></div><div><dt>polymarket</dt><dd>not used: blocked in France (ANJ)</dd></div><div><dt>x</dt><dd>4 posts read via web search + public oEmbed (partial; not a full X search)</dd></div></dl></div></div><div class="cell"><div class="box"><h3>Coverage notes</h3><ul><li>Polymarket not used: blocked in France (ANJ).</li><li>X: 4 posts read via web search + public oEmbed (partial; not a full X search). Dario Amodei&#x27;s is cited as his own announcement. Long posts come back cut off, so his further remarks and Elon Musk&#x27;s are given as Reuters and The Next Web quote them.</li><li>Reddit not reached (blocked): the engine returned no Reddit items. This is not a quiet Reddit.</li><li>YouTube not searched.</li><li>The window was widened from 16:07 to 08:27 on Wednesday (Paris) for one story, China Telecom&#x27;s Xing4.1-Flash. Its page was created at 08:27 and completed during the afternoon, and Wednesday&#x27;s editions did not carry it.</li><li>The engine finished (exit 0) with evidence from Hacker News, dev.to and GitHub. Most stories came from the overnight Hacker News digest, a scan of news feeds and web searches, each checked against the pages cited. Six of the 16 news-feed searches and the VentureBeat feed were rate-limited (HTTP 429).</li><li>Paywalled and not read: The New York Times on SpaceX, the Financial Times on the FBI investigation and The Washington Post on California&#x27;s law. Investing.com and the California Legislature refused a direct request and were read through a web reading service. Hacker News comments come from its public search API.</li><li>Considered but not carried: China&#x27;s new counter-espionage rules, published on Wednesday and in force from 1 February, which list AI among the tools of security offences (one clause of 46 articles); Microsoft AI chief Mustafa Suleyman&#x27;s predictions for 2027; and a privacy lawsuit over Meta&#x27;s Muse agent, filed on 18 December.</li><li>Also not carried: OpenAI&#x27;s iPhone app previews in Codex Cloud (announced 28 December), Mistral&#x27;s notice of a November break-in (24 December), and Unute, a verified WebAssembly compiler built with AI agents. The deadline for eight AI companies to engage outside safety assessors falls today; no result was found by press time.</li><li>Newsletter leads: Iris&#x27;s file for 31 December held three leads, none with a source link. None was verified and none is carried.</li></ul></div></div><div class="cell"><div class="box"><h3>Engine footer</h3><p class="engine-footer">---
+ All agents reported back!
+├─  HN: 28 stories │ 1,425 points │ 1,009 comments
+├─  dev.to: 12 articles │ 144 reactions │ 137 comments
+├─  GitHub: 4 items
+---</p></div></div><div class="cell"><div class="box"><h3>This edition</h3><ul><li><a href="2026-12-31-morning.json" download>Exact input JSON</a></li><li><a href="2026-12-31-morning.md">Markdown text</a></li><li><a href="2026-12-31-morning.html">Permanent page</a></li></ul></div></div></div></section>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>The AI Gazette is a locally rendered digest. Each dispatch separates reported facts, labeled analysis and caveats, and cites the sources checked at the times shown. Background items are older or undated context, not new reporting.</p>
+<p>Rendered as static HTML with inline styles and one inline share-panel script; no cookies or analytics. Typefaces are requested from Google Fonts (fonts.googleapis.com, fonts.gstatic.com); if that request is blocked, Georgia, Times or another installed serif is used.</p>
+</div></footer>
+<script id="share-drafts">(function () {
+  "use strict";
+  var LIMIT = 280;
+  var LINK = 23;
+  var LIGHT = [[0x0000, 0x10FF], [0x2000, 0x200D], [0x2010, 0x201F], [0x2032, 0x2037]];
+  var URL_RE = /https?:\/\/[!-~]*[A-Za-z0-9\/\-_+=#&@]/gi;
+  function weight(text) {
+    var total = 0;
+    for (var i = 0; i < text.length; i += 1) {
+      var cp = text.codePointAt(i);
+      var light = false;
+      if (cp > 0xFFFF) { i += 1; }
+      for (var j = 0; j < LIGHT.length; j += 1) {
+        if (cp >= LIGHT[j][0] && cp <= LIGHT[j][1]) { light = true; }
+      }
+      total += light ? 1 : 2;
+    }
+    return total;
+  }
+  function xLength(text) {
+    var total = 0;
+    var pos = 0;
+    var m;
+    URL_RE.lastIndex = 0;
+    while ((m = URL_RE.exec(text)) !== null) {
+      total += weight(text.slice(pos, m.index)) + LINK;
+      pos = m.index + m[0].length;
+    }
+    return total + weight(text.slice(pos)) + 1 + LINK;
+  }
+  function countText(n) {
+    var over = n > LIMIT ? " \u2014 " + (n - LIMIT) + " over the limit" : "";
+    return n + " of " + LIMIT + " characters, link counted as " + LINK + over + "; X adds the link after the text.";
+  }
+  function enc(text) {
+    return encodeURIComponent(text).replace(/[!'()*]/g, function (c) {
+      return "%" + c.charCodeAt(0).toString(16).toUpperCase();
+    });
+  }
+  function wire(panel) {
+    var permalink = panel.getAttribute("data-permalink");
+    var xBox = panel.querySelector("textarea.share-text-x");
+    var liBox = panel.querySelector("textarea.share-text-li");
+    var xPost = panel.querySelector("a.share-post-x");
+    var liPost = panel.querySelector("a.share-post-li");
+    var count = panel.querySelector(".share-count");
+    var status = panel.querySelector(".share-status");
+    if (!permalink || !xBox || !liBox || !xPost || !liPost || !count || !status) { return; }
+    function announce(message) { status.textContent = message; }
+    function refresh() {
+      count.textContent = countText(xLength(xBox.value));
+      xPost.setAttribute("href", "https://x.com/intent/post?text=" + enc(xBox.value) + "&url=" + enc(permalink));
+      liPost.setAttribute("href", "https://www.linkedin.com/feed/?shareActive=true&text=" + enc(liBox.value));
+    }
+    function selectFallback(box, start, end) {
+      box.focus();
+      if (typeof start === "number") { box.setSelectionRange(start, end); } else { box.select(); }
+    }
+    function copy(text, done, failed) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () { announce(done); }, failed);
+      } else {
+        failed();
+      }
+    }
+    function copyDraft(text, box, done, failedMessage) {
+      copy(text, done, function () {
+        selectFallback(box);
+        announce(failedMessage || "Copy failed \u2014 the draft is selected; press Ctrl+C or Command+C.");
+      });
+    }
+    function on(selector, handler) {
+      var el = panel.querySelector(selector);
+      if (el) { el.addEventListener("click", handler); }
+    }
+    xBox.addEventListener("input", refresh);
+    liBox.addEventListener("input", refresh);
+    refresh();
+    on("a.share-post-x", refresh);
+    on("a.share-post-li", function () {
+      refresh();
+      copyDraft(liBox.value, liBox, "Copied the LinkedIn draft. If LinkedIn opens with an empty box, paste it there.",
+        "Copy failed \u2014 if LinkedIn opened empty, come back here: the draft is selected; press Ctrl+C or Command+C.");
+    });
+    on("a.share-copy-x", function (event) {
+      event.preventDefault();
+      copyDraft(xBox.value + "\n" + permalink, xBox, "Copied the X draft and the link.");
+    });
+    on("a.share-copy-li", function (event) {
+      event.preventDefault();
+      copyDraft(liBox.value, liBox, "Copied the LinkedIn draft.");
+    });
+    on("a.share-copy-link", function (event) {
+      event.preventDefault();
+      copy(permalink, "Copied the link.", function () {
+        var at = liBox.value.indexOf(permalink);
+        if (at >= 0) {
+          selectFallback(liBox, at, at + permalink.length);
+          announce("Copy failed \u2014 the link is selected in the LinkedIn draft; press Ctrl+C or Command+C.");
+        } else {
+          announce("Copy failed \u2014 copy the link by hand: " + permalink);
+        }
+      });
+    });
+  }
+  var panels = document.querySelectorAll("details.share-drafts");
+  for (var k = 0; k < panels.length; k += 1) { wire(panels[k]); }
+}());</script>
+</body>
+</html>
