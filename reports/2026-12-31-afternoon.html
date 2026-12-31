@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The AI Gazette — Afternoon edition, Thursday 31 December 2026</title>
+<meta name="description" content="Afternoon edition of The AI Gazette, issue 2026-12-31-afternoon.">
+<meta name="referrer" content="no-referrer">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&amp;family=Playfair+Display:wght@700;900&amp;family=UnifrakturMaguntia&amp;display=swap">
+<style>
+:root {
+  --paper: #f4ecd8;
+  --ink: #1a1a1a;
+  --font-masthead: "UnifrakturMaguntia", "Old English Text MT", "Goudy Text MT", "Playfair Display", Georgia, "Times New Roman", Times, serif;
+  --font-display: "Playfair Display", Georgia, "Times New Roman", Times, serif;
+  --font-body: "Old Standard TT", Georgia, "Times New Roman", Times, serif;
+  --gutter: 12px;
+  --half-gap: 12px;
+  color-scheme: light;
+}
+*, *::before, *::after { box-sizing: border-box; border-radius: 0; box-shadow: none; text-shadow: none; }
+html { background: #f4ecd8; color: #1a1a1a; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body {
+  margin: 0; width: 100%; background: var(--paper); color: var(--ink);
+  font-family: var(--font-body); font-size: 1.0625rem; line-height: 1.35;
+  overflow-wrap: break-word;
+}
+a { color: var(--ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 2px; }
+a:hover { text-decoration-thickness: 2px; }
+a:focus, a:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+h1, h2, h3 { font-family: var(--font-display); font-weight: 700; line-height: 1.12; margin: 0; hyphens: manual; }
+p, ul, ol, dl, dd, blockquote, figure { margin: 0; }
+main p, main li, main dd, .site-footer p { text-align: justify; hyphens: auto; -webkit-hyphens: auto; orphans: 3; widows: 3; }
+.wrap { width: 100%; max-width: none; margin: 0; padding: 0 var(--gutter); }
+.skip-link { position: absolute; left: 8px; top: -200px; background: var(--paper); color: var(--ink); border: 1px solid var(--ink); padding: 4px 10px; font-weight: 700; }
+.skip-link:focus { top: 8px; }
+.label { font-variant: small-caps; font-weight: 700; letter-spacing: 0.06em; }
+
+/* Masthead */
+.site-header { padding-top: 10px; }
+.masthead { text-align: center; }
+.brand {
+  display: block; font-family: var(--font-masthead); font-weight: 400;
+  font-size: clamp(2.4rem, 10vw, 8rem); line-height: 1.05; color: var(--ink);
+  text-decoration: none; padding: 4px 0 2px; border-top: 1px solid var(--ink);
+  overflow-wrap: anywhere;
+}
+.brand:hover { text-decoration: underline; }
+.tagline { font-style: italic; font-size: 1.05rem; padding: 0 0 6px; text-align: center; }
+.dateline {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline;
+  gap: 2px 16px; border-top: 4px double var(--ink); border-bottom: 4px double var(--ink);
+  padding: 4px 0; font-size: 0.95rem; font-variant: small-caps; letter-spacing: 0.05em;
+}
+.dateline p { margin: 0; }
+.site-nav { display: flex; flex-wrap: wrap; justify-content: center; border-bottom: 1px solid var(--ink); padding: 4px 0; }
+.site-nav a { padding: 2px 12px; border-left: 1px solid var(--ink); text-transform: uppercase; letter-spacing: 0.12em; font-size: 0.85rem; font-weight: 700; }
+.site-nav a:first-child { border-left: 0; }
+
+/* Lead */
+main { padding-top: 12px; padding-bottom: 12px; }
+.lead { border-bottom: 1px solid var(--ink); padding-bottom: 10px; margin-bottom: 12px; }
+.lead h1 {
+  text-align: center; font-weight: 900; font-size: clamp(1.6rem, 4.5vw, 3rem);
+  text-transform: uppercase; letter-spacing: 0.02em; padding: 4px 0 8px;
+  border-bottom: 1px solid var(--ink); margin-bottom: 8px;
+}
+main p.window-line { text-align: center; font-style: italic; margin-bottom: 8px; }
+.lead-note { font-size: 1.12rem; line-height: 1.35; }
+.lead-note::first-letter {
+  float: left; font-family: var(--font-display); font-weight: 900;
+  font-size: 3.6em; line-height: 0.82; padding: 6px 8px 0 0;
+}
+main p.tally { text-align: center; font-variant: small-caps; letter-spacing: 0.06em; margin-top: 8px; clear: both; }
+
+/* Section titles */
+.paper-section { margin: 0 0 16px; }
+.paper-section > h2 {
+  text-align: center; font-size: 1.1rem; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 0.2em; border-top: 4px double var(--ink); border-bottom: 1px solid var(--ink);
+  padding: 4px 0; margin-bottom: 10px;
+}
+main p.section-note { text-align: center; font-style: italic; margin-bottom: 10px; }
+
+/* Ruled newspaper grid: 1 column, 2 from 640px, 3 from 1024px. */
+.grid-cols { display: grid; grid-template-columns: minmax(0, 1fr); column-gap: 0; row-gap: 0; }
+.grid-cols > .cell { min-width: 0; padding: 0 0 14px; }
+
+/* Dispatch boxes */
+.dispatch { border: 1px solid var(--ink); padding: 8px 10px 10px; font-size: 1rem; line-height: 1.35; overflow-wrap: anywhere; break-inside: avoid; page-break-inside: avoid; }
+.dispatch.fresh-new { border: 4px double var(--ink); }
+main .dispatch p.kicker { text-align: center; font-variant: small-caps; letter-spacing: 0.1em; font-weight: 700; border-bottom: 1px solid var(--ink); padding-bottom: 3px; margin-bottom: 5px; }
+.kicker .freshness { text-transform: uppercase; letter-spacing: 0.14em; border: 1px solid var(--ink); padding: 0 5px; margin-left: 6px; font-variant: normal; font-size: 0.85rem; }
+.dispatch h3 { font-weight: 900; font-size: 1.32rem; text-transform: uppercase; text-align: center; letter-spacing: 0.005em; margin: 2px 0 6px; overflow-wrap: anywhere; }
+.dispatch.is-background h3 { font-size: 1.08rem; font-weight: 700; }
+main .dispatch p.dates { text-align: center; font-size: 0.92rem; border-bottom: 1px solid var(--ink); padding-bottom: 4px; margin-bottom: 6px; }
+.story-body p + p { margin-top: 6px; text-indent: 1.2em; }
+.analysis, .caveat, .quotes, .sources { border-top: 1px solid var(--ink); margin-top: 7px; padding-top: 5px; }
+.analysis { font-style: italic; }
+.analysis .label, .caveat .label { font-style: normal; }
+.caveat { font-weight: 700; }
+.quotes blockquote { margin: 4px 0 0; padding-left: 10px; border-left: 1px solid var(--ink); }
+.quotes blockquote + blockquote { margin-top: 6px; }
+main .quotes p.attribution { text-align: right; font-size: 0.92rem; }
+.sources ol { margin: 3px 0 0; padding-left: 1.4em; }
+main .sources li, main .box li, main .box dd { text-align: left; }
+.sources li { font-size: 0.95rem; margin-top: 3px; }
+.source-link { font-weight: 700; }
+.source-meta { font-style: italic; }
+
+/* Notices, key patterns, colophon */
+main p.empty-notice { border: 4px double var(--ink); padding: 10px 12px; text-align: center; font-style: italic; font-size: 1.1rem; margin-bottom: 14px; }
+.box { border: 1px solid var(--ink); padding: 8px 10px 10px; font-size: 0.98rem; }
+.box h3 { font-size: 1rem; text-transform: uppercase; letter-spacing: 0.12em; text-align: center; border-bottom: 1px solid var(--ink); padding-bottom: 4px; margin-bottom: 6px; }
+.box ul { list-style: none; padding: 0; }
+.box li { padding-left: 1.1em; text-indent: -1.1em; margin-top: 3px; }
+.box li::before { content: "\2014\00a0"; }
+.box dl > div { margin-top: 3px; }
+.box dt { display: inline; font-variant: small-caps; font-weight: 700; letter-spacing: 0.04em; }
+.box dt::after { content: ":"; }
+.box dd { display: inline; margin-left: 4px; }
+.engine-footer { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 0.95rem; }
+main p.engine-footer { text-align: left; }
+
+/* Archive */
+.table-scroll { width: 100%; overflow-x: auto; border-top: 4px double var(--ink); border-bottom: 1px solid var(--ink); }
+.archive-table { width: 100%; border-collapse: collapse; font-size: 1rem; }
+.archive-table th, .archive-table td { text-align: left; vertical-align: top; padding: 5px 8px; border-bottom: 1px solid var(--ink); border-left: 1px solid var(--ink); }
+.archive-table th:first-child, .archive-table td:first-child { border-left: 0; padding-left: 0; }
+.archive-table th { font-variant: small-caps; letter-spacing: 0.08em; }
+
+.site-footer { border-top: 4px double var(--ink); margin-top: 8px; padding: 8px 0 16px; font-size: 0.95rem; }
+.site-footer p + p { margin-top: 6px; }
+
+@media (min-width: 640px) {
+  :root { --gutter: 16px; }
+  .grid-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grid-cols > .cell { padding: 0 var(--half-gap) 14px; border-left: 1px solid var(--ink); }
+  .grid-cols > .cell:nth-child(2n+1) { border-left: 0; padding-left: 0; }
+  .grid-cols > .cell:nth-child(2n) { padding-right: 0; }
+}
+@media (min-width: 1024px) {
+  .grid-cols { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .grid-cols > .cell:nth-child(n) { padding: 0 var(--half-gap) 14px; border-left: 1px solid var(--ink); }
+  .grid-cols > .cell:nth-child(3n+1) { border-left: 0; padding-left: 0; }
+  .grid-cols > .cell:nth-child(3n) { padding-right: 0; }
+}
+@media (max-width: 639px) {
+  .dateline { flex-direction: column; align-items: center; gap: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+@media print {
+  @page { margin: 12mm; }
+  html, body { background: #f4ecd8 !important; color: #1a1a1a !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .skip-link, .site-nav { display: none !important; }
+  .grid-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grid-cols > .cell:nth-child(n) { padding: 0 var(--half-gap) 14px; border-left: 1px solid var(--ink); }
+  .grid-cols > .cell:nth-child(2n+1) { border-left: 0; padding-left: 0; }
+  .grid-cols > .cell:nth-child(2n) { padding-right: 0; }
+  .brand { font-size: 3.4rem; }
+  .table-scroll { overflow: visible; }
+  a.source-link::after { content: " <" attr(href) ">"; font-weight: 400; font-size: 0.85em; overflow-wrap: anywhere; }
+}
+.share-drafts { margin-top: 8px; padding-top: 5px; border-top: 1px solid var(--ink); font-size: 0.95rem;
+  text-align: left; hyphens: manual; overflow-wrap: break-word; }
+.share-drafts > summary { display: inline-block; cursor: pointer; list-style: none; font-variant: small-caps;
+  font-weight: 700; letter-spacing: 0.06em; text-decoration: underline; text-decoration-thickness: 1px;
+  text-underline-offset: 2px; }
+.share-drafts > summary::-webkit-details-marker { display: none; }
+.share-drafts > summary:hover { text-decoration-thickness: 2px; }
+.share-drafts > summary:focus, .share-drafts > summary:focus-visible,
+.share-drafts .share-text:focus { outline: 2px solid var(--ink); outline-offset: 2px; }
+.share-panel { margin-top: 5px; }
+main .share-drafts p, main .share-drafts a { text-align: left; hyphens: manual; }
+.share-field + .share-field, .share-panel > .share-actions { margin-top: 8px; }
+.share-drafts label { display: block; font-variant: small-caps; font-weight: 700; letter-spacing: 0.04em; }
+.share-text { display: block; width: 100%; max-width: 100%; margin: 3px 0 0; padding: 4px; border: 1px solid var(--ink);
+  background: transparent; color: var(--ink); font-family: var(--font-body); font-size: 1rem; line-height: 1.35;
+  resize: vertical; }
+main .share-drafts p.share-count { font-size: 0.9rem; font-style: italic; margin-top: 2px; }
+.share-drafts .share-actions { margin-top: 3px; }
+.share-drafts a { color: var(--ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 2px; }
+.share-drafts a:hover { text-decoration-thickness: 2px; }
+main .share-drafts p.share-status { font-style: italic; margin-top: 3px; }
+@media print { .share-drafts { display: none !important; } }
+/* Reader's highlighter: a muted ink wash, as if marked by hand with an old highlighter. */
+mark.hl{background:rgba(201,162,39,.30);color:inherit;padding:0;margin:0;
+  -webkit-box-decoration-break:clone;box-decoration-break:clone;
+  -webkit-print-color-adjust:exact;print-color-adjust:exact}
+.analysis mark.hl,.caveat mark.hl{background:rgba(201,162,39,.24)}
+@media print{mark.hl{background:rgba(201,162,39,.30)}}
+
+.public-nav { text-align: center; padding: 4px 0; border-bottom: 1px solid var(--ink); }
+@media print { .public-nav { display: none !important; } }
+</style>
+<!--running-head-css--><style>
+html { scroll-padding-top: 3.2rem; }
+.running-head {
+  position: sticky; top: 0; z-index: 100; width: 100%;
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 16px;
+  background: var(--paper, #f4ecd8); color: var(--ink, #1a1a1a);
+  border-bottom: 3px double var(--ink, #1a1a1a);
+  padding: 4px var(--gutter, 12px) 3px;
+  font-family: var(--font-body, Georgia, serif); font-size: 0.82rem; line-height: 1.3;
+  font-variant: small-caps; letter-spacing: 0.06em;
+}
+.running-head .rh-title { font-weight: 700; }
+.running-head .rh-url { font-variant: normal; letter-spacing: 0; font-style: italic; overflow-wrap: anywhere; }
+@media (max-width: 639px) { .running-head { font-size: 0.74rem; } }
+@media print { .running-head { display: none !important; } }
+</style><!--/running-head-css-->
+</head>
+<body class="page page-report">
+<a class="skip-link" href="#main">Skip to content</a>
+<!--running-head--><div class="running-head" role="note" aria-label="Where this page is from"><span class="rh-title">The AI Gazette · Afternoon edition · Thursday 31 December 2026</span><span class="rh-url">luongnv.com/news/reports/2026-12-31-afternoon.html</span></div><!--/running-head-->
+<header class="site-header">
+<div class="wrap masthead">
+<a class="brand" href="../index.html">The AI Gazette</a>
+<p class="tagline">Models, machines, and matters of consequence</p>
+<div class="dateline"><p>Paris, <time datetime="2026-12-31T16:10:29+01:00">Thursday 31 December 2026</time></p><p>Afternoon edition &middot; No. 2026-12-31-afternoon</p><p>Issued 16:10 CET</p><p>Price: Complimentary</p></div>
+</div>
+<nav class="wrap" aria-label="Site"><div class="site-nav"><a href="../index.html">Latest edition</a><a href="../archive.html">Archive</a><a href="2026-12-31-afternoon.html">This edition</a><a href="2026-12-31-afternoon.md">Markdown</a><a href="2026-12-31-afternoon.json">JSON</a></div></nav>
+<nav class="wrap" aria-label="Editions and downloads"><p class="public-nav"><a href="../index.html">Latest edition</a> &middot; <a href="../archive.html">Archive</a> &middot; <a href="2026-12-31-afternoon.html">This edition (HTML)</a></p></nav>
+</header>
+<main id="main" class="wrap">
+<section class="lead" aria-labelledby="lead-title"><h1 id="lead-title">Afternoon edition &mdash; Thursday 31 December 2026</h1><p class="window-line">Reporting window: <time datetime="2026-12-31T02:01:00+01:00">31 Dec 2026, 02:01 CET</time> to <time datetime="2026-12-31T16:10:09+01:00">31 Dec 2026, 16:10 CET</time> (Paris time). Issued <time datetime="2026-12-31T16:10:29+01:00">31 Dec 2026, 16:10 CET</time>.</p><p class="lead-note">New York leads this edition: from tomorrow its AI safety law makes the biggest developers <mark class="hl">register with the state and report serious incidents within 72 hours</mark>. A researcher shows that Claude&#x27;s desktop app sent the title of a private chat to an outside fraud-detection company. Two deals show what the AI boom is buying: <mark class="hl">$8 billion of power supply for one data centre</mark> in the United States and, according to a Korean newspaper, new Nvidia-funded factories in South Korea. Elon Musk opens Grok 5 to a few testers without publishing scores, and Beijing repeats its warning about thefts through company payment software. There is <mark class="hl">no new frontier model on general release</mark>. The window opens at 02:01 for the Grok 5 post. Two background items cover chatbots driving real cars and a request to keep AI-written code out of GNU software.</p><p class="tally">6 new or updated dispatches &middot; 2 background items &middot; Previous: <a href="2026-12-31-morning.html">2026-12-31-morning</a></p></section>
+<section class="paper-section" aria-labelledby="news-title"><h2 id="news-title">The News</h2><div class="grid-cols dispatches"><div class="cell"><article class="dispatch fresh-new" id="story-grok-5-limited-beta" aria-labelledby="h-grok-5-limited-beta"><p class="kicker"><span class="section-name">Models</span> <span class="freshness">New</span></p><h3 id="h-grok-5-limited-beta">Musk opens Grok 5 to a few testers and says it beats every public model on some Tesla and SpaceX tests, but shows no scores</h3><p class="dates"><span class="label">Published:</span> <time datetime="2026-12-31T02:01:31+01:00">31 Dec 2026, 02:01 CET</time></p><div class="story-body"><p>Elon Musk wrote on X overnight that a test version of <mark class="hl">Grok 5</mark> is open to &#x27;a select number of users&#x27;. He says it exceeds &#x27;all publicly released frontier models on some real-world Tesla/SpaceX engineering benchmarks&#x27;.</p><p>He gave <mark class="hl">no scores, no rivals&#x27; names and no release date</mark>. Tesla North, a news site, believes it is the model he had been calling Grok 4.8, though Musk has not said so. It adds that his own chart on Saturday put that model sixth on a general index, behind Anthropic, OpenAI and Google.</p><p>For everyone else, September&#x27;s <mark class="hl">Grok 4.7</mark> is still the newest version.</p></div><aside class="analysis" aria-label="Analysis"><p><span class="label">Analysis &mdash; why it matters.</span> The name matters less than the test. <mark class="hl">A win on private, in-house tasks</mark> tells outsiders little about how the model does on theirs.</p></aside><p class="caveat"><span class="label">Caveat.</span> The performance claim is <mark class="hl">Musk&#x27;s own and cannot be checked</mark>. He also says the model has improved since the chart he shared.</p><section class="sources" aria-label="Sources"><p class="label">Sources</p><ol><li><a class="source-link" data-source-type="primary" href="https://x.com/elonmusk/status/2138440381725319215" rel="noopener noreferrer">Elon Musk on X: Grok 5 beta</a> <span class="source-meta">(primary source) <span class="label">Checked:</span> <time datetime="2026-12-31T16:02:32+01:00">31 Dec 2026, 16:02 CET</time></span></li><li><a class="source-link" data-source-type="reporting" href="https://teslanorth.com/2026/12/30/grok-5-beta-select-users-musk/" rel="noopener noreferrer">Tesla North: Grok 5 Beta Is Here, but Only a Few People Can Try It</a> <span class="source-meta">(reporting) <span class="label">Checked:</span> <time datetime="2026-12-31T16:06:40+01:00">31 Dec 2026, 16:06 CET</time></span></li></ol></section><details class="share share-drafts" data-permalink="https://luongnv.com/news/reports/2026-12-31-afternoon.html#story-grok-5-limited-beta"><summary>Share</summary><div class="share-panel"><div class="share-field"><label for="share-x-story-grok-5-limited-beta">Draft for X</label><textarea id="share-x-story-grok-5-limited-beta" class="share-text share-text-x" rows="9" aria-describedby="share-x-story-grok-5-limited-beta-count">Musk opens Grok 5 to a few testers and says it beats every public model on some Tesla and SpaceX tests, but shows no scores
+
+→ For everyone else, September&#x27;s Grok 4.7 is still the newest version.
+
+Sources: Elon Musk on X, Tesla North; via The AI Gazette</textarea><p class="share-count" id="share-x-story-grok-5-limited-beta-count">278 of 280 characters, link counted as 23; X adds the link after the text.</p><p class="share-actions"><a class="share-post-x" href="https://x.com/intent/post?text=Musk%20opens%20Grok%205%20to%20a%20few%20testers%20and%20says%20it%20beats%20every%20public%20model%20on%20some%20Tesla%20and%20SpaceX%20tests%2C%20but%20shows%20no%20scores%0A%0A%E2%86%92%20For%20everyone%20else%2C%20September%27s%20Grok%204.7%20is%20still%20the%20newest%20version.%0A%0ASources%3A%20Elon%20Musk%20on%20X%2C%20Tesla%20North%3B%20via%20The%20AI%20Gazette&amp;url=https%3A%2F%2Fluongnv.com%2Fnews%2Freports%2F2026-12-31-afternoon.html%23story-grok-5-limited-beta" target="_blank" rel="noopener noreferrer">Post on X</a> &middot; <a class="share-copy-x" href="https://luongnv.com/news/reports/2026-12-31-afternoon.html#story-grok-5-limited-beta">Copy X draft</a></p></div><div class="share-field"><label for="share-li-story-grok-5-limited-beta">Draft for LinkedIn</label><textarea id="share-li-story-grok-5-limited-beta" class="share-text share-text-li" rows="12">Musk opens Grok 5 to a few testers and says it beats every public model on some Tesla and SpaceX tests, but shows no scores
+
+→ Elon Musk wrote on X overnight that a test version of Grok 5 is open to &#x27;a select number of users&#x27;.
+→ For everyone else, September&#x27;s Grok 4.7 is still the newest version.
+
+https://luongnv.com/news/reports/2026-12-31-afternoon.html#story-grok-5-limited-beta
+Sources: Elon Musk on X, Tesla North; via The AI Gazette
+#AI #AINews</textarea><p class="share-actions"><a class="share-post-li" href="https://www.linkedin.com/feed/?shareActive=true&amp;text=Musk%20opens%20Grok%205%20to%20a%20few%20testers%20and%20says%20it%20beats%20every%20public%20model%20on%20some%20Tesla%20and%20SpaceX%20tests%2C%20but%20shows%20no%20scores%0A%0A%E2%86%92%20Elon%20Musk%20wrote%20on%20X%20overnight%20that%20a%20test%20version%20of%20Grok%205%20is%20open%20to%20%27a%20select%20number%20of%20users%27.%0A%E2%86%92%20For%20everyone%20else%2C%20September%27s%20Grok%204.7%20is%20still%20the%20newest%20version.%0A%0Ahttps%3A%2F%2Fluongnv.com%2Fnews%2Freports%2F2026-12-31-afternoon.html%23story-grok-5-limited-beta%0ASources%3A%20Elon%20Musk%20on%20X%2C%20Tesla%20North%3B%20via%20The%20AI%20Gazette%0A%23AI%20%23AINews" target="_blank" rel="noopener noreferrer">Post on LinkedIn</a> &middot; <a class="share-copy-li" href="https://luongnv.com/news/reports/2026-12-31-afternoon.html#story-grok-5-limited-beta">Copy LinkedIn draft</a></p></div><p class="share-actions"><a class="share-copy-link" href="https://luongnv.com/news/reports/2026-12-31-afternoon.html#story-grok-5-limited-beta">Copy link</a></p><p class="share-status" aria-live="polite"></p></div></details></article></div><div class="cell"><article class="dispatch fresh-updated" id="story-new-york-ai-safety-center" aria-labelledby="h-new-york-ai-safety-center"><p class="kicker"><span class="section-name">Industry &amp; policy</span> <span class="freshness">Updated</span></p><h3 id="h-new-york-ai-safety-center">UPDATE: From tomorrow, AI giants must tell New York about serious incidents within 72 hours; four of the six biggest have registered</h3><p class="dates"><span class="label">Published:</span> <time datetime="2026-12-31T13:31:16+01:00">31 Dec 2026, 13:31 CET</time></p><div class="story-body"><p>Update to this paper&#x27;s stories of 11 and 17 November on New York&#x27;s AI safety law, the RAISE Act. It takes effect on <mark class="hl">Friday 1 January</mark>. Developers of the most powerful models with more than $500 million in yearly revenue must register with the state and publish a safety plan.</p><p><mark class="hl">Four of the &#x27;big six&#x27; have registered</mark> and the other two are &#x27;in the process&#x27;, the state&#x27;s director of operations, Jackie Bray, told the news channel NY1. The governor&#x27;s office will not name them before Friday. It confirmed only that Anthropic has agreed to comply.</p><p>Every developer of such models, large or small, must report a critical safety incident <mark class="hl">within 72 hours</mark>; California allows 15 days. Fines reach $1 million for a first violation and $3 million for each later one. Not registering costs $1,000 a day.</p><p>A similar law starts in Illinois on the same day. It also requires a statement on file with the state, and from 2028 <mark class="hl">independent audits</mark>.</p></div><aside class="analysis" aria-label="Analysis"><p><span class="label">Analysis &mdash; why it matters.</span> Most promises from AI companies about safety have been voluntary. In New York, <mark class="hl">breaking your own published safety plan</mark> can now cost money.</p></aside><p class="caveat"><span class="label">Caveat.</span> The law <mark class="hl">counts few events as incidents</mark>: most must involve injury, death or a catastrophe. Incident reports are exempt from the state&#x27;s public records law. One New York University professor who backs the law as a first step still calls it &#x27;transparency theater to a large extent&#x27;.</p><section class="sources" aria-label="Sources"><p class="label">Sources</p><ol><li><a class="source-link" data-source-type="primary" href="https://www.dfs.ny.gov/digit" rel="noopener noreferrer">New York Department of Financial Services: Digital Safety and Technological Protections, the RAISE Act</a> <span class="source-meta">(primary source) <span class="label">Checked:</span> <time datetime="2026-12-31T16:03:44+01:00">31 Dec 2026, 16:03 CET</time></span></li><li><a class="source-link" data-source-type="reporting" href="https://ny1.com/nyc/all-boroughs/politics/2027/12/30/new-laws-for-empire-state-to-look-out-for-in-2027" rel="noopener noreferrer">NY1: New laws for New Yorkers to look out for in 2027</a> <span class="source-meta">(reporting) <span class="label">Checked:</span> <time datetime="2026-12-31T16:06:39+01:00">31 Dec 2026, 16:06 CET</time></span></li><li><a class="source-link" data-source-type="reporting" href="https://thenextweb.com/news/new-york-ai-safety-law-raise-act-starts" rel="noopener noreferrer">The Next Web: New York&#x27;s AI safety law starts on 1 January, with fines of up to $3M</a> <span class="source-meta">(reporting) <span class="label">Checked:</span> <time datetime="2026-12-31T16:06:40+01:00">31 Dec 2026, 16:06 CET</time></span></li><li><a class="source-link" data-source-type="reporting" href="https://casrai.org/news/new-york-raise-act-four-of-six-ai-firms-registered-list-names-january-2027" rel="noopener noreferrer">CASRAI: New York says four of &#x27;big six&#x27; AI firms have registered under its safety law</a> <span class="source-meta">(reporting) <span class="label">Checked:</span> <time datetime="2026-12-31T16:06:04+01:00">31 Dec 2026, 16:06 CET</time></span></li><li><a class="source-link" data-source-type="primary" href="https://iemaohs.illinois.gov/hs/ai-safety-measures-act.html" rel="noopener noreferrer">Illinois Emergency Management Agency: Artificial Intelligence Safety Measures Program</a> <span class="source-meta">(primary source) <span class="label">Checked:</span> <time datetime="2026-12-31T16:06:06+01:00">31 Dec 2026, 16:06 CET</time></span></li></ol></section><details class="share share-drafts" data-permalink="https://luongnv.com/news/reports/2026-12-31-afternoon.html#story-new-york-ai-safety-center"><summary>Share</summary><div class="share-panel"><div class="share-field"><label for="share-x-story-new-york-ai-safety-center">Draft for X</label><textarea id="share-x-story-new-york-ai-safety-center" class="share-text share-text-x" rows="9" aria-describedby="share-x-story-new-york-ai-safety-center-count">UPDATE: From tomorrow, AI giants must tell New York about serious incidents within 72 hours; four of the six biggest have registered
+
+→ Not registering costs $1,000 a day.
+
+Sources: NY1, The Next Web, CASRAI; via The AI Gazette</textarea><p class="share-count" id="share-x-story-new-york-ai-safety-center-count">252 of 280 characters, link counted as 23; X adds the link after the text.</p><p class="share-actions"><a class="share-post-x" href="https://x.com/intent/post?text=UPDATE%3A%20From%20tomorrow%2C%20AI%20giants%20must%20tell%20New%20York%20about%20serious%20incidents%20within%2072%20hours%3B%20four%20of%20the%20six%20biggest%20have%20registered%0A%0A%E2%86%92%20Not%20registering%20costs%20%241%2C000%20a%20day.%0A%0ASources%3A%20NY1%2C%20The%20Next%20Web%2C%20CASRAI%3B%20via%20The%20AI%20Gazette&amp;url=https%3A%2F%2Fluongnv.com%2Fnews%2Freports%2F2026-12-31-afternoon.html%23story-new-york-ai-safety-center" target="_blank" rel="noopener noreferrer">Post on X</a> &middot; <a class="share-copy-x" href="https://luongnv.com/news/reports/2026-12-31-afternoon.html#story-new-york-ai-safety-center">Copy X draft</a></p></div><div class="share-field"><label for="share-li-story-new-york-ai-safety-center">Draft for LinkedIn</label><textarea id="share-li-story-new-york-ai-safety-center" class="share-text share-text-li" rows="12">UPDATE: From tomorrow, AI giants must tell New York about serious incidents within 72 hours; four of the six biggest have registered
+
+→ Developers of the most powerful models with more than $500 million in yearly revenue must register with the state and publish a safety plan.
+→ Not registering costs $1,000 a day.
+
+https://luongnv.com/news/reports/2026-12-31-afternoon.html#story-new-york-ai-safety-center
+Sources: NY1, The Next Web, CASRAI; via The AI Gazette
+#AI #AINews</textarea><p class="share-actions"><a class="share-post-li" href="https://www.linkedin.com/feed/?shareActive=true&amp;text=UPDATE%3A%20From%20tomorrow%2C%20AI%20giants%20must%20tell%20New%20York%20about%20serious%20incidents%20within%2072%20hours%3B%20four%20of%20the%20six%20biggest%20have%20registered%0A%0A%E2%86%92%20Developers%20of%20the%20most%20powerful%20models%20with%20more%20than%20%24500%20million%20in%20yearly%20revenue%20must%20register%20with%20the%20state%20and%20publish%20a%20safety%20plan.%0A%E2%86%92%20Not%20registering%20costs%20%241%2C000%20a%20day.%0A%0Ahttps%3A%2F%2Fluongnv.com%2Fnews%2Freports%2F2026-12-31-afternoon.html%23story-new-york-ai-safety-center%0ASources%3A%20NY1%2C%20The%20Next%20Web%2C%20CASRAI%3B%20via%20The%20AI%20Gazette%0A%23AI%20%23AINews" target="_blank" rel="noopener noreferrer">Post on LinkedIn</a> &middot; <a class="share-copy-li" href="https://luongnv.com/news/reports/2026-12-31-afternoon.html#story-new-york-ai-safety-center">Copy LinkedIn draft</a></p></div><p class="share-actions"><a class="share-copy-link" href="https://luongnv.com/news/reports/2026-12-31-afternoon.html#story-new-york-ai-safety-center">Copy link</a></p><p class="share-status" aria-live="polite"></p></div></details></article></div><div class="cell"><article class="dispatch fresh-new" id="story-claude-sift-chat-titles" aria-labelledby="h-claude-sift-chat-titles"><p class="kicker"><span class="section-name">Industry &amp; policy</span> <span class="freshness">New</span></p><h3 id="h-claude-sift-chat-titles">Claude&#x27;s desktop app sent the title of a man&#x27;s private health chat to an outside fraud-detection firm, his saved files show</h3><p class="dates"><span class="label">Published:</span> <time datetime="2026-12-31">31 Dec 2026</time></p><div class="story-body"><p>AI researcher David Bellamy published files from his Mac on Thursday. One, from 11 September, shows the Claude app sending a request to <mark class="hl">Sift, a US company that spots fake accounts</mark>. It carried the title of a chat about a health complaint, his account ID and dozens of details about his computer.</p><p><mark class="hl">The text of his messages was not in it.</mark> But Claude names each chat after its subject, so a title can give the topic away. The request went to an address on Anthropic&#x27;s own domain that leads to Sift&#x27;s server.</p><p>Anthropic names Sift in its public list of suppliers, for fraud and abuse detection. The list does not say what data Sift receives, according to one of three sites that examined the files. All three found <mark class="hl">no public reply from Anthropic</mark> on chat titles by Thursday.</p><p>This is not the hidden device check, Umber Finch, that this paper covered on 28 and 29 December and that Anthropic has removed. US customers filed a <mark class="hl">proposed class action</mark> over that check on Wednesday.</p></div><aside class="analysis" aria-label="Analysis"><p><span class="label">Analysis &mdash; why it matters.</span> People tell chatbots things they would not tell a shop. <mark class="hl">Even a title can reveal an illness</mark>, and few users know that a third company is in the loop.</p></aside><p class="caveat"><span class="label">Caveat.</span> The published file <mark class="hl">documents one request from one computer</mark>. A site that checked its own Mac found December requests with the account ID but no chat titles, so it is unclear whether titles are still sent. No court has ruled on the lawsuit.</p><aside class="quotes" aria-label="Community reaction"><p class="label">Community reaction (opinion, not verified fact)</p><blockquote><p>&ldquo;I don&#x27;t understand how this got approved internally at Anthropic&rdquo;</p><p class="attribution">&mdash; <a href="https://news.ycombinator.com/item?id=51130564" rel="noopener noreferrer">personjerry on Hacker News</a></p></blockquote><blockquote><p>&ldquo;But a fraud check doesn&#x27;t need my chat titles.&rdquo;</p><p class="attribution">&mdash; <a href="https://x.com/quantkernel/status/2138567282590916838" rel="noopener noreferrer">Niz (@quantkernel)</a></p></blockquote></aside><section class="sources" aria-label="Sources"><p class="label">Sources</p><ol><li><a class="source-link" data-source-type="primary" href="https://github.com/DavidBellamy/claude-sift-beacon-evidence" rel="noopener noreferrer">David Bellamy on GitHub: raw Claude Desktop cache evidence</a> <span class="source-meta">(primary source) <span class="label">Checked:</span> <time datetime="2026-12-31T16:06:06+01:00">31 Dec 2026, 16:06 CET</time></span></li><li><a class="source-link" data-source-type="reporting" href="https://clashreport.com/world/articles/researcher-says-claude-sent-private-chat-titles-to-fraud-firm-sift-u04t6hy92d9" rel="noopener noreferrer">Clash Report: Researcher Says Claude Sent Private Chat Titles to Fraud Firm Sift</a> <span class="source-meta">(reporting) <span class="label">Checked:</span> <time datetime="2026-12-31T16:06:05+01:00">31 Dec 2026, 16:06 CET</time></span></li><li><a class="source-link" data-source-type="reporting" href="https://i10x.ai/news/claude-chat-titles-sift-fraud-detection-privacy" rel="noopener noreferrer">i10X News: Claude chat titles reached fraud detection firm Sift with user IDs</a> <span class="source-meta">(reporting) <span class="label">Checked:</span> <time datetime="2026-12-31T16:06:06+01:00">31 Dec 2026, 16:06 CET</time></span></li><li><a class="source-link" data-source-type="reporting" href="https://pasqualepillitteri.it/en/news/50976/claude-desktop-sends-your-account-id-to-sift-and-one-user" rel="noopener noreferrer">Pasquale Pillitteri: Claude Desktop sends your account ID to Sift, and one user discovered a chat title too</a> <span class="source-meta">(reporting) <span class="label">Checked:</span> <time datetime="2026-12-31T16:03:09+01:00">31 Dec 2026, 16:03 CET</time></span></li><li><a class="source-link" data-source-type="primary" href="https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude" rel="noopener noreferrer">Anthropic: Removing a fraud prevention test from Claude</a> <span class="source-meta">(primary source) <span class="label">Checked:</span> <time datetime="2026-12-31T16:06:39+01:00">31 Dec 2026, 16:06 CET</time></span></li><li><a class="source-link" data-source-type="primary" href="https://www.hallattorneys.com/anthropic" rel="noopener noreferrer">Hall Attorneys: Boswell et al. v. Anthropic, PBC</a> <span class="source-meta">(primary source) <span class="label">Checked:</span> <time datetime="2026-12-31T16:06:40+01:00">31 Dec 2026, 16:06 CET</time></span></li><li><a class="source-link" data-source-type="community" href="https://news.ycombinator.com/item?id=51130170" rel="noopener noreferrer">Hacker News discussion</a> <span class="source-meta">(community) <span class="label">Checked:</span> <time datetime="2026-12-31T16:03:44+01:00">31 Dec 2026, 16:03 CET</time></span></li><li><a class="source-link" data-source-type="community" href="https://x.com/quantkernel/status/2138567282590916838" rel="noopener noreferrer">Niz on X</a> <span class="source-meta">(community) <span class="label">Checked:</span> <time datetime="2026-12-31T16:02:32+01:00">31 Dec 2026, 16:02 CET</time></span></li></ol></section><details class="share share-drafts" data-permalink="https://luongnv.com/news/reports/2026-12-31-afternoon.html#story-claude-sift-chat-titles"><summary>Share</summary><div class="share-panel"><div class="share-field"><label for="share-x-story-claude-sift-chat-titles">Draft for X</label><textarea id="share-x-story-claude-sift-chat-titles" class="share-text share-text-x" rows="9" aria-describedby="share-x-story-claude-sift-chat-titles-count">Claude&#x27;s desktop app sent the title of a man&#x27;s private health chat to an outside fraud-detection firm, his saved files show
+
+Sources: David Bellamy on GitHub, Clash Report, i10X News; via The AI Gazette</textarea><p class="share-count" id="share-x-story-claude-sift-chat-titles-count">226 of 280 characters, link counted as 23; X adds the link after the text.</p><p class="share-actions"><a class="share-post-x" href="https://x.com/intent/post?text=Claude%27s%20desktop%20app%20sent%20the%20title%20of%20a%20man%27s%20private%20health%20chat%20to%20an%20outside%20fraud-detection%20firm%2C%20his%20saved%20files%20show%0A%0ASources%3A%20David%20Bellamy%20on%20GitHub%2C%20Clash%20Report%2C%20i10X%20News%3B%20via%20The%20AI%20Gazette&amp;url=https%3A%2F%2Fluongnv.com%2Fnews%2Freports%2F2026-12-31-afternoon.html%23story-claude-sift-chat-titles" target="_blank" rel="noopener noreferrer">Post on X</a> &middot; <a class="share-copy-x" href="https://luongnv.com/news/reports/2026-12-31-afternoon.html#story-claude-sift-chat-titles">Copy X draft</a></p></div><div class="share-field"><label for="share-li-story-claude-sift-chat-titles">Draft for LinkedIn</label><textarea id="share-li-story-claude-sift-chat-titles" class="share-text share-text-li" rows="12">Claude&#x27;s desktop app sent the title of a man&#x27;s private health chat to an outside fraud-detection firm, his saved files show
+
+→ AI researcher David Bellamy published files from his Mac on Thursday.
+→ But Claude names each chat after its subject, so a title can give the topic away.
+
+https://luongnv.com/news/reports/2026-12-31-afternoon.html#story-claude-sift-chat-titles
+Sources: David Bellamy on GitHub, Clash Report, i10X News; via The AI Gazette
+#AI #AINews</textarea><p class="share-actions"><a class="share-post-li" href="https://www.linkedin.com/feed/?shareActive=true&amp;text=Claude%27s%20desktop%20app%20sent%20the%20title%20of%20a%20man%27s%20private%20health%20chat%20to%20an%20outside%20fraud-detection%20firm%2C%20his%20saved%20files%20show%0A%0A%E2%86%92%20AI%20researcher%20David%20Bellamy%20published%20files%20from%20his%20Mac%20on%20Thursday.%0A%E2%86%92%20But%20Claude%20names%20each%20chat%20after%20its%20subject%2C%20so%20a%20title%20can%20give%20the%20topic%20away.%0A%0Ahttps%3A%2F%2Fluongnv.com%2Fnews%2Freports%2F2026-12-31-afternoon.html%23story-claude-sift-chat-titles%0ASources%3A%20David%20Bellamy%20on%20GitHub%2C%20Clash%20Report%2C%20i10X%20News%3B%20via%20The%20AI%20Gazette%0A%23AI%20%23AINews" target="_blank" rel="noopener noreferrer">Post on LinkedIn</a> &middot; <a class="share-copy-li" href="https://luongnv.com/news/reports/2026-12-31-afternoon.html#story-claude-sift-chat-titles">Copy LinkedIn draft</a></p></div><p class="share-actions"><a class="share-copy-link" href="https://luongnv.com/news/reports/2026-12-31-afternoon.html#story-claude-sift-chat-titles">Copy link</a></p><p class="share-status" aria-live="polite"></p></div></details></article></div><div class="cell"><article class="dispatch fresh-new" id="story-xcel-hyperscaler-8-billion" aria-labelledby="h-xcel-hyperscaler-8-billion"><p class="kicker"><span class="section-name">Industry &amp; policy</span> <span class="freshness">New</span></p><h3 id="h-xcel-hyperscaler-8-billion">One data centre, $8 billion of new power supply: US utility Xcel signs a 20-year deal with a tech giant it will not name</h3><p class="dates"><span class="label">Published:</span> <time datetime="2026-12-31">31 Dec 2026</time></p><div class="story-body"><p>Xcel Energy, a Minnesota-based utility, has agreed to supply a single data centre for 20 years. It plans about <mark class="hl">4,400 megawatts of new generation</mark> for the site, at a cost of roughly $8 billion, it told the US markets regulator.</p><p>Xcel would own 3,000 megawatts of that and buy the other 1,400 from other producers. The customer is described only as a <mark class="hl">hyperscaler</mark>, the industry&#x27;s word for the largest cloud companies. Reuters reports that the site is for AI.</p><p>The filing says <mark class="hl">the customer will pay the extra costs</mark> of serving its demand for the whole contract. A day earlier a rival, NRG Energy, announced a deal of about 1,000 megawatts in Texas.</p></div><aside class="analysis" aria-label="Analysis"><p><span class="label">Analysis &mdash; why it matters.</span> Who pays for AI&#x27;s electricity is a live political fight. Xcel is promising that <mark class="hl">the bill goes to the tech company</mark>, not to other customers.</p></aside><p class="caveat"><span class="label">Caveat.</span> Nothing is approved yet: Xcel expects to <mark class="hl">ask regulators in 2027</mark>. It does not name the customer, the place or the type of power plants.</p><section class="sources" aria-label="Sources"><p class="label">Sources</p><ol><li><a class="source-link" data-source-type="primary" href="https://www.sec.gov/Archives/edgar/data/0000072903/000007290326000195/xel-20261230.htm" rel="noopener noreferrer">Xcel Energy: Form 8-K, 30 December 2026</a> <span class="source-meta">(primary source) <span class="label">Checked:</span> <time datetime="2026-12-31T16:02:34+01:00">31 Dec 2026, 16:02 CET</time></span></li><li><a class="source-link" data-source-type="reporting" href="https://finance.yahoo.com/energy/articles/xcel-energy-signs-ai-data-113739150.html" rel="noopener noreferrer">Reuters via Yahoo Finance: Xcel Energy signs AI data-center power deal with hyperscaler, to invest $8 billion</a> <span class="source-meta">(reporting) <span class="label">Checked:</span> <time datetime="2026-12-31T16:06:06+01:00">31 Dec 2026, 16:06 CET</time></span></li></ol></section><details class="share share-drafts" data-permalink="https://luongnv.com/news/reports/2026-12-31-afternoon.html#story-xcel-hyperscaler-8-billion"><summary>Share</summary><div class="share-panel"><div class="share-field"><label for="share-x-story-xcel-hyperscaler-8-billion">Draft for X</label><textarea id="share-x-story-xcel-hyperscaler-8-billion" class="share-text share-text-x" rows="9" aria-describedby="share-x-story-xcel-hyperscaler-8-billion-count">One data centre, $8 billion of new power supply: US utility Xcel signs a 20-year deal with a tech giant it will not name
+
+→ Reuters reports that the site is for AI.
+
+Sources: Xcel Energy, Reuters via Yahoo Finance; via The AI Gazette</textarea><p class="share-count" id="share-x-story-xcel-hyperscaler-8-billion-count">258 of 280 characters, link counted as 23; X adds the link after the text.</p><p class="share-actions"><a class="share-post-x" href="https://x.com/intent/post?text=One%20data%20centre%2C%20%248%20billion%20of%20new%20power%20supply%3A%20US%20utility%20Xcel%20signs%20a%2020-year%20deal%20with%20a%20tech%20giant%20it%20will%20not%20name%0A%0A%E2%86%92%20Reuters%20reports%20that%20the%20site%20is%20for%20AI.%0A%0ASources%3A%20Xcel%20Energy%2C%20Reuters%20via%20Yahoo%20Finance%3B%20via%20The%20AI%20Gazette&amp;url=https%3A%2F%2Fluongnv.com%2Fnews%2Freports%2F2026-12-31-afternoon.html%23story-xcel-hyperscaler-8-billion" target="_blank" rel="noopener noreferrer">Post on X</a> &middot; <a class="share-copy-x" href="https://luongnv.com/news/reports/2026-12-31-afternoon.html#story-xcel-hyperscaler-8-billion">Copy X draft</a></p></div><div class="share-field"><label for="share-li-story-xcel-hyperscaler-8-billion">Draft for LinkedIn</label><textarea id="share-li-story-xcel-hyperscaler-8-billion" class="share-text share-text-li" rows="12">One data centre, $8 billion of new power supply: US utility Xcel signs a 20-year deal with a tech giant it will not name
+
+→ Xcel would own 3,000 megawatts of that and buy the other 1,400 from other producers.
+→ The customer is described only as a hyperscaler, the industry&#x27;s word for the largest cloud companies.
+
+https://luongnv.com/news/reports/2026-12-31-afternoon.html#story-xcel-hyperscaler-8-billion
+Sources: Xcel Energy, Reuters via Yahoo Finance; via The AI Gazette
+#AI #AINews</textarea><p class="share-actions"><a class="share-post-li" href="https://www.linkedin.com/feed/?shareActive=true&amp;text=One%20data%20centre%2C%20%248%20billion%20of%20new%20power%20supply%3A%20US%20utility%20Xcel%20signs%20a%2020-year%20deal%20with%20a%20tech%20giant%20it%20will%20not%20name%0A%0A%E2%86%92%20Xcel%20would%20own%203%2C000%20megawatts%20of%20that%20and%20buy%20the%20other%201%2C400%20from%20other%20producers.%0A%E2%86%92%20The%20customer%20is%20described%20only%20as%20a%20hyperscaler%2C%20the%20industry%27s%20word%20for%20the%20largest%20cloud%20companies.%0A%0Ahttps%3A%2F%2Fluongnv.com%2Fnews%2Freports%2F2026-12-31-afternoon.html%23story-xcel-hyperscaler-8-billion%0ASources%3A%20Xcel%20Energy%2C%20Reuters%20via%20Yahoo%20Finance%3B%20via%20The%20AI%20Gazette%0A%23AI%20%23AINews" target="_blank" rel="noopener noreferrer">Post on LinkedIn</a> &middot; <a class="share-copy-li" href="https://luongnv.com/news/reports/2026-12-31-afternoon.html#story-xcel-hyperscaler-8-billion">Copy LinkedIn draft</a></p></div><p class="share-actions"><a class="share-copy-link" href="https://luongnv.com/news/reports/2026-12-31-afternoon.html#story-xcel-hyperscaler-8-billion">Copy link</a></p><p class="share-status" aria-live="polite"></p></div></details></article></div><div class="cell"><article class="dispatch fresh-new" id="story-nvidia-samsung-electro-mechanics-9tn" aria-labelledby="h-nvidia-samsung-electro-mechanics-9tn"><p class="kicker"><span class="section-name">Industry &amp; policy</span> <span class="freshness">New</span></p><h3 id="h-nvidia-samsung-electro-mechanics-9tn">Nvidia will put 9 trillion won into Samsung factories for a part under every AI chip, a Korean newspaper reports</h3><p class="dates"><span class="label">Published:</span> <time datetime="2026-12-31">31 Dec 2026</time></p><div class="story-body"><p>Nvidia plans to spend <mark class="hl">9 trillion won (about $6.8 billion)</mark> on production lines at Samsung Electro-Mechanics, a sister company of the phone maker, the Korea Economic Daily reported on Thursday. About 7 trillion would go to its plant in Sejong and 2 trillion to Busan.</p><p>The lines make substrates, the layered boards that <mark class="hl">connect a chip to the rest of the computer</mark>. The paper says they are in short supply. It expects a contract in January, building work as early as the first quarter and a first new factory running in 2029.</p><p>Samsung Electro-Mechanics has already said that Nvidia agreed in October to provide &#x27;large-scale funding&#x27; for the two sites and was considering more. <mark class="hl">The amount is what is new.</mark></p></div><aside class="analysis" aria-label="Analysis"><p><span class="label">Analysis &mdash; why it matters.</span> Nvidia is paying suppliers years ahead so that <mark class="hl">one missing part does not hold up its chips</mark>.</p></aside><p class="caveat"><span class="label">Caveat.</span> The report <mark class="hl">cites unnamed industry sources</mark>, and we found no confirmation of the sum by either company. Only the free part of the article was read. It does not say whether the money is a loan, an advance payment or a stake.</p><section class="sources" aria-label="Sources"><p class="label">Sources</p><ol><li><a class="source-link" data-source-type="reporting" href="https://www.hankyung.com/article/202612313542i" rel="noopener noreferrer">Korea Economic Daily (in Korean, free part): Nvidia to invest 9 trillion won in Samsung Electro-Mechanics substrate facilities</a> <span class="source-meta">(reporting) <span class="label">Checked:</span> <time datetime="2026-12-31T16:03:09+01:00">31 Dec 2026, 16:03 CET</time></span></li><li><a class="source-link" data-source-type="reporting" href="https://news.metal.com/newscontent/VIZOJEO4OELH3KC53YLHWOJIP77NJ4ULIQ7BZTI-korea-economic-daily-nvidia-plans-to-invest-about-9-trillion-won-in-samsung-electro-mechanics-ai-chip-substrates" rel="noopener noreferrer">Shanghai Metals Market: summary of the Korea Economic Daily report</a> <span class="source-meta">(reporting) <span class="label">Checked:</span> <time datetime="2026-12-31T16:06:37+01:00">31 Dec 2026, 16:06 CET</time></span></li><li><a class="source-link" data-source-type="primary" href="https://www.samsungsem.com/global/newsroom/news/view.do?id=10703" rel="noopener noreferrer">Samsung Electro-Mechanics: collaboration with Nvidia strengthened to expand AI infrastructure</a> <span class="source-meta">(primary source) <span class="label">Checked:</span> <time datetime="2026-12-31T16:06:42+01:00">31 Dec 2026, 16:06 CET</time></span></li></ol></section><details class="share share-drafts" data-permalink="https://luongnv.com/news/reports/2026-12-31-afternoon.html#story-nvidia-samsung-electro-mechanics-9tn"><summary>Share</summary><div class="share-panel"><div class="share-field"><label for="share-x-story-nvidia-samsung-electro-mechanics-9tn">Draft for X</label><textarea id="share-x-story-nvidia-samsung-electro-mechanics-9tn" class="share-text share-text-x" rows="9" aria-describedby="share-x-story-nvidia-samsung-electro-mechanics-9tn-count">Nvidia will put 9 trillion won into Samsung factories for a part under every AI chip, a Korean newspaper reports
+
+→ The amount is what is new.
+
+Sources: Shanghai Metals Market, Samsung Electro-Mechanics; via The AI Gazette</textarea><p class="share-count" id="share-x-story-nvidia-samsung-electro-mechanics-9tn-count">247 of 280 characters, link counted as 23; X adds the link after the text.</p><p class="share-actions"><a class="share-post-x" href="https://x.com/intent/post?text=Nvidia%20will%20put%209%20trillion%20won%20into%20Samsung%20factories%20for%20a%20part%20under%20every%20AI%20chip%2C%20a%20Korean%20newspaper%20reports%0A%0A%E2%86%92%20The%20amount%20is%20what%20is%20new.%0A%0ASources%3A%20Shanghai%20Metals%20Market%2C%20Samsung%20Electro-Mechanics%3B%20via%20The%20AI%20Gazette&amp;url=https%3A%2F%2Fluongnv.com%2Fnews%2Freports%2F2026-12-31-afternoon.html%23story-nvidia-samsung-electro-mechanics-9tn" target="_blank" rel="noopener noreferrer">Post on X</a> &middot; <a class="share-copy-x" href="https://luongnv.com/news/reports/2026-12-31-afternoon.html#story-nvidia-samsung-electro-mechanics-9tn">Copy X draft</a></p></div><div class="share-field"><label for="share-li-story-nvidia-samsung-electro-mechanics-9tn">Draft for LinkedIn</label><textarea id="share-li-story-nvidia-samsung-electro-mechanics-9tn" class="share-text share-text-li" rows="12">Nvidia will put 9 trillion won into Samsung factories for a part under every AI chip, a Korean newspaper reports
+
+→ Nvidia plans to spend 9 trillion won (about $6.8 billion) on production lines at Samsung Electro-Mechanics, a sister company of the phone maker, the Korea Economic Daily reported on Thursday.
+
+https://luongnv.com/news/reports/2026-12-31-afternoon.html#story-nvidia-samsung-electro-mechanics-9tn
+Sources: Shanghai Metals Market, Samsung Electro-Mechanics; via The AI Gazette
+#AI #AINews</textarea><p class="share-actions"><a class="share-post-li" href="https://www.linkedin.com/feed/?shareActive=true&amp;text=Nvidia%20will%20put%209%20trillion%20won%20into%20Samsung%20factories%20for%20a%20part%20under%20every%20AI%20chip%2C%20a%20Korean%20newspaper%20reports%0A%0A%E2%86%92%20Nvidia%20plans%20to%20spend%209%20trillion%20won%20%28about%20%246.8%20billion%29%20on%20production%20lines%20at%20Samsung%20Electro-Mechanics%2C%20a%20sister%20company%20of%20the%20phone%20maker%2C%20the%20Korea%20Economic%20Daily%20reported%20on%20Thursday.%0A%0Ahttps%3A%2F%2Fluongnv.com%2Fnews%2Freports%2F2026-12-31-afternoon.html%23story-nvidia-samsung-electro-mechanics-9tn%0ASources%3A%20Shanghai%20Metals%20Market%2C%20Samsung%20Electro-Mechanics%3B%20via%20The%20AI%20Gazette%0A%23AI%20%23AINews" target="_blank" rel="noopener noreferrer">Post on LinkedIn</a> &middot; <a class="share-copy-li" href="https://luongnv.com/news/reports/2026-12-31-afternoon.html#story-nvidia-samsung-electro-mechanics-9tn">Copy LinkedIn draft</a></p></div><p class="share-actions"><a class="share-copy-link" href="https://luongnv.com/news/reports/2026-12-31-afternoon.html#story-nvidia-samsung-electro-mechanics-9tn">Copy link</a></p><p class="share-status" aria-live="polite"></p></div></details></article></div><div class="cell"><article class="dispatch fresh-updated" id="story-china-state-banks-ai-cyber-budgets" aria-labelledby="h-china-state-banks-ai-cyber-budgets"><p class="kicker"><span class="section-name">Industry &amp; policy</span> <span class="freshness">Updated</span></p><h3 id="h-china-state-banks-ai-cyber-budgets">UPDATE: China issues a second alert in three days over AI-assisted thefts from company bank accounts, just before a public holiday</h3><p class="dates"><span class="label">Published:</span> <time datetime="2026-12-31">31 Dec 2026</time></p><div class="story-body"><p>Update to yesterday afternoon&#x27;s story on Chinese banks bringing back manual payment checks. China&#x27;s <mark class="hl">industry ministry has now issued its own warning</mark>, two days after the police. It says attackers use AI and other tools to break into companies&#x27; office and finance software, forge payment orders and take the money.</p><p>The new alert tells companies what to do: install updates, keep finance systems <mark class="hl">off the public internet</mark>, change passwords regularly and switch off the payment link outside working hours. Criminals often strike on weekends and holidays, the police said on Tuesday, and Friday is a holiday.</p></div><aside class="analysis" aria-label="Analysis"><p><span class="label">Analysis &mdash; why it matters.</span> The advice fits any firm whose software can pay by itself: <mark class="hl">a link that needs no human</mark> also needs no human to be fooled.</p></aside><p class="caveat"><span class="label">Caveat.</span> <mark class="hl">How much AI mattered is not established</mark>: Reuters could not confirm how the hackers used it, according to The Next Web. The ministry names no victims and gives no total.</p><section class="sources" aria-label="Sources"><p class="label">Sources</p><ol><li><a class="source-link" data-source-type="primary" href="https://finance.eastmoney.com/a/202612313969155052.html" rel="noopener noreferrer">China&#x27;s industry ministry via Eastmoney (in Chinese): risk notice on attacks through bank-enterprise payment links</a> <span class="source-meta">(primary source) <span class="label">Checked:</span> <time datetime="2026-12-31T16:06:05+01:00">31 Dec 2026, 16:06 CET</time></span></li><li><a class="source-link" data-source-type="reporting" href="https://thenextweb.com/news/china-alert-ai-hackers-company-bank-accounts" rel="noopener noreferrer">The Next Web: China warns again that AI hackers are stealing from company bank accounts</a> <span class="source-meta">(reporting) <span class="label">Checked:</span> <time datetime="2026-12-31T16:06:40+01:00">31 Dec 2026, 16:06 CET</time></span></li></ol></section><details class="share share-drafts" data-permalink="https://luongnv.com/news/reports/2026-12-31-afternoon.html#story-china-state-banks-ai-cyber-budgets"><summary>Share</summary><div class="share-panel"><div class="share-field"><label for="share-x-story-china-state-banks-ai-cyber-budgets">Draft for X</label><textarea id="share-x-story-china-state-banks-ai-cyber-budgets" class="share-text share-text-x" rows="9" aria-describedby="share-x-story-china-state-banks-ai-cyber-budgets-count">UPDATE: China issues a second alert in three days over AI-assisted thefts from company bank accounts, just before a public holiday
+
+Source: The Next Web; via The AI Gazette</textarea><p class="share-count" id="share-x-story-china-state-banks-ai-cyber-budgets-count">196 of 280 characters, link counted as 23; X adds the link after the text.</p><p class="share-actions"><a class="share-post-x" href="https://x.com/intent/post?text=UPDATE%3A%20China%20issues%20a%20second%20alert%20in%20three%20days%20over%20AI-assisted%20thefts%20from%20company%20bank%20accounts%2C%20just%20before%20a%20public%20holiday%0A%0ASource%3A%20The%20Next%20Web%3B%20via%20The%20AI%20Gazette&amp;url=https%3A%2F%2Fluongnv.com%2Fnews%2Freports%2F2026-12-31-afternoon.html%23story-china-state-banks-ai-cyber-budgets" target="_blank" rel="noopener noreferrer">Post on X</a> &middot; <a class="share-copy-x" href="https://luongnv.com/news/reports/2026-12-31-afternoon.html#story-china-state-banks-ai-cyber-budgets">Copy X draft</a></p></div><div class="share-field"><label for="share-li-story-china-state-banks-ai-cyber-budgets">Draft for LinkedIn</label><textarea id="share-li-story-china-state-banks-ai-cyber-budgets" class="share-text share-text-li" rows="12">UPDATE: China issues a second alert in three days over AI-assisted thefts from company bank accounts, just before a public holiday
+
+→ China&#x27;s industry ministry has now issued its own warning, two days after the police.
+→ Criminals often strike on weekends and holidays, the police said on Tuesday, and Friday is a holiday.
+
+https://luongnv.com/news/reports/2026-12-31-afternoon.html#story-china-state-banks-ai-cyber-budgets
+Source: The Next Web; via The AI Gazette
+#AI #AINews</textarea><p class="share-actions"><a class="share-post-li" href="https://www.linkedin.com/feed/?shareActive=true&amp;text=UPDATE%3A%20China%20issues%20a%20second%20alert%20in%20three%20days%20over%20AI-assisted%20thefts%20from%20company%20bank%20accounts%2C%20just%20before%20a%20public%20holiday%0A%0A%E2%86%92%20China%27s%20industry%20ministry%20has%20now%20issued%20its%20own%20warning%2C%20two%20days%20after%20the%20police.%0A%E2%86%92%20Criminals%20often%20strike%20on%20weekends%20and%20holidays%2C%20the%20police%20said%20on%20Tuesday%2C%20and%20Friday%20is%20a%20holiday.%0A%0Ahttps%3A%2F%2Fluongnv.com%2Fnews%2Freports%2F2026-12-31-afternoon.html%23story-china-state-banks-ai-cyber-budgets%0ASource%3A%20The%20Next%20Web%3B%20via%20The%20AI%20Gazette%0A%23AI%20%23AINews" target="_blank" rel="noopener noreferrer">Post on LinkedIn</a> &middot; <a class="share-copy-li" href="https://luongnv.com/news/reports/2026-12-31-afternoon.html#story-china-state-banks-ai-cyber-budgets">Copy LinkedIn draft</a></p></div><p class="share-actions"><a class="share-copy-link" href="https://luongnv.com/news/reports/2026-12-31-afternoon.html#story-china-state-banks-ai-cyber-budgets">Copy link</a></p><p class="share-status" aria-live="polite"></p></div></details></article></div></div></section>
+<section class="paper-section" aria-labelledby="bg-title"><h2 id="bg-title">Background &mdash; older or undated context</h2><p class="section-note">Earlier or undated items, carried for context only. They are not new reporting.</p><div class="grid-cols dispatches"><div class="cell"><article class="dispatch fresh-background is-background" id="story-gnu-no-llm-code" aria-labelledby="h-gnu-no-llm-code"><p class="kicker"><span class="section-name">Coding &amp; agents</span> <span class="freshness">Background — older context</span></p><h3 id="h-gnu-no-llm-code">BACKGROUND: The GNU project asks its programmers to accept no AI-written code while it studies the copyright risk</h3><p class="dates"><span class="label">Published:</span> <time datetime="2026-05-21">21 May 2026</time></p><div class="story-body"><p>Background from <mark class="hl">21 May</mark>, widely discussed today: GNU, whose free tools run on most Linux computers, asks its maintainers not to accept code written by AI models for now. The Free Software Foundation is still studying the <mark class="hl">copyright questions</mark>.</p><p>One worry is that AI output could make a program&#x27;s copyright invalid. Code already added can stay, but maintainers should <mark class="hl">keep the prompts</mark> that produced it and make sure it can still be removed.</p></div><p class="caveat"><span class="label">Caveat.</span> This is <mark class="hl">a request, not a ban</mark>, and the page gives no date for a final answer.</p><section class="sources" aria-label="Sources"><p class="label">Sources</p><ol><li><a class="source-link" data-source-type="primary" href="https://www.gnu.org/philosophy/tentative-no-llm-code.html" rel="noopener noreferrer">GNU Project: Please Do Not Install Code Generated By LLMs Into GNU Packages</a> <span class="source-meta">(primary source) <span class="label">Checked:</span> <time datetime="2026-12-31T16:06:40+01:00">31 Dec 2026, 16:06 CET</time></span></li><li><a class="source-link" data-source-type="community" href="https://news.ycombinator.com/item?id=51131794" rel="noopener noreferrer">Hacker News discussion</a> <span class="source-meta">(community) <span class="label">Checked:</span> <time datetime="2026-12-31T16:03:46+01:00">31 Dec 2026, 16:03 CET</time></span></li></ol></section><details class="share share-drafts" data-permalink="https://luongnv.com/news/reports/2026-12-31-afternoon.html#story-gnu-no-llm-code"><summary>Share</summary><div class="share-panel"><div class="share-field"><label for="share-x-story-gnu-no-llm-code">Draft for X</label><textarea id="share-x-story-gnu-no-llm-code" class="share-text share-text-x" rows="9" aria-describedby="share-x-story-gnu-no-llm-code-count">BACKGROUND: The GNU project asks its programmers to accept no AI-written code while it studies the copyright risk
+
+→ The Free Software Foundation is still studying the copyright questions.
+
+Source: GNU Project; via The AI Gazette</textarea><p class="share-count" id="share-x-story-gnu-no-llm-code-count">254 of 280 characters, link counted as 23; X adds the link after the text.</p><p class="share-actions"><a class="share-post-x" href="https://x.com/intent/post?text=BACKGROUND%3A%20The%20GNU%20project%20asks%20its%20programmers%20to%20accept%20no%20AI-written%20code%20while%20it%20studies%20the%20copyright%20risk%0A%0A%E2%86%92%20The%20Free%20Software%20Foundation%20is%20still%20studying%20the%20copyright%20questions.%0A%0ASource%3A%20GNU%20Project%3B%20via%20The%20AI%20Gazette&amp;url=https%3A%2F%2Fluongnv.com%2Fnews%2Freports%2F2026-12-31-afternoon.html%23story-gnu-no-llm-code" target="_blank" rel="noopener noreferrer">Post on X</a> &middot; <a class="share-copy-x" href="https://luongnv.com/news/reports/2026-12-31-afternoon.html#story-gnu-no-llm-code">Copy X draft</a></p></div><div class="share-field"><label for="share-li-story-gnu-no-llm-code">Draft for LinkedIn</label><textarea id="share-li-story-gnu-no-llm-code" class="share-text share-text-li" rows="12">BACKGROUND: The GNU project asks its programmers to accept no AI-written code while it studies the copyright risk
+
+→ Background from 21 May, widely discussed today: GNU, whose free tools run on most Linux computers, asks its maintainers not to accept code written by AI models for now.
+
+https://luongnv.com/news/reports/2026-12-31-afternoon.html#story-gnu-no-llm-code
+Source: GNU Project; via The AI Gazette
+#AI #AINews</textarea><p class="share-actions"><a class="share-post-li" href="https://www.linkedin.com/feed/?shareActive=true&amp;text=BACKGROUND%3A%20The%20GNU%20project%20asks%20its%20programmers%20to%20accept%20no%20AI-written%20code%20while%20it%20studies%20the%20copyright%20risk%0A%0A%E2%86%92%20Background%20from%2021%20May%2C%20widely%20discussed%20today%3A%20GNU%2C%20whose%20free%20tools%20run%20on%20most%20Linux%20computers%2C%20asks%20its%20maintainers%20not%20to%20accept%20code%20written%20by%20AI%20models%20for%20now.%0A%0Ahttps%3A%2F%2Fluongnv.com%2Fnews%2Freports%2F2026-12-31-afternoon.html%23story-gnu-no-llm-code%0ASource%3A%20GNU%20Project%3B%20via%20The%20AI%20Gazette%0A%23AI%20%23AINews" target="_blank" rel="noopener noreferrer">Post on LinkedIn</a> &middot; <a class="share-copy-li" href="https://luongnv.com/news/reports/2026-12-31-afternoon.html#story-gnu-no-llm-code">Copy LinkedIn draft</a></p></div><p class="share-actions"><a class="share-copy-link" href="https://luongnv.com/news/reports/2026-12-31-afternoon.html#story-gnu-no-llm-code">Copy link</a></p><p class="share-status" aria-live="polite"></p></div></details></article></div><div class="cell"><article class="dispatch fresh-background is-background" id="story-drivingbench-chatbots-drive-cars" aria-labelledby="h-drivingbench-chatbots-drive-cars"><p class="kicker"><span class="section-name">Research</span> <span class="freshness">Background — older context</span></p><h3 id="h-drivingbench-chatbots-drive-cars">BACKGROUND: A chatbot drove a real Tesla round a cone course with no driving training. It took up to 49 minutes; a person needed three</h3><p class="dates"><span class="label">Published:</span> <time datetime="2026-11-16">16 Nov 2026</time></p><div class="story-body"><p>Background from <mark class="hl">16 November</mark>, back in the news after an Axios report on Wednesday. In a test called DrivingBench, eight general AI models steered a Tesla Model 3 round cones in an empty car park. They saw camera pictures and sent commands for steering and speed. A human sat ready to brake.</p><p>Only Google&#x27;s <mark class="hl">Gemini 4 Carbon</mark> finished both courses, in five of its six trials. It took 26 to 49 minutes each time, stopping to think. A person using the same controls finished the first course in just under three minutes, but failed to finish the second in three tries.</p></div><p class="caveat"><span class="label">Caveat.</span> These are <mark class="hl">a few trials by a small team</mark>, on closed courses at very low speed. The authors say neither chatbots nor the robot models they also tested are good drivers yet.</p><section class="sources" aria-label="Sources"><p class="label">Sources</p><ol><li><a class="source-link" data-source-type="primary" href="https://drivingbench.com/report/v2/" rel="noopener noreferrer">DrivingBench: v2 report</a> <span class="source-meta">(primary source) <span class="label">Checked:</span> <time datetime="2026-12-31T16:06:05+01:00">31 Dec 2026, 16:06 CET</time></span></li><li><a class="source-link" data-source-type="primary" href="https://drivingbench.com/blog/" rel="noopener noreferrer">DrivingBench: blog, with release dates</a> <span class="source-meta">(primary source) <span class="label">Checked:</span> <time datetime="2026-12-31T16:06:05+01:00">31 Dec 2026, 16:06 CET</time></span></li><li><a class="source-link" data-source-type="reporting" href="https://www.axios.com/2026/12/30/ai-language-models-drive-car-test" rel="noopener noreferrer">Axios: AI models are teaching themselves to drive real cars</a> <span class="source-meta">(reporting) <span class="label">Checked:</span> <time datetime="2026-12-31T16:03:09+01:00">31 Dec 2026, 16:03 CET</time></span></li></ol></section><details class="share share-drafts" data-permalink="https://luongnv.com/news/reports/2026-12-31-afternoon.html#story-drivingbench-chatbots-drive-cars"><summary>Share</summary><div class="share-panel"><div class="share-field"><label for="share-x-story-drivingbench-chatbots-drive-cars">Draft for X</label><textarea id="share-x-story-drivingbench-chatbots-drive-cars" class="share-text share-text-x" rows="9" aria-describedby="share-x-story-drivingbench-chatbots-drive-cars-count">BACKGROUND: A chatbot drove a real Tesla round a cone course with no driving training. It took up to 49 minutes; a person needed three
+
+→ A human sat ready to brake.
+
+Sources: DrivingBench, Axios; via The AI Gazette</textarea><p class="share-count" id="share-x-story-drivingbench-chatbots-drive-cars-count">240 of 280 characters, link counted as 23; X adds the link after the text.</p><p class="share-actions"><a class="share-post-x" href="https://x.com/intent/post?text=BACKGROUND%3A%20A%20chatbot%20drove%20a%20real%20Tesla%20round%20a%20cone%20course%20with%20no%20driving%20training.%20It%20took%20up%20to%2049%20minutes%3B%20a%20person%20needed%20three%0A%0A%E2%86%92%20A%20human%20sat%20ready%20to%20brake.%0A%0ASources%3A%20DrivingBench%2C%20Axios%3B%20via%20The%20AI%20Gazette&amp;url=https%3A%2F%2Fluongnv.com%2Fnews%2Freports%2F2026-12-31-afternoon.html%23story-drivingbench-chatbots-drive-cars" target="_blank" rel="noopener noreferrer">Post on X</a> &middot; <a class="share-copy-x" href="https://luongnv.com/news/reports/2026-12-31-afternoon.html#story-drivingbench-chatbots-drive-cars">Copy X draft</a></p></div><div class="share-field"><label for="share-li-story-drivingbench-chatbots-drive-cars">Draft for LinkedIn</label><textarea id="share-li-story-drivingbench-chatbots-drive-cars" class="share-text share-text-li" rows="12">BACKGROUND: A chatbot drove a real Tesla round a cone course with no driving training. It took up to 49 minutes; a person needed three
+
+→ Background from 16 November, back in the news after an Axios report on Wednesday.
+→ In a test called DrivingBench, eight general AI models steered a Tesla Model 3 round cones in an empty car park.
+
+https://luongnv.com/news/reports/2026-12-31-afternoon.html#story-drivingbench-chatbots-drive-cars
+Sources: DrivingBench, Axios; via The AI Gazette
+#AI #AINews</textarea><p class="share-actions"><a class="share-post-li" href="https://www.linkedin.com/feed/?shareActive=true&amp;text=BACKGROUND%3A%20A%20chatbot%20drove%20a%20real%20Tesla%20round%20a%20cone%20course%20with%20no%20driving%20training.%20It%20took%20up%20to%2049%20minutes%3B%20a%20person%20needed%20three%0A%0A%E2%86%92%20Background%20from%2016%20November%2C%20back%20in%20the%20news%20after%20an%20Axios%20report%20on%20Wednesday.%0A%E2%86%92%20In%20a%20test%20called%20DrivingBench%2C%20eight%20general%20AI%20models%20steered%20a%20Tesla%20Model%203%20round%20cones%20in%20an%20empty%20car%20park.%0A%0Ahttps%3A%2F%2Fluongnv.com%2Fnews%2Freports%2F2026-12-31-afternoon.html%23story-drivingbench-chatbots-drive-cars%0ASources%3A%20DrivingBench%2C%20Axios%3B%20via%20The%20AI%20Gazette%0A%23AI%20%23AINews" target="_blank" rel="noopener noreferrer">Post on LinkedIn</a> &middot; <a class="share-copy-li" href="https://luongnv.com/news/reports/2026-12-31-afternoon.html#story-drivingbench-chatbots-drive-cars">Copy LinkedIn draft</a></p></div><p class="share-actions"><a class="share-copy-link" href="https://luongnv.com/news/reports/2026-12-31-afternoon.html#story-drivingbench-chatbots-drive-cars">Copy link</a></p><p class="share-status" aria-live="polite"></p></div></details></article></div></div></section>
+<section class="paper-section" aria-labelledby="kp-title"><h2 id="kp-title">Key patterns &mdash; editorial analysis</h2><div class="box"><ul><li>Rules for AI companies are now arriving <mark class="hl">state by state</mark>: New York and Illinois both start on the same day.</li><li>The AI boom is locking in its supplies years ahead: <mark class="hl">20 years of power</mark> for one site, a factory due in 2029 for one chip part.</li><li>Two stories today turn on <mark class="hl">automatic links nobody watches</mark>: an app that reports to a third company, and software that pays by itself.</li></ul></div></section>
+<section class="paper-section colophon" aria-labelledby="col-title"><h2 id="col-title">Source coverage &amp; colophon</h2><div class="grid-cols"><div class="cell"><div class="box"><h3>Collection engine</h3><dl><div><dt>Version</dt><dd>5.1.2</dd></div><div><dt>Ran this edition</dt><dd>yes</dd></div><div><dt>Engine look-back</dt><dd>2 days</dd></div></dl></div></div><div class="cell"><div class="box"><h3>Source status</h3><dl><div><dt>hackernews</dt><dd>ok (29 stories)</dd></div><div><dt>github</dt><dd>ok (5 items)</dd></div><div><dt>dev.to</dt><dd>ok (12 articles)</dd></div><div><dt>reddit</dt><dd>not reached (blocked): search and listings refused, HTTP 500 from the public archive, 0 items</dd></div><div><dt>youtube</dt><dd>not searched (yt-dlp not installed on this machine)</dd></div><div><dt>polymarket</dt><dd>not used: blocked in France (ANJ)</dd></div><div><dt>x</dt><dd>6 posts read via web search + public oEmbed (partial; not a full X search)</dd></div></dl></div></div><div class="cell"><div class="box"><h3>Coverage notes</h3><ul><li>Polymarket not used: blocked in France (ANJ).</li><li>X: 6 posts read via web search + public oEmbed (partial; not a full X search). Elon Musk&#x27;s is cited as his own announcement and one is quoted as a community reaction.</li><li>Reddit not reached (blocked): the engine returned no Reddit items. This is not a quiet Reddit.</li><li>YouTube not searched.</li><li>The window was widened from 05:35 to 02:01 on Thursday (Paris) for one story, Elon Musk&#x27;s Grok 5 announcement, which this morning&#x27;s edition did not carry. Xcel&#x27;s filing was accepted at 02:49 and reported by Reuters at 12:37.</li><li>The engine finished (exit 0) with evidence from Hacker News, dev.to and GitHub. Most stories came from a scan of news feeds, a Hacker News scan and web searches, each checked against the pages cited. Three of the 16 news-feed searches and the VentureBeat feed were rate-limited (HTTP 429).</li><li>Paywalled: the rest of the Korea Economic Daily article, and The Information on smugglers who say a South Korean data centre was burned to hide Nvidia servers sold to China. That story is not carried: other outlets say The Information could not verify the fire.</li><li>Axios, the New York regulator, the Korea Economic Daily and Pasquale Pillitteri&#x27;s site refused a direct request and were read through a web reading service. Hacker News comments come from its public search API. Anthropic&#x27;s supplier list was not opened in full; two sites that read it are cited.</li><li>Considered but not carried: two Chinese releases of 30 December, Ant Group&#x27;s LLaDA3.0-Air-Preview (an open 124-billion-parameter preview that its makers say answers about three times faster) and Xiaomi-Robotics-2 (weights not yet out); and Google&#x27;s doubling of Gemini 3.8 and 3.6 Flash API prices on 1 January, listed on its price page since the autumn.</li><li>Also not carried: Microsoft AI chief Mustafa Suleyman&#x27;s predictions for 2027 and calls by Senator Chuck Schumer for an AI law. Eight AI companies promised to have outside safety assessors in place by today; no company list was found by press time.</li><li>Newsletter leads: Iris&#x27;s file for 31 December held eight leads, none with a source link. Three were already covered (SpaceX and Claude, the Gemini theft, OpenBMB&#x27;s voice model) and none of the others is carried.</li></ul></div></div><div class="cell"><div class="box"><h3>Engine footer</h3><p class="engine-footer">---
+ All agents reported back!
+├─  HN: 29 stories │ 1,950 points │ 1,491 comments
+├─  dev.to: 12 articles │ 101 reactions │ 65 comments
+├─  GitHub: 5 items
+---</p></div></div><div class="cell"><div class="box"><h3>This edition</h3><ul><li><a href="2026-12-31-afternoon.json" download>Exact input JSON</a></li><li><a href="2026-12-31-afternoon.md">Markdown text</a></li><li><a href="2026-12-31-afternoon.html">Permanent page</a></li></ul></div></div></div></section>
+</main>
+<footer class="site-footer"><div class="wrap">
+<p>The AI Gazette is a locally rendered digest. Each dispatch separates reported facts, labeled analysis and caveats, and cites the sources checked at the times shown. Background items are older or undated context, not new reporting.</p>
+<p>Rendered as static HTML with inline styles and one inline share-panel script; no cookies or analytics. Typefaces are requested from Google Fonts (fonts.googleapis.com, fonts.gstatic.com); if that request is blocked, Georgia, Times or another installed serif is used.</p>
+</div></footer>
+<script id="share-drafts">(function () {
+  "use strict";
+  var LIMIT = 280;
+  var LINK = 23;
+  var LIGHT = [[0x0000, 0x10FF], [0x2000, 0x200D], [0x2010, 0x201F], [0x2032, 0x2037]];
+  var URL_RE = /https?:\/\/[!-~]*[A-Za-z0-9\/\-_+=#&@]/gi;
+  function weight(text) {
+    var total = 0;
+    for (var i = 0; i < text.length; i += 1) {
+      var cp = text.codePointAt(i);
+      var light = false;
+      if (cp > 0xFFFF) { i += 1; }
+      for (var j = 0; j < LIGHT.length; j += 1) {
+        if (cp >= LIGHT[j][0] && cp <= LIGHT[j][1]) { light = true; }
+      }
+      total += light ? 1 : 2;
+    }
+    return total;
+  }
+  function xLength(text) {
+    var total = 0;
+    var pos = 0;
+    var m;
+    URL_RE.lastIndex = 0;
+    while ((m = URL_RE.exec(text)) !== null) {
+      total += weight(text.slice(pos, m.index)) + LINK;
+      pos = m.index + m[0].length;
+    }
+    return total + weight(text.slice(pos)) + 1 + LINK;
+  }
+  function countText(n) {
+    var over = n > LIMIT ? " \u2014 " + (n - LIMIT) + " over the limit" : "";
+    return n + " of " + LIMIT + " characters, link counted as " + LINK + over + "; X adds the link after the text.";
+  }
+  function enc(text) {
+    return encodeURIComponent(text).replace(/[!'()*]/g, function (c) {
+      return "%" + c.charCodeAt(0).toString(16).toUpperCase();
+    });
+  }
+  function wire(panel) {
+    var permalink = panel.getAttribute("data-permalink");
+    var xBox = panel.querySelector("textarea.share-text-x");
+    var liBox = panel.querySelector("textarea.share-text-li");
+    var xPost = panel.querySelector("a.share-post-x");
+    var liPost = panel.querySelector("a.share-post-li");
+    var count = panel.querySelector(".share-count");
+    var status = panel.querySelector(".share-status");
+    if (!permalink || !xBox || !liBox || !xPost || !liPost || !count || !status) { return; }
+    function announce(message) { status.textContent = message; }
+    function refresh() {
+      count.textContent = countText(xLength(xBox.value));
+      xPost.setAttribute("href", "https://x.com/intent/post?text=" + enc(xBox.value) + "&url=" + enc(permalink));
+      liPost.setAttribute("href", "https://www.linkedin.com/feed/?shareActive=true&text=" + enc(liBox.value));
+    }
+    function selectFallback(box, start, end) {
+      box.focus();
+      if (typeof start === "number") { box.setSelectionRange(start, end); } else { box.select(); }
+    }
+    function copy(text, done, failed) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () { announce(done); }, failed);
+      } else {
+        failed();
+      }
+    }
+    function copyDraft(text, box, done, failedMessage) {
+      copy(text, done, function () {
+        selectFallback(box);
+        announce(failedMessage || "Copy failed \u2014 the draft is selected; press Ctrl+C or Command+C.");
+      });
+    }
+    function on(selector, handler) {
+      var el = panel.querySelector(selector);
+      if (el) { el.addEventListener("click", handler); }
+    }
+    xBox.addEventListener("input", refresh);
+    liBox.addEventListener("input", refresh);
+    refresh();
+    on("a.share-post-x", refresh);
+    on("a.share-post-li", function () {
+      refresh();
+      copyDraft(liBox.value, liBox, "Copied the LinkedIn draft. If LinkedIn opens with an empty box, paste it there.",
+        "Copy failed \u2014 if LinkedIn opened empty, come back here: the draft is selected; press Ctrl+C or Command+C.");
+    });
+    on("a.share-copy-x", function (event) {
+      event.preventDefault();
+      copyDraft(xBox.value + "\n" + permalink, xBox, "Copied the X draft and the link.");
+    });
+    on("a.share-copy-li", function (event) {
+      event.preventDefault();
+      copyDraft(liBox.value, liBox, "Copied the LinkedIn draft.");
+    });
+    on("a.share-copy-link", function (event) {
+      event.preventDefault();
+      copy(permalink, "Copied the link.", function () {
+        var at = liBox.value.indexOf(permalink);
+        if (at >= 0) {
+          selectFallback(liBox, at, at + permalink.length);
+          announce("Copy failed \u2014 the link is selected in the LinkedIn draft; press Ctrl+C or Command+C.");
+        } else {
+          announce("Copy failed \u2014 copy the link by hand: " + permalink);
+        }
+      });
+    });
+  }
+  var panels = document.querySelectorAll("details.share-drafts");
+  for (var k = 0; k < panels.length; k += 1) { wire(panels[k]); }
+}());</script>
+</body>
+</html>
