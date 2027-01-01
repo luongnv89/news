@@ -1,0 +1,412 @@
+{
+  "schema_version": 1,
+  "issue_id": "2027-01-01-morning",
+  "edition": "Morning edition",
+  "issued_at": "2027-01-01T05:37:04+01:00",
+  "timezone": "Europe/Paris",
+  "window_start": "2026-12-31T16:10:29+01:00",
+  "window_end": "2027-01-01T05:36:44+01:00",
+  "editorial_note": "Happy New Year. This edition covers the night since Thursday's 16:10 edition. We lead with Anthropic, which has confirmed what one user's files suggested yesterday: ==Claude sent chat titles to an outside company==, and for far longer than those files showed. OpenAI admitted a privacy failure of its own on Thursday evening. Two large models arrived, ==Grok 5 and River-1-Base==. In the United States, a fifth state declared a cyber emergency, and California's rules on spotting AI-made pictures start today.",
+  "stories": [
+    {
+      "id": "claude-sift-chat-titles",
+      "section": "Industry & policy",
+      "headline": "UPDATE: Anthropic admits Claude sent chat titles to an outside fraud-detection firm for two and a half years, and some phone locations too",
+      "published_at": "2027-01-01T03:24:48+01:00",
+      "freshness": "updated",
+      "paragraphs": [
+        "Update to yesterday afternoon's story about one man's saved files. Anthropic now says it 'unintentionally' sent the titles of chats, projects and artifacts to Sift, a company that spots fake accounts. On the web and in the desktop app this ran ==from June 2024 to December 2026, on all plans==.",
+        "Claude usually writes these titles itself, but they ==can repeat a user's words exactly==. Page addresses went too, and some may have contained a prompt. Sift may also have collected the location of phones whose owners had let the Claude app see it. Full conversations were not shared, Anthropic says.",
+        "'Sift doesn't need all this data, and we shouldn't have sent it,' the notice says. The two companies are working to delete it. Engineering chief Rahul Patil apologised on Anthropic's X account overnight. He promised ==an audit of all suppliers== and published privacy principles, Reuters reports.",
+        "Anthropic asks phone users to install version 1.260709 or later, and everyone else to refresh open tabs and restart the desktop app."
+      ],
+      "why_it_matters": "Yesterday there was proof of one title from one computer. Now ==every web and desktop user since mid-2024== has reason to think about what their chat titles said.",
+      "caveat": "This is Anthropic's own account, and its investigation is not finished. It gives ==no number of people affected== and no date for the audit's results. It says Sift has assured it that the titles were not used to train Sift's models.",
+      "sources": [
+        {
+          "label": "Anthropic: Chat titles and location data erroneously shared with our fraud prevention provider",
+          "url": "https://support.claude.com/en/articles/19350237-chat-titles-and-location-data-erroneously-shared-with-our-fraud-prevention-provider",
+          "type": "primary",
+          "checked_at": "2027-01-01T05:36:17+01:00"
+        },
+        {
+          "label": "Anthropic on X: Rahul Patil's statement",
+          "url": "https://x.com/AnthropicAI/status/2138823724597948788",
+          "type": "primary",
+          "checked_at": "2027-01-01T05:32:17+01:00"
+        },
+        {
+          "label": "Reuters via AOL: Anthropic to audit data practices, vendor ties after privacy incidents",
+          "url": "https://www.aol.com/articles/anthropic-audit-data-practices-vendor-031423000.html",
+          "type": "reporting",
+          "checked_at": "2027-01-01T05:36:17+01:00"
+        },
+        {
+          "label": "Hacker News discussion",
+          "url": "https://news.ycombinator.com/item?id=51141937",
+          "type": "community",
+          "checked_at": "2027-01-01T05:31:23+01:00"
+        }
+      ],
+      "community_quotes": [
+        {
+          "text": "Interesting that they say “we recently discovered” instead of “it was discovered” and crediting the person who found out about it.",
+          "author": "ashkankiani on Hacker News",
+          "url": "https://news.ycombinator.com/item?id=51142755"
+        }
+      ]
+    },
+    {
+      "id": "chatgpt-desktop-code-upload",
+      "section": "Coding & agents",
+      "headline": "OpenAI says a bug has sent programmers' unfinished code to its servers since June, even when they had switched data collection off",
+      "published_at": "2026-12-31T19:33:28+01:00",
+      "freshness": "new",
+      "paragraphs": [
+        "Security firm Mooth switched off model training and usage tracking in ChatGPT's Mac app, opened a test project and typed one word: 'hi'. Seconds later the app sent OpenAI ==all three of the project's changed files==, one of them holding made-up passwords.",
+        "Hours after that report, Tibo Sottiaux, who leads OpenAI's Codex coding tool, confirmed it on X. The code 'missed the relevant checks', he wrote, calling it =='a pretty unfortunate mistake'==. OpenAI has switched the feature off and now discards anything that still arrives.",
+        "The app sent changes not yet saved to a project's history, plus new files the user had not told Git, the version-tracking tool, to ignore. The limit was about ==1 megabyte per message==. Mooth says Free, Plus, Pro and most Team accounts were exposed. The separate command-line tool and company accounts with zero data retention were not.",
+        "Sottiaux says the data was stored but never used, and was being deleted. For that reason ==OpenAI cannot tell people which files it received==."
+      ],
+      "why_it_matters": "New files that Git does not ignore can include passwords and access keys. Anyone who used the app on such a project may want to ==replace those keys==, since they cannot find out what was sent.",
+      "caveat": "How many people are affected is ==not known==. That the data went unused is OpenAI's word; the testers could only see it arrive. A developer had described the upload publicly on 23 November, Nakoda News reports.",
+      "sources": [
+        {
+          "label": "Mooth: ChatGPT Desktop uploads local code with training and analytics off",
+          "url": "https://mooth.ai/blog/chatgpt-desktop-privacy-switch-bypass",
+          "type": "primary",
+          "checked_at": "2027-01-01T05:31:15+01:00"
+        },
+        {
+          "label": "GitHub, openai/codex issue 71902: the Linux test",
+          "url": "https://github.com/openai/codex/issues/71902",
+          "type": "primary",
+          "checked_at": "2027-01-01T05:36:13+01:00"
+        },
+        {
+          "label": "Arabhardware: OpenAI says Codex bug sent code changes with analytics off",
+          "url": "https://arabhardware.net/en/news/codex-git-diffs-analytics-bug",
+          "type": "reporting",
+          "checked_at": "2027-01-01T05:36:10+01:00"
+        },
+        {
+          "label": "Nakoda News: OpenAI Admits Codex Desktop Bug Sent Uncommitted Code to Its Servers",
+          "url": "https://news.nakoda.ai/article/openai-codex-bug-sent-code-changes-servers-analytics-off",
+          "type": "reporting",
+          "checked_at": "2027-01-01T05:36:14+01:00"
+        },
+        {
+          "label": "MLQ.ai: OpenAI confirms June bug caused Codex app to upload local code changes",
+          "url": "https://mlq.ai/news/openai-confirms-june-bug-caused-codex-app-to-upload-local-code-changes-disables-feature",
+          "type": "reporting",
+          "checked_at": "2027-01-01T05:32:05+01:00"
+        },
+        {
+          "label": "Tibo Sottiaux on X",
+          "url": "https://x.com/thsottiaux/status/2138705110570336332",
+          "type": "community",
+          "checked_at": "2027-01-01T05:32:17+01:00"
+        },
+        {
+          "label": "Hacker News discussion",
+          "url": "https://news.ycombinator.com/item?id=51133672",
+          "type": "community",
+          "checked_at": "2027-01-01T05:31:20+01:00"
+        }
+      ],
+      "community_quotes": [
+        {
+          "text": "This is precisely the reason I dont install it on my main user accounts at all on any OS.",
+          "author": "villgax on Hacker News",
+          "url": "https://news.ycombinator.com/item?id=51133978"
+        }
+      ]
+    },
+    {
+      "id": "grok-5-limited-beta",
+      "section": "Models",
+      "headline": "UPDATE: Grok 5 gets its scores and a price. It nearly doubles the last Grok's mark on an independent index, but still trails Claude and GPT",
+      "published_at": "2026-12-31T21:43:42+01:00",
+      "freshness": "updated",
+      "paragraphs": [
+        "Update to yesterday afternoon's story, when Elon Musk had given no figures. SpaceX's AI arm published them late on Thursday. Grok 5 scores ==60 on the Artificial Analysis index==, which the testing firm's own page confirms, against 34 for Grok 4.7. Claude Opus 5.6 has 65 and GPT-6.3 Astra 61 on SpaceX's chart.",
+        "Its lead is on SpaceX's and Tesla's own engineering tasks: 85.3% on TeslaBench, against 82.7% for Opus 5.6. On the coding test CodeBench it is ==a hair behind Astra, 67.5% to 67.7%==.",
+        "SpaceX also gives details most rivals keep private. Grok 5 has ==1.8 trillion parameters== and was trained in 11 days on 220,000 Nvidia chips, it says.",
+        "Developers will pay $2 per million input tokens and $6 per million output tokens, ==half that during the test period==. Subscribers to the $200-a-month Ultra plan have it now, 9to5Mac reports. Everyone else must apply."
+      ],
+      "why_it_matters": "The last Grok was far behind. ==A cheap model close to the leaders== puts pressure on what the others charge.",
+      "caveat": "Apart from the index score, ==these are SpaceX's own figures==, and TeslaBench is an in-house test. A fuller safety report, the 'model card', is still to come. No date is given for a general release.",
+      "sources": [
+        {
+          "label": "SpaceX Super Intelligence: Introducing Grok 5",
+          "url": "https://spacexsi.com/news/grok-5",
+          "type": "primary",
+          "checked_at": "2027-01-01T05:36:16+01:00"
+        },
+        {
+          "label": "SpaceX Super Intelligence on X",
+          "url": "https://x.com/SpaceXSI/status/2138737888007487986",
+          "type": "primary",
+          "checked_at": "2027-01-01T05:32:17+01:00"
+        },
+        {
+          "label": "Artificial Analysis: Grok 5",
+          "url": "https://artificialanalysis.ai/models/grok-5",
+          "type": "reporting",
+          "checked_at": "2027-01-01T05:36:10+01:00"
+        },
+        {
+          "label": "9to5Mac: Grok 5 beta",
+          "url": "https://9to5mac.com/2026/12/31/grok-5-beta/",
+          "type": "reporting",
+          "checked_at": "2027-01-01T05:36:08+01:00"
+        },
+        {
+          "label": "SemiAnalysis on X",
+          "url": "https://x.com/SemiAnalysis_/status/2138743160742289667",
+          "type": "community",
+          "checked_at": "2027-01-01T05:32:17+01:00"
+        }
+      ],
+      "community_quotes": [
+        {
+          "text": "It scores 59.3% on GDPx Cybersecurity at $2.71 per task, the highest score of any general-purpose model on our leaderboard.",
+          "author": "SemiAnalysis (@SemiAnalysis_)",
+          "url": "https://x.com/SemiAnalysis_/status/2138743160742289667"
+        }
+      ]
+    },
+    {
+      "id": "river-1-base-open-weights",
+      "section": "Models",
+      "headline": "Four people built a 2.66-trillion-parameter AI model in about 60 days, River AI says, and it is giving the model away",
+      "published_at": "2026-12-31T19:10:30+01:00",
+      "freshness": "new",
+      "paragraphs": [
+        "River AI, a US company led by Igor Babuschkin, released ==River-1-Base== on Thursday for anyone to download. It says four people trained it from scratch on 2,304 Nvidia chips, and puts the cost of the main training run at ==about $7.5 million==.",
+        "The saving comes from design. The model is huge, but it uses ==only about 2% of itself for each word== or piece of a word, so each step needs far less computing.",
+        "In River's tests it solved 59.9% of a set of real software problems, against 44.4% for DeepSeek's comparable base model, which was trained on twice as much text. It did worse on general-knowledge questions.",
+        "This is ==not a chatbot==. It is raw material that other developers must train further, and the files take up 5.3 terabytes."
+      ],
+      "why_it_matters": "If others confirm the figures, a small team can now build ==at a scale that once took a giant==. It would also give American developers a home-grown choice beside China's open models.",
+      "caveat": "The speed, cost and scores are ==River AI's own claims==. Its main comparison uses a private test set. Babuschkin says smaller trial runs push the project's full cost a bit higher, and that a new licence is coming after users objected to the first one.",
+      "sources": [
+        {
+          "label": "River AI: Introducing River-1-Base",
+          "url": "https://river.ai/river-1-base",
+          "type": "primary",
+          "checked_at": "2027-01-01T05:36:16+01:00"
+        },
+        {
+          "label": "Hugging Face: River-1-Base model card",
+          "url": "https://huggingface.co/riverai-org/River-1-Base",
+          "type": "primary",
+          "checked_at": "2027-01-01T05:36:13+01:00"
+        },
+        {
+          "label": "River AI on X",
+          "url": "https://x.com/river_ai_inc/status/2138699333369495631",
+          "type": "primary",
+          "checked_at": "2027-01-01T05:32:17+01:00"
+        },
+        {
+          "label": "Unite.AI: River AI Says Four-Person Team Built River-1-Base in Roughly 60 Days",
+          "url": "https://www.unite.ai/river-ai-says-four-person-team-built-river-1-base-in-roughly-60-days/",
+          "type": "reporting",
+          "checked_at": "2027-01-01T05:36:18+01:00"
+        },
+        {
+          "label": "Hacker News discussion, with answers from River's chief executive",
+          "url": "https://news.ycombinator.com/item?id=51136885",
+          "type": "community",
+          "checked_at": "2027-01-01T05:31:22+01:00"
+        }
+      ],
+      "community_quotes": [
+        {
+          "text": "Agreed, the current license has a bunch of issues. We're publishing a new license today.",
+          "author": "ibab on Hacker News",
+          "url": "https://news.ycombinator.com/item?id=51139756"
+        }
+      ]
+    },
+    {
+      "id": "virginia-cyber-emergency",
+      "section": "Industry & policy",
+      "headline": "Virginia becomes the fifth US state in a month to declare a cyber emergency, calling up the National Guard after Christmas attacks",
+      "published_at": "2026-12-31",
+      "freshness": "new",
+      "paragraphs": [
+        "Governor Abigail Spanberger declared a ==45-day state of emergency== on Thursday. Hackers had hit Virginia's social services department on 24 and 25 December, including CommonHelp, the website where people claim benefits. A supplier that hosts the state's Go Outdoors Virginia website was also attacked.",
+        "The order puts the National Guard on active duty, frees up to ==$12 million== and lets agencies buy help without the usual contract rules. It says artificial intelligence is 'materially increasing the speed, scale, and optimization of attacks'.",
+        "This paper reported Maryland's emergency on 12 December and Wyoming's on 29 December. Missouri and Kansas have declared them too. In Kansas, investigators confirmed that ==an AI agent stole personal data==, Axios reports."
+      ],
+      "why_it_matters": "These systems pay benefits and wages. ==States are now treating hacking like a natural disaster==, with emergency money and soldiers.",
+      "caveat": "The order ==does not say how AI was used in the Christmas attacks==, who was behind them or how many residents are affected. Officials are still working that out.",
+      "sources": [
+        {
+          "label": "Governor of Virginia: State of Emergency in Response to Escalating Cyber Threats",
+          "url": "https://www.governor.virginia.gov/newsroom/news-releases/2026/december-releases/name-1131771-en.html",
+          "type": "primary",
+          "checked_at": "2027-01-01T05:36:18+01:00"
+        },
+        {
+          "label": "Governor of Virginia: Executive Order 27 (PDF)",
+          "url": "https://governor.virginia.gov/media/governorvirginiagov/governor-of-virginia/pdf/eo/eo-27-declaration-of-a-state-of-emergency-due-to-escalating-cyber-threats.pdf",
+          "type": "primary",
+          "checked_at": "2027-01-01T05:33:09+01:00"
+        },
+        {
+          "label": "Axios via Yahoo News: Virginia is the 5th state this month to declare a cyber emergency",
+          "url": "https://www.yahoo.com/news/us/articles/virginia-5th-state-month-declare-204150694.html",
+          "type": "reporting",
+          "checked_at": "2027-01-01T05:36:19+01:00"
+        }
+      ],
+      "community_quotes": []
+    },
+    {
+      "id": "ai-task-force-auditor-deadline",
+      "section": "Industry & policy",
+      "headline": "UPDATE: AI giants met the White House deadline to hire outside safety auditors, the US intelligence chief says, but he does not say who they are",
+      "published_at": "2026-12-31",
+      "freshness": "updated",
+      "paragraphs": [
+        "Update to our story of 4 December. Companies that signed the White House's voluntary AI safety accord had until 31 December to hire independent firms to check their work. ==They have done so==, Director of National Intelligence Jay Clayton told Semafor on Thursday.",
+        "They have also named internal safety teams and set up independent board committees, he said. The committees had been due only by 31 January. Eight companies have signed: ==OpenAI, Anthropic, Google, Meta, SpaceX, Nvidia, Amazon and Microsoft==.",
+        "Semafor's report ==names no auditor==. It notes that the companies must still define what makes a model 'safe'."
+      ],
+      "why_it_matters": "The White House wants to show that AI companies can police themselves. ==An auditor nobody can name== is hard for the public to judge, and the companies' chiefs face Congress on 9 February.",
+      "caveat": "This rests on ==one official's word to one news outlet==. The accord is not binding and carries no penalty. In November OpenAI did name four outside assessors; the research head of one has since complained of a narrow remit (this paper, 5 December).",
+      "sources": [
+        {
+          "label": "Semafor: AI labs hire outside safety auditors under White House accord",
+          "url": "https://www.semafor.com/article/12/31/2026/ai-labs-hire-outside-safety-auditors-under-white-house-accord",
+          "type": "reporting",
+          "checked_at": "2027-01-01T05:36:18+01:00"
+        },
+        {
+          "label": "Mac to Reality: AI firms reach first White House safety deadline without naming their auditors",
+          "url": "https://mactoreality.com/ai-firms-white-house-accord-auditor-deadline",
+          "type": "reporting",
+          "checked_at": "2027-01-01T05:36:13+01:00"
+        },
+        {
+          "label": "Frontier Model Forum: progress update on the White House accord",
+          "url": "https://frontiermodelforum.org/updates/progress-update-fmf-technical-committee-advances-implementation-of-white-house-accord-commitments/",
+          "type": "primary",
+          "checked_at": "2027-01-01T05:36:12+01:00"
+        }
+      ],
+      "community_quotes": []
+    },
+    {
+      "id": "california-ai-labels-platforms",
+      "section": "Industry & policy",
+      "headline": "From today, big social networks must tell Californians when a picture's hidden tag says it was made by AI",
+      "published_at": "2027-01-01",
+      "freshness": "new",
+      "paragraphs": [
+        "A new part of California's ==AI Transparency Act== starts today. Social networks, search engines and large messaging or file-sharing services with more than 2 million monthly users must look for hidden origin tags in the pictures, video and sound they carry.",
+        "If a tag says a file was made or heavily changed by AI, or taken by a camera, ==the platform must show that clearly==. It may not knowingly strip tags out where that can be avoided. Each violation can cost $5,000, and ==every day counts as a new one==.",
+        "A second rule also starts today. Sites that offer AI models for download may not knowingly carry one that fails to tag its output. The largest AI makers have had to add tags since August, smaller ones since 30 September, and new cameras and phones follow in 2028."
+      ],
+      "why_it_matters": "A few platforms already show such tags. ==Now the biggest ones have to==, and companies may find it simpler to do the same outside California.",
+      "caveat": "==No tag does not mean a picture is real.== Tags can be lost or removed, and text is not covered. How sites that host free models will comply is unclear: the legal site alfw.ai found no announcement of changes from Hugging Face or GitHub.",
+      "sources": [
+        {
+          "label": "California Legislative Information: AI Transparency Act, sections 22757 to 22757.6",
+          "url": "https://leginfo.legislature.ca.gov/faces/codes_displayText.xhtml?chapter=25.&division=8.&lawCode=BPC",
+          "type": "primary",
+          "checked_at": "2027-01-01T05:33:09+01:00"
+        },
+        {
+          "label": "Fstoppers: California Law Makes Big Platforms Show If a Photo's Metadata Says Camera or AI",
+          "url": "https://fstoppers.com/legal/california-law-makes-big-platforms-show-if-photos-metadata-says-camera-or-ai-906345",
+          "type": "reporting",
+          "checked_at": "2027-01-01T05:36:12+01:00"
+        },
+        {
+          "label": "IEEE Spectrum: California deepfake law",
+          "url": "https://spectrum.ieee.org/california-deepfake-law",
+          "type": "reporting",
+          "checked_at": "2027-01-01T05:36:16+01:00"
+        },
+        {
+          "label": "alfw.ai: California's Model-Hosting Rule Starts January 1, 2027",
+          "url": "https://alfw.ai/article/california-ab-853-model-hosting-knowingly-2027",
+          "type": "reporting",
+          "checked_at": "2027-01-01T05:33:41+01:00"
+        }
+      ],
+      "community_quotes": []
+    },
+    {
+      "id": "starcloud-fcc-88000-satellites",
+      "section": "Industry & policy",
+      "headline": "US clears Starcloud to put 88,000 AI data-centre satellites in orbit. So far it has launched one test satellite",
+      "published_at": "2026-12-31",
+      "freshness": "new",
+      "paragraphs": [
+        "The US communications regulator, the FCC, on Thursday let Starcloud, a start-up near Seattle, operate ==up to 88,000 satellites== as a data centre in space. It is the second such licence. SpaceX got one for a million satellites in November (this paper, 26 November).",
+        "Starcloud's first satellite went up in November 2025 with an Nvidia H100 chip and trained an AI model in space, GeekWire reports. A second is due this month. The licence requires ==one working satellite by the end of 2033==, half of them by 2038 and all by 2040.",
+        "The FCC turned down petitions asking for a wider environmental review and for a study of the combined collision risk. It said ==its rules do not call for them==."
+      ],
+      "why_it_matters": "Companies want to escape the fights over power and water on the ground. But ==permission is the easy part==: nobody has yet shown that computing in orbit can be cheap.",
+      "caveat": "==A licence does not mean the satellites will fly.== The full fleet depends on SpaceX's Starship rocket, which is still in development, and on cooling chips in a vacuum. Astronomers objected to SpaceX's approval.",
+      "sources": [
+        {
+          "label": "FCC: Starcloud order and authorization, DA 26-1400",
+          "url": "https://docs.fcc.gov/public/attachments/DA-26-1400A1.txt",
+          "type": "primary",
+          "checked_at": "2027-01-01T05:36:11+01:00"
+        },
+        {
+          "label": "GeekWire: FCC authorizes Starcloud's 88,000 data center satellites",
+          "url": "https://www.geekwire.com/2026/fcc-authorizes-starcloud-88000-data-center-satellites/",
+          "type": "reporting",
+          "checked_at": "2027-01-01T05:33:10+01:00"
+        },
+        {
+          "label": "Engadget: FCC grants second approval for an orbital AI data center",
+          "url": "https://www.engadget.com/2361524/fcc-grants-second-approval-orbital-ai-data-center/",
+          "type": "reporting",
+          "checked_at": "2027-01-01T05:36:17+01:00"
+        }
+      ],
+      "community_quotes": []
+    }
+  ],
+  "coverage": {
+    "engine_version": "5.1.2",
+    "engine_ran": true,
+    "engine_window_days": 2,
+    "source_status": {
+      "hackernews": "ok (29 stories)",
+      "github": "ok (8 items)",
+      "dev.to": "ok (12 articles)",
+      "reddit": "not reached (blocked): search and listings refused, HTTP 500 from the public archive, 0 items",
+      "youtube": "not searched (yt-dlp not installed on this machine)",
+      "polymarket": "not used: blocked in France (ANJ)",
+      "x": "7 posts read via web search + public oEmbed (partial; not a full X search)"
+    },
+    "notes": [
+      "Polymarket not used: blocked in France (ANJ).",
+      "X: 7 posts read via web search + public oEmbed (partial; not a full X search). Those of Anthropic, SpaceX Super Intelligence and River AI are cited as their own announcements. Long posts come back cut off, so the rest of Rahul Patil's and Tibo Sottiaux's are given as Reuters and three news sites quote them.",
+      "Reddit not reached (blocked): the engine returned no Reddit items. This is not a quiet Reddit.",
+      "YouTube not searched.",
+      "The engine finished (exit 0) with evidence from Hacker News, dev.to and GitHub. Most stories came from the overnight Hacker News digest, a scan of news feeds and web searches, each checked against the pages cited. Five of the 16 news-feed searches and the VentureBeat feed were rate-limited (HTTP 429).",
+      "The California Legislature's site and the PDF of Virginia's order refused or failed a direct request and were read through a web reading service. Some other cited pages refuse a second automatic check. Hacker News comments come from its public search API.",
+      "Considered but not carried: voice-recorder maker Plaud says an intruder reached some customers' recordings, transcripts and AI summaries (found on 15 December, customers told on 31 December); and the US aviation regulator took an option on up to 10% of Air Space Intelligence, maker of its AI traffic-planning tool.",
+      "Also not carried: Meta AI chief Alexandr Wang's apology memo to staff (read by subscription sites); a report in Science on AI checks of research papers, which refused our request; and a blogger's finding that Codex and Claude Code still send fixed IDs with prompts.",
+      "Newsletter leads: Iris's file for 1 January held four leads, none with a source link. None is carried; the best known, today's doubling of Google's Gemini Flash prices, was noted in yesterday afternoon's edition."
+    ],
+    "engine_footer": "---\n✅ All agents reported back!\n├─ 🟡 HN: 29 stories │ 2,821 points │ 1,771 comments\n├─ 👩‍💻 dev.to: 12 articles │ 98 reactions │ 97 comments\n├─ 🐙 GitHub: 8 items\n---"
+  },
+  "key_patterns": [
+    "Two leading AI companies admitted within hours of each other that their apps had sent out more than users were told. ==In both cases outsiders found it first.==",
+    "Price and openness are becoming weapons: ==Grok 5 is half price during its test period==, and River gives its model away.",
+    "US states keep acting on AI while Washington relies on promises: ==California's tagging rules are law==, while the auditor pledge is voluntary."
+  ],
+  "previous_issue_id": "2026-12-31-afternoon"
+}
